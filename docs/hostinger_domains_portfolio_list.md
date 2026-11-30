@@ -14,6 +14,9 @@ A domain held for verification before it is registered has `status: pending_veri
 and its `verification` field says what registration waits for: a manual review, an SMS code,
 or owner contact verification.
 
+Each domain's `folders` lists the domain folders (#tag/domains-folders) it is in. It is empty for
+items whose `type` is not `domain`.
+
 Use this endpoint to view user's domain portfolio.
 
 ```

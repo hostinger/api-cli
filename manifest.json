@@ -694,6 +694,11 @@
     "method": "PUT",
     "path": "/api/domains/v1/move/incoming/{domain}"
   },
+  "domains_addDomainsToFolderV1": {
+    "command": "hostinger domains folders add-to",
+    "method": "POST",
+    "path": "/api/domains/v1/folders/{folderId}/domains"
+  },
   "domains_cancelOutgoingDomainMoveV1": {
     "command": "hostinger domains move cancel-outgoing",
     "method": "DELETE",
@@ -729,6 +734,11 @@
     "method": "POST",
     "path": "/api/domains/v1/portfolio/{domain}/setup"
   },
+  "domains_createDomainFolderV1": {
+    "command": "hostinger domains folders create",
+    "method": "POST",
+    "path": "/api/domains/v1/folders"
+  },
   "domains_createDomainForwardingV1": {
     "command": "hostinger domains forwarding create",
     "method": "POST",
@@ -738,6 +748,11 @@
     "command": "hostinger domains whois create",
     "method": "POST",
     "path": "/api/domains/v1/whois"
+  },
+  "domains_deleteDomainFolderV1": {
+    "command": "hostinger domains folders delete",
+    "method": "DELETE",
+    "path": "/api/domains/v1/folders/{folderId}"
   },
   "domains_deleteDomainForwardingV1": {
     "command": "hostinger domains forwarding delete",
@@ -778,6 +793,11 @@
     "command": "hostinger domains portfolio get",
     "method": "GET",
     "path": "/api/domains/v1/portfolio/{domain}"
+  },
+  "domains_getDomainFolderListV1": {
+    "command": "hostinger domains folders list",
+    "method": "GET",
+    "path": "/api/domains/v1/folders"
   },
   "domains_getDomainForwardingV1": {
     "command": "hostinger domains forwarding get",
@@ -854,6 +874,11 @@
     "method": "DELETE",
     "path": "/api/domains/v1/move/incoming/{domain}"
   },
+  "domains_removeDomainsFromFolderV1": {
+    "command": "hostinger domains folders remove-from",
+    "method": "DELETE",
+    "path": "/api/domains/v1/folders/{folderId}/domains"
+  },
   "domains_setWHOISProfileAsDefaultV1": {
     "command": "hostinger domains whois set-as-default",
     "method": "PUT",
@@ -883,6 +908,11 @@
     "command": "hostinger domains whois unset-default",
     "method": "DELETE",
     "path": "/api/domains/v1/whois/default/{whoisId}"
+  },
+  "domains_updateDomainFolderV1": {
+    "command": "hostinger domains folders update",
+    "method": "PATCH",
+    "path": "/api/domains/v1/folders/{folderId}"
   },
   "domains_updateDomainForwardingV1": {
     "command": "hostinger domains forwarding update",

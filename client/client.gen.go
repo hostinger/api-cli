@@ -9023,6 +9023,22 @@ type DomainsV1DomainDomainExtendedResource_ContactVerification struct {
 // Example: active
 type DomainsV1DomainDomainExtendedResourceStatus string
 
+// DomainsV1DomainDomainFolderCollection Array of [`Domains.V1.Domain.DomainFolderResource`](#model/domainsv1domaindomainfolderresource)
+type DomainsV1DomainDomainFolderCollection = []DomainsV1DomainDomainFolderResource
+
+// DomainsV1DomainDomainFolderResource defines model for Domains.V1.Domain.DomainFolderResource.
+type DomainsV1DomainDomainFolderResource struct {
+	// Id Folder ID
+	//
+	// Example: 1234
+	Id *int `json:"id,omitempty"`
+
+	// Name Folder name
+	//
+	// Example: Client projects
+	Name *string `json:"name,omitempty"`
+}
+
 // DomainsV1DomainDomainResource defines model for Domains.V1.Domain.DomainResource.
 type DomainsV1DomainDomainResource struct {
 	// CreatedAt Example: 2025-02-27T11:54:22Z
@@ -9035,6 +9051,9 @@ type DomainsV1DomainDomainResource struct {
 
 	// ExpiresAt Example: 2025-03-27T11:54:22Z
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// Folders Array of [`Domains.V1.Domain.DomainFolderResource`](#model/domainsv1domaindomainfolderresource)
+	Folders *DomainsV1DomainDomainFolderCollection `json:"folders,omitempty"`
 
 	// Id Domain ID
 	//
@@ -9092,6 +9111,73 @@ type DomainsV1DomainDomainVerificationResource struct {
 //
 // Example: contact_verification
 type DomainsV1DomainDomainVerificationResourceType string
+
+// DomainsV1FolderFolderCollection Array of [`Domains.V1.Folder.FolderResource`](#model/domainsv1folderfolderresource)
+type DomainsV1FolderFolderCollection = []DomainsV1FolderFolderResource
+
+// DomainsV1FolderFolderResource defines model for Domains.V1.Folder.FolderResource.
+type DomainsV1FolderFolderResource struct {
+	// CreatedAt Example: 2025-02-27T11:54:22Z
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// DomainsCount Number of domains in the folder
+	//
+	// Example: 3
+	DomainsCount *int `json:"domains_count,omitempty"`
+
+	// Id Folder ID
+	//
+	// Example: 1234
+	Id *int `json:"id,omitempty"`
+
+	// Name Folder name
+	//
+	// Example: Client projects
+	Name *string `json:"name,omitempty"`
+
+	// SortOrder Zero-based position of the folder in the folder list
+	//
+	// Example: 0
+	SortOrder *int `json:"sort_order,omitempty"`
+
+	// UpdatedAt Example: 2025-03-27T11:54:22Z
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
+// DomainsV1FolderManageDomainsRequest Domains to add to, or remove from, a folder
+type DomainsV1FolderManageDomainsRequest struct {
+	// Domains Domain names
+	Domains []string `json:"domains"`
+}
+
+// DomainsV1FolderStoreRequest defines model for Domains.V1.Folder.StoreRequest.
+type DomainsV1FolderStoreRequest struct {
+	// Name Folder name, unique within the account
+	//
+	// Example: Client projects
+	Name string `json:"name"`
+
+	// SortOrder Zero-based position in the folder list. Other folders shift to make room; a value past the end
+	// places the folder last.
+	// Defaults to the end of the list.
+	//
+	// Example: 0
+	SortOrder *int `json:"sort_order,omitempty"`
+}
+
+// DomainsV1FolderUpdateRequest defines model for Domains.V1.Folder.UpdateRequest.
+type DomainsV1FolderUpdateRequest struct {
+	// Name Folder name, unique within the account
+	//
+	// Example: Client projects
+	Name *string `json:"name,omitempty"`
+
+	// SortOrder Zero-based position in the folder list. Other folders shift to make room; a value past the end
+	// places the folder last.
+	//
+	// Example: 0
+	SortOrder *int `json:"sort_order,omitempty"`
+}
 
 // DomainsV1ForwardingForwardingResource defines model for Domains.V1.Forwarding.ForwardingResource.
 type DomainsV1ForwardingForwardingResource struct {
@@ -19359,6 +19445,9 @@ type FieldUuid = openapi_types.UUID
 // FirewallId Example: 9449049
 type FirewallId = int
 
+// FolderId Example: 1234
+type FolderId = int
+
 // ForceSync Example: true
 type ForceSync = bool
 
@@ -20709,6 +20798,18 @@ type DomainsSuggestDomainNamesFromADescriptionV1JSONRequestBody = DomainsV1Avail
 
 // DomainsSuggestDomainNamesFromADomainV1JSONRequestBody defines body for DomainsSuggestDomainNamesFromADomainV1 for application/json ContentType.
 type DomainsSuggestDomainNamesFromADomainV1JSONRequestBody = DomainsV1AvailabilityAlternativesFromDomainRequest
+
+// DomainsCreateDomainFolderV1JSONRequestBody defines body for DomainsCreateDomainFolderV1 for application/json ContentType.
+type DomainsCreateDomainFolderV1JSONRequestBody = DomainsV1FolderStoreRequest
+
+// DomainsUpdateDomainFolderV1JSONRequestBody defines body for DomainsUpdateDomainFolderV1 for application/json ContentType.
+type DomainsUpdateDomainFolderV1JSONRequestBody = DomainsV1FolderUpdateRequest
+
+// DomainsRemoveDomainsFromFolderV1JSONRequestBody defines body for DomainsRemoveDomainsFromFolderV1 for application/json ContentType.
+type DomainsRemoveDomainsFromFolderV1JSONRequestBody = DomainsV1FolderManageDomainsRequest
+
+// DomainsAddDomainsToFolderV1JSONRequestBody defines body for DomainsAddDomainsToFolderV1 for application/json ContentType.
+type DomainsAddDomainsToFolderV1JSONRequestBody = DomainsV1FolderManageDomainsRequest
 
 // DomainsCreateDomainForwardingV1JSONRequestBody defines body for DomainsCreateDomainForwardingV1 for application/json ContentType.
 type DomainsCreateDomainForwardingV1JSONRequestBody = DomainsV1ForwardingStoreRequest
@@ -23660,6 +23761,132 @@ type ClientInterface interface {
 	// Corresponds with POST /api/domains/v1/availability/alternatives-from-domain (the `DomainsSuggestDomainNamesFromADomainV1` operationId).
 	DomainsSuggestDomainNamesFromADomainV1(ctx context.Context, body DomainsSuggestDomainNamesFromADomainV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DomainsGetDomainFolderListV1 Get domain folder list
+	//
+	// Retrieve the domain folders of your account.
+	//
+	// Use this endpoint to view how domains in the portfolio are organized.
+	//
+	// Corresponds with GET /api/domains/v1/folders (the `DomainsGetDomainFolderListV1` operationId).
+	DomainsGetDomainFolderListV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsCreateDomainFolderV1WithBody Create domain folder
+	//
+	// Create a domain folder.
+	//
+	// Folder names are unique within an account, and an account can have up to 50 folders.
+	//
+	// Use this endpoint to group domains in the portfolio.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/domains/v1/folders (the `DomainsCreateDomainFolderV1` operationId).
+	DomainsCreateDomainFolderV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsCreateDomainFolderV1 Create domain folder
+	//
+	// Create a domain folder.
+	//
+	// Folder names are unique within an account, and an account can have up to 50 folders.
+	//
+	// Use this endpoint to group domains in the portfolio.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/domains/v1/folders (the `DomainsCreateDomainFolderV1` operationId).
+	DomainsCreateDomainFolderV1(ctx context.Context, body DomainsCreateDomainFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsDeleteDomainFolderV1 Delete domain folder
+	//
+	// Delete a domain folder.
+	//
+	// The domains in the folder are not deleted; they are only removed from the folder.
+	//
+	// Use this endpoint to remove folders that are no longer needed.
+	//
+	// Corresponds with DELETE /api/domains/v1/folders/{folderId} (the `DomainsDeleteDomainFolderV1` operationId).
+	DomainsDeleteDomainFolderV1(ctx context.Context, folderId FolderId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsUpdateDomainFolderV1WithBody Update domain folder
+	//
+	// Rename a domain folder or change its position in the folder list.
+	//
+	// Only the fields sent are changed.
+	//
+	// Use this endpoint to rename or reorder folders.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/domains/v1/folders/{folderId} (the `DomainsUpdateDomainFolderV1` operationId).
+	DomainsUpdateDomainFolderV1WithBody(ctx context.Context, folderId FolderId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsUpdateDomainFolderV1 Update domain folder
+	//
+	// Rename a domain folder or change its position in the folder list.
+	//
+	// Only the fields sent are changed.
+	//
+	// Use this endpoint to rename or reorder folders.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/domains/v1/folders/{folderId} (the `DomainsUpdateDomainFolderV1` operationId).
+	DomainsUpdateDomainFolderV1(ctx context.Context, folderId FolderId, body DomainsUpdateDomainFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsRemoveDomainsFromFolderV1WithBody Remove domains from folder
+	//
+	// Remove domains from a domain folder.
+	//
+	// The domains stay in your portfolio. Domains that are not in the folder are skipped.
+	//
+	// Use this endpoint to take domains out of a folder.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with DELETE /api/domains/v1/folders/{folderId}/domains (the `DomainsRemoveDomainsFromFolderV1` operationId).
+	DomainsRemoveDomainsFromFolderV1WithBody(ctx context.Context, folderId FolderId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsRemoveDomainsFromFolderV1 Remove domains from folder
+	//
+	// Remove domains from a domain folder.
+	//
+	// The domains stay in your portfolio. Domains that are not in the folder are skipped.
+	//
+	// Use this endpoint to take domains out of a folder.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with DELETE /api/domains/v1/folders/{folderId}/domains (the `DomainsRemoveDomainsFromFolderV1` operationId).
+	DomainsRemoveDomainsFromFolderV1(ctx context.Context, folderId FolderId, body DomainsRemoveDomainsFromFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsAddDomainsToFolderV1WithBody Add domains to folder
+	//
+	// Add domains to a domain folder.
+	//
+	// A domain is in one of your folders at a time: adding it to this folder removes it from your other folders.
+	// Domains that are not in your portfolio are skipped.
+	//
+	// Use this endpoint to group domains of the portfolio in a folder.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/domains/v1/folders/{folderId}/domains (the `DomainsAddDomainsToFolderV1` operationId).
+	DomainsAddDomainsToFolderV1WithBody(ctx context.Context, folderId FolderId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DomainsAddDomainsToFolderV1 Add domains to folder
+	//
+	// Add domains to a domain folder.
+	//
+	// A domain is in one of your folders at a time: adding it to this folder removes it from your other folders.
+	// Domains that are not in your portfolio are skipped.
+	//
+	// Use this endpoint to group domains of the portfolio in a folder.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/domains/v1/folders/{folderId}/domains (the `DomainsAddDomainsToFolderV1` operationId).
+	DomainsAddDomainsToFolderV1(ctx context.Context, folderId FolderId, body DomainsAddDomainsToFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DomainsCreateDomainForwardingV1WithBody Create domain forwarding
 	//
 	// Create domain forwarding configuration.
@@ -23970,6 +24197,9 @@ type ClientInterface interface {
 	// A domain held for verification before it is registered has `status: pending_verification`,
 	// and its `verification` field says what registration waits for: a manual review, an SMS code,
 	// or owner contact verification.
+	//
+	// Each domain's `folders` lists the [domain folders](#tag/domains-folders) it is in. It is empty for
+	// items whose `type` is not `domain`.
 	//
 	// Use this endpoint to view user's domain portfolio.
 	//
@@ -32853,6 +33083,232 @@ func (c *Client) DomainsSuggestDomainNamesFromADomainV1(ctx context.Context, bod
 	return c.Client.Do(req)
 }
 
+// DomainsGetDomainFolderListV1 Get domain folder list
+//
+// Retrieve the domain folders of your account.
+//
+// Use this endpoint to view how domains in the portfolio are organized.
+//
+// Corresponds with GET /api/domains/v1/folders (the `DomainsGetDomainFolderListV1` operationId).
+func (c *Client) DomainsGetDomainFolderListV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsGetDomainFolderListV1Request(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsCreateDomainFolderV1WithBody Create domain folder
+//
+// Create a domain folder.
+//
+// Folder names are unique within an account, and an account can have up to 50 folders.
+//
+// Use this endpoint to group domains in the portfolio.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/domains/v1/folders (the `DomainsCreateDomainFolderV1` operationId).
+func (c *Client) DomainsCreateDomainFolderV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsCreateDomainFolderV1RequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsCreateDomainFolderV1 Create domain folder
+//
+// Create a domain folder.
+//
+// Folder names are unique within an account, and an account can have up to 50 folders.
+//
+// Use this endpoint to group domains in the portfolio.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/domains/v1/folders (the `DomainsCreateDomainFolderV1` operationId).
+func (c *Client) DomainsCreateDomainFolderV1(ctx context.Context, body DomainsCreateDomainFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsCreateDomainFolderV1Request(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsDeleteDomainFolderV1 Delete domain folder
+//
+// Delete a domain folder.
+//
+// The domains in the folder are not deleted; they are only removed from the folder.
+//
+// Use this endpoint to remove folders that are no longer needed.
+//
+// Corresponds with DELETE /api/domains/v1/folders/{folderId} (the `DomainsDeleteDomainFolderV1` operationId).
+func (c *Client) DomainsDeleteDomainFolderV1(ctx context.Context, folderId FolderId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsDeleteDomainFolderV1Request(c.Server, folderId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsUpdateDomainFolderV1WithBody Update domain folder
+//
+// Rename a domain folder or change its position in the folder list.
+//
+// Only the fields sent are changed.
+//
+// Use this endpoint to rename or reorder folders.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/domains/v1/folders/{folderId} (the `DomainsUpdateDomainFolderV1` operationId).
+func (c *Client) DomainsUpdateDomainFolderV1WithBody(ctx context.Context, folderId FolderId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsUpdateDomainFolderV1RequestWithBody(c.Server, folderId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsUpdateDomainFolderV1 Update domain folder
+//
+// Rename a domain folder or change its position in the folder list.
+//
+// Only the fields sent are changed.
+//
+// Use this endpoint to rename or reorder folders.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/domains/v1/folders/{folderId} (the `DomainsUpdateDomainFolderV1` operationId).
+func (c *Client) DomainsUpdateDomainFolderV1(ctx context.Context, folderId FolderId, body DomainsUpdateDomainFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsUpdateDomainFolderV1Request(c.Server, folderId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsRemoveDomainsFromFolderV1WithBody Remove domains from folder
+//
+// Remove domains from a domain folder.
+//
+// The domains stay in your portfolio. Domains that are not in the folder are skipped.
+//
+// Use this endpoint to take domains out of a folder.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with DELETE /api/domains/v1/folders/{folderId}/domains (the `DomainsRemoveDomainsFromFolderV1` operationId).
+func (c *Client) DomainsRemoveDomainsFromFolderV1WithBody(ctx context.Context, folderId FolderId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsRemoveDomainsFromFolderV1RequestWithBody(c.Server, folderId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsRemoveDomainsFromFolderV1 Remove domains from folder
+//
+// Remove domains from a domain folder.
+//
+// The domains stay in your portfolio. Domains that are not in the folder are skipped.
+//
+// Use this endpoint to take domains out of a folder.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with DELETE /api/domains/v1/folders/{folderId}/domains (the `DomainsRemoveDomainsFromFolderV1` operationId).
+func (c *Client) DomainsRemoveDomainsFromFolderV1(ctx context.Context, folderId FolderId, body DomainsRemoveDomainsFromFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsRemoveDomainsFromFolderV1Request(c.Server, folderId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsAddDomainsToFolderV1WithBody Add domains to folder
+//
+// Add domains to a domain folder.
+//
+// A domain is in one of your folders at a time: adding it to this folder removes it from your other folders.
+// Domains that are not in your portfolio are skipped.
+//
+// Use this endpoint to group domains of the portfolio in a folder.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/domains/v1/folders/{folderId}/domains (the `DomainsAddDomainsToFolderV1` operationId).
+func (c *Client) DomainsAddDomainsToFolderV1WithBody(ctx context.Context, folderId FolderId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsAddDomainsToFolderV1RequestWithBody(c.Server, folderId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DomainsAddDomainsToFolderV1 Add domains to folder
+//
+// Add domains to a domain folder.
+//
+// A domain is in one of your folders at a time: adding it to this folder removes it from your other folders.
+// Domains that are not in your portfolio are skipped.
+//
+// Use this endpoint to group domains of the portfolio in a folder.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/domains/v1/folders/{folderId}/domains (the `DomainsAddDomainsToFolderV1` operationId).
+func (c *Client) DomainsAddDomainsToFolderV1(ctx context.Context, folderId FolderId, body DomainsAddDomainsToFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDomainsAddDomainsToFolderV1Request(c.Server, folderId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DomainsCreateDomainForwardingV1WithBody Create domain forwarding
 //
 // Create domain forwarding configuration.
@@ -33343,6 +33799,9 @@ func (c *Client) DomainsStartOutgoingDomainMoveV1(ctx context.Context, domain Do
 // A domain held for verification before it is registered has `status: pending_verification`,
 // and its `verification` field says what registration waits for: a manual review, an SMS code,
 // or owner contact verification.
+//
+// Each domain's `folders` lists the [domain folders](#tag/domains-folders) it is in. It is empty for
+// items whose `type` is not `domain`.
 //
 // Use this endpoint to view user's domain portfolio.
 //
@@ -48135,6 +48594,248 @@ func NewDomainsSuggestDomainNamesFromADomainV1RequestWithBody(server string, con
 	}
 
 	operationPath := fmt.Sprintf("/api/domains/v1/availability/alternatives-from-domain")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDomainsGetDomainFolderListV1Request constructs an http.Request for the DomainsGetDomainFolderListV1 method
+func NewDomainsGetDomainFolderListV1Request(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/domains/v1/folders")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDomainsCreateDomainFolderV1Request calls the generic DomainsCreateDomainFolderV1 builder with application/json body
+func NewDomainsCreateDomainFolderV1Request(server string, body DomainsCreateDomainFolderV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDomainsCreateDomainFolderV1RequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewDomainsCreateDomainFolderV1RequestWithBody constructs an http.Request for the DomainsCreateDomainFolderV1 method, with any body, and a specified content type
+func NewDomainsCreateDomainFolderV1RequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/domains/v1/folders")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDomainsDeleteDomainFolderV1Request constructs an http.Request for the DomainsDeleteDomainFolderV1 method
+func NewDomainsDeleteDomainFolderV1Request(server string, folderId FolderId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "folderId", folderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/domains/v1/folders/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDomainsUpdateDomainFolderV1Request calls the generic DomainsUpdateDomainFolderV1 builder with application/json body
+func NewDomainsUpdateDomainFolderV1Request(server string, folderId FolderId, body DomainsUpdateDomainFolderV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDomainsUpdateDomainFolderV1RequestWithBody(server, folderId, "application/json", bodyReader)
+}
+
+// NewDomainsUpdateDomainFolderV1RequestWithBody constructs an http.Request for the DomainsUpdateDomainFolderV1 method, with any body, and a specified content type
+func NewDomainsUpdateDomainFolderV1RequestWithBody(server string, folderId FolderId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "folderId", folderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/domains/v1/folders/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDomainsRemoveDomainsFromFolderV1Request calls the generic DomainsRemoveDomainsFromFolderV1 builder with application/json body
+func NewDomainsRemoveDomainsFromFolderV1Request(server string, folderId FolderId, body DomainsRemoveDomainsFromFolderV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDomainsRemoveDomainsFromFolderV1RequestWithBody(server, folderId, "application/json", bodyReader)
+}
+
+// NewDomainsRemoveDomainsFromFolderV1RequestWithBody constructs an http.Request for the DomainsRemoveDomainsFromFolderV1 method, with any body, and a specified content type
+func NewDomainsRemoveDomainsFromFolderV1RequestWithBody(server string, folderId FolderId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "folderId", folderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/domains/v1/folders/%s/domains", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDomainsAddDomainsToFolderV1Request calls the generic DomainsAddDomainsToFolderV1 builder with application/json body
+func NewDomainsAddDomainsToFolderV1Request(server string, folderId FolderId, body DomainsAddDomainsToFolderV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDomainsAddDomainsToFolderV1RequestWithBody(server, folderId, "application/json", bodyReader)
+}
+
+// NewDomainsAddDomainsToFolderV1RequestWithBody constructs an http.Request for the DomainsAddDomainsToFolderV1 method, with any body, and a specified content type
+func NewDomainsAddDomainsToFolderV1RequestWithBody(server string, folderId FolderId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "folderId", folderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/domains/v1/folders/%s/domains", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -68236,6 +68937,136 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/domains/v1/availability/alternatives-from-domain (the `DomainsSuggestDomainNamesFromADomainV1` operationId).
 	DomainsSuggestDomainNamesFromADomainV1WithResponse(ctx context.Context, body DomainsSuggestDomainNamesFromADomainV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsSuggestDomainNamesFromADomainV1Response, error)
 
+	// DomainsGetDomainFolderListV1WithResponse Get domain folder list
+	//
+	// Retrieve the domain folders of your account.
+	//
+	// Use this endpoint to view how domains in the portfolio are organized.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/domains/v1/folders (the `DomainsGetDomainFolderListV1` operationId).
+	DomainsGetDomainFolderListV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DomainsGetDomainFolderListV1Response, error)
+
+	// DomainsCreateDomainFolderV1WithBodyWithResponse Create domain folder
+	//
+	// Create a domain folder.
+	//
+	// Folder names are unique within an account, and an account can have up to 50 folders.
+	//
+	// Use this endpoint to group domains in the portfolio.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/domains/v1/folders (the `DomainsCreateDomainFolderV1` operationId).
+	DomainsCreateDomainFolderV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsCreateDomainFolderV1Response, error)
+
+	// DomainsCreateDomainFolderV1WithResponse Create domain folder
+	//
+	// Create a domain folder.
+	//
+	// Folder names are unique within an account, and an account can have up to 50 folders.
+	//
+	// Use this endpoint to group domains in the portfolio.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/domains/v1/folders (the `DomainsCreateDomainFolderV1` operationId).
+	DomainsCreateDomainFolderV1WithResponse(ctx context.Context, body DomainsCreateDomainFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsCreateDomainFolderV1Response, error)
+
+	// DomainsDeleteDomainFolderV1WithResponse Delete domain folder
+	//
+	// Delete a domain folder.
+	//
+	// The domains in the folder are not deleted; they are only removed from the folder.
+	//
+	// Use this endpoint to remove folders that are no longer needed.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/domains/v1/folders/{folderId} (the `DomainsDeleteDomainFolderV1` operationId).
+	DomainsDeleteDomainFolderV1WithResponse(ctx context.Context, folderId FolderId, reqEditors ...RequestEditorFn) (*DomainsDeleteDomainFolderV1Response, error)
+
+	// DomainsUpdateDomainFolderV1WithBodyWithResponse Update domain folder
+	//
+	// Rename a domain folder or change its position in the folder list.
+	//
+	// Only the fields sent are changed.
+	//
+	// Use this endpoint to rename or reorder folders.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/domains/v1/folders/{folderId} (the `DomainsUpdateDomainFolderV1` operationId).
+	DomainsUpdateDomainFolderV1WithBodyWithResponse(ctx context.Context, folderId FolderId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsUpdateDomainFolderV1Response, error)
+
+	// DomainsUpdateDomainFolderV1WithResponse Update domain folder
+	//
+	// Rename a domain folder or change its position in the folder list.
+	//
+	// Only the fields sent are changed.
+	//
+	// Use this endpoint to rename or reorder folders.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/domains/v1/folders/{folderId} (the `DomainsUpdateDomainFolderV1` operationId).
+	DomainsUpdateDomainFolderV1WithResponse(ctx context.Context, folderId FolderId, body DomainsUpdateDomainFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsUpdateDomainFolderV1Response, error)
+
+	// DomainsRemoveDomainsFromFolderV1WithBodyWithResponse Remove domains from folder
+	//
+	// Remove domains from a domain folder.
+	//
+	// The domains stay in your portfolio. Domains that are not in the folder are skipped.
+	//
+	// Use this endpoint to take domains out of a folder.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/domains/v1/folders/{folderId}/domains (the `DomainsRemoveDomainsFromFolderV1` operationId).
+	DomainsRemoveDomainsFromFolderV1WithBodyWithResponse(ctx context.Context, folderId FolderId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsRemoveDomainsFromFolderV1Response, error)
+
+	// DomainsRemoveDomainsFromFolderV1WithResponse Remove domains from folder
+	//
+	// Remove domains from a domain folder.
+	//
+	// The domains stay in your portfolio. Domains that are not in the folder are skipped.
+	//
+	// Use this endpoint to take domains out of a folder.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/domains/v1/folders/{folderId}/domains (the `DomainsRemoveDomainsFromFolderV1` operationId).
+	DomainsRemoveDomainsFromFolderV1WithResponse(ctx context.Context, folderId FolderId, body DomainsRemoveDomainsFromFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsRemoveDomainsFromFolderV1Response, error)
+
+	// DomainsAddDomainsToFolderV1WithBodyWithResponse Add domains to folder
+	//
+	// Add domains to a domain folder.
+	//
+	// A domain is in one of your folders at a time: adding it to this folder removes it from your other folders.
+	// Domains that are not in your portfolio are skipped.
+	//
+	// Use this endpoint to group domains of the portfolio in a folder.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/domains/v1/folders/{folderId}/domains (the `DomainsAddDomainsToFolderV1` operationId).
+	DomainsAddDomainsToFolderV1WithBodyWithResponse(ctx context.Context, folderId FolderId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsAddDomainsToFolderV1Response, error)
+
+	// DomainsAddDomainsToFolderV1WithResponse Add domains to folder
+	//
+	// Add domains to a domain folder.
+	//
+	// A domain is in one of your folders at a time: adding it to this folder removes it from your other folders.
+	// Domains that are not in your portfolio are skipped.
+	//
+	// Use this endpoint to group domains of the portfolio in a folder.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/domains/v1/folders/{folderId}/domains (the `DomainsAddDomainsToFolderV1` operationId).
+	DomainsAddDomainsToFolderV1WithResponse(ctx context.Context, folderId FolderId, body DomainsAddDomainsToFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsAddDomainsToFolderV1Response, error)
+
 	// DomainsCreateDomainForwardingV1WithBodyWithResponse Create domain forwarding
 	//
 	// Create domain forwarding configuration.
@@ -68566,6 +69397,9 @@ type ClientWithResponsesInterface interface {
 	// A domain held for verification before it is registered has `status: pending_verification`,
 	// and its `verification` field says what registration waits for: a manual review, an SMS code,
 	// or owner contact verification.
+	//
+	// Each domain's `folders` lists the [domain folders](#tag/domains-folders) it is in. It is empty for
+	// items whose `type` is not `domain`.
 	//
 	// Use this endpoint to view user's domain portfolio.
 	//
@@ -79759,6 +80593,364 @@ func (r DomainsSuggestDomainNamesFromADomainV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r DomainsSuggestDomainNamesFromADomainV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsGetDomainFolderListV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainsV1FolderFolderCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsGetDomainFolderListV1Response) GetJSON200() *DomainsV1FolderFolderCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DomainsGetDomainFolderListV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DomainsGetDomainFolderListV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsGetDomainFolderListV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsGetDomainFolderListV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsGetDomainFolderListV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsGetDomainFolderListV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsCreateDomainFolderV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainsV1FolderFolderResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsCreateDomainFolderV1Response) GetJSON200() *DomainsV1FolderFolderResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DomainsCreateDomainFolderV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DomainsCreateDomainFolderV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DomainsCreateDomainFolderV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsCreateDomainFolderV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsCreateDomainFolderV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsCreateDomainFolderV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsCreateDomainFolderV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsDeleteDomainFolderV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsDeleteDomainFolderV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DomainsDeleteDomainFolderV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DomainsDeleteDomainFolderV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsDeleteDomainFolderV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsDeleteDomainFolderV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsDeleteDomainFolderV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsDeleteDomainFolderV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsUpdateDomainFolderV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainsV1FolderFolderResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsUpdateDomainFolderV1Response) GetJSON200() *DomainsV1FolderFolderResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DomainsUpdateDomainFolderV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DomainsUpdateDomainFolderV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DomainsUpdateDomainFolderV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsUpdateDomainFolderV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsUpdateDomainFolderV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsUpdateDomainFolderV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsUpdateDomainFolderV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsRemoveDomainsFromFolderV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainsV1FolderFolderResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsRemoveDomainsFromFolderV1Response) GetJSON200() *DomainsV1FolderFolderResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DomainsRemoveDomainsFromFolderV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DomainsRemoveDomainsFromFolderV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DomainsRemoveDomainsFromFolderV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsRemoveDomainsFromFolderV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsRemoveDomainsFromFolderV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsRemoveDomainsFromFolderV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsRemoveDomainsFromFolderV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DomainsAddDomainsToFolderV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DomainsV1FolderFolderResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DomainsAddDomainsToFolderV1Response) GetJSON200() *DomainsV1FolderFolderResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DomainsAddDomainsToFolderV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DomainsAddDomainsToFolderV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DomainsAddDomainsToFolderV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DomainsAddDomainsToFolderV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DomainsAddDomainsToFolderV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DomainsAddDomainsToFolderV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DomainsAddDomainsToFolderV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -105155,6 +106347,196 @@ func (c *ClientWithResponses) DomainsSuggestDomainNamesFromADomainV1WithResponse
 	return ParseDomainsSuggestDomainNamesFromADomainV1Response(rsp)
 }
 
+// DomainsGetDomainFolderListV1WithResponse Get domain folder list
+//
+// Retrieve the domain folders of your account.
+//
+// Use this endpoint to view how domains in the portfolio are organized.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/domains/v1/folders (the `DomainsGetDomainFolderListV1` operationId).
+func (c *ClientWithResponses) DomainsGetDomainFolderListV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DomainsGetDomainFolderListV1Response, error) {
+	rsp, err := c.DomainsGetDomainFolderListV1(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsGetDomainFolderListV1Response(rsp)
+}
+
+// DomainsCreateDomainFolderV1WithBodyWithResponse Create domain folder
+//
+// Create a domain folder.
+//
+// Folder names are unique within an account, and an account can have up to 50 folders.
+//
+// Use this endpoint to group domains in the portfolio.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/domains/v1/folders (the `DomainsCreateDomainFolderV1` operationId).
+func (c *ClientWithResponses) DomainsCreateDomainFolderV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsCreateDomainFolderV1Response, error) {
+	rsp, err := c.DomainsCreateDomainFolderV1WithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsCreateDomainFolderV1Response(rsp)
+}
+
+// DomainsCreateDomainFolderV1WithResponse Create domain folder
+//
+// Create a domain folder.
+//
+// Folder names are unique within an account, and an account can have up to 50 folders.
+//
+// Use this endpoint to group domains in the portfolio.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/domains/v1/folders (the `DomainsCreateDomainFolderV1` operationId).
+func (c *ClientWithResponses) DomainsCreateDomainFolderV1WithResponse(ctx context.Context, body DomainsCreateDomainFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsCreateDomainFolderV1Response, error) {
+	rsp, err := c.DomainsCreateDomainFolderV1(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsCreateDomainFolderV1Response(rsp)
+}
+
+// DomainsDeleteDomainFolderV1WithResponse Delete domain folder
+//
+// Delete a domain folder.
+//
+// The domains in the folder are not deleted; they are only removed from the folder.
+//
+// Use this endpoint to remove folders that are no longer needed.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/domains/v1/folders/{folderId} (the `DomainsDeleteDomainFolderV1` operationId).
+func (c *ClientWithResponses) DomainsDeleteDomainFolderV1WithResponse(ctx context.Context, folderId FolderId, reqEditors ...RequestEditorFn) (*DomainsDeleteDomainFolderV1Response, error) {
+	rsp, err := c.DomainsDeleteDomainFolderV1(ctx, folderId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsDeleteDomainFolderV1Response(rsp)
+}
+
+// DomainsUpdateDomainFolderV1WithBodyWithResponse Update domain folder
+//
+// Rename a domain folder or change its position in the folder list.
+//
+// Only the fields sent are changed.
+//
+// Use this endpoint to rename or reorder folders.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/domains/v1/folders/{folderId} (the `DomainsUpdateDomainFolderV1` operationId).
+func (c *ClientWithResponses) DomainsUpdateDomainFolderV1WithBodyWithResponse(ctx context.Context, folderId FolderId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsUpdateDomainFolderV1Response, error) {
+	rsp, err := c.DomainsUpdateDomainFolderV1WithBody(ctx, folderId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsUpdateDomainFolderV1Response(rsp)
+}
+
+// DomainsUpdateDomainFolderV1WithResponse Update domain folder
+//
+// Rename a domain folder or change its position in the folder list.
+//
+// Only the fields sent are changed.
+//
+// Use this endpoint to rename or reorder folders.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/domains/v1/folders/{folderId} (the `DomainsUpdateDomainFolderV1` operationId).
+func (c *ClientWithResponses) DomainsUpdateDomainFolderV1WithResponse(ctx context.Context, folderId FolderId, body DomainsUpdateDomainFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsUpdateDomainFolderV1Response, error) {
+	rsp, err := c.DomainsUpdateDomainFolderV1(ctx, folderId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsUpdateDomainFolderV1Response(rsp)
+}
+
+// DomainsRemoveDomainsFromFolderV1WithBodyWithResponse Remove domains from folder
+//
+// Remove domains from a domain folder.
+//
+// The domains stay in your portfolio. Domains that are not in the folder are skipped.
+//
+// Use this endpoint to take domains out of a folder.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/domains/v1/folders/{folderId}/domains (the `DomainsRemoveDomainsFromFolderV1` operationId).
+func (c *ClientWithResponses) DomainsRemoveDomainsFromFolderV1WithBodyWithResponse(ctx context.Context, folderId FolderId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsRemoveDomainsFromFolderV1Response, error) {
+	rsp, err := c.DomainsRemoveDomainsFromFolderV1WithBody(ctx, folderId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsRemoveDomainsFromFolderV1Response(rsp)
+}
+
+// DomainsRemoveDomainsFromFolderV1WithResponse Remove domains from folder
+//
+// Remove domains from a domain folder.
+//
+// The domains stay in your portfolio. Domains that are not in the folder are skipped.
+//
+// Use this endpoint to take domains out of a folder.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/domains/v1/folders/{folderId}/domains (the `DomainsRemoveDomainsFromFolderV1` operationId).
+func (c *ClientWithResponses) DomainsRemoveDomainsFromFolderV1WithResponse(ctx context.Context, folderId FolderId, body DomainsRemoveDomainsFromFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsRemoveDomainsFromFolderV1Response, error) {
+	rsp, err := c.DomainsRemoveDomainsFromFolderV1(ctx, folderId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsRemoveDomainsFromFolderV1Response(rsp)
+}
+
+// DomainsAddDomainsToFolderV1WithBodyWithResponse Add domains to folder
+//
+// Add domains to a domain folder.
+//
+// A domain is in one of your folders at a time: adding it to this folder removes it from your other folders.
+// Domains that are not in your portfolio are skipped.
+//
+// Use this endpoint to group domains of the portfolio in a folder.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/domains/v1/folders/{folderId}/domains (the `DomainsAddDomainsToFolderV1` operationId).
+func (c *ClientWithResponses) DomainsAddDomainsToFolderV1WithBodyWithResponse(ctx context.Context, folderId FolderId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DomainsAddDomainsToFolderV1Response, error) {
+	rsp, err := c.DomainsAddDomainsToFolderV1WithBody(ctx, folderId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsAddDomainsToFolderV1Response(rsp)
+}
+
+// DomainsAddDomainsToFolderV1WithResponse Add domains to folder
+//
+// Add domains to a domain folder.
+//
+// A domain is in one of your folders at a time: adding it to this folder removes it from your other folders.
+// Domains that are not in your portfolio are skipped.
+//
+// Use this endpoint to group domains of the portfolio in a folder.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/domains/v1/folders/{folderId}/domains (the `DomainsAddDomainsToFolderV1` operationId).
+func (c *ClientWithResponses) DomainsAddDomainsToFolderV1WithResponse(ctx context.Context, folderId FolderId, body DomainsAddDomainsToFolderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DomainsAddDomainsToFolderV1Response, error) {
+	rsp, err := c.DomainsAddDomainsToFolderV1(ctx, folderId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDomainsAddDomainsToFolderV1Response(rsp)
+}
+
 // DomainsCreateDomainForwardingV1WithBodyWithResponse Create domain forwarding
 //
 // Create domain forwarding configuration.
@@ -105593,6 +106975,9 @@ func (c *ClientWithResponses) DomainsStartOutgoingDomainMoveV1WithResponse(ctx c
 // A domain held for verification before it is registered has `status: pending_verification`,
 // and its `verification` field says what registration waits for: a manual review, an SMS code,
 // or owner contact verification.
+//
+// Each domain's `folders` lists the [domain folders](#tag/domains-folders) it is in. It is empty for
+// items whose `type` is not `domain`.
 //
 // Use this endpoint to view user's domain portfolio.
 //
@@ -118810,6 +120195,274 @@ func ParseDomainsSuggestDomainNamesFromADomainV1Response(rsp *http.Response) (*D
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest DomainsV1AvailabilityAlternativeCollection
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsGetDomainFolderListV1Response parses an HTTP response from a DomainsGetDomainFolderListV1WithResponse call
+func ParseDomainsGetDomainFolderListV1Response(rsp *http.Response) (*DomainsGetDomainFolderListV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsGetDomainFolderListV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainsV1FolderFolderCollection
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsCreateDomainFolderV1Response parses an HTTP response from a DomainsCreateDomainFolderV1WithResponse call
+func ParseDomainsCreateDomainFolderV1Response(rsp *http.Response) (*DomainsCreateDomainFolderV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsCreateDomainFolderV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainsV1FolderFolderResource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsDeleteDomainFolderV1Response parses an HTTP response from a DomainsDeleteDomainFolderV1WithResponse call
+func ParseDomainsDeleteDomainFolderV1Response(rsp *http.Response) (*DomainsDeleteDomainFolderV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsDeleteDomainFolderV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsUpdateDomainFolderV1Response parses an HTTP response from a DomainsUpdateDomainFolderV1WithResponse call
+func ParseDomainsUpdateDomainFolderV1Response(rsp *http.Response) (*DomainsUpdateDomainFolderV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsUpdateDomainFolderV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainsV1FolderFolderResource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsRemoveDomainsFromFolderV1Response parses an HTTP response from a DomainsRemoveDomainsFromFolderV1WithResponse call
+func ParseDomainsRemoveDomainsFromFolderV1Response(rsp *http.Response) (*DomainsRemoveDomainsFromFolderV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsRemoveDomainsFromFolderV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainsV1FolderFolderResource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDomainsAddDomainsToFolderV1Response parses an HTTP response from a DomainsAddDomainsToFolderV1WithResponse call
+func ParseDomainsAddDomainsToFolderV1Response(rsp *http.Response) (*DomainsAddDomainsToFolderV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DomainsAddDomainsToFolderV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DomainsV1FolderFolderResource
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -2,6 +2,7 @@ package domains
 
 import (
 	"github.com/hostinger/api-cli/cmd/domains/availability"
+	"github.com/hostinger/api-cli/cmd/domains/folders"
 	"github.com/hostinger/api-cli/cmd/domains/forwarding"
 	"github.com/hostinger/api-cli/cmd/domains/move"
 	"github.com/hostinger/api-cli/cmd/domains/portfolio"
@@ -22,6 +23,7 @@ var GroupCmd = &cobra.Command{
 
 func init() {
 	GroupCmd.AddCommand(availability.GroupCmd)
+	GroupCmd.AddCommand(folders.GroupCmd)
 	GroupCmd.AddCommand(forwarding.GroupCmd)
 	GroupCmd.AddCommand(move.GroupCmd)
 	GroupCmd.AddCommand(portfolio.GroupCmd)

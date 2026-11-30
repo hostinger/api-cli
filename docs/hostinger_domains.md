@@ -30,6 +30,7 @@ hostinger domains [flags]
 
 * [hostinger](hostinger.md)	 - Hostinger API Command Line Interface
 * [hostinger domains availability](hostinger_domains_availability.md)	 - Availability commands
+* [hostinger domains folders](hostinger_domains_folders.md)	 - Folders commands
 * [hostinger domains forwarding](hostinger_domains_forwarding.md)	 - Forwarding commands
 * [hostinger domains move](hostinger_domains_move.md)	 - Move commands
 * [hostinger domains portfolio](hostinger_domains_portfolio.md)	 - Portfolio commands
