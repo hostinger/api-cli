@@ -10063,6 +10063,9 @@ type EcommerceV1OrderOrderDetailResource struct {
 		ProvinceCode *string `json:"province_code,omitempty"`
 	} `json:"shipping_address,omitempty"`
 
+	// ShippingMethods The shipping methods selected for the order, oldest first. Empty when the order has none.
+	ShippingMethods *[]EcommerceV1OrderOrderShippingMethodResource `json:"shipping_methods,omitempty"`
+
 	// ShippingTotal Shipping total in the smallest currency unit.
 	//
 	// Example: 300
@@ -10158,6 +10161,26 @@ type EcommerceV1OrderOrderResource struct {
 // EcommerceV1OrderOrderResponseResource defines model for Ecommerce.V1.Order.OrderResponseResource.
 type EcommerceV1OrderOrderResponseResource struct {
 	Data *EcommerceV1OrderOrderResource `json:"data,omitempty"`
+}
+
+// EcommerceV1OrderOrderShippingMethodResource defines model for Ecommerce.V1.Order.OrderShippingMethodResource.
+type EcommerceV1OrderOrderShippingMethodResource struct {
+	// Id The shipping method ID.
+	//
+	// Example: sm_01J8Z5F8W9K8M4A7B3C2D1E0FG
+	Id *string `json:"id,omitempty"`
+
+	// Name The shipping option name as the customer selected it, such as `DPD Home`. It stays the same
+	// when the option is later renamed or deleted. Null for orders whose method was created before
+	// the name was recorded; the current option name is not substituted.
+	//
+	// Example: DPD Home
+	Name *string `json:"name,omitempty"`
+
+	// ShippingOptionId The ID of the shipping option the method was created from.
+	//
+	// Example: so_01J8Z5F8W9K8M4A7B3C2D1E0FG
+	ShippingOptionId *string `json:"shipping_option_id,omitempty"`
 }
 
 // EcommerceV1PaymentEnableManualPaymentRequest defines model for Ecommerce.V1.Payment.EnableManualPaymentRequest.
