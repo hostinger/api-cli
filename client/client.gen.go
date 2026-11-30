@@ -13516,6 +13516,14 @@ type HostingV1NodeJsVulnerabilityResourceSeverity string
 // HostingV1OnboardingsOnboardingCollection Array of [`Hosting.V1.Onboardings.OnboardingResource`](#model/hostingv1onboardingsonboardingresource)
 type HostingV1OnboardingsOnboardingCollection = []HostingV1OnboardingsOnboardingResource
 
+// HostingV1OnboardingsOnboardingErrorResource defines model for Hosting.V1.Onboardings.OnboardingErrorResource.
+type HostingV1OnboardingsOnboardingErrorResource struct {
+	// Message Readable reason the setup failed, with the next step to take.
+	//
+	// Example: Not enough disk space on your hosting plan. Free up space or upgrade, then try again.
+	Message string `json:"message"`
+}
+
 // HostingV1OnboardingsOnboardingResource defines model for Hosting.V1.Onboardings.OnboardingResource.
 type HostingV1OnboardingsOnboardingResource struct {
 	// CreatedAt When the setup was requested.
@@ -13527,6 +13535,9 @@ type HostingV1OnboardingsOnboardingResource struct {
 	//
 	// Example: example.com
 	Domain string `json:"domain"`
+
+	// Error Why the setup failed. Set only when `status` is `failed` and the reason is known; `null` otherwise.
+	Error *HostingV1OnboardingsOnboardingResource_Error `json:"error,omitempty"`
 
 	// Status `running` while the website is still being set up, `completed` once the setup has finished, `failed` when it stopped before finishing or has not reported progress for over an hour.
 	//
@@ -13547,6 +13558,11 @@ type HostingV1OnboardingsOnboardingResource struct {
 	//
 	// Example: u123456789
 	Username string `json:"username"`
+}
+
+// HostingV1OnboardingsOnboardingResource_Error Why the setup failed. Set only when `status` is `failed` and the reason is known; `null` otherwise.
+type HostingV1OnboardingsOnboardingResource_Error struct {
+	union json.RawMessage
 }
 
 // HostingV1OnboardingsOnboardingResourceStatus `running` while the website is still being set up, `completed` once the setup has finished, `failed` when it stopped before finishing or has not reported progress for over an hour.
@@ -21966,6 +21982,42 @@ func (t *HostingV1NodeJsSourceOptionsResource_Commit) UnmarshalJSON(b []byte) er
 	return err
 }
 
+// AsHostingV1OnboardingsOnboardingErrorResource returns the union data inside the HostingV1OnboardingsOnboardingResource_Error as a HostingV1OnboardingsOnboardingErrorResource
+func (t HostingV1OnboardingsOnboardingResource_Error) AsHostingV1OnboardingsOnboardingErrorResource() (HostingV1OnboardingsOnboardingErrorResource, error) {
+	var body HostingV1OnboardingsOnboardingErrorResource
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHostingV1OnboardingsOnboardingErrorResource overwrites any union data inside the HostingV1OnboardingsOnboardingResource_Error as the provided HostingV1OnboardingsOnboardingErrorResource
+func (t *HostingV1OnboardingsOnboardingResource_Error) FromHostingV1OnboardingsOnboardingErrorResource(v HostingV1OnboardingsOnboardingErrorResource) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHostingV1OnboardingsOnboardingErrorResource performs a merge with any union data inside the HostingV1OnboardingsOnboardingResource_Error, using the provided HostingV1OnboardingsOnboardingErrorResource
+func (t *HostingV1OnboardingsOnboardingResource_Error) MergeHostingV1OnboardingsOnboardingErrorResource(v HostingV1OnboardingsOnboardingErrorResource) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t HostingV1OnboardingsOnboardingResource_Error) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *HostingV1OnboardingsOnboardingResource_Error) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsHostingV1PhpUpdatePhpOptionsRequestOptions0 returns the union data inside the HostingV1PhpUpdatePhpOptionsRequest_Options_AdditionalProperties as a HostingV1PhpUpdatePhpOptionsRequestOptions0
 func (t HostingV1PhpUpdatePhpOptionsRequest_Options_AdditionalProperties) AsHostingV1PhpUpdatePhpOptionsRequestOptions0() (HostingV1PhpUpdatePhpOptionsRequestOptions0, error) {
 	var body HostingV1PhpUpdatePhpOptionsRequestOptions0
@@ -27930,7 +27982,8 @@ type ClientInterface interface {
 	// `404` or `409`. Poll this endpoint with the `domain` filter every 10 to 15 seconds and
 	// wait for `status: completed` before uploading files, deploying or creating databases.
 	// `failed` means the setup stopped before finishing or has not reported progress for
-	// over an hour. Setups older than 24 hours are not listed.
+	// over an hour, and `error.message` then explains why when the reason is known (`null`
+	// otherwise). Setups older than 24 hours are not listed.
 	//
 	// `type` is the website type the setup was started with (`wordpress`, `headless_empty`,
 	// `headless_wordpress`, `headless_ecommerce`, `headless_pocketbase`), or `null` for an empty
@@ -40116,7 +40169,8 @@ func (c *Client) HostingSubmitHeadlessBuildReportV1(ctx context.Context, body Ho
 // `404` or `409`. Poll this endpoint with the `domain` filter every 10 to 15 seconds and
 // wait for `status: completed` before uploading files, deploying or creating databases.
 // `failed` means the setup stopped before finishing or has not reported progress for
-// over an hour. Setups older than 24 hours are not listed.
+// over an hour, and `error.message` then explains why when the reason is known (`null`
+// otherwise). Setups older than 24 hours are not listed.
 //
 // `type` is the website type the setup was started with (`wordpress`, `headless_empty`,
 // `headless_wordpress`, `headless_ecommerce`, `headless_pocketbase`), or `null` for an empty
@@ -73354,7 +73408,8 @@ type ClientWithResponsesInterface interface {
 	// `404` or `409`. Poll this endpoint with the `domain` filter every 10 to 15 seconds and
 	// wait for `status: completed` before uploading files, deploying or creating databases.
 	// `failed` means the setup stopped before finishing or has not reported progress for
-	// over an hour. Setups older than 24 hours are not listed.
+	// over an hour, and `error.message` then explains why when the reason is known (`null`
+	// otherwise). Setups older than 24 hours are not listed.
 	//
 	// `type` is the website type the setup was started with (`wordpress`, `headless_empty`,
 	// `headless_wordpress`, `headless_ecommerce`, `headless_pocketbase`), or `null` for an empty
@@ -112484,7 +112539,8 @@ func (c *ClientWithResponses) HostingSubmitHeadlessBuildReportV1WithResponse(ctx
 // `404` or `409`. Poll this endpoint with the `domain` filter every 10 to 15 seconds and
 // wait for `status: completed` before uploading files, deploying or creating databases.
 // `failed` means the setup stopped before finishing or has not reported progress for
-// over an hour. Setups older than 24 hours are not listed.
+// over an hour, and `error.message` then explains why when the reason is known (`null`
+// otherwise). Setups older than 24 hours are not listed.
 //
 // `type` is the website type the setup was started with (`wordpress`, `headless_empty`,
 // `headless_wordpress`, `headless_ecommerce`, `headless_pocketbase`), or `null` for an empty
