@@ -36,7 +36,10 @@ var StartBuildCmd = &cobra.Command{
 		if err := utils.EnumCheck(cmd, "app-type", []string{"create-react-app", "gatsby", "vite", "angular", "react", "vue", "parcel", "next", "nuxt", "nest", "express", "fastify", "astro", "svelte", "svelte-kit", "hono", "react-router", "nitro", "other"}); err != nil {
 			return err
 		}
-		if err := utils.EnumCheck(cmd, "package-manager", []string{"npm", "yarn", "pnpm"}); err != nil {
+		if err := utils.EnumCheck(cmd, "package-manager", []string{"npm", "yarn", "pnpm", "bun"}); err != nil {
+			return err
+		}
+		if err := utils.EnumCheck(cmd, "runtime", []string{"node", "bun"}); err != nil {
 			return err
 		}
 		if err := utils.EnumCheck(cmd, "source-type", []string{"archive", "git"}); err != nil {
@@ -72,8 +75,9 @@ func init() {
 	StartBuildCmd.Flags().StringP("entry-file", "", "", "The main entry point file for the application")
 	StartBuildCmd.Flags().IntP("node-version", "", 0, "Node.js version (one of: 18, 20, 22, 24)")
 	StartBuildCmd.Flags().StringP("output-directory", "", "", "Build output directory relative to the root directory")
-	StartBuildCmd.Flags().StringP("package-manager", "", "", "Package manager (one of: npm, yarn, pnpm)")
+	StartBuildCmd.Flags().StringP("package-manager", "", "", "Package manager (one of: npm, yarn, pnpm, bun)")
 	StartBuildCmd.Flags().StringP("root-directory", "", "", "Application root directory (where package.json is located) relative to public_html")
+	StartBuildCmd.Flags().StringP("runtime", "", "", "JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the runtime stored in the build settings (node when none are stored). (one of: node, bun)")
 	StartBuildCmd.Flags().StringP("source-options", "", "", "Source-specific options. For `archive` send `archive_path` and a `message` describing the change. For `git` send `owner`, `repository`, `branch` and `installation_uuid`, taken from `List Git installations` and `List Git installation repositories`. (JSON, @file or -; shape in the help above)")
 	StartBuildCmd.Flags().StringP("source-type", "", "", "Where the files come from: `archive` (an uploaded archive on the website) or `git` (a branch of a repository reachable through a Git installation). (one of: archive, git)")
 	StartBuildCmd.MarkFlagRequired("app-type")
@@ -88,8 +92,9 @@ func init() {
 	StartBuildCmd.RegisterFlagCompletionFunc("entry-file", cobra.NoFileCompletions)
 	StartBuildCmd.RegisterFlagCompletionFunc("node-version", cobra.FixedCompletions([]cobra.Completion{"18", "20", "22", "24"}, cobra.ShellCompDirectiveNoFileComp))
 	StartBuildCmd.RegisterFlagCompletionFunc("output-directory", cobra.NoFileCompletions)
-	StartBuildCmd.RegisterFlagCompletionFunc("package-manager", cobra.FixedCompletions([]cobra.Completion{"npm", "yarn", "pnpm"}, cobra.ShellCompDirectiveNoFileComp))
+	StartBuildCmd.RegisterFlagCompletionFunc("package-manager", cobra.FixedCompletions([]cobra.Completion{"npm", "yarn", "pnpm", "bun"}, cobra.ShellCompDirectiveNoFileComp))
 	StartBuildCmd.RegisterFlagCompletionFunc("root-directory", cobra.NoFileCompletions)
+	StartBuildCmd.RegisterFlagCompletionFunc("runtime", cobra.FixedCompletions([]cobra.Completion{"node", "bun"}, cobra.ShellCompDirectiveNoFileComp))
 	StartBuildCmd.RegisterFlagCompletionFunc("source-options", cobra.FixedCompletions(nil, cobra.ShellCompDirectiveDefault))
 	StartBuildCmd.RegisterFlagCompletionFunc("source-type", cobra.FixedCompletions([]cobra.Completion{"archive", "git"}, cobra.ShellCompDirectiveNoFileComp))
 }
@@ -114,6 +119,10 @@ func startBuildBody(cmd *cobra.Command) (map[string]any, error) {
 	}
 	rootDirectoryVal, _ := cmd.Flags().GetString("root-directory")
 	body["root_directory"] = rootDirectoryVal
+	if cmd.Flags().Changed("runtime") {
+		v, _ := cmd.Flags().GetString("runtime")
+		body["runtime"] = v
+	}
 	sourceOptionsVal, _ := cmd.Flags().GetString("source-options")
 	sourceOptionsValJSON, err := utils.JSONValue(sourceOptionsVal, "source-options")
 	if err != nil {

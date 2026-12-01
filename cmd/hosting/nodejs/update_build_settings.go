@@ -36,7 +36,10 @@ var UpdateBuildSettingsCmd = &cobra.Command{
 		if err := utils.EnumCheck(cmd, "app-type", []string{"create-react-app", "gatsby", "vite", "angular", "react", "vue", "parcel", "next", "nuxt", "nest", "express", "fastify", "astro", "svelte", "svelte-kit", "hono", "react-router", "nitro", "other"}); err != nil {
 			return err
 		}
-		if err := utils.EnumCheck(cmd, "package-manager", []string{"npm", "yarn", "pnpm"}); err != nil {
+		if err := utils.EnumCheck(cmd, "package-manager", []string{"npm", "yarn", "pnpm", "bun"}); err != nil {
+			return err
+		}
+		if err := utils.EnumCheck(cmd, "runtime", []string{"node", "bun"}); err != nil {
 			return err
 		}
 		body, err := updateBuildSettingsBody(cmd)
@@ -69,16 +72,18 @@ func init() {
 	UpdateBuildSettingsCmd.Flags().StringP("entry-file", "", "", "The main entry point file for the application (required for express, fastify, nest, nuxt and hono app types)")
 	UpdateBuildSettingsCmd.Flags().IntP("node-version", "", 0, "Node.js major version (one of: 18, 20, 22, 24)")
 	UpdateBuildSettingsCmd.Flags().StringP("output-directory", "", "", "Build output directory relative to the root directory")
-	UpdateBuildSettingsCmd.Flags().StringP("package-manager", "", "", "Package manager used to install dependencies (one of: npm, yarn, pnpm)")
+	UpdateBuildSettingsCmd.Flags().StringP("package-manager", "", "", "Package manager used to install dependencies (one of: npm, yarn, pnpm, bun)")
 	UpdateBuildSettingsCmd.Flags().StringP("root-directory", "", "", "Application root directory (where package.json is located) relative to public_html. Omit it, or send \".\", for public_html itself.")
+	UpdateBuildSettingsCmd.Flags().StringP("runtime", "", "", "JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the stored value (node for new settings). (one of: node, bun)")
 	UpdateBuildSettingsCmd.MarkFlagRequired("node-version")
 	UpdateBuildSettingsCmd.RegisterFlagCompletionFunc("app-type", cobra.FixedCompletions([]cobra.Completion{"create-react-app", "gatsby", "vite", "angular", "react", "vue", "parcel", "next", "nuxt", "nest", "express", "fastify", "astro", "svelte", "svelte-kit", "hono", "react-router", "nitro", "other"}, cobra.ShellCompDirectiveNoFileComp))
 	UpdateBuildSettingsCmd.RegisterFlagCompletionFunc("build-script", cobra.NoFileCompletions)
 	UpdateBuildSettingsCmd.RegisterFlagCompletionFunc("entry-file", cobra.NoFileCompletions)
 	UpdateBuildSettingsCmd.RegisterFlagCompletionFunc("node-version", cobra.FixedCompletions([]cobra.Completion{"18", "20", "22", "24"}, cobra.ShellCompDirectiveNoFileComp))
 	UpdateBuildSettingsCmd.RegisterFlagCompletionFunc("output-directory", cobra.NoFileCompletions)
-	UpdateBuildSettingsCmd.RegisterFlagCompletionFunc("package-manager", cobra.FixedCompletions([]cobra.Completion{"npm", "yarn", "pnpm"}, cobra.ShellCompDirectiveNoFileComp))
+	UpdateBuildSettingsCmd.RegisterFlagCompletionFunc("package-manager", cobra.FixedCompletions([]cobra.Completion{"npm", "yarn", "pnpm", "bun"}, cobra.ShellCompDirectiveNoFileComp))
 	UpdateBuildSettingsCmd.RegisterFlagCompletionFunc("root-directory", cobra.NoFileCompletions)
+	UpdateBuildSettingsCmd.RegisterFlagCompletionFunc("runtime", cobra.FixedCompletions([]cobra.Completion{"node", "bun"}, cobra.ShellCompDirectiveNoFileComp))
 }
 
 func updateBuildSettingsBody(cmd *cobra.Command) (map[string]any, error) {
@@ -108,6 +113,10 @@ func updateBuildSettingsBody(cmd *cobra.Command) (map[string]any, error) {
 	if cmd.Flags().Changed("root-directory") {
 		v, _ := cmd.Flags().GetString("root-directory")
 		body["root_directory"] = v
+	}
+	if cmd.Flags().Changed("runtime") {
+		v, _ := cmd.Flags().GetString("runtime")
+		body["runtime"] = v
 	}
 	return body, nil
 }

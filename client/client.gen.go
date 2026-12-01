@@ -1967,6 +1967,7 @@ func (e HostingV1NodeJsBuildOptionsResourceAppType) Valid() bool {
 
 // Defines values for HostingV1NodeJsBuildOptionsResourcePackageManager.
 const (
+	HostingV1NodeJsBuildOptionsResourcePackageManagerBun  HostingV1NodeJsBuildOptionsResourcePackageManager = "bun"
 	HostingV1NodeJsBuildOptionsResourcePackageManagerNpm  HostingV1NodeJsBuildOptionsResourcePackageManager = "npm"
 	HostingV1NodeJsBuildOptionsResourcePackageManagerPnpm HostingV1NodeJsBuildOptionsResourcePackageManager = "pnpm"
 	HostingV1NodeJsBuildOptionsResourcePackageManagerYarn HostingV1NodeJsBuildOptionsResourcePackageManager = "yarn"
@@ -1975,11 +1976,31 @@ const (
 // Valid indicates whether the value is a known member of the HostingV1NodeJsBuildOptionsResourcePackageManager enum.
 func (e HostingV1NodeJsBuildOptionsResourcePackageManager) Valid() bool {
 	switch e {
+	case HostingV1NodeJsBuildOptionsResourcePackageManagerBun:
+		return true
 	case HostingV1NodeJsBuildOptionsResourcePackageManagerNpm:
 		return true
 	case HostingV1NodeJsBuildOptionsResourcePackageManagerPnpm:
 		return true
 	case HostingV1NodeJsBuildOptionsResourcePackageManagerYarn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1NodeJsBuildOptionsResourceRuntime.
+const (
+	HostingV1NodeJsBuildOptionsResourceRuntimeBun  HostingV1NodeJsBuildOptionsResourceRuntime = "bun"
+	HostingV1NodeJsBuildOptionsResourceRuntimeNode HostingV1NodeJsBuildOptionsResourceRuntime = "node"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1NodeJsBuildOptionsResourceRuntime enum.
+func (e HostingV1NodeJsBuildOptionsResourceRuntime) Valid() bool {
+	switch e {
+	case HostingV1NodeJsBuildOptionsResourceRuntimeBun:
+		return true
+	case HostingV1NodeJsBuildOptionsResourceRuntimeNode:
 		return true
 	default:
 		return false
@@ -2099,6 +2120,7 @@ func (e HostingV1NodeJsBuildSettingsResourceAppType) Valid() bool {
 
 // Defines values for HostingV1NodeJsBuildSettingsResourcePackageManager.
 const (
+	HostingV1NodeJsBuildSettingsResourcePackageManagerBun  HostingV1NodeJsBuildSettingsResourcePackageManager = "bun"
 	HostingV1NodeJsBuildSettingsResourcePackageManagerNpm  HostingV1NodeJsBuildSettingsResourcePackageManager = "npm"
 	HostingV1NodeJsBuildSettingsResourcePackageManagerPnpm HostingV1NodeJsBuildSettingsResourcePackageManager = "pnpm"
 	HostingV1NodeJsBuildSettingsResourcePackageManagerYarn HostingV1NodeJsBuildSettingsResourcePackageManager = "yarn"
@@ -2107,6 +2129,8 @@ const (
 // Valid indicates whether the value is a known member of the HostingV1NodeJsBuildSettingsResourcePackageManager enum.
 func (e HostingV1NodeJsBuildSettingsResourcePackageManager) Valid() bool {
 	switch e {
+	case HostingV1NodeJsBuildSettingsResourcePackageManagerBun:
+		return true
 	case HostingV1NodeJsBuildSettingsResourcePackageManagerNpm:
 		return true
 	case HostingV1NodeJsBuildSettingsResourcePackageManagerPnpm:
@@ -2213,6 +2237,7 @@ func (e HostingV1NodeJsStartBuildRequestNodeVersion) Valid() bool {
 
 // Defines values for HostingV1NodeJsStartBuildRequestPackageManager.
 const (
+	HostingV1NodeJsStartBuildRequestPackageManagerBun  HostingV1NodeJsStartBuildRequestPackageManager = "bun"
 	HostingV1NodeJsStartBuildRequestPackageManagerNpm  HostingV1NodeJsStartBuildRequestPackageManager = "npm"
 	HostingV1NodeJsStartBuildRequestPackageManagerPnpm HostingV1NodeJsStartBuildRequestPackageManager = "pnpm"
 	HostingV1NodeJsStartBuildRequestPackageManagerYarn HostingV1NodeJsStartBuildRequestPackageManager = "yarn"
@@ -2221,11 +2246,31 @@ const (
 // Valid indicates whether the value is a known member of the HostingV1NodeJsStartBuildRequestPackageManager enum.
 func (e HostingV1NodeJsStartBuildRequestPackageManager) Valid() bool {
 	switch e {
+	case HostingV1NodeJsStartBuildRequestPackageManagerBun:
+		return true
 	case HostingV1NodeJsStartBuildRequestPackageManagerNpm:
 		return true
 	case HostingV1NodeJsStartBuildRequestPackageManagerPnpm:
 		return true
 	case HostingV1NodeJsStartBuildRequestPackageManagerYarn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1NodeJsStartBuildRequestRuntime.
+const (
+	HostingV1NodeJsStartBuildRequestRuntimeBun  HostingV1NodeJsStartBuildRequestRuntime = "bun"
+	HostingV1NodeJsStartBuildRequestRuntimeNode HostingV1NodeJsStartBuildRequestRuntime = "node"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1NodeJsStartBuildRequestRuntime enum.
+func (e HostingV1NodeJsStartBuildRequestRuntime) Valid() bool {
+	switch e {
+	case HostingV1NodeJsStartBuildRequestRuntimeBun:
+		return true
+	case HostingV1NodeJsStartBuildRequestRuntimeNode:
 		return true
 	default:
 		return false
@@ -2321,6 +2366,7 @@ func (e HostingV1NodeJsStoredBuildSettingsResourceAppType) Valid() bool {
 
 // Defines values for HostingV1NodeJsStoredBuildSettingsResourcePackageManager.
 const (
+	HostingV1NodeJsStoredBuildSettingsResourcePackageManagerBun  HostingV1NodeJsStoredBuildSettingsResourcePackageManager = "bun"
 	HostingV1NodeJsStoredBuildSettingsResourcePackageManagerNpm  HostingV1NodeJsStoredBuildSettingsResourcePackageManager = "npm"
 	HostingV1NodeJsStoredBuildSettingsResourcePackageManagerPnpm HostingV1NodeJsStoredBuildSettingsResourcePackageManager = "pnpm"
 	HostingV1NodeJsStoredBuildSettingsResourcePackageManagerYarn HostingV1NodeJsStoredBuildSettingsResourcePackageManager = "yarn"
@@ -2329,11 +2375,31 @@ const (
 // Valid indicates whether the value is a known member of the HostingV1NodeJsStoredBuildSettingsResourcePackageManager enum.
 func (e HostingV1NodeJsStoredBuildSettingsResourcePackageManager) Valid() bool {
 	switch e {
+	case HostingV1NodeJsStoredBuildSettingsResourcePackageManagerBun:
+		return true
 	case HostingV1NodeJsStoredBuildSettingsResourcePackageManagerNpm:
 		return true
 	case HostingV1NodeJsStoredBuildSettingsResourcePackageManagerPnpm:
 		return true
 	case HostingV1NodeJsStoredBuildSettingsResourcePackageManagerYarn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1NodeJsStoredBuildSettingsResourceRuntime.
+const (
+	HostingV1NodeJsStoredBuildSettingsResourceRuntimeBun  HostingV1NodeJsStoredBuildSettingsResourceRuntime = "bun"
+	HostingV1NodeJsStoredBuildSettingsResourceRuntimeNode HostingV1NodeJsStoredBuildSettingsResourceRuntime = "node"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1NodeJsStoredBuildSettingsResourceRuntime enum.
+func (e HostingV1NodeJsStoredBuildSettingsResourceRuntime) Valid() bool {
+	switch e {
+	case HostingV1NodeJsStoredBuildSettingsResourceRuntimeBun:
+		return true
+	case HostingV1NodeJsStoredBuildSettingsResourceRuntimeNode:
 		return true
 	default:
 		return false
@@ -2435,6 +2501,7 @@ func (e HostingV1NodeJsUpdateBuildSettingsRequestNodeVersion) Valid() bool {
 
 // Defines values for HostingV1NodeJsUpdateBuildSettingsRequestPackageManager.
 const (
+	HostingV1NodeJsUpdateBuildSettingsRequestPackageManagerBun  HostingV1NodeJsUpdateBuildSettingsRequestPackageManager = "bun"
 	HostingV1NodeJsUpdateBuildSettingsRequestPackageManagerNpm  HostingV1NodeJsUpdateBuildSettingsRequestPackageManager = "npm"
 	HostingV1NodeJsUpdateBuildSettingsRequestPackageManagerPnpm HostingV1NodeJsUpdateBuildSettingsRequestPackageManager = "pnpm"
 	HostingV1NodeJsUpdateBuildSettingsRequestPackageManagerYarn HostingV1NodeJsUpdateBuildSettingsRequestPackageManager = "yarn"
@@ -2443,11 +2510,31 @@ const (
 // Valid indicates whether the value is a known member of the HostingV1NodeJsUpdateBuildSettingsRequestPackageManager enum.
 func (e HostingV1NodeJsUpdateBuildSettingsRequestPackageManager) Valid() bool {
 	switch e {
+	case HostingV1NodeJsUpdateBuildSettingsRequestPackageManagerBun:
+		return true
 	case HostingV1NodeJsUpdateBuildSettingsRequestPackageManagerNpm:
 		return true
 	case HostingV1NodeJsUpdateBuildSettingsRequestPackageManagerPnpm:
 		return true
 	case HostingV1NodeJsUpdateBuildSettingsRequestPackageManagerYarn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1NodeJsUpdateBuildSettingsRequestRuntime.
+const (
+	HostingV1NodeJsUpdateBuildSettingsRequestRuntimeBun  HostingV1NodeJsUpdateBuildSettingsRequestRuntime = "bun"
+	HostingV1NodeJsUpdateBuildSettingsRequestRuntimeNode HostingV1NodeJsUpdateBuildSettingsRequestRuntime = "node"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1NodeJsUpdateBuildSettingsRequestRuntime enum.
+func (e HostingV1NodeJsUpdateBuildSettingsRequestRuntime) Valid() bool {
+	switch e {
+	case HostingV1NodeJsUpdateBuildSettingsRequestRuntimeBun:
+		return true
+	case HostingV1NodeJsUpdateBuildSettingsRequestRuntimeNode:
 		return true
 	default:
 		return false
@@ -13130,6 +13217,11 @@ type HostingV1NodeJsBuildOptionsResource struct {
 	// Example: src
 	RootDirectory *string `json:"root_directory"`
 
+	// Runtime JavaScript runtime that runs the application built by this build
+	//
+	// Example: node
+	Runtime *HostingV1NodeJsBuildOptionsResourceRuntime `json:"runtime,omitempty"`
+
 	// SourceOptions Source options, varies based on sourceType
 	SourceOptions *HostingV1NodeJsBuildOptionsResource_SourceOptions `json:"source_options"`
 
@@ -13148,6 +13240,11 @@ type HostingV1NodeJsBuildOptionsResourceAppType string
 //
 // Example: npm
 type HostingV1NodeJsBuildOptionsResourcePackageManager string
+
+// HostingV1NodeJsBuildOptionsResourceRuntime JavaScript runtime that runs the application built by this build
+//
+// Example: node
+type HostingV1NodeJsBuildOptionsResourceRuntime string
 
 // HostingV1NodeJsBuildOptionsResource_SourceOptions Source options, varies based on sourceType
 type HostingV1NodeJsBuildOptionsResource_SourceOptions struct {
@@ -13437,6 +13534,12 @@ type HostingV1NodeJsStartBuildRequest struct {
 	// Example: webapp
 	RootDirectory *string `json:"root_directory"`
 
+	// Runtime JavaScript runtime that runs the application. Install and build steps still use Node.js.
+	// Omit it to keep the runtime stored in the build settings (node when none are stored).
+	//
+	// Example: node
+	Runtime *HostingV1NodeJsStartBuildRequestRuntime `json:"runtime,omitempty"`
+
 	// SourceOptions Source-specific options. For `archive` send `archive_path` and a `message` describing the
 	// change. For `git` send `owner`, `repository`, `branch` and `installation_uuid`, taken from
 	// `List Git installations` and `List Git installation repositories`.
@@ -13498,6 +13601,12 @@ type HostingV1NodeJsStartBuildRequestNodeVersion int
 // Example: npm
 type HostingV1NodeJsStartBuildRequestPackageManager string
 
+// HostingV1NodeJsStartBuildRequestRuntime JavaScript runtime that runs the application. Install and build steps still use Node.js.
+// Omit it to keep the runtime stored in the build settings (node when none are stored).
+//
+// Example: node
+type HostingV1NodeJsStartBuildRequestRuntime string
+
 // HostingV1NodeJsStartBuildRequestSourceType Where the files come from: `archive` (an uploaded archive on the website) or `git`
 // (a branch of a repository reachable through a Git installation).
 //
@@ -13541,6 +13650,11 @@ type HostingV1NodeJsStoredBuildSettingsResource struct {
 	//
 	// Example: frontend
 	RootDirectory *string `json:"root_directory"`
+
+	// Runtime JavaScript runtime that runs the application, applied on the next build
+	//
+	// Example: node
+	Runtime *HostingV1NodeJsStoredBuildSettingsResourceRuntime `json:"runtime,omitempty"`
 }
 
 // HostingV1NodeJsStoredBuildSettingsResourceAppType Detected or chosen application framework
@@ -13552,6 +13666,11 @@ type HostingV1NodeJsStoredBuildSettingsResourceAppType string
 //
 // Example: npm
 type HostingV1NodeJsStoredBuildSettingsResourcePackageManager string
+
+// HostingV1NodeJsStoredBuildSettingsResourceRuntime JavaScript runtime that runs the application, applied on the next build
+//
+// Example: node
+type HostingV1NodeJsStoredBuildSettingsResourceRuntime string
 
 // HostingV1NodeJsUpdateBuildSettingsRequest defines model for Hosting.V1.NodeJs.UpdateBuildSettingsRequest.
 type HostingV1NodeJsUpdateBuildSettingsRequest struct {
@@ -13591,6 +13710,12 @@ type HostingV1NodeJsUpdateBuildSettingsRequest struct {
 	//
 	// Example: webapp
 	RootDirectory *string `json:"root_directory,omitempty"`
+
+	// Runtime JavaScript runtime that runs the application. Install and build steps still use Node.js.
+	// Omit it to keep the stored value (node for new settings).
+	//
+	// Example: node
+	Runtime *HostingV1NodeJsUpdateBuildSettingsRequestRuntime `json:"runtime,omitempty"`
 }
 
 // HostingV1NodeJsUpdateBuildSettingsRequestAppType Node.js application framework. Set it explicitly when auto-detection picked the wrong one.
@@ -13607,6 +13732,12 @@ type HostingV1NodeJsUpdateBuildSettingsRequestNodeVersion int
 //
 // Example: npm
 type HostingV1NodeJsUpdateBuildSettingsRequestPackageManager string
+
+// HostingV1NodeJsUpdateBuildSettingsRequestRuntime JavaScript runtime that runs the application. Install and build steps still use Node.js.
+// Omit it to keep the stored value (node for new settings).
+//
+// Example: node
+type HostingV1NodeJsUpdateBuildSettingsRequestRuntime string
 
 // HostingV1NodeJsVulnerabilityCollection Array of [`Hosting.V1.NodeJs.VulnerabilityResource`](#model/hostingv1nodejsvulnerabilityresource)
 type HostingV1NodeJsVulnerabilityCollection = []HostingV1NodeJsVulnerabilityResource

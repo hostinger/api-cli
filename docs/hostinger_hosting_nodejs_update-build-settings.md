@@ -35,8 +35,9 @@ hostinger hosting nodejs update-build-settings [domain] [flags]
   -h, --help[=true|false]         help for update-build-settings
       --node-version int          Node.js major version (one of: 18, 20, 22, 24)
       --output-directory string   Build output directory relative to the root directory
-      --package-manager string    Package manager used to install dependencies (one of: npm, yarn, pnpm)
+      --package-manager string    Package manager used to install dependencies (one of: npm, yarn, pnpm, bun)
       --root-directory string     Application root directory (where package.json is located) relative to public_html. Omit it, or send ".", for public_html itself.
+      --runtime string            JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the stored value (node for new settings). (one of: node, bun)
 ```
 
 ### Options inherited from parent commands
