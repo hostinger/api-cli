@@ -1294,6 +1294,11 @@
     "method": "POST",
     "path": "/api/hosting/v1/files/upload-urls"
   },
+  "hosting_generateWebsiteImagesV1": {
+    "command": "hostinger hosting websites generate-images",
+    "method": "POST",
+    "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate"
+  },
   "hosting_getCDNStatusV1": {
     "command": "hostinger hosting cdn status",
     "method": "GET",
@@ -1388,6 +1393,11 @@
     "command": "hostinger hosting files website-content",
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/domains/{domain}/files/content"
+  },
+  "hosting_getWebsiteImageGenerationResultV1": {
+    "command": "hostinger hosting websites image-generation-result",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id}"
   },
   "hosting_importWordPressWebsiteV1": {
     "command": "hostinger wordpress installations import-website",

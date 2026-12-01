@@ -1665,6 +1665,72 @@ func (e GPUV1LlmModelVariantLlmModelVariantResourceCapabilities) Valid() bool {
 	}
 }
 
+// Defines values for HostingV1ContentGenerateImagesRequestImageType.
+const (
+	HostingV1ContentGenerateImagesRequestImageTypeBackground HostingV1ContentGenerateImagesRequestImageType = "background"
+	HostingV1ContentGenerateImagesRequestImageTypeGallery    HostingV1ContentGenerateImagesRequestImageType = "gallery"
+	HostingV1ContentGenerateImagesRequestImageTypeHero       HostingV1ContentGenerateImagesRequestImageType = "hero"
+	HostingV1ContentGenerateImagesRequestImageTypeInline     HostingV1ContentGenerateImagesRequestImageType = "inline"
+	HostingV1ContentGenerateImagesRequestImageTypeLogo       HostingV1ContentGenerateImagesRequestImageType = "logo"
+	HostingV1ContentGenerateImagesRequestImageTypeProduct    HostingV1ContentGenerateImagesRequestImageType = "product"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1ContentGenerateImagesRequestImageType enum.
+func (e HostingV1ContentGenerateImagesRequestImageType) Valid() bool {
+	switch e {
+	case HostingV1ContentGenerateImagesRequestImageTypeBackground:
+		return true
+	case HostingV1ContentGenerateImagesRequestImageTypeGallery:
+		return true
+	case HostingV1ContentGenerateImagesRequestImageTypeHero:
+		return true
+	case HostingV1ContentGenerateImagesRequestImageTypeInline:
+		return true
+	case HostingV1ContentGenerateImagesRequestImageTypeLogo:
+		return true
+	case HostingV1ContentGenerateImagesRequestImageTypeProduct:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1ContentGenerationResourceStatus.
+const (
+	HostingV1ContentGenerationResourceStatusCompleted  HostingV1ContentGenerationResourceStatus = "completed"
+	HostingV1ContentGenerationResourceStatusFailed     HostingV1ContentGenerationResourceStatus = "failed"
+	HostingV1ContentGenerationResourceStatusInProgress HostingV1ContentGenerationResourceStatus = "in-progress"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1ContentGenerationResourceStatus enum.
+func (e HostingV1ContentGenerationResourceStatus) Valid() bool {
+	switch e {
+	case HostingV1ContentGenerationResourceStatusCompleted:
+		return true
+	case HostingV1ContentGenerationResourceStatusFailed:
+		return true
+	case HostingV1ContentGenerationResourceStatusInProgress:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1ContentGenerationResourceType.
+const (
+	HostingV1ContentGenerationResourceTypeImageGeneration HostingV1ContentGenerationResourceType = "image-generation"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1ContentGenerationResourceType enum.
+func (e HostingV1ContentGenerationResourceType) Valid() bool {
+	switch e {
+	case HostingV1ContentGenerationResourceTypeImageGeneration:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for HostingV1DomainsParkedDomainResourceType.
 const (
 	HostingV1DomainsParkedDomainResourceTypeDomain HostingV1DomainsParkedDomainResourceType = "domain"
@@ -4994,28 +5060,28 @@ func (e VPSV1VirtualMachineVirtualMachineResourceState) Valid() bool {
 
 // Defines values for WordPressV1ContentGenerateImagesRequestImageType.
 const (
-	Background WordPressV1ContentGenerateImagesRequestImageType = "background"
-	Gallery    WordPressV1ContentGenerateImagesRequestImageType = "gallery"
-	Hero       WordPressV1ContentGenerateImagesRequestImageType = "hero"
-	Inline     WordPressV1ContentGenerateImagesRequestImageType = "inline"
-	Logo       WordPressV1ContentGenerateImagesRequestImageType = "logo"
-	Product    WordPressV1ContentGenerateImagesRequestImageType = "product"
+	WordPressV1ContentGenerateImagesRequestImageTypeBackground WordPressV1ContentGenerateImagesRequestImageType = "background"
+	WordPressV1ContentGenerateImagesRequestImageTypeGallery    WordPressV1ContentGenerateImagesRequestImageType = "gallery"
+	WordPressV1ContentGenerateImagesRequestImageTypeHero       WordPressV1ContentGenerateImagesRequestImageType = "hero"
+	WordPressV1ContentGenerateImagesRequestImageTypeInline     WordPressV1ContentGenerateImagesRequestImageType = "inline"
+	WordPressV1ContentGenerateImagesRequestImageTypeLogo       WordPressV1ContentGenerateImagesRequestImageType = "logo"
+	WordPressV1ContentGenerateImagesRequestImageTypeProduct    WordPressV1ContentGenerateImagesRequestImageType = "product"
 )
 
 // Valid indicates whether the value is a known member of the WordPressV1ContentGenerateImagesRequestImageType enum.
 func (e WordPressV1ContentGenerateImagesRequestImageType) Valid() bool {
 	switch e {
-	case Background:
+	case WordPressV1ContentGenerateImagesRequestImageTypeBackground:
 		return true
-	case Gallery:
+	case WordPressV1ContentGenerateImagesRequestImageTypeGallery:
 		return true
-	case Hero:
+	case WordPressV1ContentGenerateImagesRequestImageTypeHero:
 		return true
-	case Inline:
+	case WordPressV1ContentGenerateImagesRequestImageTypeInline:
 		return true
-	case Logo:
+	case WordPressV1ContentGenerateImagesRequestImageTypeLogo:
 		return true
-	case Product:
+	case WordPressV1ContentGenerateImagesRequestImageTypeProduct:
 		return true
 	default:
 		return false
@@ -11978,6 +12044,121 @@ type HostingV1CdnCdnStatusResource struct {
 	// Example: true
 	IsEnabled bool `json:"is_enabled"`
 }
+
+// HostingV1ContentGenerateImagesRequest Generate images from a prompt and an image type
+type HostingV1ContentGenerateImagesRequest struct {
+	// ColorGuidance Colour direction for the logo type only. It is not rendered as text.
+	//
+	// Example: Deep navy and muted gold
+	ColorGuidance *string `json:"color_guidance,omitempty"`
+
+	// Height Output height in pixels. Defaults per image type and is ignored for the logo type.
+	//
+	// Example: 675
+	Height *int `json:"height,omitempty"`
+
+	// ImageType Kind of image to generate. It sets the default size and cropping.
+	//
+	// Example: hero
+	ImageType HostingV1ContentGenerateImagesRequestImageType `json:"image_type"`
+
+	// NumOfImages How many images to generate
+	//
+	// Example: 1
+	NumOfImages *int `json:"num_of_images,omitempty"`
+
+	// Prompt What the image should show. For the logo type, the wordmark and mark to render.
+	//
+	// Example: A cozy artisan bakery interior at sunrise with fresh bread on wooden shelves
+	Prompt string `json:"prompt"`
+
+	// Style Style tokens appended to photographic prompts. Ignored for the logo type.
+	//
+	// Example: Warm 35mm film photography, soft grain
+	Style *string `json:"style,omitempty"`
+
+	// Width Output width in pixels. Defaults per image type and is ignored for the logo type.
+	//
+	// Example: 1200
+	Width *int `json:"width,omitempty"`
+}
+
+// HostingV1ContentGenerateImagesRequestImageType Kind of image to generate. It sets the default size and cropping.
+//
+// Example: hero
+type HostingV1ContentGenerateImagesRequestImageType string
+
+// HostingV1ContentGeneratedImageResource Single image generated by the AI image generator.
+type HostingV1ContentGeneratedImageResource struct {
+	// ContentType MIME type of the image
+	//
+	// Example: image/webp
+	ContentType string `json:"content_type"`
+
+	// Height Image height in pixels
+	//
+	// Example: 900
+	Height int `json:"height"`
+
+	// Url Temporary URL of the generated image, valid until the `expires_at` time of the result
+	//
+	// Example: https://storage.googleapis.com/ai-images/hero-1.webp?X-Goog-Signature=abc123
+	Url string `json:"url"`
+
+	// Width Image width in pixels
+	//
+	// Example: 1600
+	Width int `json:"width"`
+}
+
+// HostingV1ContentGeneratedImagesResource Images generated by the AI image generator.
+type HostingV1ContentGeneratedImagesResource struct {
+	// ExpiresAt Time after which the image URLs stop working. Download the images before then.
+	//
+	// Example: 2026-10-15T10:29:23Z
+	ExpiresAt time.Time `json:"expires_at"`
+
+	// Images Generated images, each available at a temporary URL
+	Images []HostingV1ContentGeneratedImageResource `json:"images"`
+}
+
+// HostingV1ContentGenerationResource State of an AI image generation for a website and, once completed, its result.
+type HostingV1ContentGenerationResource struct {
+	// GenerationId Generation ID (UUID) used to poll for the result
+	//
+	// Example: 9d4f8a1e-2b3c-4d5e-8f6a-7b8c9d0e1f2a
+	GenerationId string `json:"generation_id"`
+
+	// Result Generated images, `null` until the status is `completed`
+	Result *HostingV1ContentGenerationResource_Result `json:"result"`
+
+	// Status `in-progress` while the generation is still running, `completed` once `result` is
+	// available, `failed` when the generation stopped without a result.
+	//
+	// Example: in-progress
+	Status HostingV1ContentGenerationResourceStatus `json:"status"`
+
+	// Type Kind of generation
+	//
+	// Example: image-generation
+	Type HostingV1ContentGenerationResourceType `json:"type"`
+}
+
+// HostingV1ContentGenerationResource_Result Generated images, `null` until the status is `completed`
+type HostingV1ContentGenerationResource_Result struct {
+	union json.RawMessage
+}
+
+// HostingV1ContentGenerationResourceStatus `in-progress` while the generation is still running, `completed` once `result` is
+// available, `failed` when the generation stopped without a result.
+//
+// Example: in-progress
+type HostingV1ContentGenerationResourceStatus string
+
+// HostingV1ContentGenerationResourceType Kind of generation
+//
+// Example: image-generation
+type HostingV1ContentGenerationResourceType string
 
 // HostingV1CronJobsCreateCronJobRequest defines model for Hosting.V1.CronJobs.CreateCronJobRequest.
 type HostingV1CronJobsCreateCronJobRequest struct {
@@ -20935,6 +21116,9 @@ type HostingToggleWebsiteCacheV1JSONRequestBody = HostingV1CacheToggleCacheReque
 // HostingToggleCachelessModeV1JSONRequestBody defines body for HostingToggleCachelessModeV1 for application/json ContentType.
 type HostingToggleCachelessModeV1JSONRequestBody = HostingV1CacheToggleCachelessModeRequest
 
+// HostingGenerateWebsiteImagesV1JSONRequestBody defines body for HostingGenerateWebsiteImagesV1 for application/json ContentType.
+type HostingGenerateWebsiteImagesV1JSONRequestBody = HostingV1ContentGenerateImagesRequest
+
 // HostingSetupWebsiteDatabaseV1JSONRequestBody defines body for HostingSetupWebsiteDatabaseV1 for application/json ContentType.
 type HostingSetupWebsiteDatabaseV1JSONRequestBody = HostingV1DatabasesSetupDatabaseRequest
 
@@ -21870,6 +22054,42 @@ func (t GPUV1PoolPoolResource_Region) MarshalJSON() ([]byte, error) {
 }
 
 func (t *GPUV1PoolPoolResource_Region) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsHostingV1ContentGeneratedImagesResource returns the union data inside the HostingV1ContentGenerationResource_Result as a HostingV1ContentGeneratedImagesResource
+func (t HostingV1ContentGenerationResource_Result) AsHostingV1ContentGeneratedImagesResource() (HostingV1ContentGeneratedImagesResource, error) {
+	var body HostingV1ContentGeneratedImagesResource
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHostingV1ContentGeneratedImagesResource overwrites any union data inside the HostingV1ContentGenerationResource_Result as the provided HostingV1ContentGeneratedImagesResource
+func (t *HostingV1ContentGenerationResource_Result) FromHostingV1ContentGeneratedImagesResource(v HostingV1ContentGeneratedImagesResource) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHostingV1ContentGeneratedImagesResource performs a merge with any union data inside the HostingV1ContentGenerationResource_Result, using the provided HostingV1ContentGeneratedImagesResource
+func (t *HostingV1ContentGenerationResource_Result) MergeHostingV1ContentGeneratedImagesResource(v HostingV1ContentGeneratedImagesResource) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t HostingV1ContentGenerationResource_Result) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *HostingV1ContentGenerationResource_Result) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -25900,6 +26120,99 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/status (the `HostingGetCDNStatusV1` operationId).
 	HostingGetCDNStatusV1(ctx context.Context, username UsernamePath, domain Domain, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingGetWebsiteImageGenerationResultV1 Get website image generation result
+	//
+	// Get the state and result of an AI image generation started for a website of the hosting
+	// account with
+	// POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate.
+	// It works for any website of the account, with or without WordPress.
+	//
+	// While the generation is still running only `status: in-progress` is returned and `result`
+	// is `null`; poll every few seconds. Once `completed`, `result` holds temporary image URLs
+	// together with the time they expire, so download the images before then. Each image comes
+	// with its real `width` and `height`; only a logo's differ from the requested size. A `failed`
+	// generation has no `result`; start a new one. Unknown or expired generation IDs return
+	// 404: a result is kept for about 10 minutes after the generation finishes. Polling is not
+	// subject to the 10 requests per minute limit of starting a generation.
+	//
+	// Use the same hosting account username and website domain the generation was started
+	// with.
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} (the `HostingGetWebsiteImageGenerationResultV1` operationId).
+	HostingGetWebsiteImageGenerationResultV1(ctx context.Context, username UsernamePath, domain Domain, generationId GenerationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingGenerateWebsiteImagesV1WithBody Generate website images
+	//
+	// Start generating one or more images from a prompt and an image type with the Hostinger
+	// AI image generator, for any website of the hosting account, whatever its type. WordPress
+	// does not need to be installed on the website. Use it to get original images for a website
+	// you are building.
+	//
+	// The generation runs asynchronously: the response is returned right away with
+	// `status: in-progress` and a `generation_id`. Poll
+	// GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id}
+	// every few seconds until `status` is `completed` or `failed`.
+	//
+	// A completed generation returns temporary image URLs together with the time they expire;
+	// download the images before then. Images are returned at exactly the requested size.
+	// Logos are transparent images cropped to the mark and ignore the requested size. The
+	// result gives the real `width` and `height` of each image.
+	//
+	// Only one image generation can run per website at a time. A request sent while one is
+	// running returns 409 and starts nothing. The 409 does not include the ID of the running
+	// generation: if you have its `generation_id`, keep polling it; if you do not, wait for it
+	// to finish (up to a few minutes) and then send the request again. Do not retry a 409 right
+	// away. To get several images of the same kind, set `num_of_images` instead of sending
+	// several requests.
+	//
+	// Starting a generation is limited to 10 requests per minute; above that the endpoint
+	// returns 429. Polling the result does not count towards this limit.
+	//
+	// Provide the hosting account username and the website domain in the path. Both can be
+	// obtained from GET /api/hosting/v1/websites (the `username` and `domain` fields). A domain
+	// that is not a website of that account returns 404.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate (the `HostingGenerateWebsiteImagesV1` operationId).
+	HostingGenerateWebsiteImagesV1WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingGenerateWebsiteImagesV1 Generate website images
+	//
+	// Start generating one or more images from a prompt and an image type with the Hostinger
+	// AI image generator, for any website of the hosting account, whatever its type. WordPress
+	// does not need to be installed on the website. Use it to get original images for a website
+	// you are building.
+	//
+	// The generation runs asynchronously: the response is returned right away with
+	// `status: in-progress` and a `generation_id`. Poll
+	// GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id}
+	// every few seconds until `status` is `completed` or `failed`.
+	//
+	// A completed generation returns temporary image URLs together with the time they expire;
+	// download the images before then. Images are returned at exactly the requested size.
+	// Logos are transparent images cropped to the mark and ignore the requested size. The
+	// result gives the real `width` and `height` of each image.
+	//
+	// Only one image generation can run per website at a time. A request sent while one is
+	// running returns 409 and starts nothing. The 409 does not include the ID of the running
+	// generation: if you have its `generation_id`, keep polling it; if you do not, wait for it
+	// to finish (up to a few minutes) and then send the request again. Do not retry a 409 right
+	// away. To get several images of the same kind, set `num_of_images` instead of sending
+	// several requests.
+	//
+	// Starting a generation is limited to 10 requests per minute; above that the endpoint
+	// returns 429. Polling the result does not count towards this limit.
+	//
+	// Provide the hosting account username and the website domain in the path. Both can be
+	// obtained from GET /api/hosting/v1/websites (the `username` and `domain` fields). A domain
+	// that is not a website of that account returns 404.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate (the `HostingGenerateWebsiteImagesV1` operationId).
+	HostingGenerateWebsiteImagesV1(ctx context.Context, username UsernamePath, domain Domain, body HostingGenerateWebsiteImagesV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingSetupWebsiteDatabaseV1WithBody Setup website database
 	//
@@ -36784,6 +37097,129 @@ func (c *Client) HostingPurgeCDNCacheV1(ctx context.Context, username UsernamePa
 // Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/status (the `HostingGetCDNStatusV1` operationId).
 func (c *Client) HostingGetCDNStatusV1(ctx context.Context, username UsernamePath, domain Domain, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingGetCDNStatusV1Request(c.Server, username, domain)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingGetWebsiteImageGenerationResultV1 Get website image generation result
+//
+// Get the state and result of an AI image generation started for a website of the hosting
+// account with
+// POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate.
+// It works for any website of the account, with or without WordPress.
+//
+// While the generation is still running only `status: in-progress` is returned and `result`
+// is `null`; poll every few seconds. Once `completed`, `result` holds temporary image URLs
+// together with the time they expire, so download the images before then. Each image comes
+// with its real `width` and `height`; only a logo's differ from the requested size. A `failed`
+// generation has no `result`; start a new one. Unknown or expired generation IDs return
+// 404: a result is kept for about 10 minutes after the generation finishes. Polling is not
+// subject to the 10 requests per minute limit of starting a generation.
+//
+// Use the same hosting account username and website domain the generation was started
+// with.
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} (the `HostingGetWebsiteImageGenerationResultV1` operationId).
+func (c *Client) HostingGetWebsiteImageGenerationResultV1(ctx context.Context, username UsernamePath, domain Domain, generationId GenerationIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingGetWebsiteImageGenerationResultV1Request(c.Server, username, domain, generationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingGenerateWebsiteImagesV1WithBody Generate website images
+//
+// Start generating one or more images from a prompt and an image type with the Hostinger
+// AI image generator, for any website of the hosting account, whatever its type. WordPress
+// does not need to be installed on the website. Use it to get original images for a website
+// you are building.
+//
+// The generation runs asynchronously: the response is returned right away with
+// `status: in-progress` and a `generation_id`. Poll
+// GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id}
+// every few seconds until `status` is `completed` or `failed`.
+//
+// A completed generation returns temporary image URLs together with the time they expire;
+// download the images before then. Images are returned at exactly the requested size.
+// Logos are transparent images cropped to the mark and ignore the requested size. The
+// result gives the real `width` and `height` of each image.
+//
+// Only one image generation can run per website at a time. A request sent while one is
+// running returns 409 and starts nothing. The 409 does not include the ID of the running
+// generation: if you have its `generation_id`, keep polling it; if you do not, wait for it
+// to finish (up to a few minutes) and then send the request again. Do not retry a 409 right
+// away. To get several images of the same kind, set `num_of_images` instead of sending
+// several requests.
+//
+// Starting a generation is limited to 10 requests per minute; above that the endpoint
+// returns 429. Polling the result does not count towards this limit.
+//
+// Provide the hosting account username and the website domain in the path. Both can be
+// obtained from GET /api/hosting/v1/websites (the `username` and `domain` fields). A domain
+// that is not a website of that account returns 404.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate (the `HostingGenerateWebsiteImagesV1` operationId).
+func (c *Client) HostingGenerateWebsiteImagesV1WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingGenerateWebsiteImagesV1RequestWithBody(c.Server, username, domain, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingGenerateWebsiteImagesV1 Generate website images
+//
+// Start generating one or more images from a prompt and an image type with the Hostinger
+// AI image generator, for any website of the hosting account, whatever its type. WordPress
+// does not need to be installed on the website. Use it to get original images for a website
+// you are building.
+//
+// The generation runs asynchronously: the response is returned right away with
+// `status: in-progress` and a `generation_id`. Poll
+// GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id}
+// every few seconds until `status` is `completed` or `failed`.
+//
+// A completed generation returns temporary image URLs together with the time they expire;
+// download the images before then. Images are returned at exactly the requested size.
+// Logos are transparent images cropped to the mark and ignore the requested size. The
+// result gives the real `width` and `height` of each image.
+//
+// Only one image generation can run per website at a time. A request sent while one is
+// running returns 409 and starts nothing. The 409 does not include the ID of the running
+// generation: if you have its `generation_id`, keep polling it; if you do not, wait for it
+// to finish (up to a few minutes) and then send the request again. Do not retry a 409 right
+// away. To get several images of the same kind, set `num_of_images` instead of sending
+// several requests.
+//
+// Starting a generation is limited to 10 requests per minute; above that the endpoint
+// returns 429. Polling the result does not count towards this limit.
+//
+// Provide the hosting account username and the website domain in the path. Both can be
+// obtained from GET /api/hosting/v1/websites (the `username` and `domain` fields). A domain
+// that is not a website of that account returns 404.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate (the `HostingGenerateWebsiteImagesV1` operationId).
+func (c *Client) HostingGenerateWebsiteImagesV1(ctx context.Context, username UsernamePath, domain Domain, body HostingGenerateWebsiteImagesV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingGenerateWebsiteImagesV1Request(c.Server, username, domain, body)
 	if err != nil {
 		return nil, err
 	}
@@ -53945,6 +54381,108 @@ func NewHostingGetCDNStatusV1Request(server string, username UsernamePath, domai
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewHostingGetWebsiteImageGenerationResultV1Request constructs an http.Request for the HostingGetWebsiteImageGenerationResultV1 method
+func NewHostingGetWebsiteImageGenerationResultV1Request(server string, username UsernamePath, domain Domain, generationId GenerationIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "generation_id", generationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/hosting/v1/accounts/%s/websites/%s/content/generations/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHostingGenerateWebsiteImagesV1Request calls the generic HostingGenerateWebsiteImagesV1 builder with application/json body
+func NewHostingGenerateWebsiteImagesV1Request(server string, username UsernamePath, domain Domain, body HostingGenerateWebsiteImagesV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingGenerateWebsiteImagesV1RequestWithBody(server, username, domain, "application/json", bodyReader)
+}
+
+// NewHostingGenerateWebsiteImagesV1RequestWithBody constructs an http.Request for the HostingGenerateWebsiteImagesV1 method, with any body, and a specified content type
+func NewHostingGenerateWebsiteImagesV1RequestWithBody(server string, username UsernamePath, domain Domain, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/hosting/v1/accounts/%s/websites/%s/content/images/generate", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -71233,6 +71771,101 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/status (the `HostingGetCDNStatusV1` operationId).
 	HostingGetCDNStatusV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, reqEditors ...RequestEditorFn) (*HostingGetCDNStatusV1Response, error)
 
+	// HostingGetWebsiteImageGenerationResultV1WithResponse Get website image generation result
+	//
+	// Get the state and result of an AI image generation started for a website of the hosting
+	// account with
+	// POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate.
+	// It works for any website of the account, with or without WordPress.
+	//
+	// While the generation is still running only `status: in-progress` is returned and `result`
+	// is `null`; poll every few seconds. Once `completed`, `result` holds temporary image URLs
+	// together with the time they expire, so download the images before then. Each image comes
+	// with its real `width` and `height`; only a logo's differ from the requested size. A `failed`
+	// generation has no `result`; start a new one. Unknown or expired generation IDs return
+	// 404: a result is kept for about 10 minutes after the generation finishes. Polling is not
+	// subject to the 10 requests per minute limit of starting a generation.
+	//
+	// Use the same hosting account username and website domain the generation was started
+	// with.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} (the `HostingGetWebsiteImageGenerationResultV1` operationId).
+	HostingGetWebsiteImageGenerationResultV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, generationId GenerationIdPath, reqEditors ...RequestEditorFn) (*HostingGetWebsiteImageGenerationResultV1Response, error)
+
+	// HostingGenerateWebsiteImagesV1WithBodyWithResponse Generate website images
+	//
+	// Start generating one or more images from a prompt and an image type with the Hostinger
+	// AI image generator, for any website of the hosting account, whatever its type. WordPress
+	// does not need to be installed on the website. Use it to get original images for a website
+	// you are building.
+	//
+	// The generation runs asynchronously: the response is returned right away with
+	// `status: in-progress` and a `generation_id`. Poll
+	// GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id}
+	// every few seconds until `status` is `completed` or `failed`.
+	//
+	// A completed generation returns temporary image URLs together with the time they expire;
+	// download the images before then. Images are returned at exactly the requested size.
+	// Logos are transparent images cropped to the mark and ignore the requested size. The
+	// result gives the real `width` and `height` of each image.
+	//
+	// Only one image generation can run per website at a time. A request sent while one is
+	// running returns 409 and starts nothing. The 409 does not include the ID of the running
+	// generation: if you have its `generation_id`, keep polling it; if you do not, wait for it
+	// to finish (up to a few minutes) and then send the request again. Do not retry a 409 right
+	// away. To get several images of the same kind, set `num_of_images` instead of sending
+	// several requests.
+	//
+	// Starting a generation is limited to 10 requests per minute; above that the endpoint
+	// returns 429. Polling the result does not count towards this limit.
+	//
+	// Provide the hosting account username and the website domain in the path. Both can be
+	// obtained from GET /api/hosting/v1/websites (the `username` and `domain` fields). A domain
+	// that is not a website of that account returns 404.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate (the `HostingGenerateWebsiteImagesV1` operationId).
+	HostingGenerateWebsiteImagesV1WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingGenerateWebsiteImagesV1Response, error)
+
+	// HostingGenerateWebsiteImagesV1WithResponse Generate website images
+	//
+	// Start generating one or more images from a prompt and an image type with the Hostinger
+	// AI image generator, for any website of the hosting account, whatever its type. WordPress
+	// does not need to be installed on the website. Use it to get original images for a website
+	// you are building.
+	//
+	// The generation runs asynchronously: the response is returned right away with
+	// `status: in-progress` and a `generation_id`. Poll
+	// GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id}
+	// every few seconds until `status` is `completed` or `failed`.
+	//
+	// A completed generation returns temporary image URLs together with the time they expire;
+	// download the images before then. Images are returned at exactly the requested size.
+	// Logos are transparent images cropped to the mark and ignore the requested size. The
+	// result gives the real `width` and `height` of each image.
+	//
+	// Only one image generation can run per website at a time. A request sent while one is
+	// running returns 409 and starts nothing. The 409 does not include the ID of the running
+	// generation: if you have its `generation_id`, keep polling it; if you do not, wait for it
+	// to finish (up to a few minutes) and then send the request again. Do not retry a 409 right
+	// away. To get several images of the same kind, set `num_of_images` instead of sending
+	// several requests.
+	//
+	// Starting a generation is limited to 10 requests per minute; above that the endpoint
+	// returns 429. Polling the result does not count towards this limit.
+	//
+	// Provide the hosting account username and the website domain in the path. Both can be
+	// obtained from GET /api/hosting/v1/websites (the `username` and `domain` fields). A domain
+	// that is not a website of that account returns 404.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate (the `HostingGenerateWebsiteImagesV1` operationId).
+	HostingGenerateWebsiteImagesV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingGenerateWebsiteImagesV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingGenerateWebsiteImagesV1Response, error)
+
 	// HostingSetupWebsiteDatabaseV1WithBodyWithResponse Setup website database
 	//
 	// Creates a new MySQL database for the website and writes its connection details into the
@@ -87670,6 +88303,158 @@ func (r HostingGetCDNStatusV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HostingGetCDNStatusV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingGetWebsiteImageGenerationResultV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostingV1ContentGenerationResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingGetWebsiteImageGenerationResultV1Response) GetJSON200() *HostingV1ContentGenerationResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingGetWebsiteImageGenerationResultV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingGetWebsiteImageGenerationResultV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingGetWebsiteImageGenerationResultV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingGetWebsiteImageGenerationResultV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingGetWebsiteImageGenerationResultV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingGetWebsiteImageGenerationResultV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingGetWebsiteImageGenerationResultV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// HostingGenerateWebsiteImagesV1Response409Headers the declared response headers of an HTTP 409 response for HostingGenerateWebsiteImagesV1
+type HostingGenerateWebsiteImagesV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type HostingGenerateWebsiteImagesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1ContentGenerationResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *HostingGenerateWebsiteImagesV1Response409Headers
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingGenerateWebsiteImagesV1Response) GetJSON202() *HostingV1ContentGenerationResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingGenerateWebsiteImagesV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingGenerateWebsiteImagesV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingGenerateWebsiteImagesV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingGenerateWebsiteImagesV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r HostingGenerateWebsiteImagesV1Response) GetJSON429() *CommonResponseErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingGenerateWebsiteImagesV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingGenerateWebsiteImagesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingGenerateWebsiteImagesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingGenerateWebsiteImagesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingGenerateWebsiteImagesV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -109586,6 +110371,119 @@ func (c *ClientWithResponses) HostingGetCDNStatusV1WithResponse(ctx context.Cont
 	return ParseHostingGetCDNStatusV1Response(rsp)
 }
 
+// HostingGetWebsiteImageGenerationResultV1WithResponse Get website image generation result
+//
+// Get the state and result of an AI image generation started for a website of the hosting
+// account with
+// POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate.
+// It works for any website of the account, with or without WordPress.
+//
+// While the generation is still running only `status: in-progress` is returned and `result`
+// is `null`; poll every few seconds. Once `completed`, `result` holds temporary image URLs
+// together with the time they expire, so download the images before then. Each image comes
+// with its real `width` and `height`; only a logo's differ from the requested size. A `failed`
+// generation has no `result`; start a new one. Unknown or expired generation IDs return
+// 404: a result is kept for about 10 minutes after the generation finishes. Polling is not
+// subject to the 10 requests per minute limit of starting a generation.
+//
+// Use the same hosting account username and website domain the generation was started
+// with.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} (the `HostingGetWebsiteImageGenerationResultV1` operationId).
+func (c *ClientWithResponses) HostingGetWebsiteImageGenerationResultV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, generationId GenerationIdPath, reqEditors ...RequestEditorFn) (*HostingGetWebsiteImageGenerationResultV1Response, error) {
+	rsp, err := c.HostingGetWebsiteImageGenerationResultV1(ctx, username, domain, generationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingGetWebsiteImageGenerationResultV1Response(rsp)
+}
+
+// HostingGenerateWebsiteImagesV1WithBodyWithResponse Generate website images
+//
+// Start generating one or more images from a prompt and an image type with the Hostinger
+// AI image generator, for any website of the hosting account, whatever its type. WordPress
+// does not need to be installed on the website. Use it to get original images for a website
+// you are building.
+//
+// The generation runs asynchronously: the response is returned right away with
+// `status: in-progress` and a `generation_id`. Poll
+// GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id}
+// every few seconds until `status` is `completed` or `failed`.
+//
+// A completed generation returns temporary image URLs together with the time they expire;
+// download the images before then. Images are returned at exactly the requested size.
+// Logos are transparent images cropped to the mark and ignore the requested size. The
+// result gives the real `width` and `height` of each image.
+//
+// Only one image generation can run per website at a time. A request sent while one is
+// running returns 409 and starts nothing. The 409 does not include the ID of the running
+// generation: if you have its `generation_id`, keep polling it; if you do not, wait for it
+// to finish (up to a few minutes) and then send the request again. Do not retry a 409 right
+// away. To get several images of the same kind, set `num_of_images` instead of sending
+// several requests.
+//
+// Starting a generation is limited to 10 requests per minute; above that the endpoint
+// returns 429. Polling the result does not count towards this limit.
+//
+// Provide the hosting account username and the website domain in the path. Both can be
+// obtained from GET /api/hosting/v1/websites (the `username` and `domain` fields). A domain
+// that is not a website of that account returns 404.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate (the `HostingGenerateWebsiteImagesV1` operationId).
+func (c *ClientWithResponses) HostingGenerateWebsiteImagesV1WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingGenerateWebsiteImagesV1Response, error) {
+	rsp, err := c.HostingGenerateWebsiteImagesV1WithBody(ctx, username, domain, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingGenerateWebsiteImagesV1Response(rsp)
+}
+
+// HostingGenerateWebsiteImagesV1WithResponse Generate website images
+//
+// Start generating one or more images from a prompt and an image type with the Hostinger
+// AI image generator, for any website of the hosting account, whatever its type. WordPress
+// does not need to be installed on the website. Use it to get original images for a website
+// you are building.
+//
+// The generation runs asynchronously: the response is returned right away with
+// `status: in-progress` and a `generation_id`. Poll
+// GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id}
+// every few seconds until `status` is `completed` or `failed`.
+//
+// A completed generation returns temporary image URLs together with the time they expire;
+// download the images before then. Images are returned at exactly the requested size.
+// Logos are transparent images cropped to the mark and ignore the requested size. The
+// result gives the real `width` and `height` of each image.
+//
+// Only one image generation can run per website at a time. A request sent while one is
+// running returns 409 and starts nothing. The 409 does not include the ID of the running
+// generation: if you have its `generation_id`, keep polling it; if you do not, wait for it
+// to finish (up to a few minutes) and then send the request again. Do not retry a 409 right
+// away. To get several images of the same kind, set `num_of_images` instead of sending
+// several requests.
+//
+// Starting a generation is limited to 10 requests per minute; above that the endpoint
+// returns 429. Polling the result does not count towards this limit.
+//
+// Provide the hosting account username and the website domain in the path. Both can be
+// obtained from GET /api/hosting/v1/websites (the `username` and `domain` fields). A domain
+// that is not a website of that account returns 404.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate (the `HostingGenerateWebsiteImagesV1` operationId).
+func (c *ClientWithResponses) HostingGenerateWebsiteImagesV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingGenerateWebsiteImagesV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingGenerateWebsiteImagesV1Response, error) {
+	rsp, err := c.HostingGenerateWebsiteImagesV1(ctx, username, domain, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingGenerateWebsiteImagesV1Response(rsp)
+}
+
 // HostingSetupWebsiteDatabaseV1WithBodyWithResponse Setup website database
 //
 // Creates a new MySQL database for the website and writes its connection details into the
@@ -125544,6 +126442,134 @@ func ParseHostingGetCDNStatusV1Response(rsp *http.Response) (*HostingGetCDNStatu
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseHostingGetWebsiteImageGenerationResultV1Response parses an HTTP response from a HostingGetWebsiteImageGenerationResultV1WithResponse call
+func ParseHostingGetWebsiteImageGenerationResultV1Response(rsp *http.Response) (*HostingGetWebsiteImageGenerationResultV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingGetWebsiteImageGenerationResultV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostingV1ContentGenerationResource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingGenerateWebsiteImagesV1Response parses an HTTP response from a HostingGenerateWebsiteImagesV1WithResponse call
+func ParseHostingGenerateWebsiteImagesV1Response(rsp *http.Response) (*HostingGenerateWebsiteImagesV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingGenerateWebsiteImagesV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1ContentGenerationResource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest CommonResponseErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers HostingGenerateWebsiteImagesV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil
