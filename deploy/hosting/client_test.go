@@ -102,6 +102,57 @@ func TestStartBuildSendsTrimmedMessage(t *testing.T) {
 	}
 }
 
+// The build, Git build and settings requests carry the package manager and runtime.
+func TestBuildRequestsSendPackageManagerAndRuntime(t *testing.T) {
+	bodies := map[string]map[string]any{}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var body map[string]any
+		_ = json.NewDecoder(r.Body).Decode(&body)
+		key := r.Method + " " + strings.TrimPrefix(r.URL.Path, "/api/hosting/v1/accounts/u1/websites/example.com")
+		if src, _ := body["source_type"].(string); src != "" {
+			key += " " + src
+		}
+		bodies[key] = body
+		_ = json.NewEncoder(w).Encode(map[string]string{"uuid": "b-1", "state": "pending"})
+	}))
+	defer srv.Close()
+	c := NewAPI(api.NewRawClient(srv.URL, nil))
+	ctx := context.Background()
+	settings := NodeSettings{NodeVersion: 22, AppType: "next", RootDirectory: ".", PackageManager: "bun", Runtime: "bun"}
+
+	if _, err := c.StartBuild(ctx, "u1", "example.com", settings, "site.zip", ""); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.StartGitBuild(ctx, "u1", "example.com", settings, &Repo{Owner: "me", Name: "site", Branch: "main"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.UpdateBuildSettings(ctx, "u1", "example.com", settings); err != nil {
+		t.Fatal(err)
+	}
+	for _, key := range []string{"POST /nodejs/builds archive", "POST /nodejs/builds git", "PUT /nodejs/builds/settings"} {
+		body, ok := bodies[key]
+		if !ok {
+			t.Errorf("%s was not sent (got %v)", key, bodies)
+			continue
+		}
+		if body["package_manager"] != "bun" || body["runtime"] != "bun" {
+			t.Errorf("%s body = %v", key, body)
+		}
+	}
+
+	// Unset, they are left out so the API keeps its defaults.
+	if err := c.UpdateBuildSettings(ctx, "u1", "example.com", NodeSettings{NodeVersion: 22, AppType: "next", RootDirectory: "."}); err != nil {
+		t.Fatal(err)
+	}
+	body := bodies["PUT /nodejs/builds/settings"]
+	if _, ok := body["runtime"]; ok {
+		t.Errorf("empty runtime was sent: %v", body)
+	}
+	if _, ok := body["package_manager"]; ok {
+		t.Errorf("empty package manager was sent: %v", body)
+	}
+}
+
 func TestParseMessage(t *testing.T) {
 	if m, err := ParseMessage("  Add search\n\nIndexes posts by title.\n"); err != nil || m != "Add search\n\nIndexes posts by title." {
 		t.Errorf("ParseMessage = %q, %v", m, err)

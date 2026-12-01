@@ -60,6 +60,9 @@ func checkNodeOverrides(n NodeOverrides) error {
 	if n.PackageManager != "" && !slices.Contains(PackageManagers, n.PackageManager) {
 		return fmt.Errorf("--package-manager %s is not known (one of: %s)", n.PackageManager, strings.Join(PackageManagers, ", "))
 	}
+	if n.Runtime != "" && !slices.Contains(Runtimes, n.Runtime) {
+		return fmt.Errorf("--runtime %s is not known (one of: %s)", n.Runtime, strings.Join(Runtimes, ", "))
+	}
 	return nil
 }
 
@@ -285,11 +288,13 @@ func PlainText(html string) string {
 	return utils.SafeText(strings.Join(lines, "\n"))
 }
 
-// NodeVersions, AppTypes and PackageManagers are what the build API accepts.
+// NodeVersions, AppTypes, PackageManagers and Runtimes are what the build API accepts.
 var (
 	NodeVersions    = []int{18, 20, 22, 24}
 	AppTypes        = []string{"express", "next", "nuxt", "nest", "vite", "react", "create-react-app", "vue", "angular", "svelte", "svelte-kit", "astro", "gatsby", "parcel", "fastify", "hono", "react-router", "nitro", "other"}
-	PackageManagers = []string{"npm", "yarn", "pnpm"}
+	PackageManagers = []string{"npm", "yarn", "pnpm", "bun"}
+	// Runtimes run the app; "node" is the default.
+	Runtimes = []string{"node", "bun"}
 )
 
 // none clears a setting in the review.
@@ -312,6 +317,9 @@ func reviewSettings(ui UI, s NodeSettings, validate func(NodeSettings) []string)
 }
 
 func reviewOnce(ui UI, s NodeSettings) (NodeSettings, error) {
+	if s.Runtime == "" {
+		s.Runtime = Runtimes[0] // shown and kept even when the settings are accepted as they are
+	}
 	ui.Info("Build settings:")
 	ui.Info("  Framework:         " + orNone(s.AppType))
 	ui.Info("  Node.js version:   " + strconv.Itoa(s.NodeVersion))
@@ -320,6 +328,7 @@ func reviewOnce(ui UI, s NodeSettings) (NodeSettings, error) {
 	ui.Info("  Output directory:  " + orNone(deref(s.OutputDirectory)))
 	ui.Info("  Entry file:        " + orNone(s.EntryFile))
 	ui.Info("  Package manager:   " + orNone(s.PackageManager))
+	ui.Info("  Runtime:           " + orNone(s.Runtime))
 	if s.AppType == "" {
 		ui.Info("The framework could not be detected; choose it.")
 	} else {
@@ -372,6 +381,10 @@ func reviewOnce(ui UI, s NodeSettings) (NodeSettings, error) {
 		return s, err
 	}
 	s.PackageManager = PackageManagers[idx]
+	if idx, err = ui.Select("Runtime", Runtimes, max(indexOf(Runtimes, s.Runtime), 0)); err != nil {
+		return s, err
+	}
+	s.Runtime = Runtimes[idx]
 	return s, nil
 }
 
@@ -422,6 +435,7 @@ func toRemembered(s *NodeSettings) *site.NodeSettings {
 		BuildScript:     orNone(deref(s.BuildScript)),
 		EntryFile:       orNone(s.EntryFile),
 		PackageManager:  s.PackageManager,
+		Runtime:         s.Runtime,
 	}
 }
 
@@ -450,6 +464,9 @@ func applyOverrides(s NodeSettings, o NodeOverrides) NodeSettings {
 	}
 	if o.PackageManager != "" {
 		s.PackageManager = o.PackageManager
+	}
+	if o.Runtime != "" {
+		s.Runtime = o.Runtime
 	}
 	return s
 }

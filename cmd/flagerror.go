@@ -182,6 +182,8 @@ func Question(f *pflag.Flag) string {
 		return "Node.js version"
 	case "package-manager":
 		return "Package manager"
+	case "runtime":
+		return "Runtime"
 	case "format":
 		return "Output format"
 	}

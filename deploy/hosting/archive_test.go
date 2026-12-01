@@ -179,6 +179,19 @@ func TestNodeVersionErrorListsOfferedVersions(t *testing.T) {
 	}
 }
 
+func TestBunIsAcceptedAndUnknownRuntimeIsNot(t *testing.T) {
+	if err := checkNodeOverrides(NodeOverrides{PackageManager: "bun", Runtime: "bun"}); err != nil {
+		t.Errorf("bun: %v", err)
+	}
+	if err := checkNodeOverrides(NodeOverrides{Runtime: "node"}); err != nil {
+		t.Errorf("node: %v", err)
+	}
+	err := checkNodeOverrides(NodeOverrides{Runtime: "deno"})
+	if err == nil || !strings.Contains(err.Error(), "--runtime deno") || !strings.Contains(err.Error(), "node, bun") {
+		t.Errorf("err = %v", err)
+	}
+}
+
 // Ctrl-C while packing stops at once, not when the walk or zip finishes.
 func TestPackingStopsWhenCancelled(t *testing.T) {
 	dir := t.TempDir()

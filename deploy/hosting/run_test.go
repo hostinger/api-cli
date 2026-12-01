@@ -573,7 +573,7 @@ func TestFirstNodeDeployReviewsSettingsAndRemembersThem(t *testing.T) {
 	api.settings = NodeSettings{AppType: "express", NodeVersion: 18, EntryFile: "server.js"}
 	dir := nodeProject(t)
 	ui := &fakeUI{t: t, interactive: true,
-		selects:  []int{indexOf(AppTypes, "express"), 2 /* Node 22 */, 0 /* npm */},
+		selects:  []int{indexOf(AppTypes, "express"), 2 /* Node 22 */, indexOf(PackageManagers, "bun"), indexOf(Runtimes, "bun")},
 		confirms: []bool{true /* type */, true /* replace */, false /* change them */},
 		inputs:   []string{"." /* root */, "build" /* build script */, "-" /* output dir */, "index.js" /* entry */},
 	}
@@ -581,14 +581,14 @@ func TestFirstNodeDeployReviewsSettingsAndRemembersThem(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if api.started.NodeVersion != 22 || api.started.AppType != "express" || deref(api.started.BuildScript) != "build" || api.started.OutputDirectory != nil || api.started.EntryFile != "index.js" {
+	if api.started.NodeVersion != 22 || api.started.AppType != "express" || deref(api.started.BuildScript) != "build" || api.started.OutputDirectory != nil || api.started.EntryFile != "index.js" || api.started.PackageManager != "bun" || api.started.Runtime != "bun" {
 		t.Errorf("build ran with %+v", api.started)
 	}
 	if res.Settings == nil || res.Settings.NodeVersion != 22 {
 		t.Errorf("result settings = %+v", res.Settings)
 	}
 	p, _ := site.Load(dir)
-	if p == nil || p.Node == nil || p.Node.NodeVersion != 22 || p.Node.BuildScript != "build" || p.Node.OutputDirectory != none || p.Node.EntryFile != "index.js" {
+	if p == nil || p.Node == nil || p.Node.NodeVersion != 22 || p.Node.BuildScript != "build" || p.Node.OutputDirectory != none || p.Node.EntryFile != "index.js" || p.Node.PackageManager != "bun" || p.Node.Runtime != "bun" {
 		t.Errorf("remembered = %+v", p.Node)
 	}
 	if p == nil || p.Build == nil || p.Build.UUID != "b-1" || p.Build.State != "completed" || p.Build.At.IsZero() {
@@ -601,7 +601,7 @@ func TestFirstNodeDeployReviewsSettingsAndRemembersThem(t *testing.T) {
 	if _, err := Run(context.Background(), api, quiet, Options{Path: dir}); err != nil {
 		t.Fatal(err)
 	}
-	if api.started.NodeVersion != 22 || api.started.EntryFile != "index.js" {
+	if api.started.NodeVersion != 22 || api.started.EntryFile != "index.js" || api.started.Runtime != "bun" {
 		t.Errorf("redeploy ignored remembered settings: %+v", api.started)
 	}
 	if !strings.Contains(strings.Join(quiet.infos, "\n"), "--settings") {
@@ -705,7 +705,7 @@ func TestReviewReasksUntilSettingsFit(t *testing.T) {
 	ui := &fakeUI{t: t, interactive: true,
 		confirms: []bool{true /* type */, true /* replace */, false /* change */, false /* change again after the problems */},
 		// first pass: junk; second pass: fixed
-		selects: []int{0, 2, 0, 0, 2, 0},
+		selects: []int{0, 2, 0, 0, 0, 2, 0, 0},
 		inputs:  []string{".sdfds", "-sdf", "-", "server.jssd", ".", "build", "-", "server.js"},
 	}
 	res, err := Run(context.Background(), api, ui, Options{Path: dir, Domain: "example.com"})
@@ -736,8 +736,11 @@ func TestFailedBuildOffersRetryWithSameArchive(t *testing.T) {
 	if res.BuildState != "completed" || strings.Count(strings.Join(api.calls, "\n"), "build u1 example.com") != 2 || strings.Count(strings.Join(api.calls, "\n"), "creds") != 1 {
 		t.Errorf("calls = %v", api.calls)
 	}
+	if api.started.Runtime != "node" {
+		t.Errorf("accepted settings without a detected runtime should build on node: %+v", api.started)
+	}
 	p, _ := site.Load(dir)
-	if p == nil || p.Node == nil {
+	if p == nil || p.Node == nil || p.Node.Runtime != "node" {
 		t.Errorf("successful retry should remember settings: %+v", p)
 	}
 }
@@ -761,7 +764,7 @@ func TestRememberedSettingsThatNoLongerFitAreReviewed(t *testing.T) {
 	// Interactive: review is forced; fix the entry file.
 	ui := &fakeUI{t: t, interactive: true,
 		confirms: []bool{false},
-		selects:  []int{0, 2, 0},
+		selects:  []int{0, 2, 0, 0},
 		inputs:   []string{".", "-", "-", "server.js"},
 	}
 	if _, err := Run(context.Background(), api, ui, Options{Path: dir}); err != nil {
@@ -966,7 +969,7 @@ func TestEmptyFrameworkIsAskedFor(t *testing.T) {
 	dir := nodeProject(t)
 	ui := &fakeUI{t: t, interactive: true,
 		confirms: []bool{true /* type */, true /* replace */},
-		selects:  []int{indexOf(AppTypes, "express"), 2, 0},
+		selects:  []int{indexOf(AppTypes, "express"), 2, 0, 0},
 		inputs:   []string{".", "-", "-", "server.js"},
 	}
 	res, err := Run(context.Background(), api, ui, Options{Path: dir, Domain: "example.com"})

@@ -93,6 +93,7 @@ func init() {
 		"headless":        hosting.HeadlessKinds,
 		"app-type":        hosting.AppTypes,
 		"package-manager": hosting.PackageManagers,
+		"runtime":         hosting.Runtimes,
 		"node-version":    versions,
 	} {
 		flagChoices[flags.Lookup(name)] = values

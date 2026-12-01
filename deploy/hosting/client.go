@@ -36,6 +36,7 @@ type NodeSettings struct {
 	BuildScript     *string `json:"build_script"`
 	EntryFile       string  `json:"entry_file,omitempty"`
 	PackageManager  string  `json:"package_manager,omitempty"`
+	Runtime         string  `json:"runtime,omitempty"`
 }
 
 type Build struct {
@@ -310,6 +311,9 @@ func buildBody(settings NodeSettings) map[string]any {
 	}
 	if settings.PackageManager != "" {
 		body["package_manager"] = settings.PackageManager
+	}
+	if settings.Runtime != "" {
+		body["runtime"] = settings.Runtime
 	}
 	return body
 }

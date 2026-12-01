@@ -59,6 +59,7 @@ type NodeSettings struct {
 	BuildScript     string `json:"buildScript,omitempty"`
 	EntryFile       string `json:"entryFile,omitempty"`
 	PackageManager  string `json:"packageManager,omitempty"`
+	Runtime         string `json:"runtime,omitempty"`
 }
 
 func Path(dir string) string {

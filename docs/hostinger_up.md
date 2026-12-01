@@ -75,8 +75,9 @@ hostinger up [path] [flags]
       --node-version int          Node.js major version (18, 20, 22, 24)
       --order-id int              Hosting plan (order ID) a new website is created on
       --output-directory string   Build output directory, relative to the root directory
-      --package-manager string    npm, yarn or pnpm
+      --package-manager string    npm, yarn, pnpm or bun
       --root-directory string     Directory holding package.json, relative to the archive root
+      --runtime string            Runtime that runs the app: node or bun
       --settings[=true|false]     Review the Node.js build settings before building (a first deploy in a terminal reviews them anyway; without a terminal the detected settings and flags are used)
       --source string             Where the files come from: upload (pack this directory) or git (the pushed branch, through a connected Git account); default: remembered, else asked
       --sql string                Database dump (.sql or .sql.gz) imported with a WordPress site (default: the one .sql or .sql.gz file at the top of the folder, else of the project)
