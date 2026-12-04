@@ -69,7 +69,7 @@ func DefaultOwnerOptions(noOwner bool) OwnerOptions {
 		APIURL:    api.BaseURL(),
 		NoOwner:   noOwner,
 		Token:     CLIToken,
-		UserAgent: api.UserAgent(),
+		UserAgent: api.RequestUserAgent(),
 	}
 }
 

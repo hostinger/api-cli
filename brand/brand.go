@@ -108,10 +108,32 @@ func Supported(f *os.File) bool {
 	return enableEscapes(f)
 }
 
+// agentEnv maps an environment variable an AI coding agent sets in the shells
+// it starts to the agent's name, checked in this order.
+var agentEnv = []struct{ env, name string }{
+	{"CLAUDECODE", "claude-code"},
+	{"CURSOR_AGENT", "cursor"},
+	{"GEMINI_CLI", "gemini-cli"},
+	{"CODEX_THREAD_ID", "codex"}, // set in every Codex shell
+	{"CODEX_SANDBOX", "codex"},   // macOS sandbox only
+	{"CODEX_SANDBOX_NETWORK_DISABLED", "codex"},
+}
+
+// KnownAgent names the AI coding agent whose shell this is, or "" when none of
+// the agents it knows set their variable. AI_AGENT is not read here.
+func KnownAgent() string {
+	for _, a := range agentEnv {
+		if os.Getenv(a.env) != "" {
+			return a.name
+		}
+	}
+	return ""
+}
+
 // AgentShell reports a shell started by an AI agent, which may still have a
 // pseudo-terminal: a redrawn view there only costs it tokens.
 func AgentShell() bool {
-	return os.Getenv("AI_AGENT") != "" || os.Getenv("CLAUDECODE") != ""
+	return os.Getenv("AI_AGENT") != "" || KnownAgent() != ""
 }
 
 func Width(f *os.File) int {

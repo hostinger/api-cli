@@ -101,7 +101,9 @@ func TestBox(t *testing.T) {
 
 func TestAgentShell(t *testing.T) {
 	t.Setenv("AI_AGENT", "")
-	t.Setenv("CLAUDECODE", "")
+	for _, a := range agentEnv {
+		t.Setenv(a.env, "")
+	}
 	if AgentShell() {
 		t.Error("agent shell without the variables")
 	}
@@ -113,6 +115,11 @@ func TestAgentShell(t *testing.T) {
 	t.Setenv("CLAUDECODE", "1")
 	if !AgentShell() {
 		t.Error("CLAUDECODE not seen")
+	}
+	t.Setenv("CLAUDECODE", "")
+	t.Setenv("CODEX_THREAD_ID", "019a-thread")
+	if !AgentShell() || KnownAgent() != "codex" {
+		t.Errorf("Codex not seen: KnownAgent() = %q", KnownAgent())
 	}
 }
 
