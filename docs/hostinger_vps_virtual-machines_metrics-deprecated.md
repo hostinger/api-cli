@@ -1,4 +1,4 @@
-## hostinger vps virtual-machines metrics
+## hostinger vps virtual-machines metrics-deprecated
 
 Get metrics
 
@@ -16,13 +16,13 @@ It includes the following metrics:
 Use this endpoint to monitor VPS performance and resource utilization over time.
 
 ```
-hostinger vps virtual-machines metrics <virtual-machine-id> [flags]
+hostinger vps virtual-machines metrics-deprecated <virtual-machine-id> [flags]
 ```
 
 ### Examples
 
 ```
-  hostinger vps virtual-machines metrics 1268054 --date-from 2025-05-01T00:00:00Z --date-to 2025-06-01T00:00:00Z
+  hostinger vps virtual-machines metrics-deprecated 1268054 --date-from 2025-05-01T00:00:00Z --date-to 2025-06-01T00:00:00Z
 ```
 
 ### Options
@@ -30,7 +30,7 @@ hostinger vps virtual-machines metrics <virtual-machine-id> [flags]
 ```
       --date-from string    
       --date-to string      
-  -h, --help[=true|false]   help for metrics
+  -h, --help[=true|false]   help for metrics-deprecated
 ```
 
 ### Options inherited from parent commands

@@ -220,7 +220,7 @@
     "path": "/api/vps/v1/firewall"
   },
   "VPS_getMetricsV1": {
-    "command": "hostinger vps virtual-machines metrics",
+    "command": "hostinger vps virtual-machines metrics-deprecated",
     "method": "GET",
     "path": "/api/vps/v1/virtual-machines/{virtualMachineId}/metrics"
   },

@@ -10,11 +10,11 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var MetricsCmd = &cobra.Command{
-	Use:     "metrics <virtual-machine-id>",
+var MetricsDeprecatedCmd = &cobra.Command{
+	Use:     "metrics-deprecated <virtual-machine-id>",
 	Short:   "Get metrics",
 	Long:    "Retrieve historical metrics for a specified virtual machine.\n\nIt includes the following metrics:\n- CPU usage\n- Memory usage\n- Disk usage\n- Network usage\n- Uptime\n\nUse this endpoint to monitor VPS performance and resource utilization over time.",
-	Example: "  hostinger vps virtual-machines metrics 1268054 --date-from 2025-05-01T00:00:00Z --date-to 2025-06-01T00:00:00Z",
+	Example: "  hostinger vps virtual-machines metrics-deprecated 1268054 --date-from 2025-05-01T00:00:00Z --date-to 2025-06-01T00:00:00Z",
 	ValidArgsFunction: utils.CompleteArgs(
 		&utils.ArgSource{
 			Value: "id",
@@ -35,7 +35,7 @@ var MetricsCmd = &cobra.Command{
 		if err := utils.FormatCheck(cmd, "date-to", "date-time"); err != nil {
 			return err
 		}
-		params := metricsParams(cmd)
+		params := metricsDeprecatedParams(cmd)
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().VPSGetMetricsV1WithResponse(ctx, utils.StringToInt(args[0]), params)
 			if err != nil {
@@ -52,16 +52,16 @@ var MetricsCmd = &cobra.Command{
 }
 
 func init() {
-	utils.RegisterArgs(MetricsCmd, utils.IntArg("virtual-machine-id"))
-	MetricsCmd.Flags().StringP("date-from", "", "", "")
-	MetricsCmd.Flags().StringP("date-to", "", "", "")
-	MetricsCmd.MarkFlagRequired("date-from")
-	MetricsCmd.MarkFlagRequired("date-to")
-	MetricsCmd.RegisterFlagCompletionFunc("date-from", cobra.NoFileCompletions)
-	MetricsCmd.RegisterFlagCompletionFunc("date-to", cobra.NoFileCompletions)
+	utils.RegisterArgs(MetricsDeprecatedCmd, utils.IntArg("virtual-machine-id"))
+	MetricsDeprecatedCmd.Flags().StringP("date-from", "", "", "")
+	MetricsDeprecatedCmd.Flags().StringP("date-to", "", "", "")
+	MetricsDeprecatedCmd.MarkFlagRequired("date-from")
+	MetricsDeprecatedCmd.MarkFlagRequired("date-to")
+	MetricsDeprecatedCmd.RegisterFlagCompletionFunc("date-from", cobra.NoFileCompletions)
+	MetricsDeprecatedCmd.RegisterFlagCompletionFunc("date-to", cobra.NoFileCompletions)
 }
 
-func metricsParams(cmd *cobra.Command) *client.VPSGetMetricsV1Params {
+func metricsDeprecatedParams(cmd *cobra.Command) *client.VPSGetMetricsV1Params {
 	params := &client.VPSGetMetricsV1Params{}
 	dateFromVal, _ := cmd.Flags().GetString("date-from")
 	params.DateFrom = utils.StringToTime(dateFromVal)
