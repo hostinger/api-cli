@@ -13,7 +13,7 @@ import (
 var MetricsDeprecatedCmd = &cobra.Command{
 	Use:     "metrics-deprecated <virtual-machine-id>",
 	Short:   "Get metrics",
-	Long:    "Retrieve historical metrics for a specified virtual machine.\n\nIt includes the following metrics:\n- CPU usage\n- Memory usage\n- Disk usage\n- Network usage\n- Uptime\n\nUse this endpoint to monitor VPS performance and resource utilization over time.",
+	Long:    "Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.\n\nRetrieve historical metrics for a specified virtual machine.\n\nIt includes the following metrics:\n- CPU usage\n- Memory usage\n- Disk usage\n- Network usage\n- Uptime\n\nUse this endpoint to monitor VPS performance and resource utilization over time.",
 	Example: "  hostinger vps virtual-machines metrics-deprecated 1268054 --date-from 2025-05-01T00:00:00Z --date-to 2025-06-01T00:00:00Z",
 	ValidArgsFunction: utils.CompleteArgs(
 		&utils.ArgSource{

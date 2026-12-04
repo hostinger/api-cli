@@ -224,6 +224,11 @@
     "method": "GET",
     "path": "/api/vps/v1/virtual-machines/{virtualMachineId}/metrics"
   },
+  "VPS_getMetricsV2": {
+    "command": "hostinger vps virtual-machines metrics",
+    "method": "GET",
+    "path": "/api/vps/v2/virtual-machines/{virtualMachineId}/metrics"
+  },
   "VPS_getPostInstallScriptV1": {
     "command": "hostinger vps post-install-scripts get",
     "method": "GET",

@@ -6887,6 +6887,30 @@ func (e ReachListProfileSegmentsV1ParamsCountType) Valid() bool {
 	}
 }
 
+// Defines values for VPSGetMetricsV2ParamsPeriod.
+const (
+	Daily    VPSGetMetricsV2ParamsPeriod = "daily"
+	Monthly  VPSGetMetricsV2ParamsPeriod = "monthly"
+	N6months VPSGetMetricsV2ParamsPeriod = "6months"
+	Weekly   VPSGetMetricsV2ParamsPeriod = "weekly"
+)
+
+// Valid indicates whether the value is a known member of the VPSGetMetricsV2ParamsPeriod enum.
+func (e VPSGetMetricsV2ParamsPeriod) Valid() bool {
+	switch e {
+	case Daily:
+		return true
+	case Monthly:
+		return true
+	case N6months:
+		return true
+	case Weekly:
+		return true
+	default:
+		return false
+	}
+}
+
 // AgencyHostingV1DatacentersCoordinatesResource defines model for AgencyHosting.V1.Datacenters.CoordinatesResource.
 type AgencyHostingV1DatacentersCoordinatesResource struct {
 	// Latitude Latitude coordinate
@@ -18692,6 +18716,92 @@ type VPSV1VirtualMachineVirtualMachineResource_Template struct {
 	union json.RawMessage
 }
 
+// VPSV2MetricsUsageMetricsResource defines model for VPS.V2.Metrics.UsageMetricsResource.
+type VPSV2MetricsUsageMetricsResource struct {
+	// Period Trailing time range
+	//
+	// Example: daily
+	Period *string `json:"period,omitempty"`
+
+	// Points Time-series data points
+	Points *[]struct {
+		// Bandwidth Network bandwidth in bytes
+		Bandwidth *struct {
+			// In Example: 52428800
+			In *int `json:"in"`
+
+			// Out Example: 10485760
+			Out *int `json:"out"`
+
+			// Total Example: 62914560
+			Total *int `json:"total"`
+		} `json:"bandwidth"`
+
+		// CpuLimit CPU limit in percentage, 0 - 100%
+		//
+		// Example: 50
+		CpuLimit *int `json:"cpu_limit"`
+
+		// CpuUsage CPU usage in percentage, 0 - 100%
+		CpuUsage *struct {
+			// Avg Example: 12.5
+			Avg *float32 `json:"avg"`
+
+			// Max Example: 47.9
+			Max *float32 `json:"max"`
+
+			// Min Example: 1
+			Min *float32 `json:"min"`
+		} `json:"cpu_usage"`
+
+		// CpuUsageThrottled Throttled CPU usage in percentage, 0 - 100%
+		CpuUsageThrottled *struct {
+			// Avg Example: 0
+			Avg *float32 `json:"avg"`
+
+			// Max Example: 3.2
+			Max *float32 `json:"max"`
+
+			// Min Example: 0
+			Min *float32 `json:"min"`
+		} `json:"cpu_usage_throttled"`
+
+		// Disk Disk usage in bytes
+		Disk *struct {
+			// UsedAvg Example: 10737418240
+			UsedAvg *int `json:"used_avg"`
+
+			// UsedMax Example: 12884901888
+			UsedMax *int `json:"used_max"`
+		} `json:"disk"`
+
+		// Memory Memory usage in bytes
+		Memory *struct {
+			// Total Example: 2147483648
+			Total *int `json:"total"`
+
+			// UsedAvg Example: 536870912
+			UsedAvg *int `json:"used_avg"`
+
+			// UsedMax Example: 805306368
+			UsedMax *int `json:"used_max"`
+		} `json:"memory"`
+
+		// Timestamp Example: 1609452000
+		Timestamp *int `json:"timestamp"`
+
+		// Uptime Uptime in seconds
+		//
+		// Example: 6392190
+		Uptime *int `json:"uptime"`
+	} `json:"points,omitempty"`
+
+	// Resolution Time between data points
+	//
+	// Example: 5m
+	Resolution *string `json:"resolution,omitempty"`
+}
+
 // WordPressV1CommonVulnerabilityResource defines model for WordPress.V1.Common.VulnerabilityResource.
 type WordPressV1CommonVulnerabilityResource struct {
 	// AffectedIn Version in which the vulnerability was introduced or is present
@@ -21059,6 +21169,15 @@ type VPSGetMetricsV1Params struct {
 	DateFrom time.Time `form:"date_from" json:"date_from"`
 	DateTo   time.Time `form:"date_to" json:"date_to"`
 }
+
+// VPSGetMetricsV2Params defines parameters for VPSGetMetricsV2.
+type VPSGetMetricsV2Params struct {
+	// Period Trailing time range: daily (5m resolution), weekly/monthly (1h), 6months (1d)
+	Period VPSGetMetricsV2ParamsPeriod `form:"period" json:"period"`
+}
+
+// VPSGetMetricsV2ParamsPeriod defines parameters for VPSGetMetricsV2.
+type VPSGetMetricsV2ParamsPeriod string
 
 // AgencyHostingCreateANewWebsiteV1JSONRequestBody defines body for AgencyHostingCreateANewWebsiteV1 for application/json ContentType.
 type AgencyHostingCreateANewWebsiteV1JSONRequestBody = AgencyHostingV1SetupsCreateSetupRequest
@@ -31251,6 +31370,8 @@ type ClientInterface interface {
 
 	// VPSGetMetricsV1 Get metrics
 	//
+	// Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.
+	//
 	// Retrieve historical metrics for a specified virtual machine.
 	//
 	// It includes the following metrics:
@@ -31263,6 +31384,8 @@ type ClientInterface interface {
 	// Use this endpoint to monitor VPS performance and resource utilization over time.
 	//
 	// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/metrics (the `VPSGetMetricsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	VPSGetMetricsV1(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetMetricsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// VPSUninstallMonarxV1 Uninstall Monarx
@@ -31694,6 +31817,23 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/vps/v1/virtual-machines/{virtualMachineId}/stop (the `VPSStopVirtualMachineV1` operationId).
 	VPSStopVirtualMachineV1(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// VPSGetMetricsV2 Get metrics
+	//
+	// Retrieve time-series usage metrics for a specified virtual machine for the requested trailing period.
+	//
+	// It includes the following metrics:
+	// - CPU usage, including throttling
+	// - Memory usage
+	// - Disk usage
+	// - Bandwidth
+	// - Uptime
+	// - CPU limit
+	//
+	// Use this endpoint to monitor VPS performance and resource utilization over time.
+	//
+	// Corresponds with GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics (the `VPSGetMetricsV2` operationId).
+	VPSGetMetricsV2(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetMetricsV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // AgencyHostingListDomainsV1 List domains
@@ -45694,6 +45834,8 @@ func (c *Client) VPSSetHostnameV1(ctx context.Context, virtualMachineId VirtualM
 
 // VPSGetMetricsV1 Get metrics
 //
+// Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.
+//
 // Retrieve historical metrics for a specified virtual machine.
 //
 // It includes the following metrics:
@@ -45706,6 +45848,7 @@ func (c *Client) VPSSetHostnameV1(ctx context.Context, virtualMachineId VirtualM
 // Use this endpoint to monitor VPS performance and resource utilization over time.
 //
 // Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/metrics (the `VPSGetMetricsV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) VPSGetMetricsV1(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetMetricsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewVPSGetMetricsV1Request(c.Server, virtualMachineId, params)
 	if err != nil {
@@ -46448,6 +46591,33 @@ func (c *Client) VPSStartVirtualMachineV1(ctx context.Context, virtualMachineId 
 // Corresponds with POST /api/vps/v1/virtual-machines/{virtualMachineId}/stop (the `VPSStopVirtualMachineV1` operationId).
 func (c *Client) VPSStopVirtualMachineV1(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewVPSStopVirtualMachineV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// VPSGetMetricsV2 Get metrics
+//
+// Retrieve time-series usage metrics for a specified virtual machine for the requested trailing period.
+//
+// It includes the following metrics:
+// - CPU usage, including throttling
+// - Memory usage
+// - Disk usage
+// - Bandwidth
+// - Uptime
+// - CPU limit
+//
+// Use this endpoint to monitor VPS performance and resource utilization over time.
+//
+// Corresponds with GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics (the `VPSGetMetricsV2` operationId).
+func (c *Client) VPSGetMetricsV2(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetMetricsV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVPSGetMetricsV2Request(c.Server, virtualMachineId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -68510,6 +68680,63 @@ func NewVPSStopVirtualMachineV1Request(server string, virtualMachineId VirtualMa
 	return req, nil
 }
 
+// NewVPSGetMetricsV2Request constructs an http.Request for the VPSGetMetricsV2 method
+func NewVPSGetMetricsV2Request(server string, virtualMachineId VirtualMachineId, params *VPSGetMetricsV2Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/vps/v2/virtual-machines/" + pathParam0 + "/metrics"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -77223,6 +77450,8 @@ type ClientWithResponsesInterface interface {
 
 	// VPSGetMetricsV1WithResponse Get metrics
 	//
+	// Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.
+	//
 	// Retrieve historical metrics for a specified virtual machine.
 	//
 	// It includes the following metrics:
@@ -77237,6 +77466,8 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/metrics (the `VPSGetMetricsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	VPSGetMetricsV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetMetricsV1Params, reqEditors ...RequestEditorFn) (*VPSGetMetricsV1Response, error)
 
 	// VPSUninstallMonarxV1WithResponse Uninstall Monarx
@@ -77694,6 +77925,25 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/vps/v1/virtual-machines/{virtualMachineId}/stop (the `VPSStopVirtualMachineV1` operationId).
 	VPSStopVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*VPSStopVirtualMachineV1Response, error)
+
+	// VPSGetMetricsV2WithResponse Get metrics
+	//
+	// Retrieve time-series usage metrics for a specified virtual machine for the requested trailing period.
+	//
+	// It includes the following metrics:
+	// - CPU usage, including throttling
+	// - Memory usage
+	// - Disk usage
+	// - Bandwidth
+	// - Uptime
+	// - CPU limit
+	//
+	// Use this endpoint to monitor VPS performance and resource utilization over time.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics (the `VPSGetMetricsV2` operationId).
+	VPSGetMetricsV2WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetMetricsV2Params, reqEditors ...RequestEditorFn) (*VPSGetMetricsV2Response, error)
 }
 
 type AgencyHostingListDomainsV1Response struct {
@@ -105694,6 +105944,68 @@ func (r VPSStopVirtualMachineV1Response) ContentType() string {
 	return ""
 }
 
+type VPSGetMetricsV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VPSV2MetricsUsageMetricsResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r VPSGetMetricsV2Response) GetJSON200() *VPSV2MetricsUsageMetricsResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r VPSGetMetricsV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r VPSGetMetricsV2Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r VPSGetMetricsV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r VPSGetMetricsV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r VPSGetMetricsV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r VPSGetMetricsV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r VPSGetMetricsV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // AgencyHostingListDomainsV1WithResponse List domains
 //
 // Returns a paginated list of domains associated with Agency Plan websites accessible to the authenticated client.
@@ -117905,6 +118217,8 @@ func (c *ClientWithResponses) VPSSetHostnameV1WithResponse(ctx context.Context, 
 
 // VPSGetMetricsV1WithResponse Get metrics
 //
+// Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.
+//
 // Retrieve historical metrics for a specified virtual machine.
 //
 // It includes the following metrics:
@@ -117919,6 +118233,8 @@ func (c *ClientWithResponses) VPSSetHostnameV1WithResponse(ctx context.Context, 
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/metrics (the `VPSGetMetricsV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) VPSGetMetricsV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetMetricsV1Params, reqEditors ...RequestEditorFn) (*VPSGetMetricsV1Response, error) {
 	rsp, err := c.VPSGetMetricsV1(ctx, virtualMachineId, params, reqEditors...)
 	if err != nil {
@@ -118567,6 +118883,31 @@ func (c *ClientWithResponses) VPSStopVirtualMachineV1WithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseVPSStopVirtualMachineV1Response(rsp)
+}
+
+// VPSGetMetricsV2WithResponse Get metrics
+//
+// Retrieve time-series usage metrics for a specified virtual machine for the requested trailing period.
+//
+// It includes the following metrics:
+// - CPU usage, including throttling
+// - Memory usage
+// - Disk usage
+// - Bandwidth
+// - Uptime
+// - CPU limit
+//
+// Use this endpoint to monitor VPS performance and resource utilization over time.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics (the `VPSGetMetricsV2` operationId).
+func (c *ClientWithResponses) VPSGetMetricsV2WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetMetricsV2Params, reqEditors ...RequestEditorFn) (*VPSGetMetricsV2Response, error) {
+	rsp, err := c.VPSGetMetricsV2(ctx, virtualMachineId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVPSGetMetricsV2Response(rsp)
 }
 
 // ParseAgencyHostingListDomainsV1Response parses an HTTP response from a AgencyHostingListDomainsV1WithResponse call
@@ -139578,6 +139919,53 @@ func ParseVPSStopVirtualMachineV1Response(rsp *http.Response) (*VPSStopVirtualMa
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseVPSGetMetricsV2Response parses an HTTP response from a VPSGetMetricsV2WithResponse call
+func ParseVPSGetMetricsV2Response(rsp *http.Response) (*VPSGetMetricsV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &VPSGetMetricsV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VPSV2MetricsUsageMetricsResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

@@ -4,6 +4,8 @@ Get metrics
 
 ### Synopsis
 
+Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.
+
 Retrieve historical metrics for a specified virtual machine.
 
 It includes the following metrics:

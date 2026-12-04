@@ -16,6 +16,7 @@ var GroupCmd = &cobra.Command{
 func init() {
 	GroupCmd.AddCommand(GetCmd)
 	GroupCmd.AddCommand(ListCmd)
+	GroupCmd.AddCommand(MetricsCmd)
 	GroupCmd.AddCommand(MetricsDeprecatedCmd)
 	GroupCmd.AddCommand(PurchaseCmd)
 	GroupCmd.AddCommand(RecreateCmd)
