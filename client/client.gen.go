@@ -371,6 +371,51 @@ func (e BillingV1OrderPaymentProcessingResourceStatus) Valid() bool {
 	}
 }
 
+// Defines values for BillingV1PromotionPromotionItemResourcePeriodUnit.
+const (
+	BillingV1PromotionPromotionItemResourcePeriodUnitDay   BillingV1PromotionPromotionItemResourcePeriodUnit = "day"
+	BillingV1PromotionPromotionItemResourcePeriodUnitMonth BillingV1PromotionPromotionItemResourcePeriodUnit = "month"
+	BillingV1PromotionPromotionItemResourcePeriodUnitNone  BillingV1PromotionPromotionItemResourcePeriodUnit = "none"
+	BillingV1PromotionPromotionItemResourcePeriodUnitWeek  BillingV1PromotionPromotionItemResourcePeriodUnit = "week"
+	BillingV1PromotionPromotionItemResourcePeriodUnitYear  BillingV1PromotionPromotionItemResourcePeriodUnit = "year"
+)
+
+// Valid indicates whether the value is a known member of the BillingV1PromotionPromotionItemResourcePeriodUnit enum.
+func (e BillingV1PromotionPromotionItemResourcePeriodUnit) Valid() bool {
+	switch e {
+	case BillingV1PromotionPromotionItemResourcePeriodUnitDay:
+		return true
+	case BillingV1PromotionPromotionItemResourcePeriodUnitMonth:
+		return true
+	case BillingV1PromotionPromotionItemResourcePeriodUnitNone:
+		return true
+	case BillingV1PromotionPromotionItemResourcePeriodUnitWeek:
+		return true
+	case BillingV1PromotionPromotionItemResourcePeriodUnitYear:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingV1PromotionPromotionResourceType.
+const (
+	Trial      BillingV1PromotionPromotionResourceType = "trial"
+	TypedTrial BillingV1PromotionPromotionResourceType = "typed_trial"
+)
+
+// Valid indicates whether the value is a known member of the BillingV1PromotionPromotionResourceType enum.
+func (e BillingV1PromotionPromotionResourceType) Valid() bool {
+	switch e {
+	case Trial:
+		return true
+	case TypedTrial:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BillingV1SubscriptionSubscriptionResourceStatus.
 const (
 	BillingV1SubscriptionSubscriptionResourceStatusActive      BillingV1SubscriptionSubscriptionResourceStatus = "active"
@@ -398,6 +443,39 @@ func (e BillingV1SubscriptionSubscriptionResourceStatus) Valid() bool {
 	case BillingV1SubscriptionSubscriptionResourceStatusPaused:
 		return true
 	case BillingV1SubscriptionSubscriptionResourceStatusTransferred:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BillingV1SubscriptionTrialSubscriptionResourceStatus.
+const (
+	BillingV1SubscriptionTrialSubscriptionResourceStatusActive      BillingV1SubscriptionTrialSubscriptionResourceStatus = "active"
+	BillingV1SubscriptionTrialSubscriptionResourceStatusCancelled   BillingV1SubscriptionTrialSubscriptionResourceStatus = "cancelled"
+	BillingV1SubscriptionTrialSubscriptionResourceStatusFuture      BillingV1SubscriptionTrialSubscriptionResourceStatus = "future"
+	BillingV1SubscriptionTrialSubscriptionResourceStatusInTrial     BillingV1SubscriptionTrialSubscriptionResourceStatus = "in_trial"
+	BillingV1SubscriptionTrialSubscriptionResourceStatusNotRenewing BillingV1SubscriptionTrialSubscriptionResourceStatus = "not_renewing"
+	BillingV1SubscriptionTrialSubscriptionResourceStatusPaused      BillingV1SubscriptionTrialSubscriptionResourceStatus = "paused"
+	BillingV1SubscriptionTrialSubscriptionResourceStatusTransferred BillingV1SubscriptionTrialSubscriptionResourceStatus = "transferred"
+)
+
+// Valid indicates whether the value is a known member of the BillingV1SubscriptionTrialSubscriptionResourceStatus enum.
+func (e BillingV1SubscriptionTrialSubscriptionResourceStatus) Valid() bool {
+	switch e {
+	case BillingV1SubscriptionTrialSubscriptionResourceStatusActive:
+		return true
+	case BillingV1SubscriptionTrialSubscriptionResourceStatusCancelled:
+		return true
+	case BillingV1SubscriptionTrialSubscriptionResourceStatusFuture:
+		return true
+	case BillingV1SubscriptionTrialSubscriptionResourceStatusInTrial:
+		return true
+	case BillingV1SubscriptionTrialSubscriptionResourceStatusNotRenewing:
+		return true
+	case BillingV1SubscriptionTrialSubscriptionResourceStatusPaused:
+		return true
+	case BillingV1SubscriptionTrialSubscriptionResourceStatusTransferred:
 		return true
 	default:
 		return false
@@ -8607,6 +8685,69 @@ type BillingV1PaymentMethodPaymentMethodResource struct {
 	SuspendedAt *time.Time `json:"suspended_at"`
 }
 
+// BillingV1PromotionPromotionCollection Array of [`Billing.V1.Promotion.PromotionResource`](#model/billingv1promotionpromotionresource)
+type BillingV1PromotionPromotionCollection = []BillingV1PromotionPromotionResource
+
+// BillingV1PromotionPromotionItemResource The plan the trial subscribes you to
+type BillingV1PromotionPromotionItemResource struct {
+	// Id Catalog item ID
+	//
+	// Example: hostingermail-premium
+	Id *string `json:"id,omitempty"`
+
+	// Period Billing period of the subscription the trial creates
+	//
+	// Example: 1
+	Period *int `json:"period,omitempty"`
+
+	// PeriodUnit Billing period unit of the subscription the trial creates
+	//
+	// Example: month
+	PeriodUnit *BillingV1PromotionPromotionItemResourcePeriodUnit `json:"period_unit,omitempty"`
+}
+
+// BillingV1PromotionPromotionItemResourcePeriodUnit Billing period unit of the subscription the trial creates
+//
+// Example: month
+type BillingV1PromotionPromotionItemResourcePeriodUnit string
+
+// BillingV1PromotionPromotionResource defines model for Billing.V1.Promotion.PromotionResource.
+type BillingV1PromotionPromotionResource struct {
+	// Code Promotion code to pass to the claim endpoint
+	//
+	// Example: K9OTUCBMLWEE
+	Code *string `json:"code,omitempty"`
+
+	// ExpiresAt When the promotion stops being claimable
+	//
+	// Example: 2026-12-31T23:59:59Z
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// Item The plan the trial subscribes you to
+	Item *BillingV1PromotionPromotionItemResource `json:"item,omitempty"`
+
+	// Name Promotion name
+	//
+	// Example: mail-trial
+	Name *string `json:"name,omitempty"`
+
+	// TrialDurationDays How many days the trial lasts once claimed
+	//
+	// Example: 30
+	TrialDurationDays *int `json:"trial_duration_days,omitempty"`
+
+	// TrialType Kind of trial, set only for `typed_trial` promotions; `null` otherwise
+	//
+	// Example: agentic
+	TrialType *string `json:"trial_type"`
+
+	// Type Example: trial
+	Type *BillingV1PromotionPromotionResourceType `json:"type,omitempty"`
+}
+
+// BillingV1PromotionPromotionResourceType Example: trial
+type BillingV1PromotionPromotionResourceType string
+
 // BillingV1SubscriptionRenewalRenewRequest defines model for Billing.V1.Subscription.Renewal.RenewRequest.
 type BillingV1SubscriptionRenewalRenewRequest struct {
 	// Coupons Discount coupon codes
@@ -8672,6 +8813,50 @@ type BillingV1SubscriptionSubscriptionResource struct {
 
 // BillingV1SubscriptionSubscriptionResourceStatus Example: active
 type BillingV1SubscriptionSubscriptionResourceStatus string
+
+// BillingV1SubscriptionTrialSubscriptionResource defines model for Billing.V1.Subscription.TrialSubscriptionResource.
+type BillingV1SubscriptionTrialSubscriptionResource struct {
+	// BillingPeriod Example: 1
+	BillingPeriod *int `json:"billing_period,omitempty"`
+
+	// BillingPeriodUnit Example: month
+	BillingPeriodUnit *string `json:"billing_period_unit,omitempty"`
+
+	// CreatedAt Example: 2025-02-27T11:54:22Z
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// CurrencyCode Example: USD
+	CurrencyCode *string `json:"currency_code,omitempty"`
+
+	// Id Subscription ID
+	//
+	// Example: Azz36nUfKX1S1MSF
+	Id *string `json:"id,omitempty"`
+
+	// Name Example: Hostinger Mail Premium
+	Name *string `json:"name,omitempty"`
+
+	// RenewalPrice Renewal price in cents
+	//
+	// Example: 299
+	RenewalPrice *int `json:"renewal_price,omitempty"`
+
+	// Status Example: in_trial
+	Status *BillingV1SubscriptionTrialSubscriptionResourceStatus `json:"status,omitempty"`
+
+	// TotalPrice Total price in cents
+	//
+	// Example: 0
+	TotalPrice *int `json:"total_price,omitempty"`
+
+	// TrialEndsAt When the trial ends
+	//
+	// Example: 2025-03-27T11:54:22Z
+	TrialEndsAt *time.Time `json:"trial_ends_at"`
+}
+
+// BillingV1SubscriptionTrialSubscriptionResourceStatus Example: in_trial
+type BillingV1SubscriptionTrialSubscriptionResourceStatus string
 
 // CommonSchemaPaginationMetaSchema defines model for Common.Schema.PaginationMetaSchema.
 type CommonSchemaPaginationMetaSchema struct {
@@ -20167,6 +20352,9 @@ type ProfileUuid = string
 // ProjectName Example: my-docker-project
 type ProjectName = string
 
+// PromotionCode Example: K9OTUCBMLWEE
+type PromotionCode = string
+
 // Provider Example: github
 type Provider string
 
@@ -24147,6 +24335,36 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/billing/v1/payment-methods/{paymentMethodId} (the `BillingSetDefaultPaymentMethodV1` operationId).
 	BillingSetDefaultPaymentMethodV1(ctx context.Context, paymentMethodId PaymentMethodId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BillingGetClaimablePromotionListV1 Get claimable promotion list
+	//
+	// Returns trial promotions the current account can claim right now.
+	// Use the `code` with the [claim promotion endpoint](#tag/billing-promotions).
+	//
+	// Returns at most 20 promotions, newest first. Each call checks a limited number of promotions,
+	// so the list can be incomplete, or empty while claimable promotions exist.
+	//
+	// Use this endpoint to find free trials available to your account.
+	//
+	// Corresponds with GET /api/billing/v1/promotions (the `BillingGetClaimablePromotionListV1` operationId).
+	BillingGetClaimablePromotionListV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BillingClaimPromotionV1 Claim promotion
+	//
+	// Claims a promotion for the current account and creates a trial subscription.
+	// This creates a real subscription; confirm with the user before calling.
+	//
+	// Use a `code` from the [claimable promotion list endpoint](#tag/billing-promotions).
+	// An invalid, expired or fully redeemed code, or one this account has already claimed
+	// as many times as the promotion allows, is rejected with `422`.
+	//
+	// The response is the new trial subscription; `trial_ends_at` is when the trial ends.
+	// It then also appears in the [subscription list endpoint](#tag/billing-subscriptions).
+	//
+	// Use this endpoint to start a free trial from a promotion.
+	//
+	// Corresponds with POST /api/billing/v1/promotions/{promotionCode}/claim (the `BillingClaimPromotionV1` operationId).
+	BillingClaimPromotionV1(ctx context.Context, promotionCode PromotionCode, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BillingGetSubscriptionListV1 Get subscription list
 	//
@@ -33456,6 +33674,56 @@ func (c *Client) BillingDeletePaymentMethodV1(ctx context.Context, paymentMethod
 // Corresponds with POST /api/billing/v1/payment-methods/{paymentMethodId} (the `BillingSetDefaultPaymentMethodV1` operationId).
 func (c *Client) BillingSetDefaultPaymentMethodV1(ctx context.Context, paymentMethodId PaymentMethodId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewBillingSetDefaultPaymentMethodV1Request(c.Server, paymentMethodId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BillingGetClaimablePromotionListV1 Get claimable promotion list
+//
+// Returns trial promotions the current account can claim right now.
+// Use the `code` with the [claim promotion endpoint](#tag/billing-promotions).
+//
+// Returns at most 20 promotions, newest first. Each call checks a limited number of promotions,
+// so the list can be incomplete, or empty while claimable promotions exist.
+//
+// Use this endpoint to find free trials available to your account.
+//
+// Corresponds with GET /api/billing/v1/promotions (the `BillingGetClaimablePromotionListV1` operationId).
+func (c *Client) BillingGetClaimablePromotionListV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBillingGetClaimablePromotionListV1Request(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BillingClaimPromotionV1 Claim promotion
+//
+// Claims a promotion for the current account and creates a trial subscription.
+// This creates a real subscription; confirm with the user before calling.
+//
+// Use a `code` from the [claimable promotion list endpoint](#tag/billing-promotions).
+// An invalid, expired or fully redeemed code, or one this account has already claimed
+// as many times as the promotion allows, is rejected with `422`.
+//
+// The response is the new trial subscription; `trial_ends_at` is when the trial ends.
+// It then also appears in the [subscription list endpoint](#tag/billing-subscriptions).
+//
+// Use this endpoint to start a free trial from a promotion.
+//
+// Corresponds with POST /api/billing/v1/promotions/{promotionCode}/claim (the `BillingClaimPromotionV1` operationId).
+func (c *Client) BillingClaimPromotionV1(ctx context.Context, promotionCode PromotionCode, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBillingClaimPromotionV1Request(c.Server, promotionCode)
 	if err != nil {
 		return nil, err
 	}
@@ -49237,6 +49505,67 @@ func NewBillingSetDefaultPaymentMethodV1Request(server string, paymentMethodId P
 	}
 
 	operationPath := "/api/billing/v1/payment-methods/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewBillingGetClaimablePromotionListV1Request constructs an http.Request for the BillingGetClaimablePromotionListV1 method
+func NewBillingGetClaimablePromotionListV1Request(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/billing/v1/promotions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewBillingClaimPromotionV1Request constructs an http.Request for the BillingClaimPromotionV1 method
+func NewBillingClaimPromotionV1Request(server string, promotionCode PromotionCode) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "promotionCode", promotionCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/billing/v1/promotions/" + pathParam0 + "/claim"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -70149,6 +70478,40 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/billing/v1/payment-methods/{paymentMethodId} (the `BillingSetDefaultPaymentMethodV1` operationId).
 	BillingSetDefaultPaymentMethodV1WithResponse(ctx context.Context, paymentMethodId PaymentMethodId, reqEditors ...RequestEditorFn) (*BillingSetDefaultPaymentMethodV1Response, error)
 
+	// BillingGetClaimablePromotionListV1WithResponse Get claimable promotion list
+	//
+	// Returns trial promotions the current account can claim right now.
+	// Use the `code` with the [claim promotion endpoint](#tag/billing-promotions).
+	//
+	// Returns at most 20 promotions, newest first. Each call checks a limited number of promotions,
+	// so the list can be incomplete, or empty while claimable promotions exist.
+	//
+	// Use this endpoint to find free trials available to your account.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/billing/v1/promotions (the `BillingGetClaimablePromotionListV1` operationId).
+	BillingGetClaimablePromotionListV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*BillingGetClaimablePromotionListV1Response, error)
+
+	// BillingClaimPromotionV1WithResponse Claim promotion
+	//
+	// Claims a promotion for the current account and creates a trial subscription.
+	// This creates a real subscription; confirm with the user before calling.
+	//
+	// Use a `code` from the [claimable promotion list endpoint](#tag/billing-promotions).
+	// An invalid, expired or fully redeemed code, or one this account has already claimed
+	// as many times as the promotion allows, is rejected with `422`.
+	//
+	// The response is the new trial subscription; `trial_ends_at` is when the trial ends.
+	// It then also appears in the [subscription list endpoint](#tag/billing-subscriptions).
+	//
+	// Use this endpoint to start a free trial from a promotion.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/billing/v1/promotions/{promotionCode}/claim (the `BillingClaimPromotionV1` operationId).
+	BillingClaimPromotionV1WithResponse(ctx context.Context, promotionCode PromotionCode, reqEditors ...RequestEditorFn) (*BillingClaimPromotionV1Response, error)
+
 	// BillingGetSubscriptionListV1WithResponse Get subscription list
 	//
 	// Retrieve a list of all subscriptions associated with your account.
@@ -81440,6 +81803,123 @@ func (r BillingSetDefaultPaymentMethodV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r BillingSetDefaultPaymentMethodV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type BillingGetClaimablePromotionListV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BillingV1PromotionPromotionCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r BillingGetClaimablePromotionListV1Response) GetJSON200() *BillingV1PromotionPromotionCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r BillingGetClaimablePromotionListV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r BillingGetClaimablePromotionListV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r BillingGetClaimablePromotionListV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r BillingGetClaimablePromotionListV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BillingGetClaimablePromotionListV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r BillingGetClaimablePromotionListV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type BillingClaimPromotionV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BillingV1SubscriptionTrialSubscriptionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r BillingClaimPromotionV1Response) GetJSON200() *BillingV1SubscriptionTrialSubscriptionResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r BillingClaimPromotionV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r BillingClaimPromotionV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r BillingClaimPromotionV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r BillingClaimPromotionV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r BillingClaimPromotionV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BillingClaimPromotionV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r BillingClaimPromotionV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -108085,6 +108565,52 @@ func (c *ClientWithResponses) BillingSetDefaultPaymentMethodV1WithResponse(ctx c
 	return ParseBillingSetDefaultPaymentMethodV1Response(rsp)
 }
 
+// BillingGetClaimablePromotionListV1WithResponse Get claimable promotion list
+//
+// Returns trial promotions the current account can claim right now.
+// Use the `code` with the [claim promotion endpoint](#tag/billing-promotions).
+//
+// Returns at most 20 promotions, newest first. Each call checks a limited number of promotions,
+// so the list can be incomplete, or empty while claimable promotions exist.
+//
+// Use this endpoint to find free trials available to your account.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/billing/v1/promotions (the `BillingGetClaimablePromotionListV1` operationId).
+func (c *ClientWithResponses) BillingGetClaimablePromotionListV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*BillingGetClaimablePromotionListV1Response, error) {
+	rsp, err := c.BillingGetClaimablePromotionListV1(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBillingGetClaimablePromotionListV1Response(rsp)
+}
+
+// BillingClaimPromotionV1WithResponse Claim promotion
+//
+// Claims a promotion for the current account and creates a trial subscription.
+// This creates a real subscription; confirm with the user before calling.
+//
+// Use a `code` from the [claimable promotion list endpoint](#tag/billing-promotions).
+// An invalid, expired or fully redeemed code, or one this account has already claimed
+// as many times as the promotion allows, is rejected with `422`.
+//
+// The response is the new trial subscription; `trial_ends_at` is when the trial ends.
+// It then also appears in the [subscription list endpoint](#tag/billing-subscriptions).
+//
+// Use this endpoint to start a free trial from a promotion.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/billing/v1/promotions/{promotionCode}/claim (the `BillingClaimPromotionV1` operationId).
+func (c *ClientWithResponses) BillingClaimPromotionV1WithResponse(ctx context.Context, promotionCode PromotionCode, reqEditors ...RequestEditorFn) (*BillingClaimPromotionV1Response, error) {
+	rsp, err := c.BillingClaimPromotionV1(ctx, promotionCode, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBillingClaimPromotionV1Response(rsp)
+}
+
 // BillingGetSubscriptionListV1WithResponse Get subscription list
 //
 // Retrieve a list of all subscriptions associated with your account.
@@ -122024,6 +122550,93 @@ func ParseBillingSetDefaultPaymentMethodV1Response(rsp *http.Response) (*Billing
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseBillingGetClaimablePromotionListV1Response parses an HTTP response from a BillingGetClaimablePromotionListV1WithResponse call
+func ParseBillingGetClaimablePromotionListV1Response(rsp *http.Response) (*BillingGetClaimablePromotionListV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BillingGetClaimablePromotionListV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingV1PromotionPromotionCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseBillingClaimPromotionV1Response parses an HTTP response from a BillingClaimPromotionV1WithResponse call
+func ParseBillingClaimPromotionV1Response(rsp *http.Response) (*BillingClaimPromotionV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BillingClaimPromotionV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingV1SubscriptionTrialSubscriptionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

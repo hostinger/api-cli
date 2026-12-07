@@ -649,6 +649,11 @@
     "method": "POST",
     "path": "/api/agent-readiness/v1/scans"
   },
+  "billing_claimPromotionV1": {
+    "command": "hostinger billing promotions claim",
+    "method": "POST",
+    "path": "/api/billing/v1/promotions/{promotionCode}/claim"
+  },
   "billing_createPurchaseOrderV1": {
     "command": "hostinger billing orders create-purchase",
     "method": "POST",
@@ -673,6 +678,11 @@
     "command": "hostinger billing catalog list",
     "method": "GET",
     "path": "/api/billing/v1/catalog"
+  },
+  "billing_getClaimablePromotionListV1": {
+    "command": "hostinger billing promotions claimable",
+    "method": "GET",
+    "path": "/api/billing/v1/promotions"
   },
   "billing_getPaymentMethodListV1": {
     "command": "hostinger billing payment-methods list",
