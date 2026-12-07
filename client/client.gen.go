@@ -244,6 +244,7 @@ func (e AgencyHostingV1WebsitesWebsiteResourceState) Valid() bool {
 
 // Defines values for AgentReadinessV1ScansCheckResultResourceStatus.
 const (
+	AgentReadinessV1ScansCheckResultResourceStatusBlocked       AgentReadinessV1ScansCheckResultResourceStatus = "blocked"
 	AgentReadinessV1ScansCheckResultResourceStatusError         AgentReadinessV1ScansCheckResultResourceStatus = "error"
 	AgentReadinessV1ScansCheckResultResourceStatusFail          AgentReadinessV1ScansCheckResultResourceStatus = "fail"
 	AgentReadinessV1ScansCheckResultResourceStatusNotApplicable AgentReadinessV1ScansCheckResultResourceStatus = "not_applicable"
@@ -254,6 +255,8 @@ const (
 // Valid indicates whether the value is a known member of the AgentReadinessV1ScansCheckResultResourceStatus enum.
 func (e AgentReadinessV1ScansCheckResultResourceStatus) Valid() bool {
 	switch e {
+	case AgentReadinessV1ScansCheckResultResourceStatusBlocked:
+		return true
 	case AgentReadinessV1ScansCheckResultResourceStatusError:
 		return true
 	case AgentReadinessV1ScansCheckResultResourceStatusFail:
@@ -8373,13 +8376,13 @@ type AgentReadinessV1ScansCheckResultResource struct {
 	// Example: 4
 	Possible int `json:"possible"`
 
-	// Status Check outcome. `not_applicable` and `error` checks do not count towards the category score.
+	// Status Check outcome. `not_applicable`, `error` and `blocked` checks do not count towards the category score. `blocked`: the site's bot protection kept the check from running.
 	//
 	// Example: pass
 	Status AgentReadinessV1ScansCheckResultResourceStatus `json:"status"`
 }
 
-// AgentReadinessV1ScansCheckResultResourceStatus Check outcome. `not_applicable` and `error` checks do not count towards the category score.
+// AgentReadinessV1ScansCheckResultResourceStatus Check outcome. `not_applicable`, `error` and `blocked` checks do not count towards the category score. `blocked`: the site's bot protection kept the check from running.
 //
 // Example: pass
 type AgentReadinessV1ScansCheckResultResourceStatus string
