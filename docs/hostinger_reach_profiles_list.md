@@ -6,6 +6,9 @@ List Profiles
 
 This endpoint returns all profiles available to the client, including their basic information.
 
+Profiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with
+the plan's `resource_id`; to rename one, use the rename profile endpoint.
+
 ```
 hostinger reach profiles list [flags]
 ```

@@ -17171,6 +17171,34 @@ type ReachV1FormsUpdateTemplateRequest struct {
 	Content string `json:"content"`
 }
 
+// ReachV1ProfilesCreateRequest Profile to create on one of the customer's Reach plans
+type ReachV1ProfilesCreateRequest struct {
+	// Name Name shown to the customer. Without it Reach falls back to the brand name or domain.
+	//
+	// Example: Summer shop
+	Name *string `json:"name"`
+
+	// ResourceId Resource ID of the plan, as returned by the list profiles endpoint.
+	//
+	// Example: 44340307
+	ResourceId int `json:"resource_id"`
+}
+
+// ReachV1ProfilesCreatedProfileResource defines model for Reach.V1.Profiles.CreatedProfileResource.
+type ReachV1ProfilesCreatedProfileResource struct {
+	// CreatedAt Example: 2026-01-21T07:35:04.000000Z
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// Name Example: Summer shop
+	Name *string `json:"name"`
+
+	// UpdatedAt Example: 2026-01-21T07:35:04.000000Z
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+
+	// Uuid Example: 550e8400-e29b-41d4-a716-446655440000
+	Uuid *string `json:"uuid,omitempty"`
+}
+
 // ReachV1ProfilesDomainsConnectRequest Sending domain to connect to the profile
 type ReachV1ProfilesDomainsConnectRequest struct {
 	// Domain Example: example.com
@@ -17357,6 +17385,11 @@ type ReachV1ProfilesProfileResource struct {
 		// EmailsMonthlyLimit Example: 3500
 		EmailsMonthlyLimit *int `json:"emails_monthly_limit,omitempty"`
 
+		// ProfilesLimit Maximum number of profiles the plan can hold.
+		//
+		// Example: 50
+		ProfilesLimit *int `json:"profiles_limit,omitempty"`
+
 		// SubscribersLimit Example: 500
 		SubscribersLimit *int `json:"subscribers_limit,omitempty"`
 	} `json:"limits,omitempty"`
@@ -17366,6 +17399,11 @@ type ReachV1ProfilesProfileResource struct {
 
 		// Domain Example: example.com
 		Domain *string `json:"domain,omitempty"`
+
+		// Name Name shown to the customer, set when creating or renaming the profile.
+		//
+		// Example: Summer shop
+		Name *string `json:"name"`
 
 		// UpdatedAt Example: 2026-01-21T07:35:04.000000Z
 		UpdatedAt *time.Time `json:"updated_at,omitempty"`
@@ -17511,6 +17549,12 @@ type ReachV1ProfilesSettingsUpdateRequest struct {
 
 	// WebsiteUrl Example: https://example.com
 	WebsiteUrl *string `json:"website_url"`
+}
+
+// ReachV1ProfilesUpdateRequest New name of the profile
+type ReachV1ProfilesUpdateRequest struct {
+	// Name Example: Summer shop
+	Name string `json:"name"`
 }
 
 // ReachV1StoresConnectionResource defines model for Reach.V1.Stores.ConnectionResource.
@@ -21533,6 +21577,12 @@ type MailUpdateWebhookV1JSONRequestBody = MailV1SchemaUpdateWebhookRequestSchema
 //
 // Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type ReachCreateANewContactV1JSONRequestBody = ReachV1ContactsStoreRequest
+
+// ReachCreateProfileV1JSONRequestBody defines body for ReachCreateProfileV1 for application/json ContentType.
+type ReachCreateProfileV1JSONRequestBody = ReachV1ProfilesCreateRequest
+
+// ReachRenameProfileV1JSONRequestBody defines body for ReachRenameProfileV1 for application/json ContentType.
+type ReachRenameProfileV1JSONRequestBody = ReachV1ProfilesUpdateRequest
 
 // ReachCreateADraftCampaignV1JSONRequestBody defines body for ReachCreateADraftCampaignV1 for application/json ContentType.
 type ReachCreateADraftCampaignV1JSONRequestBody = ReachV1CampaignsStoreRequest
@@ -29444,8 +29494,81 @@ type ClientInterface interface {
 	//
 	// This endpoint returns all profiles available to the client, including their basic information.
 	//
+	// Profiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with
+	// the plan's `resource_id`; to rename one, use the rename profile endpoint.
+	//
 	// Corresponds with GET /api/reach/v1/profiles (the `ReachListProfilesV1` operationId).
 	ReachListProfilesV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachCreateProfileV1WithBody Create profile
+	//
+	// Create a new empty profile (workspace) on one of the customer's Reach plans.
+	//
+	// Take `resource_id` from a plan in the list profiles endpoint. A plan holds at most
+	// `limits.profiles_limit` profiles, and the profiles on one plan share its sending limits. Use
+	// this when the customer wants a separate workspace, or when every existing profile is already
+	// used by another site, store or sending domain. Returns the new profile's `uuid`, which the
+	// other Reach endpoints take as `profileUuid`.
+	//
+	// Fails with forbidden when the plan is not active or the API token is limited to one profile,
+	// with not found when the plan is not the customer's, and with `422` when the plan already has
+	// the maximum number of profiles. The new profile has no contacts, sending domain, connected
+	// site or store - connect them with the connect endpoints. Profiles cannot be deleted through
+	// the API.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/reach/v1/profiles (the `ReachCreateProfileV1` operationId).
+	ReachCreateProfileV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachCreateProfileV1 Create profile
+	//
+	// Create a new empty profile (workspace) on one of the customer's Reach plans.
+	//
+	// Take `resource_id` from a plan in the list profiles endpoint. A plan holds at most
+	// `limits.profiles_limit` profiles, and the profiles on one plan share its sending limits. Use
+	// this when the customer wants a separate workspace, or when every existing profile is already
+	// used by another site, store or sending domain. Returns the new profile's `uuid`, which the
+	// other Reach endpoints take as `profileUuid`.
+	//
+	// Fails with forbidden when the plan is not active or the API token is limited to one profile,
+	// with not found when the plan is not the customer's, and with `422` when the plan already has
+	// the maximum number of profiles. The new profile has no contacts, sending domain, connected
+	// site or store - connect them with the connect endpoints. Profiles cannot be deleted through
+	// the API.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/reach/v1/profiles (the `ReachCreateProfileV1` operationId).
+	ReachCreateProfileV1(ctx context.Context, body ReachCreateProfileV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachRenameProfileV1WithBody Rename profile
+	//
+	// Rename a profile (workspace).
+	//
+	// Take `profileUuid` from the list profiles endpoint. The name is only a label shown to the
+	// customer: it does not change the profile's sending domain, brand details, connected sites,
+	// store or contacts. To change the brand details use the update profile settings endpoint.
+	// Fails with not found when the profile is not the customer's.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid} (the `ReachRenameProfileV1` operationId).
+	ReachRenameProfileV1WithBody(ctx context.Context, profileUuid ProfileUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachRenameProfileV1 Rename profile
+	//
+	// Rename a profile (workspace).
+	//
+	// Take `profileUuid` from the list profiles endpoint. The name is only a label shown to the
+	// customer: it does not change the profile's sending domain, brand details, connected sites,
+	// store or contacts. To change the brand details use the update profile settings endpoint.
+	// Fails with not found when the profile is not the customer's.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid} (the `ReachRenameProfileV1` operationId).
+	ReachRenameProfileV1(ctx context.Context, profileUuid ProfileUuid, body ReachRenameProfileV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachListAutomationsV1 List automations
 	//
@@ -29828,8 +29951,10 @@ type ClientInterface interface {
 	// Connecting does not make the domain ready to send: check the DNS status endpoint next for
 	// records that are still missing. A domain the account owns or has already verified connects
 	// immediately. Any other domain starts a TXT ownership verification and returns `409`;
-	// complete the verification in Reach, then retry. Returns `422` when the profile or another
-	// profile already has the domain, the domain is blocked, or its ownership cannot be verified.
+	// complete the verification in Reach, then retry. Returns `409`
+	// (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
+	// move it, delete it from that profile first. Returns `422` when this profile already has a
+	// domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
 	// An already connected domain is never replaced.
 	//
 	// On success the sender address of draft and scheduled campaigns, and of published automation
@@ -29848,8 +29973,10 @@ type ClientInterface interface {
 	// Connecting does not make the domain ready to send: check the DNS status endpoint next for
 	// records that are still missing. A domain the account owns or has already verified connects
 	// immediately. Any other domain starts a TXT ownership verification and returns `409`;
-	// complete the verification in Reach, then retry. Returns `422` when the profile or another
-	// profile already has the domain, the domain is blocked, or its ownership cannot be verified.
+	// complete the verification in Reach, then retry. Returns `409`
+	// (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
+	// move it, delete it from that profile first. Returns `422` when this profile already has a
+	// domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
 	// An already connected domain is never replaced.
 	//
 	// On success the sender address of draft and scheduled campaigns, and of published automation
@@ -29906,9 +30033,10 @@ type ClientInterface interface {
 	// Take `store_id` from the list eCommerce stores endpoint. Fails with not found
 	// (`ECOMMERCE_STORE_NOT_FOUND`) when the store is not one of the customer's own stores, also
 	// when the eCommerce service cannot be reached. Fails with a conflict
-	// (`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when the store is connected to any profile or this
-	// profile already has a store - to move a store to another plan, disconnect it from the
-	// profile that holds it first.
+	// (`CONNECTED_TO_ANOTHER_PROFILE`) when the store is connected to another of the customer's
+	// profiles - to move it, disconnect it from that profile first - and with a conflict
+	// (`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when this profile already has a store or another
+	// customer has this store.
 	//
 	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/ecommerce/stores/{storeId} (the `ReachConnectEcommerceStoreV1` operationId).
 	ReachConnectEcommerceStoreV1(ctx context.Context, profileUuid ProfileUuid, storeId StoreId, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -30557,9 +30685,11 @@ type ClientInterface interface {
 	// subscribers flow into Reach.
 	//
 	// Fails with not found when the customer owns no AI Website Builder site with that domain.
-	// Fails with `DOMAIN_ALREADY_EXISTS` when the domain is connected to any profile - to move a
-	// site to another plan, disconnect it from the old profile first - and with
-	// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has an AI Website Builder site.
+	// Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the site is connected to another
+	// of the customer's profiles - to move it, disconnect it from that profile first - with
+	// `DOMAIN_ALREADY_EXISTS` when this profile already has the site, and with
+	// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has another AI Website Builder
+	// site.
 	// The eCommerce store selling on the site, if it is not connected anywhere, is connected too.
 	// WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
 	//
@@ -30574,9 +30704,11 @@ type ClientInterface interface {
 	// subscribers flow into Reach.
 	//
 	// Fails with not found when the customer owns no AI Website Builder site with that domain.
-	// Fails with `DOMAIN_ALREADY_EXISTS` when the domain is connected to any profile - to move a
-	// site to another plan, disconnect it from the old profile first - and with
-	// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has an AI Website Builder site.
+	// Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the site is connected to another
+	// of the customer's profiles - to move it, disconnect it from that profile first - with
+	// `DOMAIN_ALREADY_EXISTS` when this profile already has the site, and with
+	// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has another AI Website Builder
+	// site.
 	// The eCommerce store selling on the site, if it is not connected anywhere, is connected too.
 	// WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
 	//
@@ -42428,9 +42560,122 @@ func (c *Client) ReachDeleteAContactV1(ctx context.Context, uuid Uuid, reqEditor
 //
 // This endpoint returns all profiles available to the client, including their basic information.
 //
+// Profiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with
+// the plan's `resource_id`; to rename one, use the rename profile endpoint.
+//
 // Corresponds with GET /api/reach/v1/profiles (the `ReachListProfilesV1` operationId).
 func (c *Client) ReachListProfilesV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReachListProfilesV1Request(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachCreateProfileV1WithBody Create profile
+//
+// Create a new empty profile (workspace) on one of the customer's Reach plans.
+//
+// Take `resource_id` from a plan in the list profiles endpoint. A plan holds at most
+// `limits.profiles_limit` profiles, and the profiles on one plan share its sending limits. Use
+// this when the customer wants a separate workspace, or when every existing profile is already
+// used by another site, store or sending domain. Returns the new profile's `uuid`, which the
+// other Reach endpoints take as `profileUuid`.
+//
+// Fails with forbidden when the plan is not active or the API token is limited to one profile,
+// with not found when the plan is not the customer's, and with `422` when the plan already has
+// the maximum number of profiles. The new profile has no contacts, sending domain, connected
+// site or store - connect them with the connect endpoints. Profiles cannot be deleted through
+// the API.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/reach/v1/profiles (the `ReachCreateProfileV1` operationId).
+func (c *Client) ReachCreateProfileV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachCreateProfileV1RequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachCreateProfileV1 Create profile
+//
+// Create a new empty profile (workspace) on one of the customer's Reach plans.
+//
+// Take `resource_id` from a plan in the list profiles endpoint. A plan holds at most
+// `limits.profiles_limit` profiles, and the profiles on one plan share its sending limits. Use
+// this when the customer wants a separate workspace, or when every existing profile is already
+// used by another site, store or sending domain. Returns the new profile's `uuid`, which the
+// other Reach endpoints take as `profileUuid`.
+//
+// Fails with forbidden when the plan is not active or the API token is limited to one profile,
+// with not found when the plan is not the customer's, and with `422` when the plan already has
+// the maximum number of profiles. The new profile has no contacts, sending domain, connected
+// site or store - connect them with the connect endpoints. Profiles cannot be deleted through
+// the API.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/reach/v1/profiles (the `ReachCreateProfileV1` operationId).
+func (c *Client) ReachCreateProfileV1(ctx context.Context, body ReachCreateProfileV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachCreateProfileV1Request(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachRenameProfileV1WithBody Rename profile
+//
+// Rename a profile (workspace).
+//
+// Take `profileUuid` from the list profiles endpoint. The name is only a label shown to the
+// customer: it does not change the profile's sending domain, brand details, connected sites,
+// store or contacts. To change the brand details use the update profile settings endpoint.
+// Fails with not found when the profile is not the customer's.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid} (the `ReachRenameProfileV1` operationId).
+func (c *Client) ReachRenameProfileV1WithBody(ctx context.Context, profileUuid ProfileUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachRenameProfileV1RequestWithBody(c.Server, profileUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachRenameProfileV1 Rename profile
+//
+// Rename a profile (workspace).
+//
+// Take `profileUuid` from the list profiles endpoint. The name is only a label shown to the
+// customer: it does not change the profile's sending domain, brand details, connected sites,
+// store or contacts. To change the brand details use the update profile settings endpoint.
+// Fails with not found when the profile is not the customer's.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid} (the `ReachRenameProfileV1` operationId).
+func (c *Client) ReachRenameProfileV1(ctx context.Context, profileUuid ProfileUuid, body ReachRenameProfileV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachRenameProfileV1Request(c.Server, profileUuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -43112,8 +43357,10 @@ func (c *Client) ReachGetConnectedSendingDomainV1(ctx context.Context, profileUu
 // Connecting does not make the domain ready to send: check the DNS status endpoint next for
 // records that are still missing. A domain the account owns or has already verified connects
 // immediately. Any other domain starts a TXT ownership verification and returns `409`;
-// complete the verification in Reach, then retry. Returns `422` when the profile or another
-// profile already has the domain, the domain is blocked, or its ownership cannot be verified.
+// complete the verification in Reach, then retry. Returns `409`
+// (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
+// move it, delete it from that profile first. Returns `422` when this profile already has a
+// domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
 // An already connected domain is never replaced.
 //
 // On success the sender address of draft and scheduled campaigns, and of published automation
@@ -43142,8 +43389,10 @@ func (c *Client) ReachConnectSendingDomainV1WithBody(ctx context.Context, profil
 // Connecting does not make the domain ready to send: check the DNS status endpoint next for
 // records that are still missing. A domain the account owns or has already verified connects
 // immediately. Any other domain starts a TXT ownership verification and returns `409`;
-// complete the verification in Reach, then retry. Returns `422` when the profile or another
-// profile already has the domain, the domain is blocked, or its ownership cannot be verified.
+// complete the verification in Reach, then retry. Returns `409`
+// (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
+// move it, delete it from that profile first. Returns `422` when this profile already has a
+// domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
 // An already connected domain is never replaced.
 //
 // On success the sender address of draft and scheduled campaigns, and of published automation
@@ -43240,9 +43489,10 @@ func (c *Client) ReachDisconnectEcommerceStoreV1(ctx context.Context, profileUui
 // Take `store_id` from the list eCommerce stores endpoint. Fails with not found
 // (`ECOMMERCE_STORE_NOT_FOUND`) when the store is not one of the customer's own stores, also
 // when the eCommerce service cannot be reached. Fails with a conflict
-// (`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when the store is connected to any profile or this
-// profile already has a store - to move a store to another plan, disconnect it from the
-// profile that holds it first.
+// (`CONNECTED_TO_ANOTHER_PROFILE`) when the store is connected to another of the customer's
+// profiles - to move it, disconnect it from that profile first - and with a conflict
+// (`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when this profile already has a store or another
+// customer has this store.
 //
 // Corresponds with POST /api/reach/v1/profiles/{profileUuid}/ecommerce/stores/{storeId} (the `ReachConnectEcommerceStoreV1` operationId).
 func (c *Client) ReachConnectEcommerceStoreV1(ctx context.Context, profileUuid ProfileUuid, storeId StoreId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -44401,9 +44651,11 @@ func (c *Client) ReachDisconnectAIWebsiteBuilderSiteV1(ctx context.Context, prof
 // subscribers flow into Reach.
 //
 // Fails with not found when the customer owns no AI Website Builder site with that domain.
-// Fails with `DOMAIN_ALREADY_EXISTS` when the domain is connected to any profile - to move a
-// site to another plan, disconnect it from the old profile first - and with
-// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has an AI Website Builder site.
+// Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the site is connected to another
+// of the customer's profiles - to move it, disconnect it from that profile first - with
+// `DOMAIN_ALREADY_EXISTS` when this profile already has the site, and with
+// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has another AI Website Builder
+// site.
 // The eCommerce store selling on the site, if it is not connected anywhere, is connected too.
 // WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
 //
@@ -44428,9 +44680,11 @@ func (c *Client) ReachConnectAIWebsiteBuilderSiteV1WithBody(ctx context.Context,
 // subscribers flow into Reach.
 //
 // Fails with not found when the customer owns no AI Website Builder site with that domain.
-// Fails with `DOMAIN_ALREADY_EXISTS` when the domain is connected to any profile - to move a
-// site to another plan, disconnect it from the old profile first - and with
-// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has an AI Website Builder site.
+// Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the site is connected to another
+// of the customer's profiles - to move it, disconnect it from that profile first - with
+// `DOMAIN_ALREADY_EXISTS` when this profile already has the site, and with
+// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has another AI Website Builder
+// site.
 // The eCommerce store selling on the site, if it is not connected anywhere, is connected too.
 // WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
 //
@@ -62722,6 +62976,93 @@ func NewReachListProfilesV1Request(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewReachCreateProfileV1Request calls the generic ReachCreateProfileV1 builder with application/json body
+func NewReachCreateProfileV1Request(server string, body ReachCreateProfileV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReachCreateProfileV1RequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewReachCreateProfileV1RequestWithBody constructs an http.Request for the ReachCreateProfileV1 method, with any body, and a specified content type
+func NewReachCreateProfileV1RequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/reach/v1/profiles"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReachRenameProfileV1Request calls the generic ReachRenameProfileV1 builder with application/json body
+func NewReachRenameProfileV1Request(server string, profileUuid ProfileUuid, body ReachRenameProfileV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReachRenameProfileV1RequestWithBody(server, profileUuid, "application/json", bodyReader)
+}
+
+// NewReachRenameProfileV1RequestWithBody constructs an http.Request for the ReachRenameProfileV1 method, with any body, and a specified content type
+func NewReachRenameProfileV1RequestWithBody(server string, profileUuid ProfileUuid, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "profileUuid", profileUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/reach/v1/profiles/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewReachListAutomationsV1Request constructs an http.Request for the ReachListAutomationsV1 method
 func NewReachListAutomationsV1Request(server string, profileUuid ProfileUuid, params *ReachListAutomationsV1Params) (*http.Request, error) {
 	var err error
@@ -75378,10 +75719,83 @@ type ClientWithResponsesInterface interface {
 	//
 	// This endpoint returns all profiles available to the client, including their basic information.
 	//
+	// Profiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with
+	// the plan's `resource_id`; to rename one, use the rename profile endpoint.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/reach/v1/profiles (the `ReachListProfilesV1` operationId).
 	ReachListProfilesV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ReachListProfilesV1Response, error)
+
+	// ReachCreateProfileV1WithBodyWithResponse Create profile
+	//
+	// Create a new empty profile (workspace) on one of the customer's Reach plans.
+	//
+	// Take `resource_id` from a plan in the list profiles endpoint. A plan holds at most
+	// `limits.profiles_limit` profiles, and the profiles on one plan share its sending limits. Use
+	// this when the customer wants a separate workspace, or when every existing profile is already
+	// used by another site, store or sending domain. Returns the new profile's `uuid`, which the
+	// other Reach endpoints take as `profileUuid`.
+	//
+	// Fails with forbidden when the plan is not active or the API token is limited to one profile,
+	// with not found when the plan is not the customer's, and with `422` when the plan already has
+	// the maximum number of profiles. The new profile has no contacts, sending domain, connected
+	// site or store - connect them with the connect endpoints. Profiles cannot be deleted through
+	// the API.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/reach/v1/profiles (the `ReachCreateProfileV1` operationId).
+	ReachCreateProfileV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachCreateProfileV1Response, error)
+
+	// ReachCreateProfileV1WithResponse Create profile
+	//
+	// Create a new empty profile (workspace) on one of the customer's Reach plans.
+	//
+	// Take `resource_id` from a plan in the list profiles endpoint. A plan holds at most
+	// `limits.profiles_limit` profiles, and the profiles on one plan share its sending limits. Use
+	// this when the customer wants a separate workspace, or when every existing profile is already
+	// used by another site, store or sending domain. Returns the new profile's `uuid`, which the
+	// other Reach endpoints take as `profileUuid`.
+	//
+	// Fails with forbidden when the plan is not active or the API token is limited to one profile,
+	// with not found when the plan is not the customer's, and with `422` when the plan already has
+	// the maximum number of profiles. The new profile has no contacts, sending domain, connected
+	// site or store - connect them with the connect endpoints. Profiles cannot be deleted through
+	// the API.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/reach/v1/profiles (the `ReachCreateProfileV1` operationId).
+	ReachCreateProfileV1WithResponse(ctx context.Context, body ReachCreateProfileV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachCreateProfileV1Response, error)
+
+	// ReachRenameProfileV1WithBodyWithResponse Rename profile
+	//
+	// Rename a profile (workspace).
+	//
+	// Take `profileUuid` from the list profiles endpoint. The name is only a label shown to the
+	// customer: it does not change the profile's sending domain, brand details, connected sites,
+	// store or contacts. To change the brand details use the update profile settings endpoint.
+	// Fails with not found when the profile is not the customer's.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid} (the `ReachRenameProfileV1` operationId).
+	ReachRenameProfileV1WithBodyWithResponse(ctx context.Context, profileUuid ProfileUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachRenameProfileV1Response, error)
+
+	// ReachRenameProfileV1WithResponse Rename profile
+	//
+	// Rename a profile (workspace).
+	//
+	// Take `profileUuid` from the list profiles endpoint. The name is only a label shown to the
+	// customer: it does not change the profile's sending domain, brand details, connected sites,
+	// store or contacts. To change the brand details use the update profile settings endpoint.
+	// Fails with not found when the profile is not the customer's.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid} (the `ReachRenameProfileV1` operationId).
+	ReachRenameProfileV1WithResponse(ctx context.Context, profileUuid ProfileUuid, body ReachRenameProfileV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachRenameProfileV1Response, error)
 
 	// ReachListAutomationsV1WithResponse List automations
 	//
@@ -75790,8 +76204,10 @@ type ClientWithResponsesInterface interface {
 	// Connecting does not make the domain ready to send: check the DNS status endpoint next for
 	// records that are still missing. A domain the account owns or has already verified connects
 	// immediately. Any other domain starts a TXT ownership verification and returns `409`;
-	// complete the verification in Reach, then retry. Returns `422` when the profile or another
-	// profile already has the domain, the domain is blocked, or its ownership cannot be verified.
+	// complete the verification in Reach, then retry. Returns `409`
+	// (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
+	// move it, delete it from that profile first. Returns `422` when this profile already has a
+	// domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
 	// An already connected domain is never replaced.
 	//
 	// On success the sender address of draft and scheduled campaigns, and of published automation
@@ -75810,8 +76226,10 @@ type ClientWithResponsesInterface interface {
 	// Connecting does not make the domain ready to send: check the DNS status endpoint next for
 	// records that are still missing. A domain the account owns or has already verified connects
 	// immediately. Any other domain starts a TXT ownership verification and returns `409`;
-	// complete the verification in Reach, then retry. Returns `422` when the profile or another
-	// profile already has the domain, the domain is blocked, or its ownership cannot be verified.
+	// complete the verification in Reach, then retry. Returns `409`
+	// (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
+	// move it, delete it from that profile first. Returns `422` when this profile already has a
+	// domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
 	// An already connected domain is never replaced.
 	//
 	// On success the sender address of draft and scheduled campaigns, and of published automation
@@ -75874,9 +76292,10 @@ type ClientWithResponsesInterface interface {
 	// Take `store_id` from the list eCommerce stores endpoint. Fails with not found
 	// (`ECOMMERCE_STORE_NOT_FOUND`) when the store is not one of the customer's own stores, also
 	// when the eCommerce service cannot be reached. Fails with a conflict
-	// (`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when the store is connected to any profile or this
-	// profile already has a store - to move a store to another plan, disconnect it from the
-	// profile that holds it first.
+	// (`CONNECTED_TO_ANOTHER_PROFILE`) when the store is connected to another of the customer's
+	// profiles - to move it, disconnect it from that profile first - and with a conflict
+	// (`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when this profile already has a store or another
+	// customer has this store.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -76567,9 +76986,11 @@ type ClientWithResponsesInterface interface {
 	// subscribers flow into Reach.
 	//
 	// Fails with not found when the customer owns no AI Website Builder site with that domain.
-	// Fails with `DOMAIN_ALREADY_EXISTS` when the domain is connected to any profile - to move a
-	// site to another plan, disconnect it from the old profile first - and with
-	// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has an AI Website Builder site.
+	// Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the site is connected to another
+	// of the customer's profiles - to move it, disconnect it from that profile first - with
+	// `DOMAIN_ALREADY_EXISTS` when this profile already has the site, and with
+	// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has another AI Website Builder
+	// site.
 	// The eCommerce store selling on the site, if it is not connected anywhere, is connected too.
 	// WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
 	//
@@ -76584,9 +77005,11 @@ type ClientWithResponsesInterface interface {
 	// subscribers flow into Reach.
 	//
 	// Fails with not found when the customer owns no AI Website Builder site with that domain.
-	// Fails with `DOMAIN_ALREADY_EXISTS` when the domain is connected to any profile - to move a
-	// site to another plan, disconnect it from the old profile first - and with
-	// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has an AI Website Builder site.
+	// Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the site is connected to another
+	// of the customer's profiles - to move it, disconnect it from that profile first - with
+	// `DOMAIN_ALREADY_EXISTS` when this profile already has the site, and with
+	// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has another AI Website Builder
+	// site.
 	// The eCommerce store selling on the site, if it is not connected anywhere, is connected too.
 	// WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
 	//
@@ -98021,6 +98444,130 @@ func (r ReachListProfilesV1Response) ContentType() string {
 	return ""
 }
 
+type ReachCreateProfileV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReachV1ProfilesCreatedProfileResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReachCreateProfileV1Response) GetJSON200() *ReachV1ProfilesCreatedProfileResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReachCreateProfileV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReachCreateProfileV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReachCreateProfileV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReachCreateProfileV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReachCreateProfileV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReachCreateProfileV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReachCreateProfileV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReachRenameProfileV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReachRenameProfileV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReachRenameProfileV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReachRenameProfileV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReachRenameProfileV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReachRenameProfileV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReachRenameProfileV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReachRenameProfileV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReachRenameProfileV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ReachListAutomationsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -101642,6 +102189,11 @@ func (r ReachDisconnectAIWebsiteBuilderSiteV1Response) ContentType() string {
 	return ""
 }
 
+// ReachConnectAIWebsiteBuilderSiteV1Response409Headers the declared response headers of an HTTP 409 response for ReachConnectAIWebsiteBuilderSiteV1
+type ReachConnectAIWebsiteBuilderSiteV1Response409Headers struct {
+	RetryAfter *int
+}
+
 type ReachConnectAIWebsiteBuilderSiteV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -101649,10 +102201,14 @@ type ReachConnectAIWebsiteBuilderSiteV1Response struct {
 	JSON200 *CommonSuccessEmptyResource
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *CommonResponseUnprocessableContentResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *ReachConnectAIWebsiteBuilderSiteV1Response409Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -101663,6 +102219,11 @@ func (r ReachConnectAIWebsiteBuilderSiteV1Response) GetJSON200() *CommonSuccessE
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ReachConnectAIWebsiteBuilderSiteV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ReachConnectAIWebsiteBuilderSiteV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -115253,6 +115814,9 @@ func (c *ClientWithResponses) ReachDeleteAContactV1WithResponse(ctx context.Cont
 //
 // This endpoint returns all profiles available to the client, including their basic information.
 //
+// Profiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with
+// the plan's `resource_id`; to rename one, use the rename profile endpoint.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/reach/v1/profiles (the `ReachListProfilesV1` operationId).
@@ -115262,6 +115826,100 @@ func (c *ClientWithResponses) ReachListProfilesV1WithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseReachListProfilesV1Response(rsp)
+}
+
+// ReachCreateProfileV1WithBodyWithResponse Create profile
+//
+// Create a new empty profile (workspace) on one of the customer's Reach plans.
+//
+// Take `resource_id` from a plan in the list profiles endpoint. A plan holds at most
+// `limits.profiles_limit` profiles, and the profiles on one plan share its sending limits. Use
+// this when the customer wants a separate workspace, or when every existing profile is already
+// used by another site, store or sending domain. Returns the new profile's `uuid`, which the
+// other Reach endpoints take as `profileUuid`.
+//
+// Fails with forbidden when the plan is not active or the API token is limited to one profile,
+// with not found when the plan is not the customer's, and with `422` when the plan already has
+// the maximum number of profiles. The new profile has no contacts, sending domain, connected
+// site or store - connect them with the connect endpoints. Profiles cannot be deleted through
+// the API.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/reach/v1/profiles (the `ReachCreateProfileV1` operationId).
+func (c *ClientWithResponses) ReachCreateProfileV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachCreateProfileV1Response, error) {
+	rsp, err := c.ReachCreateProfileV1WithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachCreateProfileV1Response(rsp)
+}
+
+// ReachCreateProfileV1WithResponse Create profile
+//
+// Create a new empty profile (workspace) on one of the customer's Reach plans.
+//
+// Take `resource_id` from a plan in the list profiles endpoint. A plan holds at most
+// `limits.profiles_limit` profiles, and the profiles on one plan share its sending limits. Use
+// this when the customer wants a separate workspace, or when every existing profile is already
+// used by another site, store or sending domain. Returns the new profile's `uuid`, which the
+// other Reach endpoints take as `profileUuid`.
+//
+// Fails with forbidden when the plan is not active or the API token is limited to one profile,
+// with not found when the plan is not the customer's, and with `422` when the plan already has
+// the maximum number of profiles. The new profile has no contacts, sending domain, connected
+// site or store - connect them with the connect endpoints. Profiles cannot be deleted through
+// the API.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/reach/v1/profiles (the `ReachCreateProfileV1` operationId).
+func (c *ClientWithResponses) ReachCreateProfileV1WithResponse(ctx context.Context, body ReachCreateProfileV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachCreateProfileV1Response, error) {
+	rsp, err := c.ReachCreateProfileV1(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachCreateProfileV1Response(rsp)
+}
+
+// ReachRenameProfileV1WithBodyWithResponse Rename profile
+//
+// Rename a profile (workspace).
+//
+// Take `profileUuid` from the list profiles endpoint. The name is only a label shown to the
+// customer: it does not change the profile's sending domain, brand details, connected sites,
+// store or contacts. To change the brand details use the update profile settings endpoint.
+// Fails with not found when the profile is not the customer's.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid} (the `ReachRenameProfileV1` operationId).
+func (c *ClientWithResponses) ReachRenameProfileV1WithBodyWithResponse(ctx context.Context, profileUuid ProfileUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachRenameProfileV1Response, error) {
+	rsp, err := c.ReachRenameProfileV1WithBody(ctx, profileUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachRenameProfileV1Response(rsp)
+}
+
+// ReachRenameProfileV1WithResponse Rename profile
+//
+// Rename a profile (workspace).
+//
+// Take `profileUuid` from the list profiles endpoint. The name is only a label shown to the
+// customer: it does not change the profile's sending domain, brand details, connected sites,
+// store or contacts. To change the brand details use the update profile settings endpoint.
+// Fails with not found when the profile is not the customer's.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid} (the `ReachRenameProfileV1` operationId).
+func (c *ClientWithResponses) ReachRenameProfileV1WithResponse(ctx context.Context, profileUuid ProfileUuid, body ReachRenameProfileV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachRenameProfileV1Response, error) {
+	rsp, err := c.ReachRenameProfileV1(ctx, profileUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachRenameProfileV1Response(rsp)
 }
 
 // ReachListAutomationsV1WithResponse List automations
@@ -115845,8 +116503,10 @@ func (c *ClientWithResponses) ReachGetConnectedSendingDomainV1WithResponse(ctx c
 // Connecting does not make the domain ready to send: check the DNS status endpoint next for
 // records that are still missing. A domain the account owns or has already verified connects
 // immediately. Any other domain starts a TXT ownership verification and returns `409`;
-// complete the verification in Reach, then retry. Returns `422` when the profile or another
-// profile already has the domain, the domain is blocked, or its ownership cannot be verified.
+// complete the verification in Reach, then retry. Returns `409`
+// (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
+// move it, delete it from that profile first. Returns `422` when this profile already has a
+// domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
 // An already connected domain is never replaced.
 //
 // On success the sender address of draft and scheduled campaigns, and of published automation
@@ -115871,8 +116531,10 @@ func (c *ClientWithResponses) ReachConnectSendingDomainV1WithBodyWithResponse(ct
 // Connecting does not make the domain ready to send: check the DNS status endpoint next for
 // records that are still missing. A domain the account owns or has already verified connects
 // immediately. Any other domain starts a TXT ownership verification and returns `409`;
-// complete the verification in Reach, then retry. Returns `422` when the profile or another
-// profile already has the domain, the domain is blocked, or its ownership cannot be verified.
+// complete the verification in Reach, then retry. Returns `409`
+// (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
+// move it, delete it from that profile first. Returns `422` when this profile already has a
+// domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
 // An already connected domain is never replaced.
 //
 // On success the sender address of draft and scheduled campaigns, and of published automation
@@ -115959,9 +116621,10 @@ func (c *ClientWithResponses) ReachDisconnectEcommerceStoreV1WithResponse(ctx co
 // Take `store_id` from the list eCommerce stores endpoint. Fails with not found
 // (`ECOMMERCE_STORE_NOT_FOUND`) when the store is not one of the customer's own stores, also
 // when the eCommerce service cannot be reached. Fails with a conflict
-// (`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when the store is connected to any profile or this
-// profile already has a store - to move a store to another plan, disconnect it from the
-// profile that holds it first.
+// (`CONNECTED_TO_ANOTHER_PROFILE`) when the store is connected to another of the customer's
+// profiles - to move it, disconnect it from that profile first - and with a conflict
+// (`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when this profile already has a store or another
+// customer has this store.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -116958,9 +117621,11 @@ func (c *ClientWithResponses) ReachDisconnectAIWebsiteBuilderSiteV1WithResponse(
 // subscribers flow into Reach.
 //
 // Fails with not found when the customer owns no AI Website Builder site with that domain.
-// Fails with `DOMAIN_ALREADY_EXISTS` when the domain is connected to any profile - to move a
-// site to another plan, disconnect it from the old profile first - and with
-// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has an AI Website Builder site.
+// Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the site is connected to another
+// of the customer's profiles - to move it, disconnect it from that profile first - with
+// `DOMAIN_ALREADY_EXISTS` when this profile already has the site, and with
+// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has another AI Website Builder
+// site.
 // The eCommerce store selling on the site, if it is not connected anywhere, is connected too.
 // WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
 //
@@ -116981,9 +117646,11 @@ func (c *ClientWithResponses) ReachConnectAIWebsiteBuilderSiteV1WithBodyWithResp
 // subscribers flow into Reach.
 //
 // Fails with not found when the customer owns no AI Website Builder site with that domain.
-// Fails with `DOMAIN_ALREADY_EXISTS` when the domain is connected to any profile - to move a
-// site to another plan, disconnect it from the old profile first - and with
-// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has an AI Website Builder site.
+// Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the site is connected to another
+// of the customer's profiles - to move it, disconnect it from that profile first - with
+// `DOMAIN_ALREADY_EXISTS` when this profile already has the site, and with
+// `WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has another AI Website Builder
+// site.
 // The eCommerce store selling on the site, if it is not connected anywhere, is connected too.
 // WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
 //
@@ -134044,6 +134711,100 @@ func ParseReachListProfilesV1Response(rsp *http.Response) (*ReachListProfilesV1R
 	return response, nil
 }
 
+// ParseReachCreateProfileV1Response parses an HTTP response from a ReachCreateProfileV1WithResponse call
+func ParseReachCreateProfileV1Response(rsp *http.Response) (*ReachCreateProfileV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReachCreateProfileV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReachV1ProfilesCreatedProfileResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReachRenameProfileV1Response parses an HTTP response from a ReachRenameProfileV1WithResponse call
+func ParseReachRenameProfileV1Response(rsp *http.Response) (*ReachRenameProfileV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReachRenameProfileV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseReachListAutomationsV1Response parses an HTTP response from a ReachListAutomationsV1WithResponse call
 func ParseReachListAutomationsV1Response(rsp *http.Response) (*ReachListAutomationsV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -136762,6 +137523,13 @@ func ParseReachConnectAIWebsiteBuilderSiteV1Response(rsp *http.Response) (*Reach
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest CommonResponseUnprocessableContentResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -136776,6 +137544,19 @@ func ParseReachConnectAIWebsiteBuilderSiteV1Response(rsp *http.Response) (*Reach
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers ReachConnectAIWebsiteBuilderSiteV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil

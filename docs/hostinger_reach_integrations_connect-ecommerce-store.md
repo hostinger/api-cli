@@ -10,9 +10,10 @@ customers and orders.
 Take `store_id` from the list eCommerce stores endpoint. Fails with not found
 (`ECOMMERCE_STORE_NOT_FOUND`) when the store is not one of the customer's own stores, also
 when the eCommerce service cannot be reached. Fails with a conflict
-(`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when the store is connected to any profile or this
-profile already has a store - to move a store to another plan, disconnect it from the
-profile that holds it first.
+(`CONNECTED_TO_ANOTHER_PROFILE`) when the store is connected to another of the customer's
+profiles - to move it, disconnect it from that profile first - and with a conflict
+(`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when this profile already has a store or another
+customer has this store.
 
 ```
 hostinger reach integrations connect-ecommerce-store <profile-uuid> <store-id> [flags]

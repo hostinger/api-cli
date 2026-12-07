@@ -8,9 +8,11 @@ Connect an AI Website Builder site the customer built manually to the profile, s
 subscribers flow into Reach.
 
 Fails with not found when the customer owns no AI Website Builder site with that domain.
-Fails with `DOMAIN_ALREADY_EXISTS` when the domain is connected to any profile - to move a
-site to another plan, disconnect it from the old profile first - and with
-`WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has an AI Website Builder site.
+Fails with a conflict (`CONNECTED_TO_ANOTHER_PROFILE`) when the site is connected to another
+of the customer's profiles - to move it, disconnect it from that profile first - with
+`DOMAIN_ALREADY_EXISTS` when this profile already has the site, and with
+`WEBSITE_CONNECTION_ALREADY_EXISTS` when this profile already has another AI Website Builder
+site.
 The eCommerce store selling on the site, if it is not connected anywhere, is connected too.
 WordPress sites and sites made with the agentic AI Website Builder cannot be connected here.
 

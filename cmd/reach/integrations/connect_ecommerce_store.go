@@ -12,7 +12,7 @@ import (
 var ConnectEcommerceStoreCmd = &cobra.Command{
 	Use:               "connect-ecommerce-store <profile-uuid> <store-id>",
 	Short:             "Connect Ecommerce store",
-	Long:              "Connect one of the customer's eCommerce stores to the profile, so Reach receives its\ncustomers and orders.\n\nTake `store_id` from the list eCommerce stores endpoint. Fails with not found\n(`ECOMMERCE_STORE_NOT_FOUND`) when the store is not one of the customer's own stores, also\nwhen the eCommerce service cannot be reached. Fails with a conflict\n(`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when the store is connected to any profile or this\nprofile already has a store - to move a store to another plan, disconnect it from the\nprofile that holds it first.",
+	Long:              "Connect one of the customer's eCommerce stores to the profile, so Reach receives its\ncustomers and orders.\n\nTake `store_id` from the list eCommerce stores endpoint. Fails with not found\n(`ECOMMERCE_STORE_NOT_FOUND`) when the store is not one of the customer's own stores, also\nwhen the eCommerce service cannot be reached. Fails with a conflict\n(`CONNECTED_TO_ANOTHER_PROFILE`) when the store is connected to another of the customer's\nprofiles - to move it, disconnect it from that profile first - and with a conflict\n(`ECOMMERCE_CONNECTION_ALREADY_EXISTS`) when this profile already has a store or another\ncustomer has this store.",
 	Example:           "  hostinger reach integrations connect-ecommerce-store 550e8400-e09b-41d4-a716-400055000000 ec_123",
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {

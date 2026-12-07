@@ -9,8 +9,10 @@ Connect a sending domain to the profile so emails can be sent from addresses on 
 Connecting does not make the domain ready to send: check the DNS status endpoint next for
 records that are still missing. A domain the account owns or has already verified connects
 immediately. Any other domain starts a TXT ownership verification and returns `409`;
-complete the verification in Reach, then retry. Returns `422` when the profile or another
-profile already has the domain, the domain is blocked, or its ownership cannot be verified.
+complete the verification in Reach, then retry. Returns `409`
+(`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
+move it, delete it from that profile first. Returns `422` when this profile already has a
+domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
 An already connected domain is never replaced.
 
 On success the sender address of draft and scheduled campaigns, and of published automation

@@ -2014,6 +2014,11 @@
     "method": "POST",
     "path": "/api/reach/v1/profiles/{profileUuid}/tags"
   },
+  "reach_createProfileV1": {
+    "command": "hostinger reach profiles create",
+    "method": "POST",
+    "path": "/api/reach/v1/profiles"
+  },
   "reach_deleteAContactFieldV1": {
     "command": "hostinger reach contact-fields delete",
     "method": "DELETE",
@@ -2248,6 +2253,11 @@
     "command": "hostinger reach tags rename",
     "method": "PATCH",
     "path": "/api/reach/v1/profiles/{profileUuid}/tags/{tagUuid}"
+  },
+  "reach_renameProfileV1": {
+    "command": "hostinger reach profiles rename",
+    "method": "PATCH",
+    "path": "/api/reach/v1/profiles/{profileUuid}"
   },
   "reach_sendCampaignV1": {
     "command": "hostinger reach campaigns send",
