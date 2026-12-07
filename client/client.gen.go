@@ -1895,6 +1895,30 @@ func (e HostingV1HeadlessStoreAgentReportRequestSchemaVersion) Valid() bool {
 	}
 }
 
+// Defines values for HostingV1JobsJobResourceStatus.
+const (
+	HostingV1JobsJobResourceStatusFailed    HostingV1JobsJobResourceStatus = "failed"
+	HostingV1JobsJobResourceStatusQueued    HostingV1JobsJobResourceStatus = "queued"
+	HostingV1JobsJobResourceStatusRunning   HostingV1JobsJobResourceStatus = "running"
+	HostingV1JobsJobResourceStatusSucceeded HostingV1JobsJobResourceStatus = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1JobsJobResourceStatus enum.
+func (e HostingV1JobsJobResourceStatus) Valid() bool {
+	switch e {
+	case HostingV1JobsJobResourceStatusFailed:
+		return true
+	case HostingV1JobsJobResourceStatusQueued:
+		return true
+	case HostingV1JobsJobResourceStatusRunning:
+		return true
+	case HostingV1JobsJobResourceStatusSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for HostingV1NodeJsBuildOptionsResourceAppType.
 const (
 	HostingV1NodeJsBuildOptionsResourceAppTypeAngular        HostingV1NodeJsBuildOptionsResourceAppType = "angular"
@@ -13171,6 +13195,55 @@ type HostingV1HeadlessStoreAgentReportRequestRunKind string
 // Example: 1
 type HostingV1HeadlessStoreAgentReportRequestSchemaVersion string
 
+// HostingV1JobsAcceptedJobResource Operation that was queued and runs in the background.
+type HostingV1JobsAcceptedJobResource struct {
+	// JobId Job ID (UUID) used to poll GET /api/hosting/v1/jobs/{job_id} for the status
+	//
+	// Example: 01920f3e-7c4b-7a1e-9f3d-2b6c8e4a1d57
+	JobId string `json:"job_id"`
+}
+
+// HostingV1JobsJobResource State of a queued operation, such as a WordPress core update or a maintenance mode change.
+type HostingV1JobsJobResource struct {
+	// CreatedAt When the operation was started
+	//
+	// Example: 2026-10-23T10:15:30Z
+	CreatedAt time.Time `json:"created_at"`
+
+	// Error Why the operation failed, `null` unless `status` is `failed`
+	Error *struct {
+		// Message Human-readable reason
+		//
+		// Example: WordPress installation not found in given directory
+		Message string `json:"message"`
+	} `json:"error"`
+
+	// Id Job ID (UUID) returned when the operation was started
+	//
+	// Example: 01920f3e-7c4b-7a1e-9f3d-2b6c8e4a1d57
+	Id string `json:"id"`
+
+	// OperationName Operation the job performs, such as `wordpress.core.update` or `wordpress.maintenance.enable`. More operations may be added.
+	//
+	// Example: wordpress.core.update
+	OperationName string `json:"operation_name"`
+
+	// Status `queued` until the job starts, then `running`. `succeeded` and `failed` are final.
+	//
+	// Example: succeeded
+	Status HostingV1JobsJobResourceStatus `json:"status"`
+
+	// UpdatedAt When the status last changed
+	//
+	// Example: 2026-10-23T10:15:42Z
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// HostingV1JobsJobResourceStatus `queued` until the job starts, then `running`. `succeeded` and `failed` are final.
+//
+// Example: succeeded
+type HostingV1JobsJobResourceStatus string
+
 // HostingV1NodeJsBuildAnalysisResource defines model for Hosting.V1.NodeJs.BuildAnalysisResource.
 type HostingV1NodeJsBuildAnalysisResource struct {
 	// Analysis Why the build failed. null when no analysis could be produced.
@@ -19965,6 +20038,9 @@ type IpAddressId = int
 // IsEnabled Example: true
 type IsEnabled = bool
 
+// JobIdPath Example: 01920f3e-7c4b-7a1e-9f3d-2b6c8e4a1d57
+type JobIdPath = openapi_types.UUID
+
 // MailAccessLogHasDeletions Example: false
 type MailAccessLogHasDeletions = bool
 
@@ -20243,6 +20319,24 @@ type CommonResponseUnprocessableContentResponse struct {
 	//
 	// Example: The name field is required. (and 1 more error)
 	Message *string `json:"message,omitempty"`
+}
+
+// HostingV1ResponseJobConflictResponse defines model for Hosting.V1.Response.JobConflictResponse.
+type HostingV1ResponseJobConflictResponse struct {
+	// CorrelationId Request correlation ID
+	//
+	// Example: 26a91bd9-f8c8-4a83-9df9-83e23d696fe3
+	CorrelationId *string `json:"correlation_id,omitempty"`
+
+	// JobId Job ID (UUID) of the job that is already queued or running
+	//
+	// Example: 01920f3e-7c4b-7a1e-9f3d-2b6c8e4a1d57
+	JobId *string `json:"job_id"`
+
+	// Message Message of the error
+	//
+	// Example: Error message
+	Message string `json:"message"`
 }
 
 // AgencyHostingListDomainsV1Params defines parameters for AgencyHostingListDomainsV1.
@@ -27965,6 +28059,13 @@ type ClientInterface interface {
 	// Provide the WordPress installation (software) identifier in the path. It can
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
+	// This operation is asynchronous: the 202 response means the change is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	//
+	// Returns 409 with a `job_id` while a maintenance mode change of the same installation
+	// is already queued or running. Poll that job until it finishes, then retry the request.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /api/hosting/v1/accounts/{username}/wordpress/{software}/maintenance/toggle (the `HostingToggleMaintenanceModeV1` operationId).
@@ -27977,6 +28078,13 @@ type ClientInterface interface {
 	//
 	// Provide the WordPress installation (software) identifier in the path. It can
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the change is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	//
+	// Returns 409 with a `job_id` while a maintenance mode change of the same installation
+	// is already queued or running. Poll that job until it finishes, then retry the request.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28381,8 +28489,12 @@ type ClientInterface interface {
 	// Provide the WordPress installation (software) identifier in the path. It can
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
-	// This operation is asynchronous: a successful response only means the update
-	// job has been queued.
+	// This operation is asynchronous: the 202 response means the update is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	//
+	// Returns 409 with a `job_id` while a core update of the same installation is already
+	// queued or running. Poll that job until it finishes, then retry the request.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -28397,8 +28509,12 @@ type ClientInterface interface {
 	// Provide the WordPress installation (software) identifier in the path. It can
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
-	// This operation is asynchronous: a successful response only means the update
-	// job has been queued.
+	// This operation is asynchronous: the 202 response means the update is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	//
+	// Returns 409 with a `job_id` while a core update of the same installation is already
+	// queued or running. Poll that job until it finishes, then retry the request.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -28637,6 +28753,23 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/hosting/v1/headless/agent-reports (the `HostingSubmitHeadlessBuildReportV1` operationId).
 	HostingSubmitHeadlessBuildReportV1(ctx context.Context, body HostingSubmitHeadlessBuildReportV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingGetJobStatusV1 Get job status
+	//
+	// Get the status of a queued operation by its `job_id`. An endpoint that queues an
+	// operation, such as `Update WordPress core` or `Toggle maintenance mode`, returns the
+	// `job_id` in its 202 response, or in its 409 response when the same operation is already
+	// queued or running.
+	//
+	// `status` moves from `queued` to `running`, then ends as `succeeded` or `failed`. Poll
+	// every few seconds until it is `succeeded` or `failed`. A `failed` job carries the reason
+	// in `error.message`.
+	//
+	// The status stays available for a limited time after the operation finishes. After that,
+	// and for an unknown job ID, the endpoint returns 404.
+	//
+	// Corresponds with GET /api/hosting/v1/jobs/{job_id} (the `HostingGetJobStatusV1` operationId).
+	HostingGetJobStatusV1(ctx context.Context, jobId JobIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingListWebsiteSetupsV1 List website setups
 	//
@@ -39954,6 +40087,13 @@ func (c *Client) HostingShowMaintenanceStatusV1(ctx context.Context, username Us
 // Provide the WordPress installation (software) identifier in the path. It can
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
+// This operation is asynchronous: the 202 response means the change is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+//
+// Returns 409 with a `job_id` while a maintenance mode change of the same installation
+// is already queued or running. Poll that job until it finishes, then retry the request.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /api/hosting/v1/accounts/{username}/wordpress/{software}/maintenance/toggle (the `HostingToggleMaintenanceModeV1` operationId).
@@ -39976,6 +40116,13 @@ func (c *Client) HostingToggleMaintenanceModeV1WithBody(ctx context.Context, use
 //
 // Provide the WordPress installation (software) identifier in the path. It can
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the change is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+//
+// Returns 409 with a `job_id` while a maintenance mode change of the same installation
+// is already queued or running. Poll that job until it finishes, then retry the request.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -40650,8 +40797,12 @@ func (c *Client) HostingUpdateWordPressThemesV1(ctx context.Context, username Us
 // Provide the WordPress installation (software) identifier in the path. It can
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
-// This operation is asynchronous: a successful response only means the update
-// job has been queued.
+// This operation is asynchronous: the 202 response means the update is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+//
+// Returns 409 with a `job_id` while a core update of the same installation is already
+// queued or running. Poll that job until it finishes, then retry the request.
 //
 // Takes any type of body and a specified content type.
 //
@@ -40676,8 +40827,12 @@ func (c *Client) HostingUpdateWordPressCoreV1WithBody(ctx context.Context, usern
 // Provide the WordPress installation (software) identifier in the path. It can
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
-// This operation is asynchronous: a successful response only means the update
-// job has been queued.
+// This operation is asynchronous: the 202 response means the update is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+//
+// Returns 409 with a `job_id` while a core update of the same installation is already
+// queued or running. Poll that job until it finishes, then retry the request.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -41041,6 +41196,33 @@ func (c *Client) HostingSubmitHeadlessBuildReportV1WithBody(ctx context.Context,
 // Corresponds with POST /api/hosting/v1/headless/agent-reports (the `HostingSubmitHeadlessBuildReportV1` operationId).
 func (c *Client) HostingSubmitHeadlessBuildReportV1(ctx context.Context, body HostingSubmitHeadlessBuildReportV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingSubmitHeadlessBuildReportV1Request(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingGetJobStatusV1 Get job status
+//
+// Get the status of a queued operation by its `job_id`. An endpoint that queues an
+// operation, such as `Update WordPress core` or `Toggle maintenance mode`, returns the
+// `job_id` in its 202 response, or in its 409 response when the same operation is already
+// queued or running.
+//
+// `status` moves from `queued` to `running`, then ends as `succeeded` or `failed`. Poll
+// every few seconds until it is `succeeded` or `failed`. A `failed` job carries the reason
+// in `error.message`.
+//
+// The status stays available for a limited time after the operation finishes. After that,
+// and for an unknown job ID, the endpoint returns 404.
+//
+// Corresponds with GET /api/hosting/v1/jobs/{job_id} (the `HostingGetJobStatusV1` operationId).
+func (c *Client) HostingGetJobStatusV1(ctx context.Context, jobId JobIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingGetJobStatusV1Request(c.Server, jobId)
 	if err != nil {
 		return nil, err
 	}
@@ -59611,6 +59793,40 @@ func NewHostingSubmitHeadlessBuildReportV1RequestWithBody(server string, content
 	return req, nil
 }
 
+// NewHostingGetJobStatusV1Request constructs an http.Request for the HostingGetJobStatusV1 method
+func NewHostingGetJobStatusV1Request(server string, jobId JobIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "job_id", jobId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/jobs/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewHostingListWebsiteSetupsV1Request constructs an http.Request for the HostingListWebsiteSetupsV1 method
 func NewHostingListWebsiteSetupsV1Request(server string, params *HostingListWebsiteSetupsV1Params) (*http.Request, error) {
 	var err error
@@ -74090,6 +74306,13 @@ type ClientWithResponsesInterface interface {
 	// Provide the WordPress installation (software) identifier in the path. It can
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
+	// This operation is asynchronous: the 202 response means the change is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	//
+	// Returns 409 with a `job_id` while a maintenance mode change of the same installation
+	// is already queued or running. Poll that job until it finishes, then retry the request.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /api/hosting/v1/accounts/{username}/wordpress/{software}/maintenance/toggle (the `HostingToggleMaintenanceModeV1` operationId).
@@ -74102,6 +74325,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Provide the WordPress installation (software) identifier in the path. It can
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the change is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	//
+	// Returns 409 with a `job_id` while a maintenance mode change of the same installation
+	// is already queued or running. Poll that job until it finishes, then retry the request.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -74514,8 +74744,12 @@ type ClientWithResponsesInterface interface {
 	// Provide the WordPress installation (software) identifier in the path. It can
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
-	// This operation is asynchronous: a successful response only means the update
-	// job has been queued.
+	// This operation is asynchronous: the 202 response means the update is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	//
+	// Returns 409 with a `job_id` while a core update of the same installation is already
+	// queued or running. Poll that job until it finishes, then retry the request.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -74530,8 +74764,12 @@ type ClientWithResponsesInterface interface {
 	// Provide the WordPress installation (software) identifier in the path. It can
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
-	// This operation is asynchronous: a successful response only means the update
-	// job has been queued.
+	// This operation is asynchronous: the 202 response means the update is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	//
+	// Returns 409 with a `job_id` while a core update of the same installation is already
+	// queued or running. Poll that job until it finishes, then retry the request.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -74782,6 +75020,25 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/hosting/v1/headless/agent-reports (the `HostingSubmitHeadlessBuildReportV1` operationId).
 	HostingSubmitHeadlessBuildReportV1WithResponse(ctx context.Context, body HostingSubmitHeadlessBuildReportV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingSubmitHeadlessBuildReportV1Response, error)
+
+	// HostingGetJobStatusV1WithResponse Get job status
+	//
+	// Get the status of a queued operation by its `job_id`. An endpoint that queues an
+	// operation, such as `Update WordPress core` or `Toggle maintenance mode`, returns the
+	// `job_id` in its 202 response, or in its 409 response when the same operation is already
+	// queued or running.
+	//
+	// `status` moves from `queued` to `running`, then ends as `succeeded` or `failed`. Poll
+	// every few seconds until it is `succeeded` or `failed`. A `failed` job carries the reason
+	// in `error.message`.
+	//
+	// The status stays available for a limited time after the operation finishes. After that,
+	// and for an unknown job ID, the endpoint returns 404.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/jobs/{job_id} (the `HostingGetJobStatusV1` operationId).
+	HostingGetJobStatusV1WithResponse(ctx context.Context, jobId JobIdPath, reqEditors ...RequestEditorFn) (*HostingGetJobStatusV1Response, error)
 
 	// HostingListWebsiteSetupsV1WithResponse List website setups
 	//
@@ -93085,24 +93342,31 @@ func (r HostingShowMaintenanceStatusV1Response) ContentType() string {
 type HostingToggleMaintenanceModeV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *CommonSuccessEmptyResource
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *CommonResponseUnprocessableContentResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *CommonResponseErrorResponse
 }
 
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r HostingToggleMaintenanceModeV1Response) GetJSON200() *CommonSuccessEmptyResource {
-	return r.JSON200
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingToggleMaintenanceModeV1Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r HostingToggleMaintenanceModeV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingToggleMaintenanceModeV1Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -94049,24 +94313,31 @@ func (r HostingUpdateWordPressThemesV1Response) ContentType() string {
 type HostingUpdateWordPressCoreV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *CommonSuccessEmptyResource
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *CommonResponseUnprocessableContentResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *CommonResponseErrorResponse
 }
 
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r HostingUpdateWordPressCoreV1Response) GetJSON200() *CommonSuccessEmptyResource {
-	return r.JSON200
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingUpdateWordPressCoreV1Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r HostingUpdateWordPressCoreV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingUpdateWordPressCoreV1Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -94653,6 +94924,68 @@ func (r HostingSubmitHeadlessBuildReportV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HostingSubmitHeadlessBuildReportV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingGetJobStatusV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostingV1JobsJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingGetJobStatusV1Response) GetJSON200() *HostingV1JobsJobResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingGetJobStatusV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingGetJobStatusV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingGetJobStatusV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingGetJobStatusV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingGetJobStatusV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingGetJobStatusV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingGetJobStatusV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -113535,6 +113868,13 @@ func (c *ClientWithResponses) HostingShowMaintenanceStatusV1WithResponse(ctx con
 // Provide the WordPress installation (software) identifier in the path. It can
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
+// This operation is asynchronous: the 202 response means the change is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+//
+// Returns 409 with a `job_id` while a maintenance mode change of the same installation
+// is already queued or running. Poll that job until it finishes, then retry the request.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /api/hosting/v1/accounts/{username}/wordpress/{software}/maintenance/toggle (the `HostingToggleMaintenanceModeV1` operationId).
@@ -113553,6 +113893,13 @@ func (c *ClientWithResponses) HostingToggleMaintenanceModeV1WithBodyWithResponse
 //
 // Provide the WordPress installation (software) identifier in the path. It can
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the change is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+//
+// Returns 409 with a `job_id` while a maintenance mode change of the same installation
+// is already queued or running. Poll that job until it finishes, then retry the request.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -114127,8 +114474,12 @@ func (c *ClientWithResponses) HostingUpdateWordPressThemesV1WithResponse(ctx con
 // Provide the WordPress installation (software) identifier in the path. It can
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
-// This operation is asynchronous: a successful response only means the update
-// job has been queued.
+// This operation is asynchronous: the 202 response means the update is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+//
+// Returns 409 with a `job_id` while a core update of the same installation is already
+// queued or running. Poll that job until it finishes, then retry the request.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -114149,8 +114500,12 @@ func (c *ClientWithResponses) HostingUpdateWordPressCoreV1WithBodyWithResponse(c
 // Provide the WordPress installation (software) identifier in the path. It can
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
-// This operation is asynchronous: a successful response only means the update
-// job has been queued.
+// This operation is asynchronous: the 202 response means the update is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+//
+// Returns 409 with a `job_id` while a core update of the same installation is already
+// queued or running. Poll that job until it finishes, then retry the request.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -114482,6 +114837,31 @@ func (c *ClientWithResponses) HostingSubmitHeadlessBuildReportV1WithResponse(ctx
 		return nil, err
 	}
 	return ParseHostingSubmitHeadlessBuildReportV1Response(rsp)
+}
+
+// HostingGetJobStatusV1WithResponse Get job status
+//
+// Get the status of a queued operation by its `job_id`. An endpoint that queues an
+// operation, such as `Update WordPress core` or `Toggle maintenance mode`, returns the
+// `job_id` in its 202 response, or in its 409 response when the same operation is already
+// queued or running.
+//
+// `status` moves from `queued` to `running`, then ends as `succeeded` or `failed`. Poll
+// every few seconds until it is `succeeded` or `failed`. A `failed` job carries the reason
+// in `error.message`.
+//
+// The status stays available for a limited time after the operation finishes. After that,
+// and for an unknown job ID, the endpoint returns 404.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/jobs/{job_id} (the `HostingGetJobStatusV1` operationId).
+func (c *ClientWithResponses) HostingGetJobStatusV1WithResponse(ctx context.Context, jobId JobIdPath, reqEditors ...RequestEditorFn) (*HostingGetJobStatusV1Response, error) {
+	rsp, err := c.HostingGetJobStatusV1(ctx, jobId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingGetJobStatusV1Response(rsp)
 }
 
 // HostingListWebsiteSetupsV1WithResponse List website setups
@@ -130613,12 +130993,12 @@ func ParseHostingToggleMaintenanceModeV1Response(rsp *http.Response) (*HostingTo
 	}
 
 	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CommonSuccessEmptyResource
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON200 = &dest
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest CommonResponseUnauthorizedResponse
@@ -130626,6 +131006,13 @@ func ParseHostingToggleMaintenanceModeV1Response(rsp *http.Response) (*HostingTo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest CommonResponseUnprocessableContentResponse
@@ -131337,12 +131724,12 @@ func ParseHostingUpdateWordPressCoreV1Response(rsp *http.Response) (*HostingUpda
 	}
 
 	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest CommonSuccessEmptyResource
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON200 = &dest
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest CommonResponseUnauthorizedResponse
@@ -131350,6 +131737,13 @@ func ParseHostingUpdateWordPressCoreV1Response(rsp *http.Response) (*HostingUpda
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest CommonResponseUnprocessableContentResponse
@@ -131779,6 +132173,53 @@ func ParseHostingSubmitHeadlessBuildReportV1Response(rsp *http.Response) (*Hosti
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingGetJobStatusV1Response parses an HTTP response from a HostingGetJobStatusV1WithResponse call
+func ParseHostingGetJobStatusV1Response(rsp *http.Response) (*HostingGetJobStatusV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingGetJobStatusV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostingV1JobsJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

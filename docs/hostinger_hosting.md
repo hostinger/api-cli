@@ -38,6 +38,7 @@ hostinger hosting [flags]
 * [hostinger hosting files](hostinger_hosting_files.md)	 - Files commands
 * [hostinger hosting git](hostinger_hosting_git.md)	 - Git commands
 * [hostinger hosting headless](hostinger_hosting_headless.md)	 - Headless commands
+* [hostinger hosting jobs](hostinger_hosting_jobs.md)	 - Jobs commands
 * [hostinger hosting nodejs](hostinger_hosting_nodejs.md)	 - NodeJS commands
 * [hostinger hosting orders](hostinger_hosting_orders.md)	 - Orders commands
 * [hostinger hosting php](hostinger_hosting_php.md)	 - PHP commands

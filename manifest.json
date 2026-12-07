@@ -1339,6 +1339,11 @@
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/jwt-token"
   },
+  "hosting_getJobStatusV1": {
+    "command": "hostinger hosting jobs status",
+    "method": "GET",
+    "path": "/api/hosting/v1/jobs/{job_id}"
+  },
   "hosting_getNode.jsBuildDetailsV1": {
     "command": "hostinger hosting nodejs build",
     "method": "GET",
