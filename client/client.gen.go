@@ -3326,6 +3326,51 @@ func (e ManagedAppsV1ApplicationApplicationResourceState) Valid() bool {
 	}
 }
 
+// Defines values for ManagedAppsV1MetricsMetricsResourcePeriod.
+const (
+	ManagedAppsV1MetricsMetricsResourcePeriodDaily    ManagedAppsV1MetricsMetricsResourcePeriod = "daily"
+	ManagedAppsV1MetricsMetricsResourcePeriodMonthly  ManagedAppsV1MetricsMetricsResourcePeriod = "monthly"
+	ManagedAppsV1MetricsMetricsResourcePeriodN6months ManagedAppsV1MetricsMetricsResourcePeriod = "6months"
+	ManagedAppsV1MetricsMetricsResourcePeriodWeekly   ManagedAppsV1MetricsMetricsResourcePeriod = "weekly"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1MetricsMetricsResourcePeriod enum.
+func (e ManagedAppsV1MetricsMetricsResourcePeriod) Valid() bool {
+	switch e {
+	case ManagedAppsV1MetricsMetricsResourcePeriodDaily:
+		return true
+	case ManagedAppsV1MetricsMetricsResourcePeriodMonthly:
+		return true
+	case ManagedAppsV1MetricsMetricsResourcePeriodN6months:
+		return true
+	case ManagedAppsV1MetricsMetricsResourcePeriodWeekly:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsV1MetricsMetricsResourceResolution.
+const (
+	ManagedAppsV1MetricsMetricsResourceResolutionN10m ManagedAppsV1MetricsMetricsResourceResolution = "10m"
+	ManagedAppsV1MetricsMetricsResourceResolutionN1d  ManagedAppsV1MetricsMetricsResourceResolution = "1d"
+	ManagedAppsV1MetricsMetricsResourceResolutionN1h  ManagedAppsV1MetricsMetricsResourceResolution = "1h"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1MetricsMetricsResourceResolution enum.
+func (e ManagedAppsV1MetricsMetricsResourceResolution) Valid() bool {
+	switch e {
+	case ManagedAppsV1MetricsMetricsResourceResolutionN10m:
+		return true
+	case ManagedAppsV1MetricsMetricsResourceResolutionN1d:
+		return true
+	case ManagedAppsV1MetricsMetricsResourceResolutionN1h:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ManagedAppsV1VirtualMachineDomainResourceState.
 const (
 	ManagedAppsV1VirtualMachineDomainResourceStateActive  ManagedAppsV1VirtualMachineDomainResourceState = "active"
@@ -5951,6 +5996,30 @@ func (e MailWebhookStatus) Valid() bool {
 	}
 }
 
+// Defines values for ManagedAppsMetricsPeriod.
+const (
+	ManagedAppsMetricsPeriodDaily    ManagedAppsMetricsPeriod = "daily"
+	ManagedAppsMetricsPeriodMonthly  ManagedAppsMetricsPeriod = "monthly"
+	ManagedAppsMetricsPeriodN6months ManagedAppsMetricsPeriod = "6months"
+	ManagedAppsMetricsPeriodWeekly   ManagedAppsMetricsPeriod = "weekly"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsMetricsPeriod enum.
+func (e ManagedAppsMetricsPeriod) Valid() bool {
+	switch e {
+	case ManagedAppsMetricsPeriodDaily:
+		return true
+	case ManagedAppsMetricsPeriodMonthly:
+		return true
+	case ManagedAppsMetricsPeriodN6months:
+		return true
+	case ManagedAppsMetricsPeriodWeekly:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Provider.
 const (
 	ProviderBitbucket Provider = "bitbucket"
@@ -6487,22 +6556,22 @@ func (e HostingListNodeJSBuildsV1ParamsStates) Valid() bool {
 
 // Defines values for HostingGetNodeJsRuntimeLogsV1ParamsPeriod.
 const (
-	N1d HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1d"
-	N1h HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1h"
-	N1m HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1m"
-	N1w HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1w"
+	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1d HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1d"
+	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1h HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1h"
+	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1m HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1m"
+	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1w HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1w"
 )
 
 // Valid indicates whether the value is a known member of the HostingGetNodeJsRuntimeLogsV1ParamsPeriod enum.
 func (e HostingGetNodeJsRuntimeLogsV1ParamsPeriod) Valid() bool {
 	switch e {
-	case N1d:
+	case HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1d:
 		return true
-	case N1h:
+	case HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1h:
 		return true
-	case N1m:
+	case HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1m:
 		return true
-	case N1w:
+	case HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1w:
 		return true
 	default:
 		return false
@@ -6944,6 +7013,30 @@ func (e MailListWebhooksV1ParamsStatus) Valid() bool {
 	}
 }
 
+// Defines values for ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod.
+const (
+	ManagedAppsGetVirtualMachineMetricsV1ParamsPeriodDaily    ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod = "daily"
+	ManagedAppsGetVirtualMachineMetricsV1ParamsPeriodMonthly  ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod = "monthly"
+	ManagedAppsGetVirtualMachineMetricsV1ParamsPeriodN6months ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod = "6months"
+	ManagedAppsGetVirtualMachineMetricsV1ParamsPeriodWeekly   ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod = "weekly"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod enum.
+func (e ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod) Valid() bool {
+	switch e {
+	case ManagedAppsGetVirtualMachineMetricsV1ParamsPeriodDaily:
+		return true
+	case ManagedAppsGetVirtualMachineMetricsV1ParamsPeriodMonthly:
+		return true
+	case ManagedAppsGetVirtualMachineMetricsV1ParamsPeriodN6months:
+		return true
+	case ManagedAppsGetVirtualMachineMetricsV1ParamsPeriodWeekly:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReachListContactsV1ParamsSubscriptionStatus.
 const (
 	ReachListContactsV1ParamsSubscriptionStatusConfirmed    ReachListContactsV1ParamsSubscriptionStatus = "confirmed"
@@ -7138,22 +7231,22 @@ func (e ReachListProfileSegmentsV1ParamsCountType) Valid() bool {
 
 // Defines values for VPSGetMetricsV2ParamsPeriod.
 const (
-	Daily    VPSGetMetricsV2ParamsPeriod = "daily"
-	Monthly  VPSGetMetricsV2ParamsPeriod = "monthly"
-	N6months VPSGetMetricsV2ParamsPeriod = "6months"
-	Weekly   VPSGetMetricsV2ParamsPeriod = "weekly"
+	VPSGetMetricsV2ParamsPeriodDaily    VPSGetMetricsV2ParamsPeriod = "daily"
+	VPSGetMetricsV2ParamsPeriodMonthly  VPSGetMetricsV2ParamsPeriod = "monthly"
+	VPSGetMetricsV2ParamsPeriodN6months VPSGetMetricsV2ParamsPeriod = "6months"
+	VPSGetMetricsV2ParamsPeriodWeekly   VPSGetMetricsV2ParamsPeriod = "weekly"
 )
 
 // Valid indicates whether the value is a known member of the VPSGetMetricsV2ParamsPeriod enum.
 func (e VPSGetMetricsV2ParamsPeriod) Valid() bool {
 	switch e {
-	case Daily:
+	case VPSGetMetricsV2ParamsPeriodDaily:
 		return true
-	case Monthly:
+	case VPSGetMetricsV2ParamsPeriodMonthly:
 		return true
-	case N6months:
+	case VPSGetMetricsV2ParamsPeriodN6months:
 		return true
-	case Weekly:
+	case VPSGetMetricsV2ParamsPeriodWeekly:
 		return true
 	default:
 		return false
@@ -16098,6 +16191,27 @@ type ManagedAppsV1ApplicationApplicationResource struct {
 // ManagedAppsV1ApplicationApplicationResourceState Example: running
 type ManagedAppsV1ApplicationApplicationResourceState string
 
+// ManagedAppsV1ApplicationApplicationSettingsResource defines model for ManagedApps.V1.Application.ApplicationSettingsResource.
+type ManagedAppsV1ApplicationApplicationSettingsResource struct {
+	// Content docker-compose.yaml of the app
+	//
+	// Example: services:
+	//   openclaw:
+	//     image: ghcr.io/hostinger/hvps-openclaw-microvm:latest
+	Content *string `json:"content,omitempty"`
+
+	// Environment Current .env of the app; secret values come back as `__REDACTED__`
+	//
+	// Example: PORT=8080
+	// OPENCLAW_GATEWAY_TOKEN=__REDACTED__
+	Environment *string `json:"environment,omitempty"`
+
+	// ProjectName Docker Compose project name of the installed app
+	//
+	// Example: openclaw-x7k2
+	ProjectName *string `json:"project_name,omitempty"`
+}
+
 // ManagedAppsV1CatalogCatalogApplicationSummaryResource defines model for ManagedApps.V1.Catalog.CatalogApplicationSummaryResource.
 type ManagedAppsV1CatalogCatalogApplicationSummaryResource struct {
 	// Id Catalog app ID
@@ -16156,6 +16270,94 @@ type ManagedAppsV1DataCenterDataCenterResource struct {
 	// Example: srv
 	Name *string `json:"name,omitempty"`
 }
+
+// ManagedAppsV1MetricsMetricsPointCollection Array of [`ManagedApps.V1.Metrics.MetricsPointResource`](#model/managedappsv1metricsmetricspointresource)
+type ManagedAppsV1MetricsMetricsPointCollection = []ManagedAppsV1MetricsMetricsPointResource
+
+// ManagedAppsV1MetricsMetricsPointResource defines model for ManagedApps.V1.Metrics.MetricsPointResource.
+type ManagedAppsV1MetricsMetricsPointResource struct {
+	// BandwidthIn Bytes received over the interval
+	//
+	// Example: 52428800
+	BandwidthIn *int `json:"bandwidth_in"`
+
+	// BandwidthMonthTotal Bytes received and sent since the first of the month (UTC) up to this point
+	//
+	// Example: 6442450944
+	BandwidthMonthTotal *int `json:"bandwidth_month_total,omitempty"`
+
+	// BandwidthOut Bytes sent over the interval
+	//
+	// Example: 10485760
+	BandwidthOut *int `json:"bandwidth_out"`
+
+	// CpuLimit CPU limit in percent, `null` without a limit
+	//
+	// Example: 50
+	CpuLimit *int `json:"cpu_limit"`
+
+	// CpuUsageAvg Average CPU usage over the interval, in percent
+	//
+	// Example: 12.5
+	CpuUsageAvg *float32 `json:"cpu_usage_avg"`
+
+	// CpuUsageMax Peak CPU usage over the interval, in percent
+	//
+	// Example: 47.9
+	CpuUsageMax *float32 `json:"cpu_usage_max"`
+
+	// DiskUsedAvg Average used disk space over the interval, in bytes
+	//
+	// Example: 10737418240
+	DiskUsedAvg *int `json:"disk_used_avg"`
+
+	// DiskUsedMax Peak used disk space over the interval, in bytes
+	//
+	// Example: 12884901888
+	DiskUsedMax *int `json:"disk_used_max"`
+
+	// MemoryTotal Total memory of the virtual machine, in bytes
+	//
+	// Example: 2147483648
+	MemoryTotal *int `json:"memory_total"`
+
+	// MemoryUsedAvg Average used memory over the interval, in bytes
+	//
+	// Example: 536870912
+	MemoryUsedAvg *int `json:"memory_used_avg"`
+
+	// MemoryUsedMax Peak used memory over the interval, in bytes
+	//
+	// Example: 805306368
+	MemoryUsedMax *int `json:"memory_used_max"`
+
+	// Timestamp Start of the interval, Unix timestamp
+	//
+	// Example: 1609452000
+	Timestamp *int `json:"timestamp,omitempty"`
+}
+
+// ManagedAppsV1MetricsMetricsResource defines model for ManagedApps.V1.Metrics.MetricsResource.
+type ManagedAppsV1MetricsMetricsResource struct {
+	// Period Example: daily
+	Period *ManagedAppsV1MetricsMetricsResourcePeriod `json:"period,omitempty"`
+
+	// Points Array of [`ManagedApps.V1.Metrics.MetricsPointResource`](#model/managedappsv1metricsmetricspointresource)
+	Points *ManagedAppsV1MetricsMetricsPointCollection `json:"points,omitempty"`
+
+	// Resolution Interval each point covers
+	//
+	// Example: 10m
+	Resolution *ManagedAppsV1MetricsMetricsResourceResolution `json:"resolution,omitempty"`
+}
+
+// ManagedAppsV1MetricsMetricsResourcePeriod Example: daily
+type ManagedAppsV1MetricsMetricsResourcePeriod string
+
+// ManagedAppsV1MetricsMetricsResourceResolution Interval each point covers
+//
+// Example: 10m
+type ManagedAppsV1MetricsMetricsResourceResolution string
 
 // ManagedAppsV1VirtualMachineDomainCollection Array of [`ManagedApps.V1.VirtualMachine.DomainResource`](#model/managedappsv1virtualmachinedomainresource)
 type ManagedAppsV1VirtualMachineDomainCollection = []ManagedAppsV1VirtualMachineDomainResource
@@ -20631,6 +20833,12 @@ type MailWebhookMailboxFilter = string
 // MailWebhookStatus Example: active
 type MailWebhookStatus string
 
+// ManagedAppsMetricsPeriod Example: daily
+type ManagedAppsMetricsPeriod string
+
+// ManagedAppsProjectName Example: openclaw-x7k2
+type ManagedAppsProjectName = string
+
 // ManagedAppsVirtualMachineId Example: 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f
 type ManagedAppsVirtualMachineId = openapi_types.UUID
 
@@ -21642,6 +21850,16 @@ type MailListWebhookDeliveryLogsV1Params struct {
 	// PerPage Number of items per page
 	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
 }
+
+// ManagedAppsGetVirtualMachineMetricsV1Params defines parameters for ManagedAppsGetVirtualMachineMetricsV1.
+type ManagedAppsGetVirtualMachineMetricsV1Params struct {
+	// Period Trailing time range: `daily` (last 24 hours, 10-minute points), `weekly` (last 7 days, 1-hour points),
+	// `monthly` (last 30 days, 1-hour points) or `6months` (last 180 days, 1-day points)
+	Period ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod `form:"period" json:"period"`
+}
+
+// ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod defines parameters for ManagedAppsGetVirtualMachineMetricsV1.
+type ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod string
 
 // ReachListContactsV1Params defines parameters for ReachListContactsV1.
 type ReachListContactsV1Params struct {
@@ -30718,6 +30936,38 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId} (the `ManagedAppsGetVirtualMachineV1` operationId).
 	ManagedAppsGetVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsListApplicationsV1 List applications
+	//
+	// Retrieve the complete list of apps installed on a Managed apps virtual machine, with their Docker Compose
+	// project name, state and catalog app.
+	//
+	// Use this endpoint to find the `project_name` of an installed app.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications (the `ManagedAppsListApplicationsV1` operationId).
+	ManagedAppsListApplicationsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsGetApplicationSettingsV1 Get application settings
+	//
+	// Read an installed app's docker-compose.yaml and current .env from its virtual machine.
+	// Only non-empty .env values whose key name contains TOKEN, KEY, SECRET or PASSWORD (in any letter case)
+	// come back as `__REDACTED__`. All other .env values and the whole docker-compose.yaml are returned as stored.
+	// The virtual machine must be running.
+	//
+	// Use this endpoint to review an app's configuration before changing it.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
+	ManagedAppsGetApplicationSettingsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsGetVirtualMachineMetricsV1 Get virtual machine metrics
+	//
+	// Retrieve CPU, memory, disk and network usage of a Managed apps virtual machine over a trailing period.
+	// A value is `null` when no data was collected for that interval.
+	//
+	// Use this endpoint to check whether an app is short of CPU, memory or disk.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics (the `ManagedAppsGetVirtualMachineMetricsV1` operationId).
+	ManagedAppsGetVirtualMachineMetricsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachListContactsV1 List contacts
 	//
@@ -44627,6 +44877,68 @@ func (c *Client) ManagedAppsListVirtualMachinesV1(ctx context.Context, reqEditor
 // Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId} (the `ManagedAppsGetVirtualMachineV1` operationId).
 func (c *Client) ManagedAppsGetVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewManagedAppsGetVirtualMachineV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsListApplicationsV1 List applications
+//
+// Retrieve the complete list of apps installed on a Managed apps virtual machine, with their Docker Compose
+// project name, state and catalog app.
+//
+// Use this endpoint to find the `project_name` of an installed app.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications (the `ManagedAppsListApplicationsV1` operationId).
+func (c *Client) ManagedAppsListApplicationsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsListApplicationsV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsGetApplicationSettingsV1 Get application settings
+//
+// Read an installed app's docker-compose.yaml and current .env from its virtual machine.
+// Only non-empty .env values whose key name contains TOKEN, KEY, SECRET or PASSWORD (in any letter case)
+// come back as `__REDACTED__`. All other .env values and the whole docker-compose.yaml are returned as stored.
+// The virtual machine must be running.
+//
+// Use this endpoint to review an app's configuration before changing it.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
+func (c *Client) ManagedAppsGetApplicationSettingsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsGetApplicationSettingsV1Request(c.Server, virtualMachineId, projectName)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsGetVirtualMachineMetricsV1 Get virtual machine metrics
+//
+// Retrieve CPU, memory, disk and network usage of a Managed apps virtual machine over a trailing period.
+// A value is `null` when no data was collected for that interval.
+//
+// Use this endpoint to check whether an app is short of CPU, memory or disk.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics (the `ManagedAppsGetVirtualMachineMetricsV1` operationId).
+func (c *Client) ManagedAppsGetVirtualMachineMetricsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsGetVirtualMachineMetricsV1Request(c.Server, virtualMachineId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -65742,6 +66054,138 @@ func NewManagedAppsGetVirtualMachineV1Request(server string, virtualMachineId Ma
 	return req, nil
 }
 
+// NewManagedAppsListApplicationsV1Request constructs an http.Request for the ManagedAppsListApplicationsV1 method
+func NewManagedAppsListApplicationsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/applications"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsGetApplicationSettingsV1Request constructs an http.Request for the ManagedAppsGetApplicationSettingsV1 method
+func NewManagedAppsGetApplicationSettingsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "projectName", projectName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/applications/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsGetVirtualMachineMetricsV1Request constructs an http.Request for the ManagedAppsGetVirtualMachineMetricsV1 method
+func NewManagedAppsGetVirtualMachineMetricsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/metrics"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewReachListContactsV1Request constructs an http.Request for the ReachListContactsV1 method
 func NewReachListContactsV1Request(server string, params *ReachListContactsV1Params) (*http.Request, error) {
 	var err error
@@ -79267,6 +79711,44 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId} (the `ManagedAppsGetVirtualMachineV1` operationId).
 	ManagedAppsGetVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsGetVirtualMachineV1Response, error)
+
+	// ManagedAppsListApplicationsV1WithResponse List applications
+	//
+	// Retrieve the complete list of apps installed on a Managed apps virtual machine, with their Docker Compose
+	// project name, state and catalog app.
+	//
+	// Use this endpoint to find the `project_name` of an installed app.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications (the `ManagedAppsListApplicationsV1` operationId).
+	ManagedAppsListApplicationsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsListApplicationsV1Response, error)
+
+	// ManagedAppsGetApplicationSettingsV1WithResponse Get application settings
+	//
+	// Read an installed app's docker-compose.yaml and current .env from its virtual machine.
+	// Only non-empty .env values whose key name contains TOKEN, KEY, SECRET or PASSWORD (in any letter case)
+	// come back as `__REDACTED__`. All other .env values and the whole docker-compose.yaml are returned as stored.
+	// The virtual machine must be running.
+	//
+	// Use this endpoint to review an app's configuration before changing it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
+	ManagedAppsGetApplicationSettingsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsGetApplicationSettingsV1Response, error)
+
+	// ManagedAppsGetVirtualMachineMetricsV1WithResponse Get virtual machine metrics
+	//
+	// Retrieve CPU, memory, disk and network usage of a Managed apps virtual machine over a trailing period.
+	// A value is `null` when no data was collected for that interval.
+	//
+	// Use this endpoint to check whether an app is short of CPU, memory or disk.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics (the `ManagedAppsGetVirtualMachineMetricsV1` operationId).
+	ManagedAppsGetVirtualMachineMetricsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params, reqEditors ...RequestEditorFn) (*ManagedAppsGetVirtualMachineMetricsV1Response, error)
 
 	// ReachListContactsV1WithResponse List contacts
 	//
@@ -102905,6 +103387,199 @@ func (r ManagedAppsGetVirtualMachineV1Response) ContentType() string {
 	return ""
 }
 
+type ManagedAppsListApplicationsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1ApplicationApplicationCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsListApplicationsV1Response) GetJSON200() *ManagedAppsV1ApplicationApplicationCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsListApplicationsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsListApplicationsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsListApplicationsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsListApplicationsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsListApplicationsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsListApplicationsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsListApplicationsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsGetApplicationSettingsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1ApplicationApplicationSettingsResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsGetApplicationSettingsV1Response) GetJSON200() *ManagedAppsV1ApplicationApplicationSettingsResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsGetApplicationSettingsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsGetApplicationSettingsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsGetApplicationSettingsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsGetApplicationSettingsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsGetApplicationSettingsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsGetApplicationSettingsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsGetApplicationSettingsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsGetVirtualMachineMetricsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1MetricsMetricsResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsGetVirtualMachineMetricsV1Response) GetJSON200() *ManagedAppsV1MetricsMetricsResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsGetVirtualMachineMetricsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsGetVirtualMachineMetricsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsGetVirtualMachineMetricsV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsGetVirtualMachineMetricsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsGetVirtualMachineMetricsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsGetVirtualMachineMetricsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsGetVirtualMachineMetricsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsGetVirtualMachineMetricsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ReachListContactsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -121263,6 +121938,62 @@ func (c *ClientWithResponses) ManagedAppsGetVirtualMachineV1WithResponse(ctx con
 		return nil, err
 	}
 	return ParseManagedAppsGetVirtualMachineV1Response(rsp)
+}
+
+// ManagedAppsListApplicationsV1WithResponse List applications
+//
+// Retrieve the complete list of apps installed on a Managed apps virtual machine, with their Docker Compose
+// project name, state and catalog app.
+//
+// Use this endpoint to find the `project_name` of an installed app.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications (the `ManagedAppsListApplicationsV1` operationId).
+func (c *ClientWithResponses) ManagedAppsListApplicationsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsListApplicationsV1Response, error) {
+	rsp, err := c.ManagedAppsListApplicationsV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsListApplicationsV1Response(rsp)
+}
+
+// ManagedAppsGetApplicationSettingsV1WithResponse Get application settings
+//
+// Read an installed app's docker-compose.yaml and current .env from its virtual machine.
+// Only non-empty .env values whose key name contains TOKEN, KEY, SECRET or PASSWORD (in any letter case)
+// come back as `__REDACTED__`. All other .env values and the whole docker-compose.yaml are returned as stored.
+// The virtual machine must be running.
+//
+// Use this endpoint to review an app's configuration before changing it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
+func (c *ClientWithResponses) ManagedAppsGetApplicationSettingsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsGetApplicationSettingsV1Response, error) {
+	rsp, err := c.ManagedAppsGetApplicationSettingsV1(ctx, virtualMachineId, projectName, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsGetApplicationSettingsV1Response(rsp)
+}
+
+// ManagedAppsGetVirtualMachineMetricsV1WithResponse Get virtual machine metrics
+//
+// Retrieve CPU, memory, disk and network usage of a Managed apps virtual machine over a trailing period.
+// A value is `null` when no data was collected for that interval.
+//
+// Use this endpoint to check whether an app is short of CPU, memory or disk.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics (the `ManagedAppsGetVirtualMachineMetricsV1` operationId).
+func (c *ClientWithResponses) ManagedAppsGetVirtualMachineMetricsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params, reqEditors ...RequestEditorFn) (*ManagedAppsGetVirtualMachineMetricsV1Response, error) {
+	rsp, err := c.ManagedAppsGetVirtualMachineMetricsV1(ctx, virtualMachineId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsGetVirtualMachineMetricsV1Response(rsp)
 }
 
 // ReachListContactsV1WithResponse List contacts
@@ -140914,6 +141645,154 @@ func ParseManagedAppsGetVirtualMachineV1Response(rsp *http.Response) (*ManagedAp
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsListApplicationsV1Response parses an HTTP response from a ManagedAppsListApplicationsV1WithResponse call
+func ParseManagedAppsListApplicationsV1Response(rsp *http.Response) (*ManagedAppsListApplicationsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsListApplicationsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1ApplicationApplicationCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsGetApplicationSettingsV1Response parses an HTTP response from a ManagedAppsGetApplicationSettingsV1WithResponse call
+func ParseManagedAppsGetApplicationSettingsV1Response(rsp *http.Response) (*ManagedAppsGetApplicationSettingsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsGetApplicationSettingsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1ApplicationApplicationSettingsResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsGetVirtualMachineMetricsV1Response parses an HTTP response from a ManagedAppsGetVirtualMachineMetricsV1WithResponse call
+func ParseManagedAppsGetVirtualMachineMetricsV1Response(rsp *http.Response) (*ManagedAppsGetVirtualMachineMetricsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsGetVirtualMachineMetricsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1MetricsMetricsResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

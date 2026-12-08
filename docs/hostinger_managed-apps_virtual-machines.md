@@ -31,4 +31,5 @@ hostinger managed-apps virtual-machines [flags]
 * [hostinger managed-apps](hostinger_managed-apps.md)	 - Managed Apps commands
 * [hostinger managed-apps virtual-machines get](hostinger_managed-apps_virtual-machines_get.md)	 - Get virtual machine
 * [hostinger managed-apps virtual-machines list](hostinger_managed-apps_virtual-machines_list.md)	 - List virtual machines
+* [hostinger managed-apps virtual-machines metrics](hostinger_managed-apps_virtual-machines_metrics.md)	 - Get virtual machine metrics
 

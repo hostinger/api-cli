@@ -1999,10 +1999,25 @@
     "method": "PATCH",
     "path": "/api/mail/v1/webhooks/{webhookId}"
   },
+  "managed-apps_getApplicationSettingsV1": {
+    "command": "hostinger managed-apps applications settings",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}"
+  },
+  "managed-apps_getVirtualMachineMetricsV1": {
+    "command": "hostinger managed-apps virtual-machines metrics",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics"
+  },
   "managed-apps_getVirtualMachineV1": {
     "command": "hostinger managed-apps virtual-machines get",
     "method": "GET",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}"
+  },
+  "managed-apps_listApplicationsV1": {
+    "command": "hostinger managed-apps applications list",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications"
   },
   "managed-apps_listDataCentersV1": {
     "command": "hostinger managed-apps data-centers list",

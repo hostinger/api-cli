@@ -1,0 +1,18 @@
+package applications
+
+import (
+	"github.com/hostinger/api-cli/utils"
+	"github.com/spf13/cobra"
+)
+
+var GroupCmd = &cobra.Command{
+	Use:   "applications",
+	Short: "Applications commands",
+	Args:  cobra.ArbitraryArgs,
+	RunE:  utils.GroupRunE,
+}
+
+func init() {
+	GroupCmd.AddCommand(ListCmd)
+	GroupCmd.AddCommand(SettingsCmd)
+}
