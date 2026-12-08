@@ -15,7 +15,7 @@ import (
 var UpdateHostingerCmd = &cobra.Command{
 	Use:     "update-hostinger [username] <software>",
 	Short:   "Update Hostinger WordPress plugin",
-	Long:    "Update a Hostinger plugin to its latest version on a WordPress installation.\n\nProvide the WordPress installation (software) identifier in the path. It can\nbe obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).\n\nThis operation is asynchronous: a successful response only means the update job\nhas been queued.\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
+	Long:    "Update a Hostinger plugin to its latest version on a WordPress installation.\n\nProvide the WordPress installation (software) identifier in the path. It can\nbe obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).\n\nThis operation is asynchronous: the 202 response means the update is queued, not\nfinished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few\nseconds until `status` is `succeeded`, or `failed` with the reason in\n`error.message`.\n\nReturns 409 with a `job_id` while an update of the same plugin on the same\ninstallation is already queued or running. Poll that job until it finishes, then\nretry the request.\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
 	Example: "  hostinger wordpress plugins update-hostinger u123456789 1232456789 --slug hostinger-affiliate-plugin",
 	ValidArgsFunction: utils.CompleteArgs(&utils.ArgSource{
 		Value: "username",
@@ -45,7 +45,7 @@ var UpdateHostingerCmd = &cobra.Command{
 			return err
 		}
 		call := func(ctx context.Context) ([]byte, int, error) {
-			r, err := api.Request().HostingUpdateHostingerWordPressPluginV1WithBodyWithResponse(ctx, username, args[0], "application/json", bytes.NewReader(payload))
+			r, err := api.Request().HostingUpdateHostingerWordPressPluginV2WithBodyWithResponse(ctx, username, args[0], "application/json", bytes.NewReader(payload))
 			if err != nil {
 				return nil, 0, err
 			}

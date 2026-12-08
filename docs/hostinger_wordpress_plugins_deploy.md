@@ -9,6 +9,15 @@ Deploy a WordPress plugin from an already uploaded directory.
 This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
 The plugin will be activated and made available in the WordPress admin panel.
 
+This operation is asynchronous: the 202 response means the deploy is queued, not
+finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+seconds until `status` is `succeeded`, or `failed` with the reason in
+`error.message`.
+
+Returns 409 with a `job_id` while a deploy of the same plugin to the same website
+is already queued or running. Poll that job until it finishes, then retry the
+request.
+
 The website can be given as [domain] (the account username is looked up), as <username> <domain>, or left out, in which case it comes from --domain, HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, the default_domain in the config file, or a prompt when run in a terminal.
 
 ```

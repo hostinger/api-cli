@@ -31,9 +31,11 @@ hostinger wordpress themes [flags]
 * [hostinger wordpress](hostinger_wordpress.md)	 - WordPress commands
 * [hostinger wordpress themes activate](hostinger_wordpress_themes_activate.md)	 - Activate WordPress theme
 * [hostinger wordpress themes deploy](hostinger_wordpress_themes_deploy.md)	 - Deploy WordPress theme
+* [hostinger wordpress themes deploy-deprecated](hostinger_wordpress_themes_deploy-deprecated.md)	 - Deploy WordPress theme
 * [hostinger wordpress themes install](hostinger_wordpress_themes_install.md)	 - Install WordPress theme
 * [hostinger wordpress themes list](hostinger_wordpress_themes_list.md)	 - List WordPress themes
 * [hostinger wordpress themes list-installed](hostinger_wordpress_themes_list-installed.md)	 - List installed WordPress themes
 * [hostinger wordpress themes uninstall](hostinger_wordpress_themes_uninstall.md)	 - Uninstall WordPress themes
+* [hostinger wordpress themes uninstall-deprecated](hostinger_wordpress_themes_uninstall-deprecated.md)	 - Uninstall WordPress themes
 * [hostinger wordpress themes update](hostinger_wordpress_themes_update.md)	 - Update WordPress themes
 

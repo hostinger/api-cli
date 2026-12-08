@@ -15,7 +15,7 @@ import (
 var UninstallCmd = &cobra.Command{
 	Use:     "uninstall [username] <software>",
 	Short:   "Uninstall WordPress themes",
-	Long:    "Uninstall one or more themes from a WordPress installation.\n\nProvide the WordPress installation (software) identifier in the path. It can\nbe obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).\n\nThis operation is asynchronous: a successful response only means the uninstall\njob has been queued.\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
+	Long:    "Uninstall one or more themes from a WordPress installation.\n\nProvide the WordPress installation (software) identifier in the path. It can\nbe obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).\n\nThis operation is asynchronous: the 202 response means the uninstall is queued,\nnot finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every\nfew seconds until `status` is `succeeded`, or `failed` with the reason in\n`error.message`.\n\nReturns 409 with a `job_id` while an uninstall of the same set of themes on the\nsame installation is already queued or running. Poll that job until it finishes,\nthen retry the request.\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
 	Example: "  hostinger wordpress themes uninstall u123456789 1232456789 --themes twentytwenty,twentytwentyone",
 	ValidArgsFunction: utils.CompleteArgs(&utils.ArgSource{
 		Value: "username",
@@ -49,7 +49,7 @@ var UninstallCmd = &cobra.Command{
 			return err
 		}
 		call := func(ctx context.Context) ([]byte, int, error) {
-			r, err := api.Request().HostingUninstallWordPressThemesV1WithBodyWithResponse(ctx, username, args[0], "application/json", bytes.NewReader(payload))
+			r, err := api.Request().HostingUninstallWordPressThemesV2WithBodyWithResponse(ctx, username, args[0], "application/json", bytes.NewReader(payload))
 			if err != nil {
 				return nil, 0, err
 			}

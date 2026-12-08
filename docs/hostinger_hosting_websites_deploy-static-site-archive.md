@@ -17,6 +17,14 @@ Node.js applications, use `Create NodeJS build from archive` instead, or
 `Start Node.js build` if the archive is already uploaded. For WordPress sites,
 use `Import WordPress website`.
 
+This operation is asynchronous: the 202 response means the deploy is queued, not
+finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+seconds until `status` is `succeeded`, or `failed` with the reason in
+`error.message`.
+
+Returns 409 with a `job_id` while a deploy to the same website is already queued
+or running. Poll that job until it finishes, then retry the request.
+
 The website can be given as [domain] (the account username is looked up), as <username> <domain>, or left out, in which case it comes from --domain, HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, the default_domain in the config file, or a prompt when run in a terminal.
 
 ```

@@ -15,4 +15,5 @@ var GroupCmd = &cobra.Command{
 func init() {
 	GroupCmd.AddCommand(ShowMemcachedStatusCmd)
 	GroupCmd.AddCommand(ToggleMemcachedCmd)
+	GroupCmd.AddCommand(ToggleMemcachedDeprecatedCmd)
 }

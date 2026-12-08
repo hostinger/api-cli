@@ -15,7 +15,7 @@ import (
 var DeleteCmd = &cobra.Command{
 	Use:     "delete [username] <software>",
 	Short:   "Delete WordPress installation",
-	Long:    "Delete the specified WordPress installation, with optional file and database\nremoval. This removes all associated components including plugins, themes,\nstaging websites and any other related data.\n\nProvide the WordPress installation (software) identifier in the path. It can\nbe obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
+	Long:    "Delete the specified WordPress installation, with optional file and database\nremoval. This removes all associated components including plugins, themes,\nstaging websites and any other related data.\n\nProvide the WordPress installation (software) identifier in the path. It can\nbe obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).\n\nThis operation is asynchronous: the 202 response means the deletion is queued, not\nfinished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few\nseconds until `status` is `succeeded`, or `failed` with the reason in\n`error.message`.\n\nReturns 409 with a `job_id` while a deletion of the same installation is already\nqueued or running. Poll that job until it finishes, then retry the request.\n\nThe deletion job fails if another change to the installation, such as a core\nupdate, is still running. Wait for that job to finish, then retry the deletion.\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
 	Example: "  hostinger wordpress installations delete u123456789 1232456789",
 	ValidArgsFunction: utils.CompleteArgs(&utils.ArgSource{
 		Value: "username",
@@ -49,7 +49,7 @@ var DeleteCmd = &cobra.Command{
 			return err
 		}
 		call := func(ctx context.Context) ([]byte, int, error) {
-			r, err := api.Request().HostingDeleteWordPressInstallationV1WithBodyWithResponse(ctx, username, args[0], "application/json", bytes.NewReader(payload))
+			r, err := api.Request().HostingDeleteWordPressInstallationV2WithBodyWithResponse(ctx, username, args[0], "application/json", bytes.NewReader(payload))
 			if err != nil {
 				return nil, 0, err
 			}

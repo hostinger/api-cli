@@ -21701,6 +21701,8 @@ type HostingGenerateWebsiteImagesV1JSONRequestBody = HostingV1ContentGenerateIma
 type HostingSetupWebsiteDatabaseV1JSONRequestBody = HostingV1DatabasesSetupDatabaseRequest
 
 // HostingDeployStaticSiteArchiveV1JSONRequestBody defines body for HostingDeployStaticSiteArchiveV1 for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type HostingDeployStaticSiteArchiveV1JSONRequestBody = HostingV1WebsitesDeployArchiveRequest
 
 // HostingUpdateGitAutoDeploymentSettingsV1JSONRequestBody defines body for HostingUpdateGitAutoDeploymentSettingsV1 for application/json ContentType.
@@ -21731,6 +21733,8 @@ type HostingUpdatePHPExtensionsV1JSONRequestBody = HostingV1PhpUpdatePhpExtensio
 type HostingUpdatePHPOptionsV1JSONRequestBody = HostingV1PhpUpdatePhpOptionsRequest
 
 // HostingUpdatePHPVersionV1JSONRequestBody defines body for HostingUpdatePHPVersionV1 for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type HostingUpdatePHPVersionV1JSONRequestBody = HostingV1PhpUpdatePhpVersionRequest
 
 // HostingCreatePocketBaseBackendV1JSONRequestBody defines body for HostingCreatePocketBaseBackendV1 for application/json ContentType.
@@ -21752,9 +21756,13 @@ type HostingCreateWebsiteSubdomainV1JSONRequestBody = HostingV1DomainsCreateSubd
 type HostingImportWordPressWebsiteV1JSONRequestBody = WordPressV1InstallationsImportWordPressRequest
 
 // HostingDeployWordPressPluginV1JSONRequestBody defines body for HostingDeployWordPressPluginV1 for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type HostingDeployWordPressPluginV1JSONRequestBody = WordPressV1PluginsDeployPluginRequest
 
 // HostingDeployWordPressThemeV1JSONRequestBody defines body for HostingDeployWordPressThemeV1 for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type HostingDeployWordPressThemeV1JSONRequestBody = WordPressV1ThemesDeployThemeRequest
 
 // HostingInstallWordPressV1JSONRequestBody defines body for HostingInstallWordPressV1 for application/json ContentType.
@@ -21764,6 +21772,8 @@ type HostingInstallWordPressV1JSONRequestBody = WordPressV1InstallationsInstallW
 type HostingCheckIfWordPressInstallationsAreValidV1JSONRequestBody = WordPressV1InstallationsCheckIsValidRequest
 
 // HostingDeleteWordPressInstallationV1JSONRequestBody defines body for HostingDeleteWordPressInstallationV1 for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type HostingDeleteWordPressInstallationV1JSONRequestBody = WordPressV1InstallationsDeleteInstallationRequest
 
 // HostingGenerateImagesV1JSONRequestBody defines body for HostingGenerateImagesV1 for application/json ContentType.
@@ -21776,21 +21786,29 @@ type HostingSetAIOptionStatusV1JSONRequestBody = WordPressV1HostingerPluginsUpda
 type HostingToggleMaintenanceModeV1JSONRequestBody = WordPressV1MaintenanceToggleMaintenanceRequest
 
 // HostingToggleMemcachedObjectCacheV1JSONRequestBody defines body for HostingToggleMemcachedObjectCacheV1 for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type HostingToggleMemcachedObjectCacheV1JSONRequestBody = WordPressV1MemcachedToggleMemcachedRequest
 
 // HostingActivateWordPressPluginV1JSONRequestBody defines body for HostingActivateWordPressPluginV1 for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type HostingActivateWordPressPluginV1JSONRequestBody = WordPressV1PluginsActivatePluginRequest
 
 // HostingDeactivateWordPressPluginV1JSONRequestBody defines body for HostingDeactivateWordPressPluginV1 for application/json ContentType.
 type HostingDeactivateWordPressPluginV1JSONRequestBody = WordPressV1PluginsDeactivatePluginRequest
 
 // HostingUpdateHostingerWordPressPluginV1JSONRequestBody defines body for HostingUpdateHostingerWordPressPluginV1 for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type HostingUpdateHostingerWordPressPluginV1JSONRequestBody = WordPressV1PluginsUpdateHostingerPluginRequest
 
 // HostingInstallWordPressPluginsV1JSONRequestBody defines body for HostingInstallWordPressPluginsV1 for application/json ContentType.
 type HostingInstallWordPressPluginsV1JSONRequestBody = WordPressV1PluginsInstallPluginsRequest
 
 // HostingUninstallWordPressPluginsV1JSONRequestBody defines body for HostingUninstallWordPressPluginsV1 for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type HostingUninstallWordPressPluginsV1JSONRequestBody = WordPressV1PluginsUninstallPluginsRequest
 
 // HostingUpdateWordPressPluginsV1JSONRequestBody defines body for HostingUpdateWordPressPluginsV1 for application/json ContentType.
@@ -21803,6 +21821,8 @@ type HostingActivateWordPressThemeV1JSONRequestBody = WordPressV1ThemesActivateT
 type HostingInstallWordPressThemeV1JSONRequestBody = WordPressV1ThemesInstallThemeRequest
 
 // HostingUninstallWordPressThemesV1JSONRequestBody defines body for HostingUninstallWordPressThemesV1 for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type HostingUninstallWordPressThemesV1JSONRequestBody = WordPressV1ThemesUninstallThemesRequest
 
 // HostingUpdateWordPressThemesV1JSONRequestBody defines body for HostingUpdateWordPressThemesV1 for application/json ContentType.
@@ -21827,6 +21847,36 @@ type HostingStartWebsiteSetupV1JSONRequestBody = HostingV1OnboardingsStartOnboar
 //
 // Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type HostingCreateWebsiteV1JSONRequestBody = HostingV1WebsitesCreateWebsiteRequest
+
+// HostingDeployStaticSiteArchiveV2JSONRequestBody defines body for HostingDeployStaticSiteArchiveV2 for application/json ContentType.
+type HostingDeployStaticSiteArchiveV2JSONRequestBody = HostingV1WebsitesDeployArchiveRequest
+
+// HostingUpdatePHPVersionV2JSONRequestBody defines body for HostingUpdatePHPVersionV2 for application/json ContentType.
+type HostingUpdatePHPVersionV2JSONRequestBody = HostingV1PhpUpdatePhpVersionRequest
+
+// HostingDeployWordPressPluginV2JSONRequestBody defines body for HostingDeployWordPressPluginV2 for application/json ContentType.
+type HostingDeployWordPressPluginV2JSONRequestBody = WordPressV1PluginsDeployPluginRequest
+
+// HostingDeployWordPressThemeV2JSONRequestBody defines body for HostingDeployWordPressThemeV2 for application/json ContentType.
+type HostingDeployWordPressThemeV2JSONRequestBody = WordPressV1ThemesDeployThemeRequest
+
+// HostingDeleteWordPressInstallationV2JSONRequestBody defines body for HostingDeleteWordPressInstallationV2 for application/json ContentType.
+type HostingDeleteWordPressInstallationV2JSONRequestBody = WordPressV1InstallationsDeleteInstallationRequest
+
+// HostingToggleMemcachedObjectCacheV2JSONRequestBody defines body for HostingToggleMemcachedObjectCacheV2 for application/json ContentType.
+type HostingToggleMemcachedObjectCacheV2JSONRequestBody = WordPressV1MemcachedToggleMemcachedRequest
+
+// HostingActivateWordPressPluginV2JSONRequestBody defines body for HostingActivateWordPressPluginV2 for application/json ContentType.
+type HostingActivateWordPressPluginV2JSONRequestBody = WordPressV1PluginsActivatePluginRequest
+
+// HostingUpdateHostingerWordPressPluginV2JSONRequestBody defines body for HostingUpdateHostingerWordPressPluginV2 for application/json ContentType.
+type HostingUpdateHostingerWordPressPluginV2JSONRequestBody = WordPressV1PluginsUpdateHostingerPluginRequest
+
+// HostingUninstallWordPressPluginsV2JSONRequestBody defines body for HostingUninstallWordPressPluginsV2 for application/json ContentType.
+type HostingUninstallWordPressPluginsV2JSONRequestBody = WordPressV1PluginsUninstallPluginsRequest
+
+// HostingUninstallWordPressThemesV2JSONRequestBody defines body for HostingUninstallWordPressThemesV2 for application/json ContentType.
+type HostingUninstallWordPressThemesV2JSONRequestBody = WordPressV1ThemesUninstallThemesRequest
 
 // MailUpdateAutoreplyV1JSONRequestBody defines body for MailUpdateAutoreplyV1 for application/json ContentType.
 type MailUpdateAutoreplyV1JSONRequestBody = MailV1SchemaUpsertAutoreplyRequestSchema
@@ -26942,6 +26992,8 @@ type ClientInterface interface {
 
 	// HostingDeployStaticSiteArchiveV1WithBody Deploy static site archive
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy` instead.
+	//
 	// Deploy a static application from an archive file.
 	//
 	// WARNING: this overwrites the website's existing contents and cannot be undone —
@@ -26958,9 +27010,13 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployStaticSiteArchiveV1WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingDeployStaticSiteArchiveV1 Deploy static site archive
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy` instead.
 	//
 	// Deploy a static application from an archive file.
 	//
@@ -26978,6 +27034,8 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployStaticSiteArchiveV1(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingDeleteGitAutoDeploymentSettingsV1 Delete Git auto-deployment settings
@@ -27561,6 +27619,8 @@ type ClientInterface interface {
 
 	// HostingUpdatePHPVersionV1WithBody Update PHP version
 	//
+	// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version` instead.
+	//
 	// Changes the PHP version of the website.
 	//
 	// Use the Get PHP details endpoint to see the versions available for the website.
@@ -27568,9 +27628,13 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUpdatePHPVersionV1WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingUpdatePHPVersionV1 Update PHP version
+	//
+	// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version` instead.
 	//
 	// Changes the PHP version of the website.
 	//
@@ -27579,6 +27643,8 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUpdatePHPVersionV1(ctx context.Context, username UsernamePath, domain Domain, body HostingUpdatePHPVersionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingDeletePocketBaseBackendV1 Delete PocketBase backend
@@ -27881,11 +27947,15 @@ type ClientInterface interface {
 
 	// HostingDeleteWebsiteSubdomainV1 Delete website subdomain
 	//
+	// Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain}` instead.
+	//
 	// Delete an existing subdomain from the selected website.
 	//
 	// Use this endpoint to remove subdomains that are no longer needed.
 	//
 	// Corresponds with DELETE /api/hosting/v1/accounts/{username}/websites/{domain}/subdomains/{subdomain} (the `HostingDeleteWebsiteSubdomainV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeleteWebsiteSubdomainV1(ctx context.Context, username UsernamePath, domain Domain, subdomain SubdomainPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingImportWordPressWebsiteV1WithBody Import WordPress website
@@ -27920,6 +27990,8 @@ type ClientInterface interface {
 
 	// HostingDeployWordPressPluginV1WithBody Deploy WordPress plugin
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy` instead.
+	//
 	// Deploy a WordPress plugin from an already uploaded directory.
 	//
 	// This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
@@ -27928,10 +28000,14 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployWordPressPluginV1WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingDeployWordPressPluginV1 Deploy WordPress plugin
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy` instead.
+	//
 	// Deploy a WordPress plugin from an already uploaded directory.
 	//
 	// This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
@@ -27940,9 +28016,13 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployWordPressPluginV1(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressPluginV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingDeployWordPressThemeV1WithBody Deploy WordPress theme
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy` instead.
 	//
 	// Deploy a WordPress theme from an already uploaded directory.
 	//
@@ -27952,9 +28032,13 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployWordPressThemeV1WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingDeployWordPressThemeV1 Deploy WordPress theme
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy` instead.
 	//
 	// Deploy a WordPress theme from an already uploaded directory.
 	//
@@ -27964,6 +28048,8 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployWordPressThemeV1(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressThemeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingInstallWordPressV1WithBody Install WordPress
@@ -28087,6 +28173,8 @@ type ClientInterface interface {
 
 	// HostingDeleteWordPressInstallationV1WithBody Delete WordPress installation
 	//
+	// Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/wordpress/{software}` instead.
+	//
 	// Delete the specified WordPress installation, with optional file and database
 	// removal. This removes all associated components including plugins, themes,
 	// staging websites and any other related data.
@@ -28097,9 +28185,13 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with DELETE /api/hosting/v1/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeleteWordPressInstallationV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingDeleteWordPressInstallationV1 Delete WordPress installation
+	//
+	// Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/wordpress/{software}` instead.
 	//
 	// Delete the specified WordPress installation, with optional file and database
 	// removal. This removes all associated components including plugins, themes,
@@ -28111,6 +28203,8 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with DELETE /api/hosting/v1/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeleteWordPressInstallationV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingDeleteWordPressInstallationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingGetGenerationResultV1 Get generation result
@@ -28325,6 +28419,8 @@ type ClientInterface interface {
 
 	// HostingToggleMemcachedObjectCacheV1WithBody Toggle Memcached object cache
 	//
+	// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle` instead.
+	//
 	// Activate or deactivate the Memcached object cache for the specified WordPress
 	// installation, based on the `enabled` flag.
 	//
@@ -28334,9 +28430,13 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /api/hosting/v1/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingToggleMemcachedObjectCacheV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingToggleMemcachedObjectCacheV1 Toggle Memcached object cache
+	//
+	// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle` instead.
 	//
 	// Activate or deactivate the Memcached object cache for the specified WordPress
 	// installation, based on the `enabled` flag.
@@ -28347,6 +28447,8 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /api/hosting/v1/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingToggleMemcachedObjectCacheV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingToggleMemcachedObjectCacheV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingListInstalledWordPressPluginsV1 List installed WordPress plugins
@@ -28362,6 +28464,8 @@ type ClientInterface interface {
 
 	// HostingActivateWordPressPluginV1WithBody Activate WordPress plugin
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate` instead.
+	//
 	// Activate an installed plugin on a WordPress installation.
 	//
 	// Provide the WordPress installation (software) identifier in the path. It can
@@ -28373,9 +28477,13 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingActivateWordPressPluginV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingActivateWordPressPluginV1 Activate WordPress plugin
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate` instead.
 	//
 	// Activate an installed plugin on a WordPress installation.
 	//
@@ -28388,6 +28496,8 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingActivateWordPressPluginV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingActivateWordPressPluginV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingListAvailableWordPressPluginsV1 List available WordPress plugins
@@ -28433,6 +28543,10 @@ type ClientInterface interface {
 
 	// HostingUpdateHostingerWordPressPluginV1WithBody Update Hostinger WordPress plugin
 	//
+	// Deprecated: use
+	// `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update`
+	// instead.
+	//
 	// Update a Hostinger plugin to its latest version on a WordPress installation.
 	//
 	// Provide the WordPress installation (software) identifier in the path. It can
@@ -28444,9 +28558,15 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUpdateHostingerWordPressPluginV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingUpdateHostingerWordPressPluginV1 Update Hostinger WordPress plugin
+	//
+	// Deprecated: use
+	// `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update`
+	// instead.
 	//
 	// Update a Hostinger plugin to its latest version on a WordPress installation.
 	//
@@ -28459,6 +28579,8 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUpdateHostingerWordPressPluginV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateHostingerWordPressPluginV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingInstallWordPressPluginsV1WithBody Install WordPress plugins
@@ -28497,6 +28619,8 @@ type ClientInterface interface {
 
 	// HostingUninstallWordPressPluginsV1WithBody Uninstall WordPress plugins
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall` instead.
+	//
 	// Uninstall one or more plugins from a WordPress installation.
 	//
 	// Provide the WordPress installation (software) identifier in the path. It can
@@ -28508,9 +28632,13 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUninstallWordPressPluginsV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingUninstallWordPressPluginsV1 Uninstall WordPress plugins
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall` instead.
 	//
 	// Uninstall one or more plugins from a WordPress installation.
 	//
@@ -28523,6 +28651,8 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUninstallWordPressPluginsV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressPluginsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingUpdateWordPressPluginsV1WithBody Update WordPress plugins
@@ -28642,6 +28772,8 @@ type ClientInterface interface {
 
 	// HostingUninstallWordPressThemesV1WithBody Uninstall WordPress themes
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall` instead.
+	//
 	// Uninstall one or more themes from a WordPress installation.
 	//
 	// Provide the WordPress installation (software) identifier in the path. It can
@@ -28653,9 +28785,13 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUninstallWordPressThemesV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingUninstallWordPressThemesV1 Uninstall WordPress themes
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall` instead.
 	//
 	// Uninstall one or more themes from a WordPress installation.
 	//
@@ -28668,6 +28804,8 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUninstallWordPressThemesV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressThemesV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingUpdateWordPressThemesV1WithBody Update WordPress themes
@@ -29284,6 +29422,468 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/hosting/v1/wordpress/themes (the `HostingListWordPressThemesV1` operationId).
 	HostingListWordPressThemesV1(ctx context.Context, params *HostingListWordPressThemesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingDeployStaticSiteArchiveV2WithBody Deploy static site archive
+	//
+	// Deploy a static application from an archive file.
+	//
+	// WARNING: this overwrites the website's existing contents and cannot be undone —
+	// verify this is intended before calling this endpoint.
+	//
+	// This endpoint allows you to deploy a static application from an archive
+	// file that has been uploaded to the website's directory.
+	//
+	// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
+	// Node.js applications, use `Create NodeJS build from archive` instead, or
+	// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
+	// use `Import WordPress website`.
+	//
+	// This operation is asynchronous: the 202 response means the deploy is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deploy to the same website is already queued
+	// or running. Poll that job until it finishes, then retry the request.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV2` operationId).
+	HostingDeployStaticSiteArchiveV2WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingDeployStaticSiteArchiveV2 Deploy static site archive
+	//
+	// Deploy a static application from an archive file.
+	//
+	// WARNING: this overwrites the website's existing contents and cannot be undone —
+	// verify this is intended before calling this endpoint.
+	//
+	// This endpoint allows you to deploy a static application from an archive
+	// file that has been uploaded to the website's directory.
+	//
+	// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
+	// Node.js applications, use `Create NodeJS build from archive` instead, or
+	// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
+	// use `Import WordPress website`.
+	//
+	// This operation is asynchronous: the 202 response means the deploy is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deploy to the same website is already queued
+	// or running. Poll that job until it finishes, then retry the request.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV2` operationId).
+	HostingDeployStaticSiteArchiveV2(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingUpdatePHPVersionV2WithBody Update PHP version
+	//
+	// Changes the PHP version of the website.
+	//
+	// Use the Get PHP details endpoint to see the versions available for the website.
+	//
+	// This operation is asynchronous: the 202 response means the change is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a PHP version change of the same website is
+	// already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV2` operationId).
+	HostingUpdatePHPVersionV2WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingUpdatePHPVersionV2 Update PHP version
+	//
+	// Changes the PHP version of the website.
+	//
+	// Use the Get PHP details endpoint to see the versions available for the website.
+	//
+	// This operation is asynchronous: the 202 response means the change is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a PHP version change of the same website is
+	// already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV2` operationId).
+	HostingUpdatePHPVersionV2(ctx context.Context, username UsernamePath, domain Domain, body HostingUpdatePHPVersionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingDeleteWebsiteSubdomainV2 Delete website subdomain
+	//
+	// Delete an existing subdomain from the selected website.
+	//
+	// Use this endpoint to remove subdomains that are no longer needed.
+	//
+	// This operation is asynchronous: the 202 response means the deletion is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deletion of the same subdomain is already
+	// queued or running. Poll that job until it finishes, then retry the request.
+	//
+	// Deleting a subdomain that does not exist also ends as `succeeded`. Check
+	// List website subdomains first if the name may be wrong.
+	//
+	// Corresponds with DELETE /api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain} (the `HostingDeleteWebsiteSubdomainV2` operationId).
+	HostingDeleteWebsiteSubdomainV2(ctx context.Context, username UsernamePath, domain Domain, subdomain SubdomainPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingDeployWordPressPluginV2WithBody Deploy WordPress plugin
+	//
+	// Deploy a WordPress plugin from an already uploaded directory.
+	//
+	// This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
+	// The plugin will be activated and made available in the WordPress admin panel.
+	//
+	// This operation is asynchronous: the 202 response means the deploy is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deploy of the same plugin to the same website
+	// is already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV2` operationId).
+	HostingDeployWordPressPluginV2WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingDeployWordPressPluginV2 Deploy WordPress plugin
+	//
+	// Deploy a WordPress plugin from an already uploaded directory.
+	//
+	// This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
+	// The plugin will be activated and made available in the WordPress admin panel.
+	//
+	// This operation is asynchronous: the 202 response means the deploy is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deploy of the same plugin to the same website
+	// is already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV2` operationId).
+	HostingDeployWordPressPluginV2(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingDeployWordPressThemeV2WithBody Deploy WordPress theme
+	//
+	// Deploy a WordPress theme from an already uploaded directory.
+	//
+	// This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
+	// The theme can be optionally activated after deployment.
+	//
+	// This operation is asynchronous: the 202 response means the deploy is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deploy of the same theme to the same website
+	// is already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV2` operationId).
+	HostingDeployWordPressThemeV2WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingDeployWordPressThemeV2 Deploy WordPress theme
+	//
+	// Deploy a WordPress theme from an already uploaded directory.
+	//
+	// This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
+	// The theme can be optionally activated after deployment.
+	//
+	// This operation is asynchronous: the 202 response means the deploy is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deploy of the same theme to the same website
+	// is already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV2` operationId).
+	HostingDeployWordPressThemeV2(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressThemeV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingDeleteWordPressInstallationV2WithBody Delete WordPress installation
+	//
+	// Delete the specified WordPress installation, with optional file and database
+	// removal. This removes all associated components including plugins, themes,
+	// staging websites and any other related data.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the deletion is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deletion of the same installation is already
+	// queued or running. Poll that job until it finishes, then retry the request.
+	//
+	// The deletion job fails if another change to the installation, such as a core
+	// update, is still running. Wait for that job to finish, then retry the deletion.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with DELETE /api/hosting/v2/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV2` operationId).
+	HostingDeleteWordPressInstallationV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingDeleteWordPressInstallationV2 Delete WordPress installation
+	//
+	// Delete the specified WordPress installation, with optional file and database
+	// removal. This removes all associated components including plugins, themes,
+	// staging websites and any other related data.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the deletion is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deletion of the same installation is already
+	// queued or running. Poll that job until it finishes, then retry the request.
+	//
+	// The deletion job fails if another change to the installation, such as a core
+	// update, is still running. Wait for that job to finish, then retry the deletion.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with DELETE /api/hosting/v2/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV2` operationId).
+	HostingDeleteWordPressInstallationV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingDeleteWordPressInstallationV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingToggleMemcachedObjectCacheV2WithBody Toggle Memcached object cache
+	//
+	// Activate or deactivate the Memcached object cache for the specified WordPress
+	// installation, based on the `enabled` flag.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the change is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a Memcached change of the same installation is
+	// already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV2` operationId).
+	HostingToggleMemcachedObjectCacheV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingToggleMemcachedObjectCacheV2 Toggle Memcached object cache
+	//
+	// Activate or deactivate the Memcached object cache for the specified WordPress
+	// installation, based on the `enabled` flag.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the change is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a Memcached change of the same installation is
+	// already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV2` operationId).
+	HostingToggleMemcachedObjectCacheV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingToggleMemcachedObjectCacheV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingActivateWordPressPluginV2WithBody Activate WordPress plugin
+	//
+	// Activate an installed plugin on a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the activation is queued,
+	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an activation of the same plugin on the same
+	// installation is already queued or running. Poll that job until it finishes, then
+	// retry the request.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV2` operationId).
+	HostingActivateWordPressPluginV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingActivateWordPressPluginV2 Activate WordPress plugin
+	//
+	// Activate an installed plugin on a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the activation is queued,
+	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an activation of the same plugin on the same
+	// installation is already queued or running. Poll that job until it finishes, then
+	// retry the request.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV2` operationId).
+	HostingActivateWordPressPluginV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingActivateWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingUpdateHostingerWordPressPluginV2WithBody Update Hostinger WordPress plugin
+	//
+	// Update a Hostinger plugin to its latest version on a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the update is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an update of the same plugin on the same
+	// installation is already queued or running. Poll that job until it finishes, then
+	// retry the request.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV2` operationId).
+	HostingUpdateHostingerWordPressPluginV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingUpdateHostingerWordPressPluginV2 Update Hostinger WordPress plugin
+	//
+	// Update a Hostinger plugin to its latest version on a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the update is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an update of the same plugin on the same
+	// installation is already queued or running. Poll that job until it finishes, then
+	// retry the request.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV2` operationId).
+	HostingUpdateHostingerWordPressPluginV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateHostingerWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingUninstallWordPressPluginsV2WithBody Uninstall WordPress plugins
+	//
+	// Uninstall one or more plugins from a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the uninstall is queued,
+	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
+	// same installation is already queued or running. Poll that job until it finishes,
+	// then retry the request.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV2` operationId).
+	HostingUninstallWordPressPluginsV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingUninstallWordPressPluginsV2 Uninstall WordPress plugins
+	//
+	// Uninstall one or more plugins from a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the uninstall is queued,
+	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
+	// same installation is already queued or running. Poll that job until it finishes,
+	// then retry the request.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV2` operationId).
+	HostingUninstallWordPressPluginsV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressPluginsV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingUninstallWordPressThemesV2WithBody Uninstall WordPress themes
+	//
+	// Uninstall one or more themes from a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the uninstall is queued,
+	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an uninstall of the same set of themes on the
+	// same installation is already queued or running. Poll that job until it finishes,
+	// then retry the request.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV2` operationId).
+	HostingUninstallWordPressThemesV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingUninstallWordPressThemesV2 Uninstall WordPress themes
+	//
+	// Uninstall one or more themes from a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the uninstall is queued,
+	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an uninstall of the same set of themes on the
+	// same installation is already queued or running. Poll that job until it finishes,
+	// then retry the request.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV2` operationId).
+	HostingUninstallWordPressThemesV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressThemesV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailDeleteAliasV1 Delete alias
 	//
@@ -38170,6 +38770,8 @@ func (c *Client) HostingSetupWebsiteDatabaseV1(ctx context.Context, username Use
 
 // HostingDeployStaticSiteArchiveV1WithBody Deploy static site archive
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy` instead.
+//
 // Deploy a static application from an archive file.
 //
 // WARNING: this overwrites the website's existing contents and cannot be undone —
@@ -38186,6 +38788,7 @@ func (c *Client) HostingSetupWebsiteDatabaseV1(ctx context.Context, username Use
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingDeployStaticSiteArchiveV1WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingDeployStaticSiteArchiveV1RequestWithBody(c.Server, username, domain, contentType, body)
 	if err != nil {
@@ -38199,6 +38802,8 @@ func (c *Client) HostingDeployStaticSiteArchiveV1WithBody(ctx context.Context, u
 }
 
 // HostingDeployStaticSiteArchiveV1 Deploy static site archive
+//
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy` instead.
 //
 // Deploy a static application from an archive file.
 //
@@ -38216,6 +38821,7 @@ func (c *Client) HostingDeployStaticSiteArchiveV1WithBody(ctx context.Context, u
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingDeployStaticSiteArchiveV1(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingDeployStaticSiteArchiveV1Request(c.Server, username, domain, body)
 	if err != nil {
@@ -39189,6 +39795,8 @@ func (c *Client) HostingGetPHPInfoV1(ctx context.Context, username UsernamePath,
 
 // HostingUpdatePHPVersionV1WithBody Update PHP version
 //
+// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version` instead.
+//
 // Changes the PHP version of the website.
 //
 // Use the Get PHP details endpoint to see the versions available for the website.
@@ -39196,6 +39804,7 @@ func (c *Client) HostingGetPHPInfoV1(ctx context.Context, username UsernamePath,
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingUpdatePHPVersionV1WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingUpdatePHPVersionV1RequestWithBody(c.Server, username, domain, contentType, body)
 	if err != nil {
@@ -39210,6 +39819,8 @@ func (c *Client) HostingUpdatePHPVersionV1WithBody(ctx context.Context, username
 
 // HostingUpdatePHPVersionV1 Update PHP version
 //
+// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version` instead.
+//
 // Changes the PHP version of the website.
 //
 // Use the Get PHP details endpoint to see the versions available for the website.
@@ -39217,6 +39828,7 @@ func (c *Client) HostingUpdatePHPVersionV1WithBody(ctx context.Context, username
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingUpdatePHPVersionV1(ctx context.Context, username UsernamePath, domain Domain, body HostingUpdatePHPVersionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingUpdatePHPVersionV1Request(c.Server, username, domain, body)
 	if err != nil {
@@ -39709,11 +40321,14 @@ func (c *Client) HostingCreateWebsiteSubdomainV1(ctx context.Context, username U
 
 // HostingDeleteWebsiteSubdomainV1 Delete website subdomain
 //
+// Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain}` instead.
+//
 // Delete an existing subdomain from the selected website.
 //
 // Use this endpoint to remove subdomains that are no longer needed.
 //
 // Corresponds with DELETE /api/hosting/v1/accounts/{username}/websites/{domain}/subdomains/{subdomain} (the `HostingDeleteWebsiteSubdomainV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingDeleteWebsiteSubdomainV1(ctx context.Context, username UsernamePath, domain Domain, subdomain SubdomainPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingDeleteWebsiteSubdomainV1Request(c.Server, username, domain, subdomain)
 	if err != nil {
@@ -39778,6 +40393,8 @@ func (c *Client) HostingImportWordPressWebsiteV1(ctx context.Context, username U
 
 // HostingDeployWordPressPluginV1WithBody Deploy WordPress plugin
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy` instead.
+//
 // Deploy a WordPress plugin from an already uploaded directory.
 //
 // This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
@@ -39786,6 +40403,7 @@ func (c *Client) HostingImportWordPressWebsiteV1(ctx context.Context, username U
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingDeployWordPressPluginV1WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingDeployWordPressPluginV1RequestWithBody(c.Server, username, domain, contentType, body)
 	if err != nil {
@@ -39800,6 +40418,8 @@ func (c *Client) HostingDeployWordPressPluginV1WithBody(ctx context.Context, use
 
 // HostingDeployWordPressPluginV1 Deploy WordPress plugin
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy` instead.
+//
 // Deploy a WordPress plugin from an already uploaded directory.
 //
 // This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
@@ -39808,6 +40428,7 @@ func (c *Client) HostingDeployWordPressPluginV1WithBody(ctx context.Context, use
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingDeployWordPressPluginV1(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressPluginV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingDeployWordPressPluginV1Request(c.Server, username, domain, body)
 	if err != nil {
@@ -39822,6 +40443,8 @@ func (c *Client) HostingDeployWordPressPluginV1(ctx context.Context, username Us
 
 // HostingDeployWordPressThemeV1WithBody Deploy WordPress theme
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy` instead.
+//
 // Deploy a WordPress theme from an already uploaded directory.
 //
 // This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
@@ -39830,6 +40453,7 @@ func (c *Client) HostingDeployWordPressPluginV1(ctx context.Context, username Us
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingDeployWordPressThemeV1WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingDeployWordPressThemeV1RequestWithBody(c.Server, username, domain, contentType, body)
 	if err != nil {
@@ -39844,6 +40468,8 @@ func (c *Client) HostingDeployWordPressThemeV1WithBody(ctx context.Context, user
 
 // HostingDeployWordPressThemeV1 Deploy WordPress theme
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy` instead.
+//
 // Deploy a WordPress theme from an already uploaded directory.
 //
 // This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
@@ -39852,6 +40478,7 @@ func (c *Client) HostingDeployWordPressThemeV1WithBody(ctx context.Context, user
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingDeployWordPressThemeV1(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressThemeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingDeployWordPressThemeV1Request(c.Server, username, domain, body)
 	if err != nil {
@@ -40035,6 +40662,8 @@ func (c *Client) HostingDetectWordPressInstallationsV1(ctx context.Context, user
 
 // HostingDeleteWordPressInstallationV1WithBody Delete WordPress installation
 //
+// Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/wordpress/{software}` instead.
+//
 // Delete the specified WordPress installation, with optional file and database
 // removal. This removes all associated components including plugins, themes,
 // staging websites and any other related data.
@@ -40045,6 +40674,7 @@ func (c *Client) HostingDetectWordPressInstallationsV1(ctx context.Context, user
 // Takes any type of body and a specified content type.
 //
 // Corresponds with DELETE /api/hosting/v1/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingDeleteWordPressInstallationV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingDeleteWordPressInstallationV1RequestWithBody(c.Server, username, software, contentType, body)
 	if err != nil {
@@ -40059,6 +40689,8 @@ func (c *Client) HostingDeleteWordPressInstallationV1WithBody(ctx context.Contex
 
 // HostingDeleteWordPressInstallationV1 Delete WordPress installation
 //
+// Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/wordpress/{software}` instead.
+//
 // Delete the specified WordPress installation, with optional file and database
 // removal. This removes all associated components including plugins, themes,
 // staging websites and any other related data.
@@ -40069,6 +40701,7 @@ func (c *Client) HostingDeleteWordPressInstallationV1WithBody(ctx context.Contex
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with DELETE /api/hosting/v1/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingDeleteWordPressInstallationV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingDeleteWordPressInstallationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingDeleteWordPressInstallationV1Request(c.Server, username, software, body)
 	if err != nil {
@@ -40433,6 +41066,8 @@ func (c *Client) HostingShowMemcachedObjectCacheStatusV1(ctx context.Context, us
 
 // HostingToggleMemcachedObjectCacheV1WithBody Toggle Memcached object cache
 //
+// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle` instead.
+//
 // Activate or deactivate the Memcached object cache for the specified WordPress
 // installation, based on the `enabled` flag.
 //
@@ -40442,6 +41077,7 @@ func (c *Client) HostingShowMemcachedObjectCacheStatusV1(ctx context.Context, us
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /api/hosting/v1/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingToggleMemcachedObjectCacheV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingToggleMemcachedObjectCacheV1RequestWithBody(c.Server, username, software, contentType, body)
 	if err != nil {
@@ -40456,6 +41092,8 @@ func (c *Client) HostingToggleMemcachedObjectCacheV1WithBody(ctx context.Context
 
 // HostingToggleMemcachedObjectCacheV1 Toggle Memcached object cache
 //
+// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle` instead.
+//
 // Activate or deactivate the Memcached object cache for the specified WordPress
 // installation, based on the `enabled` flag.
 //
@@ -40465,6 +41103,7 @@ func (c *Client) HostingToggleMemcachedObjectCacheV1WithBody(ctx context.Context
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /api/hosting/v1/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingToggleMemcachedObjectCacheV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingToggleMemcachedObjectCacheV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingToggleMemcachedObjectCacheV1Request(c.Server, username, software, body)
 	if err != nil {
@@ -40500,6 +41139,8 @@ func (c *Client) HostingListInstalledWordPressPluginsV1(ctx context.Context, use
 
 // HostingActivateWordPressPluginV1WithBody Activate WordPress plugin
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate` instead.
+//
 // Activate an installed plugin on a WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -40511,6 +41152,7 @@ func (c *Client) HostingListInstalledWordPressPluginsV1(ctx context.Context, use
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingActivateWordPressPluginV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingActivateWordPressPluginV1RequestWithBody(c.Server, username, software, contentType, body)
 	if err != nil {
@@ -40525,6 +41167,8 @@ func (c *Client) HostingActivateWordPressPluginV1WithBody(ctx context.Context, u
 
 // HostingActivateWordPressPluginV1 Activate WordPress plugin
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate` instead.
+//
 // Activate an installed plugin on a WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -40536,6 +41180,7 @@ func (c *Client) HostingActivateWordPressPluginV1WithBody(ctx context.Context, u
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingActivateWordPressPluginV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingActivateWordPressPluginV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingActivateWordPressPluginV1Request(c.Server, username, software, body)
 	if err != nil {
@@ -40621,6 +41266,10 @@ func (c *Client) HostingDeactivateWordPressPluginV1(ctx context.Context, usernam
 
 // HostingUpdateHostingerWordPressPluginV1WithBody Update Hostinger WordPress plugin
 //
+// Deprecated: use
+// `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update`
+// instead.
+//
 // Update a Hostinger plugin to its latest version on a WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -40632,6 +41281,7 @@ func (c *Client) HostingDeactivateWordPressPluginV1(ctx context.Context, usernam
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingUpdateHostingerWordPressPluginV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingUpdateHostingerWordPressPluginV1RequestWithBody(c.Server, username, software, contentType, body)
 	if err != nil {
@@ -40646,6 +41296,10 @@ func (c *Client) HostingUpdateHostingerWordPressPluginV1WithBody(ctx context.Con
 
 // HostingUpdateHostingerWordPressPluginV1 Update Hostinger WordPress plugin
 //
+// Deprecated: use
+// `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update`
+// instead.
+//
 // Update a Hostinger plugin to its latest version on a WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -40657,6 +41311,7 @@ func (c *Client) HostingUpdateHostingerWordPressPluginV1WithBody(ctx context.Con
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingUpdateHostingerWordPressPluginV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateHostingerWordPressPluginV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingUpdateHostingerWordPressPluginV1Request(c.Server, username, software, body)
 	if err != nil {
@@ -40725,6 +41380,8 @@ func (c *Client) HostingInstallWordPressPluginsV1(ctx context.Context, username 
 
 // HostingUninstallWordPressPluginsV1WithBody Uninstall WordPress plugins
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall` instead.
+//
 // Uninstall one or more plugins from a WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -40736,6 +41393,7 @@ func (c *Client) HostingInstallWordPressPluginsV1(ctx context.Context, username 
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingUninstallWordPressPluginsV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingUninstallWordPressPluginsV1RequestWithBody(c.Server, username, software, contentType, body)
 	if err != nil {
@@ -40750,6 +41408,8 @@ func (c *Client) HostingUninstallWordPressPluginsV1WithBody(ctx context.Context,
 
 // HostingUninstallWordPressPluginsV1 Uninstall WordPress plugins
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall` instead.
+//
 // Uninstall one or more plugins from a WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -40761,6 +41421,7 @@ func (c *Client) HostingUninstallWordPressPluginsV1WithBody(ctx context.Context,
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingUninstallWordPressPluginsV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressPluginsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingUninstallWordPressPluginsV1Request(c.Server, username, software, body)
 	if err != nil {
@@ -40960,6 +41621,8 @@ func (c *Client) HostingInstallWordPressThemeV1(ctx context.Context, username Us
 
 // HostingUninstallWordPressThemesV1WithBody Uninstall WordPress themes
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall` instead.
+//
 // Uninstall one or more themes from a WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -40971,6 +41634,7 @@ func (c *Client) HostingInstallWordPressThemeV1(ctx context.Context, username Us
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingUninstallWordPressThemesV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingUninstallWordPressThemesV1RequestWithBody(c.Server, username, software, contentType, body)
 	if err != nil {
@@ -40985,6 +41649,8 @@ func (c *Client) HostingUninstallWordPressThemesV1WithBody(ctx context.Context, 
 
 // HostingUninstallWordPressThemesV1 Uninstall WordPress themes
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall` instead.
+//
 // Uninstall one or more themes from a WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -40996,6 +41662,7 @@ func (c *Client) HostingUninstallWordPressThemesV1WithBody(ctx context.Context, 
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingUninstallWordPressThemesV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressThemesV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingUninstallWordPressThemesV1Request(c.Server, username, software, body)
 	if err != nil {
@@ -41915,6 +42582,678 @@ func (c *Client) HostingListSuggestedWordPressPluginsV1(ctx context.Context, par
 // Corresponds with GET /api/hosting/v1/wordpress/themes (the `HostingListWordPressThemesV1` operationId).
 func (c *Client) HostingListWordPressThemesV1(ctx context.Context, params *HostingListWordPressThemesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingListWordPressThemesV1Request(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingDeployStaticSiteArchiveV2WithBody Deploy static site archive
+//
+// Deploy a static application from an archive file.
+//
+// WARNING: this overwrites the website's existing contents and cannot be undone —
+// verify this is intended before calling this endpoint.
+//
+// This endpoint allows you to deploy a static application from an archive
+// file that has been uploaded to the website's directory.
+//
+// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
+// Node.js applications, use `Create NodeJS build from archive` instead, or
+// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
+// use `Import WordPress website`.
+//
+// This operation is asynchronous: the 202 response means the deploy is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deploy to the same website is already queued
+// or running. Poll that job until it finishes, then retry the request.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV2` operationId).
+func (c *Client) HostingDeployStaticSiteArchiveV2WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingDeployStaticSiteArchiveV2RequestWithBody(c.Server, username, domain, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingDeployStaticSiteArchiveV2 Deploy static site archive
+//
+// Deploy a static application from an archive file.
+//
+// WARNING: this overwrites the website's existing contents and cannot be undone —
+// verify this is intended before calling this endpoint.
+//
+// This endpoint allows you to deploy a static application from an archive
+// file that has been uploaded to the website's directory.
+//
+// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
+// Node.js applications, use `Create NodeJS build from archive` instead, or
+// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
+// use `Import WordPress website`.
+//
+// This operation is asynchronous: the 202 response means the deploy is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deploy to the same website is already queued
+// or running. Poll that job until it finishes, then retry the request.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV2` operationId).
+func (c *Client) HostingDeployStaticSiteArchiveV2(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingDeployStaticSiteArchiveV2Request(c.Server, username, domain, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingUpdatePHPVersionV2WithBody Update PHP version
+//
+// Changes the PHP version of the website.
+//
+// Use the Get PHP details endpoint to see the versions available for the website.
+//
+// This operation is asynchronous: the 202 response means the change is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a PHP version change of the same website is
+// already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV2` operationId).
+func (c *Client) HostingUpdatePHPVersionV2WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingUpdatePHPVersionV2RequestWithBody(c.Server, username, domain, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingUpdatePHPVersionV2 Update PHP version
+//
+// Changes the PHP version of the website.
+//
+// Use the Get PHP details endpoint to see the versions available for the website.
+//
+// This operation is asynchronous: the 202 response means the change is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a PHP version change of the same website is
+// already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV2` operationId).
+func (c *Client) HostingUpdatePHPVersionV2(ctx context.Context, username UsernamePath, domain Domain, body HostingUpdatePHPVersionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingUpdatePHPVersionV2Request(c.Server, username, domain, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingDeleteWebsiteSubdomainV2 Delete website subdomain
+//
+// Delete an existing subdomain from the selected website.
+//
+// Use this endpoint to remove subdomains that are no longer needed.
+//
+// This operation is asynchronous: the 202 response means the deletion is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deletion of the same subdomain is already
+// queued or running. Poll that job until it finishes, then retry the request.
+//
+// Deleting a subdomain that does not exist also ends as `succeeded`. Check
+// List website subdomains first if the name may be wrong.
+//
+// Corresponds with DELETE /api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain} (the `HostingDeleteWebsiteSubdomainV2` operationId).
+func (c *Client) HostingDeleteWebsiteSubdomainV2(ctx context.Context, username UsernamePath, domain Domain, subdomain SubdomainPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingDeleteWebsiteSubdomainV2Request(c.Server, username, domain, subdomain)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingDeployWordPressPluginV2WithBody Deploy WordPress plugin
+//
+// Deploy a WordPress plugin from an already uploaded directory.
+//
+// This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
+// The plugin will be activated and made available in the WordPress admin panel.
+//
+// This operation is asynchronous: the 202 response means the deploy is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deploy of the same plugin to the same website
+// is already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV2` operationId).
+func (c *Client) HostingDeployWordPressPluginV2WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingDeployWordPressPluginV2RequestWithBody(c.Server, username, domain, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingDeployWordPressPluginV2 Deploy WordPress plugin
+//
+// Deploy a WordPress plugin from an already uploaded directory.
+//
+// This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
+// The plugin will be activated and made available in the WordPress admin panel.
+//
+// This operation is asynchronous: the 202 response means the deploy is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deploy of the same plugin to the same website
+// is already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV2` operationId).
+func (c *Client) HostingDeployWordPressPluginV2(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingDeployWordPressPluginV2Request(c.Server, username, domain, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingDeployWordPressThemeV2WithBody Deploy WordPress theme
+//
+// Deploy a WordPress theme from an already uploaded directory.
+//
+// This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
+// The theme can be optionally activated after deployment.
+//
+// This operation is asynchronous: the 202 response means the deploy is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deploy of the same theme to the same website
+// is already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV2` operationId).
+func (c *Client) HostingDeployWordPressThemeV2WithBody(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingDeployWordPressThemeV2RequestWithBody(c.Server, username, domain, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingDeployWordPressThemeV2 Deploy WordPress theme
+//
+// Deploy a WordPress theme from an already uploaded directory.
+//
+// This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
+// The theme can be optionally activated after deployment.
+//
+// This operation is asynchronous: the 202 response means the deploy is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deploy of the same theme to the same website
+// is already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV2` operationId).
+func (c *Client) HostingDeployWordPressThemeV2(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressThemeV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingDeployWordPressThemeV2Request(c.Server, username, domain, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingDeleteWordPressInstallationV2WithBody Delete WordPress installation
+//
+// Delete the specified WordPress installation, with optional file and database
+// removal. This removes all associated components including plugins, themes,
+// staging websites and any other related data.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the deletion is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deletion of the same installation is already
+// queued or running. Poll that job until it finishes, then retry the request.
+//
+// The deletion job fails if another change to the installation, such as a core
+// update, is still running. Wait for that job to finish, then retry the deletion.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with DELETE /api/hosting/v2/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV2` operationId).
+func (c *Client) HostingDeleteWordPressInstallationV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingDeleteWordPressInstallationV2RequestWithBody(c.Server, username, software, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingDeleteWordPressInstallationV2 Delete WordPress installation
+//
+// Delete the specified WordPress installation, with optional file and database
+// removal. This removes all associated components including plugins, themes,
+// staging websites and any other related data.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the deletion is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deletion of the same installation is already
+// queued or running. Poll that job until it finishes, then retry the request.
+//
+// The deletion job fails if another change to the installation, such as a core
+// update, is still running. Wait for that job to finish, then retry the deletion.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with DELETE /api/hosting/v2/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV2` operationId).
+func (c *Client) HostingDeleteWordPressInstallationV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingDeleteWordPressInstallationV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingDeleteWordPressInstallationV2Request(c.Server, username, software, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingToggleMemcachedObjectCacheV2WithBody Toggle Memcached object cache
+//
+// Activate or deactivate the Memcached object cache for the specified WordPress
+// installation, based on the `enabled` flag.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the change is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a Memcached change of the same installation is
+// already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV2` operationId).
+func (c *Client) HostingToggleMemcachedObjectCacheV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingToggleMemcachedObjectCacheV2RequestWithBody(c.Server, username, software, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingToggleMemcachedObjectCacheV2 Toggle Memcached object cache
+//
+// Activate or deactivate the Memcached object cache for the specified WordPress
+// installation, based on the `enabled` flag.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the change is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a Memcached change of the same installation is
+// already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV2` operationId).
+func (c *Client) HostingToggleMemcachedObjectCacheV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingToggleMemcachedObjectCacheV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingToggleMemcachedObjectCacheV2Request(c.Server, username, software, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingActivateWordPressPluginV2WithBody Activate WordPress plugin
+//
+// Activate an installed plugin on a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the activation is queued,
+// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an activation of the same plugin on the same
+// installation is already queued or running. Poll that job until it finishes, then
+// retry the request.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV2` operationId).
+func (c *Client) HostingActivateWordPressPluginV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingActivateWordPressPluginV2RequestWithBody(c.Server, username, software, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingActivateWordPressPluginV2 Activate WordPress plugin
+//
+// Activate an installed plugin on a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the activation is queued,
+// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an activation of the same plugin on the same
+// installation is already queued or running. Poll that job until it finishes, then
+// retry the request.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV2` operationId).
+func (c *Client) HostingActivateWordPressPluginV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingActivateWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingActivateWordPressPluginV2Request(c.Server, username, software, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingUpdateHostingerWordPressPluginV2WithBody Update Hostinger WordPress plugin
+//
+// Update a Hostinger plugin to its latest version on a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the update is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an update of the same plugin on the same
+// installation is already queued or running. Poll that job until it finishes, then
+// retry the request.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV2` operationId).
+func (c *Client) HostingUpdateHostingerWordPressPluginV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingUpdateHostingerWordPressPluginV2RequestWithBody(c.Server, username, software, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingUpdateHostingerWordPressPluginV2 Update Hostinger WordPress plugin
+//
+// Update a Hostinger plugin to its latest version on a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the update is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an update of the same plugin on the same
+// installation is already queued or running. Poll that job until it finishes, then
+// retry the request.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV2` operationId).
+func (c *Client) HostingUpdateHostingerWordPressPluginV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateHostingerWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingUpdateHostingerWordPressPluginV2Request(c.Server, username, software, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingUninstallWordPressPluginsV2WithBody Uninstall WordPress plugins
+//
+// Uninstall one or more plugins from a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the uninstall is queued,
+// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
+// same installation is already queued or running. Poll that job until it finishes,
+// then retry the request.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV2` operationId).
+func (c *Client) HostingUninstallWordPressPluginsV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingUninstallWordPressPluginsV2RequestWithBody(c.Server, username, software, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingUninstallWordPressPluginsV2 Uninstall WordPress plugins
+//
+// Uninstall one or more plugins from a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the uninstall is queued,
+// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
+// same installation is already queued or running. Poll that job until it finishes,
+// then retry the request.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV2` operationId).
+func (c *Client) HostingUninstallWordPressPluginsV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressPluginsV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingUninstallWordPressPluginsV2Request(c.Server, username, software, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingUninstallWordPressThemesV2WithBody Uninstall WordPress themes
+//
+// Uninstall one or more themes from a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the uninstall is queued,
+// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an uninstall of the same set of themes on the
+// same installation is already queued or running. Poll that job until it finishes,
+// then retry the request.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV2` operationId).
+func (c *Client) HostingUninstallWordPressThemesV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingUninstallWordPressThemesV2RequestWithBody(c.Server, username, software, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingUninstallWordPressThemesV2 Uninstall WordPress themes
+//
+// Uninstall one or more themes from a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the uninstall is queued,
+// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an uninstall of the same set of themes on the
+// same installation is already queued or running. Poll that job until it finishes,
+// then retry the request.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV2` operationId).
+func (c *Client) HostingUninstallWordPressThemesV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressThemesV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingUninstallWordPressThemesV2Request(c.Server, username, software, body)
 	if err != nil {
 		return nil, err
 	}
@@ -60876,6 +62215,594 @@ func NewHostingListWordPressThemesV1Request(server string, params *HostingListWo
 	return req, nil
 }
 
+// NewHostingDeployStaticSiteArchiveV2Request calls the generic HostingDeployStaticSiteArchiveV2 builder with application/json body
+func NewHostingDeployStaticSiteArchiveV2Request(server string, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingDeployStaticSiteArchiveV2RequestWithBody(server, username, domain, "application/json", bodyReader)
+}
+
+// NewHostingDeployStaticSiteArchiveV2RequestWithBody constructs an http.Request for the HostingDeployStaticSiteArchiveV2 method, with any body, and a specified content type
+func NewHostingDeployStaticSiteArchiveV2RequestWithBody(server string, username UsernamePath, domain Domain, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v2/accounts/" + pathParam0 + "/websites/" + pathParam1 + "/deploy"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingUpdatePHPVersionV2Request calls the generic HostingUpdatePHPVersionV2 builder with application/json body
+func NewHostingUpdatePHPVersionV2Request(server string, username UsernamePath, domain Domain, body HostingUpdatePHPVersionV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingUpdatePHPVersionV2RequestWithBody(server, username, domain, "application/json", bodyReader)
+}
+
+// NewHostingUpdatePHPVersionV2RequestWithBody constructs an http.Request for the HostingUpdatePHPVersionV2 method, with any body, and a specified content type
+func NewHostingUpdatePHPVersionV2RequestWithBody(server string, username UsernamePath, domain Domain, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v2/accounts/" + pathParam0 + "/websites/" + pathParam1 + "/php/version"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingDeleteWebsiteSubdomainV2Request constructs an http.Request for the HostingDeleteWebsiteSubdomainV2 method
+func NewHostingDeleteWebsiteSubdomainV2Request(server string, username UsernamePath, domain Domain, subdomain SubdomainPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "subdomain", subdomain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v2/accounts/" + pathParam0 + "/websites/" + pathParam1 + "/subdomains/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHostingDeployWordPressPluginV2Request calls the generic HostingDeployWordPressPluginV2 builder with application/json body
+func NewHostingDeployWordPressPluginV2Request(server string, username UsernamePath, domain Domain, body HostingDeployWordPressPluginV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingDeployWordPressPluginV2RequestWithBody(server, username, domain, "application/json", bodyReader)
+}
+
+// NewHostingDeployWordPressPluginV2RequestWithBody constructs an http.Request for the HostingDeployWordPressPluginV2 method, with any body, and a specified content type
+func NewHostingDeployWordPressPluginV2RequestWithBody(server string, username UsernamePath, domain Domain, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v2/accounts/" + pathParam0 + "/websites/" + pathParam1 + "/wordpress/plugins/deploy"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingDeployWordPressThemeV2Request calls the generic HostingDeployWordPressThemeV2 builder with application/json body
+func NewHostingDeployWordPressThemeV2Request(server string, username UsernamePath, domain Domain, body HostingDeployWordPressThemeV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingDeployWordPressThemeV2RequestWithBody(server, username, domain, "application/json", bodyReader)
+}
+
+// NewHostingDeployWordPressThemeV2RequestWithBody constructs an http.Request for the HostingDeployWordPressThemeV2 method, with any body, and a specified content type
+func NewHostingDeployWordPressThemeV2RequestWithBody(server string, username UsernamePath, domain Domain, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v2/accounts/" + pathParam0 + "/websites/" + pathParam1 + "/wordpress/themes/deploy"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingDeleteWordPressInstallationV2Request calls the generic HostingDeleteWordPressInstallationV2 builder with application/json body
+func NewHostingDeleteWordPressInstallationV2Request(server string, username UsernamePath, software SoftwarePath, body HostingDeleteWordPressInstallationV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingDeleteWordPressInstallationV2RequestWithBody(server, username, software, "application/json", bodyReader)
+}
+
+// NewHostingDeleteWordPressInstallationV2RequestWithBody constructs an http.Request for the HostingDeleteWordPressInstallationV2 method, with any body, and a specified content type
+func NewHostingDeleteWordPressInstallationV2RequestWithBody(server string, username UsernamePath, software SoftwarePath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "software", software, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v2/accounts/" + pathParam0 + "/wordpress/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingToggleMemcachedObjectCacheV2Request calls the generic HostingToggleMemcachedObjectCacheV2 builder with application/json body
+func NewHostingToggleMemcachedObjectCacheV2Request(server string, username UsernamePath, software SoftwarePath, body HostingToggleMemcachedObjectCacheV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingToggleMemcachedObjectCacheV2RequestWithBody(server, username, software, "application/json", bodyReader)
+}
+
+// NewHostingToggleMemcachedObjectCacheV2RequestWithBody constructs an http.Request for the HostingToggleMemcachedObjectCacheV2 method, with any body, and a specified content type
+func NewHostingToggleMemcachedObjectCacheV2RequestWithBody(server string, username UsernamePath, software SoftwarePath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "software", software, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v2/accounts/" + pathParam0 + "/wordpress/" + pathParam1 + "/memcached/toggle"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingActivateWordPressPluginV2Request calls the generic HostingActivateWordPressPluginV2 builder with application/json body
+func NewHostingActivateWordPressPluginV2Request(server string, username UsernamePath, software SoftwarePath, body HostingActivateWordPressPluginV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingActivateWordPressPluginV2RequestWithBody(server, username, software, "application/json", bodyReader)
+}
+
+// NewHostingActivateWordPressPluginV2RequestWithBody constructs an http.Request for the HostingActivateWordPressPluginV2 method, with any body, and a specified content type
+func NewHostingActivateWordPressPluginV2RequestWithBody(server string, username UsernamePath, software SoftwarePath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "software", software, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v2/accounts/" + pathParam0 + "/wordpress/" + pathParam1 + "/plugins/activate"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingUpdateHostingerWordPressPluginV2Request calls the generic HostingUpdateHostingerWordPressPluginV2 builder with application/json body
+func NewHostingUpdateHostingerWordPressPluginV2Request(server string, username UsernamePath, software SoftwarePath, body HostingUpdateHostingerWordPressPluginV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingUpdateHostingerWordPressPluginV2RequestWithBody(server, username, software, "application/json", bodyReader)
+}
+
+// NewHostingUpdateHostingerWordPressPluginV2RequestWithBody constructs an http.Request for the HostingUpdateHostingerWordPressPluginV2 method, with any body, and a specified content type
+func NewHostingUpdateHostingerWordPressPluginV2RequestWithBody(server string, username UsernamePath, software SoftwarePath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "software", software, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v2/accounts/" + pathParam0 + "/wordpress/" + pathParam1 + "/plugins/hostinger/update"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingUninstallWordPressPluginsV2Request calls the generic HostingUninstallWordPressPluginsV2 builder with application/json body
+func NewHostingUninstallWordPressPluginsV2Request(server string, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressPluginsV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingUninstallWordPressPluginsV2RequestWithBody(server, username, software, "application/json", bodyReader)
+}
+
+// NewHostingUninstallWordPressPluginsV2RequestWithBody constructs an http.Request for the HostingUninstallWordPressPluginsV2 method, with any body, and a specified content type
+func NewHostingUninstallWordPressPluginsV2RequestWithBody(server string, username UsernamePath, software SoftwarePath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "software", software, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v2/accounts/" + pathParam0 + "/wordpress/" + pathParam1 + "/plugins/uninstall"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingUninstallWordPressThemesV2Request calls the generic HostingUninstallWordPressThemesV2 builder with application/json body
+func NewHostingUninstallWordPressThemesV2Request(server string, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressThemesV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingUninstallWordPressThemesV2RequestWithBody(server, username, software, "application/json", bodyReader)
+}
+
+// NewHostingUninstallWordPressThemesV2RequestWithBody constructs an http.Request for the HostingUninstallWordPressThemesV2 method, with any body, and a specified content type
+func NewHostingUninstallWordPressThemesV2RequestWithBody(server string, username UsernamePath, software SoftwarePath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "software", software, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v2/accounts/" + pathParam0 + "/wordpress/" + pathParam1 + "/themes/uninstall"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewMailDeleteAliasV1Request constructs an http.Request for the MailDeleteAliasV1 method
 func NewMailDeleteAliasV1Request(server string, aliasId MailAliasIdPath) (*http.Request, error) {
 	var err error
@@ -73260,6 +75187,8 @@ type ClientWithResponsesInterface interface {
 
 	// HostingDeployStaticSiteArchiveV1WithBodyWithResponse Deploy static site archive
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy` instead.
+	//
 	// Deploy a static application from an archive file.
 	//
 	// WARNING: this overwrites the website's existing contents and cannot be undone —
@@ -73276,9 +75205,13 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployStaticSiteArchiveV1WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeployStaticSiteArchiveV1Response, error)
 
 	// HostingDeployStaticSiteArchiveV1WithResponse Deploy static site archive
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy` instead.
 	//
 	// Deploy a static application from an archive file.
 	//
@@ -73296,6 +75229,8 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployStaticSiteArchiveV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployStaticSiteArchiveV1Response, error)
 
 	// HostingDeleteGitAutoDeploymentSettingsV1WithResponse Delete Git auto-deployment settings
@@ -73919,6 +75854,8 @@ type ClientWithResponsesInterface interface {
 
 	// HostingUpdatePHPVersionV1WithBodyWithResponse Update PHP version
 	//
+	// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version` instead.
+	//
 	// Changes the PHP version of the website.
 	//
 	// Use the Get PHP details endpoint to see the versions available for the website.
@@ -73926,9 +75863,13 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUpdatePHPVersionV1WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUpdatePHPVersionV1Response, error)
 
 	// HostingUpdatePHPVersionV1WithResponse Update PHP version
+	//
+	// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version` instead.
 	//
 	// Changes the PHP version of the website.
 	//
@@ -73937,6 +75878,8 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUpdatePHPVersionV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingUpdatePHPVersionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUpdatePHPVersionV1Response, error)
 
 	// HostingDeletePocketBaseBackendV1WithResponse Delete PocketBase backend
@@ -74255,6 +76198,8 @@ type ClientWithResponsesInterface interface {
 
 	// HostingDeleteWebsiteSubdomainV1WithResponse Delete website subdomain
 	//
+	// Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain}` instead.
+	//
 	// Delete an existing subdomain from the selected website.
 	//
 	// Use this endpoint to remove subdomains that are no longer needed.
@@ -74262,6 +76207,8 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/hosting/v1/accounts/{username}/websites/{domain}/subdomains/{subdomain} (the `HostingDeleteWebsiteSubdomainV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeleteWebsiteSubdomainV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, subdomain SubdomainPath, reqEditors ...RequestEditorFn) (*HostingDeleteWebsiteSubdomainV1Response, error)
 
 	// HostingImportWordPressWebsiteV1WithBodyWithResponse Import WordPress website
@@ -74296,6 +76243,8 @@ type ClientWithResponsesInterface interface {
 
 	// HostingDeployWordPressPluginV1WithBodyWithResponse Deploy WordPress plugin
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy` instead.
+	//
 	// Deploy a WordPress plugin from an already uploaded directory.
 	//
 	// This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
@@ -74304,10 +76253,14 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployWordPressPluginV1WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeployWordPressPluginV1Response, error)
 
 	// HostingDeployWordPressPluginV1WithResponse Deploy WordPress plugin
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy` instead.
+	//
 	// Deploy a WordPress plugin from an already uploaded directory.
 	//
 	// This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
@@ -74316,9 +76269,13 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployWordPressPluginV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressPluginV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployWordPressPluginV1Response, error)
 
 	// HostingDeployWordPressThemeV1WithBodyWithResponse Deploy WordPress theme
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy` instead.
 	//
 	// Deploy a WordPress theme from an already uploaded directory.
 	//
@@ -74328,9 +76285,13 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployWordPressThemeV1WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeployWordPressThemeV1Response, error)
 
 	// HostingDeployWordPressThemeV1WithResponse Deploy WordPress theme
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy` instead.
 	//
 	// Deploy a WordPress theme from an already uploaded directory.
 	//
@@ -74340,6 +76301,8 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployWordPressThemeV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressThemeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployWordPressThemeV1Response, error)
 
 	// HostingInstallWordPressV1WithBodyWithResponse Install WordPress
@@ -74465,6 +76428,8 @@ type ClientWithResponsesInterface interface {
 
 	// HostingDeleteWordPressInstallationV1WithBodyWithResponse Delete WordPress installation
 	//
+	// Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/wordpress/{software}` instead.
+	//
 	// Delete the specified WordPress installation, with optional file and database
 	// removal. This removes all associated components including plugins, themes,
 	// staging websites and any other related data.
@@ -74475,9 +76440,13 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/hosting/v1/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeleteWordPressInstallationV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeleteWordPressInstallationV1Response, error)
 
 	// HostingDeleteWordPressInstallationV1WithResponse Delete WordPress installation
+	//
+	// Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/wordpress/{software}` instead.
 	//
 	// Delete the specified WordPress installation, with optional file and database
 	// removal. This removes all associated components including plugins, themes,
@@ -74489,6 +76458,8 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/hosting/v1/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeleteWordPressInstallationV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingDeleteWordPressInstallationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeleteWordPressInstallationV1Response, error)
 
 	// HostingGetGenerationResultV1WithResponse Get generation result
@@ -74719,6 +76690,8 @@ type ClientWithResponsesInterface interface {
 
 	// HostingToggleMemcachedObjectCacheV1WithBodyWithResponse Toggle Memcached object cache
 	//
+	// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle` instead.
+	//
 	// Activate or deactivate the Memcached object cache for the specified WordPress
 	// installation, based on the `enabled` flag.
 	//
@@ -74728,9 +76701,13 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /api/hosting/v1/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingToggleMemcachedObjectCacheV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingToggleMemcachedObjectCacheV1Response, error)
 
 	// HostingToggleMemcachedObjectCacheV1WithResponse Toggle Memcached object cache
+	//
+	// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle` instead.
 	//
 	// Activate or deactivate the Memcached object cache for the specified WordPress
 	// installation, based on the `enabled` flag.
@@ -74741,6 +76718,8 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /api/hosting/v1/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingToggleMemcachedObjectCacheV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingToggleMemcachedObjectCacheV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingToggleMemcachedObjectCacheV1Response, error)
 
 	// HostingListInstalledWordPressPluginsV1WithResponse List installed WordPress plugins
@@ -74758,6 +76737,8 @@ type ClientWithResponsesInterface interface {
 
 	// HostingActivateWordPressPluginV1WithBodyWithResponse Activate WordPress plugin
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate` instead.
+	//
 	// Activate an installed plugin on a WordPress installation.
 	//
 	// Provide the WordPress installation (software) identifier in the path. It can
@@ -74769,9 +76750,13 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingActivateWordPressPluginV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingActivateWordPressPluginV1Response, error)
 
 	// HostingActivateWordPressPluginV1WithResponse Activate WordPress plugin
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate` instead.
 	//
 	// Activate an installed plugin on a WordPress installation.
 	//
@@ -74784,6 +76769,8 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingActivateWordPressPluginV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingActivateWordPressPluginV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingActivateWordPressPluginV1Response, error)
 
 	// HostingListAvailableWordPressPluginsV1WithResponse List available WordPress plugins
@@ -74831,6 +76818,10 @@ type ClientWithResponsesInterface interface {
 
 	// HostingUpdateHostingerWordPressPluginV1WithBodyWithResponse Update Hostinger WordPress plugin
 	//
+	// Deprecated: use
+	// `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update`
+	// instead.
+	//
 	// Update a Hostinger plugin to its latest version on a WordPress installation.
 	//
 	// Provide the WordPress installation (software) identifier in the path. It can
@@ -74842,9 +76833,15 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUpdateHostingerWordPressPluginV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUpdateHostingerWordPressPluginV1Response, error)
 
 	// HostingUpdateHostingerWordPressPluginV1WithResponse Update Hostinger WordPress plugin
+	//
+	// Deprecated: use
+	// `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update`
+	// instead.
 	//
 	// Update a Hostinger plugin to its latest version on a WordPress installation.
 	//
@@ -74857,6 +76854,8 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUpdateHostingerWordPressPluginV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateHostingerWordPressPluginV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUpdateHostingerWordPressPluginV1Response, error)
 
 	// HostingInstallWordPressPluginsV1WithBodyWithResponse Install WordPress plugins
@@ -74895,6 +76894,8 @@ type ClientWithResponsesInterface interface {
 
 	// HostingUninstallWordPressPluginsV1WithBodyWithResponse Uninstall WordPress plugins
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall` instead.
+	//
 	// Uninstall one or more plugins from a WordPress installation.
 	//
 	// Provide the WordPress installation (software) identifier in the path. It can
@@ -74906,9 +76907,13 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUninstallWordPressPluginsV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressPluginsV1Response, error)
 
 	// HostingUninstallWordPressPluginsV1WithResponse Uninstall WordPress plugins
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall` instead.
 	//
 	// Uninstall one or more plugins from a WordPress installation.
 	//
@@ -74921,6 +76926,8 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUninstallWordPressPluginsV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressPluginsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressPluginsV1Response, error)
 
 	// HostingUpdateWordPressPluginsV1WithBodyWithResponse Update WordPress plugins
@@ -75042,6 +77049,8 @@ type ClientWithResponsesInterface interface {
 
 	// HostingUninstallWordPressThemesV1WithBodyWithResponse Uninstall WordPress themes
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall` instead.
+	//
 	// Uninstall one or more themes from a WordPress installation.
 	//
 	// Provide the WordPress installation (software) identifier in the path. It can
@@ -75053,9 +77062,13 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUninstallWordPressThemesV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressThemesV1Response, error)
 
 	// HostingUninstallWordPressThemesV1WithResponse Uninstall WordPress themes
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall` instead.
 	//
 	// Uninstall one or more themes from a WordPress installation.
 	//
@@ -75068,6 +77081,8 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingUninstallWordPressThemesV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressThemesV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressThemesV1Response, error)
 
 	// HostingUpdateWordPressThemesV1WithBodyWithResponse Update WordPress themes
@@ -75716,6 +77731,470 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/hosting/v1/wordpress/themes (the `HostingListWordPressThemesV1` operationId).
 	HostingListWordPressThemesV1WithResponse(ctx context.Context, params *HostingListWordPressThemesV1Params, reqEditors ...RequestEditorFn) (*HostingListWordPressThemesV1Response, error)
+
+	// HostingDeployStaticSiteArchiveV2WithBodyWithResponse Deploy static site archive
+	//
+	// Deploy a static application from an archive file.
+	//
+	// WARNING: this overwrites the website's existing contents and cannot be undone —
+	// verify this is intended before calling this endpoint.
+	//
+	// This endpoint allows you to deploy a static application from an archive
+	// file that has been uploaded to the website's directory.
+	//
+	// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
+	// Node.js applications, use `Create NodeJS build from archive` instead, or
+	// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
+	// use `Import WordPress website`.
+	//
+	// This operation is asynchronous: the 202 response means the deploy is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deploy to the same website is already queued
+	// or running. Poll that job until it finishes, then retry the request.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV2` operationId).
+	HostingDeployStaticSiteArchiveV2WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeployStaticSiteArchiveV2Response, error)
+
+	// HostingDeployStaticSiteArchiveV2WithResponse Deploy static site archive
+	//
+	// Deploy a static application from an archive file.
+	//
+	// WARNING: this overwrites the website's existing contents and cannot be undone —
+	// verify this is intended before calling this endpoint.
+	//
+	// This endpoint allows you to deploy a static application from an archive
+	// file that has been uploaded to the website's directory.
+	//
+	// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
+	// Node.js applications, use `Create NodeJS build from archive` instead, or
+	// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
+	// use `Import WordPress website`.
+	//
+	// This operation is asynchronous: the 202 response means the deploy is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deploy to the same website is already queued
+	// or running. Poll that job until it finishes, then retry the request.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV2` operationId).
+	HostingDeployStaticSiteArchiveV2WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployStaticSiteArchiveV2Response, error)
+
+	// HostingUpdatePHPVersionV2WithBodyWithResponse Update PHP version
+	//
+	// Changes the PHP version of the website.
+	//
+	// Use the Get PHP details endpoint to see the versions available for the website.
+	//
+	// This operation is asynchronous: the 202 response means the change is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a PHP version change of the same website is
+	// already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV2` operationId).
+	HostingUpdatePHPVersionV2WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUpdatePHPVersionV2Response, error)
+
+	// HostingUpdatePHPVersionV2WithResponse Update PHP version
+	//
+	// Changes the PHP version of the website.
+	//
+	// Use the Get PHP details endpoint to see the versions available for the website.
+	//
+	// This operation is asynchronous: the 202 response means the change is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a PHP version change of the same website is
+	// already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV2` operationId).
+	HostingUpdatePHPVersionV2WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingUpdatePHPVersionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUpdatePHPVersionV2Response, error)
+
+	// HostingDeleteWebsiteSubdomainV2WithResponse Delete website subdomain
+	//
+	// Delete an existing subdomain from the selected website.
+	//
+	// Use this endpoint to remove subdomains that are no longer needed.
+	//
+	// This operation is asynchronous: the 202 response means the deletion is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deletion of the same subdomain is already
+	// queued or running. Poll that job until it finishes, then retry the request.
+	//
+	// Deleting a subdomain that does not exist also ends as `succeeded`. Check
+	// List website subdomains first if the name may be wrong.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain} (the `HostingDeleteWebsiteSubdomainV2` operationId).
+	HostingDeleteWebsiteSubdomainV2WithResponse(ctx context.Context, username UsernamePath, domain Domain, subdomain SubdomainPath, reqEditors ...RequestEditorFn) (*HostingDeleteWebsiteSubdomainV2Response, error)
+
+	// HostingDeployWordPressPluginV2WithBodyWithResponse Deploy WordPress plugin
+	//
+	// Deploy a WordPress plugin from an already uploaded directory.
+	//
+	// This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
+	// The plugin will be activated and made available in the WordPress admin panel.
+	//
+	// This operation is asynchronous: the 202 response means the deploy is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deploy of the same plugin to the same website
+	// is already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV2` operationId).
+	HostingDeployWordPressPluginV2WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeployWordPressPluginV2Response, error)
+
+	// HostingDeployWordPressPluginV2WithResponse Deploy WordPress plugin
+	//
+	// Deploy a WordPress plugin from an already uploaded directory.
+	//
+	// This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
+	// The plugin will be activated and made available in the WordPress admin panel.
+	//
+	// This operation is asynchronous: the 202 response means the deploy is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deploy of the same plugin to the same website
+	// is already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV2` operationId).
+	HostingDeployWordPressPluginV2WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployWordPressPluginV2Response, error)
+
+	// HostingDeployWordPressThemeV2WithBodyWithResponse Deploy WordPress theme
+	//
+	// Deploy a WordPress theme from an already uploaded directory.
+	//
+	// This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
+	// The theme can be optionally activated after deployment.
+	//
+	// This operation is asynchronous: the 202 response means the deploy is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deploy of the same theme to the same website
+	// is already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV2` operationId).
+	HostingDeployWordPressThemeV2WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeployWordPressThemeV2Response, error)
+
+	// HostingDeployWordPressThemeV2WithResponse Deploy WordPress theme
+	//
+	// Deploy a WordPress theme from an already uploaded directory.
+	//
+	// This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
+	// The theme can be optionally activated after deployment.
+	//
+	// This operation is asynchronous: the 202 response means the deploy is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deploy of the same theme to the same website
+	// is already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV2` operationId).
+	HostingDeployWordPressThemeV2WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressThemeV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployWordPressThemeV2Response, error)
+
+	// HostingDeleteWordPressInstallationV2WithBodyWithResponse Delete WordPress installation
+	//
+	// Delete the specified WordPress installation, with optional file and database
+	// removal. This removes all associated components including plugins, themes,
+	// staging websites and any other related data.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the deletion is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deletion of the same installation is already
+	// queued or running. Poll that job until it finishes, then retry the request.
+	//
+	// The deletion job fails if another change to the installation, such as a core
+	// update, is still running. Wait for that job to finish, then retry the deletion.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/hosting/v2/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV2` operationId).
+	HostingDeleteWordPressInstallationV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeleteWordPressInstallationV2Response, error)
+
+	// HostingDeleteWordPressInstallationV2WithResponse Delete WordPress installation
+	//
+	// Delete the specified WordPress installation, with optional file and database
+	// removal. This removes all associated components including plugins, themes,
+	// staging websites and any other related data.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the deletion is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a deletion of the same installation is already
+	// queued or running. Poll that job until it finishes, then retry the request.
+	//
+	// The deletion job fails if another change to the installation, such as a core
+	// update, is still running. Wait for that job to finish, then retry the deletion.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/hosting/v2/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV2` operationId).
+	HostingDeleteWordPressInstallationV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingDeleteWordPressInstallationV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeleteWordPressInstallationV2Response, error)
+
+	// HostingToggleMemcachedObjectCacheV2WithBodyWithResponse Toggle Memcached object cache
+	//
+	// Activate or deactivate the Memcached object cache for the specified WordPress
+	// installation, based on the `enabled` flag.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the change is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a Memcached change of the same installation is
+	// already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV2` operationId).
+	HostingToggleMemcachedObjectCacheV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingToggleMemcachedObjectCacheV2Response, error)
+
+	// HostingToggleMemcachedObjectCacheV2WithResponse Toggle Memcached object cache
+	//
+	// Activate or deactivate the Memcached object cache for the specified WordPress
+	// installation, based on the `enabled` flag.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the change is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while a Memcached change of the same installation is
+	// already queued or running. Poll that job until it finishes, then retry the
+	// request.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV2` operationId).
+	HostingToggleMemcachedObjectCacheV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingToggleMemcachedObjectCacheV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingToggleMemcachedObjectCacheV2Response, error)
+
+	// HostingActivateWordPressPluginV2WithBodyWithResponse Activate WordPress plugin
+	//
+	// Activate an installed plugin on a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the activation is queued,
+	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an activation of the same plugin on the same
+	// installation is already queued or running. Poll that job until it finishes, then
+	// retry the request.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV2` operationId).
+	HostingActivateWordPressPluginV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingActivateWordPressPluginV2Response, error)
+
+	// HostingActivateWordPressPluginV2WithResponse Activate WordPress plugin
+	//
+	// Activate an installed plugin on a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the activation is queued,
+	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an activation of the same plugin on the same
+	// installation is already queued or running. Poll that job until it finishes, then
+	// retry the request.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV2` operationId).
+	HostingActivateWordPressPluginV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingActivateWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingActivateWordPressPluginV2Response, error)
+
+	// HostingUpdateHostingerWordPressPluginV2WithBodyWithResponse Update Hostinger WordPress plugin
+	//
+	// Update a Hostinger plugin to its latest version on a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the update is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an update of the same plugin on the same
+	// installation is already queued or running. Poll that job until it finishes, then
+	// retry the request.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV2` operationId).
+	HostingUpdateHostingerWordPressPluginV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUpdateHostingerWordPressPluginV2Response, error)
+
+	// HostingUpdateHostingerWordPressPluginV2WithResponse Update Hostinger WordPress plugin
+	//
+	// Update a Hostinger plugin to its latest version on a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the update is queued, not
+	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an update of the same plugin on the same
+	// installation is already queued or running. Poll that job until it finishes, then
+	// retry the request.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV2` operationId).
+	HostingUpdateHostingerWordPressPluginV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateHostingerWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUpdateHostingerWordPressPluginV2Response, error)
+
+	// HostingUninstallWordPressPluginsV2WithBodyWithResponse Uninstall WordPress plugins
+	//
+	// Uninstall one or more plugins from a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the uninstall is queued,
+	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
+	// same installation is already queued or running. Poll that job until it finishes,
+	// then retry the request.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV2` operationId).
+	HostingUninstallWordPressPluginsV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressPluginsV2Response, error)
+
+	// HostingUninstallWordPressPluginsV2WithResponse Uninstall WordPress plugins
+	//
+	// Uninstall one or more plugins from a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the uninstall is queued,
+	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
+	// same installation is already queued or running. Poll that job until it finishes,
+	// then retry the request.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV2` operationId).
+	HostingUninstallWordPressPluginsV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressPluginsV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressPluginsV2Response, error)
+
+	// HostingUninstallWordPressThemesV2WithBodyWithResponse Uninstall WordPress themes
+	//
+	// Uninstall one or more themes from a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the uninstall is queued,
+	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an uninstall of the same set of themes on the
+	// same installation is already queued or running. Poll that job until it finishes,
+	// then retry the request.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV2` operationId).
+	HostingUninstallWordPressThemesV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressThemesV2Response, error)
+
+	// HostingUninstallWordPressThemesV2WithResponse Uninstall WordPress themes
+	//
+	// Uninstall one or more themes from a WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// This operation is asynchronous: the 202 response means the uninstall is queued,
+	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an uninstall of the same set of themes on the
+	// same installation is already queued or running. Poll that job until it finishes,
+	// then retry the request.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV2` operationId).
+	HostingUninstallWordPressThemesV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressThemesV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressThemesV2Response, error)
 
 	// MailDeleteAliasV1WithResponse Delete alias
 	//
@@ -96159,6 +98638,758 @@ func (r HostingListWordPressThemesV1Response) ContentType() string {
 	return ""
 }
 
+type HostingDeployStaticSiteArchiveV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingDeployStaticSiteArchiveV2Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingDeployStaticSiteArchiveV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingDeployStaticSiteArchiveV2Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingDeployStaticSiteArchiveV2Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingDeployStaticSiteArchiveV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingDeployStaticSiteArchiveV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingDeployStaticSiteArchiveV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingDeployStaticSiteArchiveV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingDeployStaticSiteArchiveV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingUpdatePHPVersionV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingUpdatePHPVersionV2Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingUpdatePHPVersionV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingUpdatePHPVersionV2Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingUpdatePHPVersionV2Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingUpdatePHPVersionV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingUpdatePHPVersionV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingUpdatePHPVersionV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingUpdatePHPVersionV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingUpdatePHPVersionV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingDeleteWebsiteSubdomainV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingDeleteWebsiteSubdomainV2Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingDeleteWebsiteSubdomainV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingDeleteWebsiteSubdomainV2Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingDeleteWebsiteSubdomainV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingDeleteWebsiteSubdomainV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingDeleteWebsiteSubdomainV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingDeleteWebsiteSubdomainV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingDeleteWebsiteSubdomainV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingDeployWordPressPluginV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingDeployWordPressPluginV2Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingDeployWordPressPluginV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingDeployWordPressPluginV2Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingDeployWordPressPluginV2Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingDeployWordPressPluginV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingDeployWordPressPluginV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingDeployWordPressPluginV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingDeployWordPressPluginV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingDeployWordPressPluginV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingDeployWordPressThemeV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingDeployWordPressThemeV2Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingDeployWordPressThemeV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingDeployWordPressThemeV2Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingDeployWordPressThemeV2Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingDeployWordPressThemeV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingDeployWordPressThemeV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingDeployWordPressThemeV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingDeployWordPressThemeV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingDeployWordPressThemeV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingDeleteWordPressInstallationV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingDeleteWordPressInstallationV2Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingDeleteWordPressInstallationV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingDeleteWordPressInstallationV2Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingDeleteWordPressInstallationV2Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingDeleteWordPressInstallationV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingDeleteWordPressInstallationV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingDeleteWordPressInstallationV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingDeleteWordPressInstallationV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingDeleteWordPressInstallationV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingToggleMemcachedObjectCacheV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingToggleMemcachedObjectCacheV2Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingToggleMemcachedObjectCacheV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingToggleMemcachedObjectCacheV2Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingToggleMemcachedObjectCacheV2Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingToggleMemcachedObjectCacheV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingToggleMemcachedObjectCacheV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingToggleMemcachedObjectCacheV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingToggleMemcachedObjectCacheV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingToggleMemcachedObjectCacheV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingActivateWordPressPluginV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingActivateWordPressPluginV2Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingActivateWordPressPluginV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingActivateWordPressPluginV2Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingActivateWordPressPluginV2Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingActivateWordPressPluginV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingActivateWordPressPluginV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingActivateWordPressPluginV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingActivateWordPressPluginV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingActivateWordPressPluginV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingUpdateHostingerWordPressPluginV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingUpdateHostingerWordPressPluginV2Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingUpdateHostingerWordPressPluginV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingUpdateHostingerWordPressPluginV2Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingUpdateHostingerWordPressPluginV2Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingUpdateHostingerWordPressPluginV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingUpdateHostingerWordPressPluginV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingUpdateHostingerWordPressPluginV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingUpdateHostingerWordPressPluginV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingUpdateHostingerWordPressPluginV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingUninstallWordPressPluginsV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingUninstallWordPressPluginsV2Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingUninstallWordPressPluginsV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingUninstallWordPressPluginsV2Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingUninstallWordPressPluginsV2Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingUninstallWordPressPluginsV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingUninstallWordPressPluginsV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingUninstallWordPressPluginsV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingUninstallWordPressPluginsV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingUninstallWordPressPluginsV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingUninstallWordPressThemesV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingUninstallWordPressThemesV2Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingUninstallWordPressThemesV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingUninstallWordPressThemesV2Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingUninstallWordPressThemesV2Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingUninstallWordPressThemesV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingUninstallWordPressThemesV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingUninstallWordPressThemesV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingUninstallWordPressThemesV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingUninstallWordPressThemesV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type MailDeleteAliasV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -112475,6 +115706,8 @@ func (c *ClientWithResponses) HostingSetupWebsiteDatabaseV1WithResponse(ctx cont
 
 // HostingDeployStaticSiteArchiveV1WithBodyWithResponse Deploy static site archive
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy` instead.
+//
 // Deploy a static application from an archive file.
 //
 // WARNING: this overwrites the website's existing contents and cannot be undone —
@@ -112491,6 +115724,8 @@ func (c *ClientWithResponses) HostingSetupWebsiteDatabaseV1WithResponse(ctx cont
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingDeployStaticSiteArchiveV1WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeployStaticSiteArchiveV1Response, error) {
 	rsp, err := c.HostingDeployStaticSiteArchiveV1WithBody(ctx, username, domain, contentType, body, reqEditors...)
 	if err != nil {
@@ -112500,6 +115735,8 @@ func (c *ClientWithResponses) HostingDeployStaticSiteArchiveV1WithBodyWithRespon
 }
 
 // HostingDeployStaticSiteArchiveV1WithResponse Deploy static site archive
+//
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy` instead.
 //
 // Deploy a static application from an archive file.
 //
@@ -112517,6 +115754,7 @@ func (c *ClientWithResponses) HostingDeployStaticSiteArchiveV1WithBodyWithRespon
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingDeployStaticSiteArchiveV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployStaticSiteArchiveV1Response, error) {
 	rsp, err := c.HostingDeployStaticSiteArchiveV1(ctx, username, domain, body, reqEditors...)
 	if err != nil {
@@ -113374,6 +116612,8 @@ func (c *ClientWithResponses) HostingGetPHPInfoV1WithResponse(ctx context.Contex
 
 // HostingUpdatePHPVersionV1WithBodyWithResponse Update PHP version
 //
+// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version` instead.
+//
 // Changes the PHP version of the website.
 //
 // Use the Get PHP details endpoint to see the versions available for the website.
@@ -113381,6 +116621,8 @@ func (c *ClientWithResponses) HostingGetPHPInfoV1WithResponse(ctx context.Contex
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingUpdatePHPVersionV1WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUpdatePHPVersionV1Response, error) {
 	rsp, err := c.HostingUpdatePHPVersionV1WithBody(ctx, username, domain, contentType, body, reqEditors...)
 	if err != nil {
@@ -113391,6 +116633,8 @@ func (c *ClientWithResponses) HostingUpdatePHPVersionV1WithBodyWithResponse(ctx 
 
 // HostingUpdatePHPVersionV1WithResponse Update PHP version
 //
+// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version` instead.
+//
 // Changes the PHP version of the website.
 //
 // Use the Get PHP details endpoint to see the versions available for the website.
@@ -113398,6 +116642,7 @@ func (c *ClientWithResponses) HostingUpdatePHPVersionV1WithBodyWithResponse(ctx 
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingUpdatePHPVersionV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingUpdatePHPVersionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUpdatePHPVersionV1Response, error) {
 	rsp, err := c.HostingUpdatePHPVersionV1(ctx, username, domain, body, reqEditors...)
 	if err != nil {
@@ -113830,6 +117075,8 @@ func (c *ClientWithResponses) HostingCreateWebsiteSubdomainV1WithResponse(ctx co
 
 // HostingDeleteWebsiteSubdomainV1WithResponse Delete website subdomain
 //
+// Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain}` instead.
+//
 // Delete an existing subdomain from the selected website.
 //
 // Use this endpoint to remove subdomains that are no longer needed.
@@ -113837,6 +117084,8 @@ func (c *ClientWithResponses) HostingCreateWebsiteSubdomainV1WithResponse(ctx co
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/hosting/v1/accounts/{username}/websites/{domain}/subdomains/{subdomain} (the `HostingDeleteWebsiteSubdomainV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingDeleteWebsiteSubdomainV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, subdomain SubdomainPath, reqEditors ...RequestEditorFn) (*HostingDeleteWebsiteSubdomainV1Response, error) {
 	rsp, err := c.HostingDeleteWebsiteSubdomainV1(ctx, username, domain, subdomain, reqEditors...)
 	if err != nil {
@@ -113889,6 +117138,8 @@ func (c *ClientWithResponses) HostingImportWordPressWebsiteV1WithResponse(ctx co
 
 // HostingDeployWordPressPluginV1WithBodyWithResponse Deploy WordPress plugin
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy` instead.
+//
 // Deploy a WordPress plugin from an already uploaded directory.
 //
 // This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
@@ -113897,6 +117148,8 @@ func (c *ClientWithResponses) HostingImportWordPressWebsiteV1WithResponse(ctx co
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingDeployWordPressPluginV1WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeployWordPressPluginV1Response, error) {
 	rsp, err := c.HostingDeployWordPressPluginV1WithBody(ctx, username, domain, contentType, body, reqEditors...)
 	if err != nil {
@@ -113907,6 +117160,8 @@ func (c *ClientWithResponses) HostingDeployWordPressPluginV1WithBodyWithResponse
 
 // HostingDeployWordPressPluginV1WithResponse Deploy WordPress plugin
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy` instead.
+//
 // Deploy a WordPress plugin from an already uploaded directory.
 //
 // This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
@@ -113915,6 +117170,7 @@ func (c *ClientWithResponses) HostingDeployWordPressPluginV1WithBodyWithResponse
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingDeployWordPressPluginV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressPluginV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployWordPressPluginV1Response, error) {
 	rsp, err := c.HostingDeployWordPressPluginV1(ctx, username, domain, body, reqEditors...)
 	if err != nil {
@@ -113925,6 +117181,8 @@ func (c *ClientWithResponses) HostingDeployWordPressPluginV1WithResponse(ctx con
 
 // HostingDeployWordPressThemeV1WithBodyWithResponse Deploy WordPress theme
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy` instead.
+//
 // Deploy a WordPress theme from an already uploaded directory.
 //
 // This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
@@ -113933,6 +117191,8 @@ func (c *ClientWithResponses) HostingDeployWordPressPluginV1WithResponse(ctx con
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingDeployWordPressThemeV1WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeployWordPressThemeV1Response, error) {
 	rsp, err := c.HostingDeployWordPressThemeV1WithBody(ctx, username, domain, contentType, body, reqEditors...)
 	if err != nil {
@@ -113943,6 +117203,8 @@ func (c *ClientWithResponses) HostingDeployWordPressThemeV1WithBodyWithResponse(
 
 // HostingDeployWordPressThemeV1WithResponse Deploy WordPress theme
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy` instead.
+//
 // Deploy a WordPress theme from an already uploaded directory.
 //
 // This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
@@ -113951,6 +117213,7 @@ func (c *ClientWithResponses) HostingDeployWordPressThemeV1WithBodyWithResponse(
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingDeployWordPressThemeV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressThemeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployWordPressThemeV1Response, error) {
 	rsp, err := c.HostingDeployWordPressThemeV1(ctx, username, domain, body, reqEditors...)
 	if err != nil {
@@ -114112,6 +117375,8 @@ func (c *ClientWithResponses) HostingDetectWordPressInstallationsV1WithResponse(
 
 // HostingDeleteWordPressInstallationV1WithBodyWithResponse Delete WordPress installation
 //
+// Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/wordpress/{software}` instead.
+//
 // Delete the specified WordPress installation, with optional file and database
 // removal. This removes all associated components including plugins, themes,
 // staging websites and any other related data.
@@ -114122,6 +117387,8 @@ func (c *ClientWithResponses) HostingDetectWordPressInstallationsV1WithResponse(
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/hosting/v1/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingDeleteWordPressInstallationV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeleteWordPressInstallationV1Response, error) {
 	rsp, err := c.HostingDeleteWordPressInstallationV1WithBody(ctx, username, software, contentType, body, reqEditors...)
 	if err != nil {
@@ -114131,6 +117398,8 @@ func (c *ClientWithResponses) HostingDeleteWordPressInstallationV1WithBodyWithRe
 }
 
 // HostingDeleteWordPressInstallationV1WithResponse Delete WordPress installation
+//
+// Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/wordpress/{software}` instead.
 //
 // Delete the specified WordPress installation, with optional file and database
 // removal. This removes all associated components including plugins, themes,
@@ -114142,6 +117411,7 @@ func (c *ClientWithResponses) HostingDeleteWordPressInstallationV1WithBodyWithRe
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/hosting/v1/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingDeleteWordPressInstallationV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingDeleteWordPressInstallationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeleteWordPressInstallationV1Response, error) {
 	rsp, err := c.HostingDeleteWordPressInstallationV1(ctx, username, software, body, reqEditors...)
 	if err != nil {
@@ -114462,6 +117732,8 @@ func (c *ClientWithResponses) HostingShowMemcachedObjectCacheStatusV1WithRespons
 
 // HostingToggleMemcachedObjectCacheV1WithBodyWithResponse Toggle Memcached object cache
 //
+// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle` instead.
+//
 // Activate or deactivate the Memcached object cache for the specified WordPress
 // installation, based on the `enabled` flag.
 //
@@ -114471,6 +117743,8 @@ func (c *ClientWithResponses) HostingShowMemcachedObjectCacheStatusV1WithRespons
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /api/hosting/v1/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingToggleMemcachedObjectCacheV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingToggleMemcachedObjectCacheV1Response, error) {
 	rsp, err := c.HostingToggleMemcachedObjectCacheV1WithBody(ctx, username, software, contentType, body, reqEditors...)
 	if err != nil {
@@ -114481,6 +117755,8 @@ func (c *ClientWithResponses) HostingToggleMemcachedObjectCacheV1WithBodyWithRes
 
 // HostingToggleMemcachedObjectCacheV1WithResponse Toggle Memcached object cache
 //
+// Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle` instead.
+//
 // Activate or deactivate the Memcached object cache for the specified WordPress
 // installation, based on the `enabled` flag.
 //
@@ -114490,6 +117766,7 @@ func (c *ClientWithResponses) HostingToggleMemcachedObjectCacheV1WithBodyWithRes
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /api/hosting/v1/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingToggleMemcachedObjectCacheV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingToggleMemcachedObjectCacheV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingToggleMemcachedObjectCacheV1Response, error) {
 	rsp, err := c.HostingToggleMemcachedObjectCacheV1(ctx, username, software, body, reqEditors...)
 	if err != nil {
@@ -114519,6 +117796,8 @@ func (c *ClientWithResponses) HostingListInstalledWordPressPluginsV1WithResponse
 
 // HostingActivateWordPressPluginV1WithBodyWithResponse Activate WordPress plugin
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate` instead.
+//
 // Activate an installed plugin on a WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -114530,6 +117809,8 @@ func (c *ClientWithResponses) HostingListInstalledWordPressPluginsV1WithResponse
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingActivateWordPressPluginV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingActivateWordPressPluginV1Response, error) {
 	rsp, err := c.HostingActivateWordPressPluginV1WithBody(ctx, username, software, contentType, body, reqEditors...)
 	if err != nil {
@@ -114539,6 +117820,8 @@ func (c *ClientWithResponses) HostingActivateWordPressPluginV1WithBodyWithRespon
 }
 
 // HostingActivateWordPressPluginV1WithResponse Activate WordPress plugin
+//
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate` instead.
 //
 // Activate an installed plugin on a WordPress installation.
 //
@@ -114551,6 +117834,7 @@ func (c *ClientWithResponses) HostingActivateWordPressPluginV1WithBodyWithRespon
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingActivateWordPressPluginV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingActivateWordPressPluginV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingActivateWordPressPluginV1Response, error) {
 	rsp, err := c.HostingActivateWordPressPluginV1(ctx, username, software, body, reqEditors...)
 	if err != nil {
@@ -114622,6 +117906,10 @@ func (c *ClientWithResponses) HostingDeactivateWordPressPluginV1WithResponse(ctx
 
 // HostingUpdateHostingerWordPressPluginV1WithBodyWithResponse Update Hostinger WordPress plugin
 //
+// Deprecated: use
+// `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update`
+// instead.
+//
 // Update a Hostinger plugin to its latest version on a WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -114633,6 +117921,8 @@ func (c *ClientWithResponses) HostingDeactivateWordPressPluginV1WithResponse(ctx
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingUpdateHostingerWordPressPluginV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUpdateHostingerWordPressPluginV1Response, error) {
 	rsp, err := c.HostingUpdateHostingerWordPressPluginV1WithBody(ctx, username, software, contentType, body, reqEditors...)
 	if err != nil {
@@ -114642,6 +117932,10 @@ func (c *ClientWithResponses) HostingUpdateHostingerWordPressPluginV1WithBodyWit
 }
 
 // HostingUpdateHostingerWordPressPluginV1WithResponse Update Hostinger WordPress plugin
+//
+// Deprecated: use
+// `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update`
+// instead.
 //
 // Update a Hostinger plugin to its latest version on a WordPress installation.
 //
@@ -114654,6 +117948,7 @@ func (c *ClientWithResponses) HostingUpdateHostingerWordPressPluginV1WithBodyWit
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingUpdateHostingerWordPressPluginV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateHostingerWordPressPluginV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUpdateHostingerWordPressPluginV1Response, error) {
 	rsp, err := c.HostingUpdateHostingerWordPressPluginV1(ctx, username, software, body, reqEditors...)
 	if err != nil {
@@ -114710,6 +118005,8 @@ func (c *ClientWithResponses) HostingInstallWordPressPluginsV1WithResponse(ctx c
 
 // HostingUninstallWordPressPluginsV1WithBodyWithResponse Uninstall WordPress plugins
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall` instead.
+//
 // Uninstall one or more plugins from a WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -114721,6 +118018,8 @@ func (c *ClientWithResponses) HostingInstallWordPressPluginsV1WithResponse(ctx c
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingUninstallWordPressPluginsV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressPluginsV1Response, error) {
 	rsp, err := c.HostingUninstallWordPressPluginsV1WithBody(ctx, username, software, contentType, body, reqEditors...)
 	if err != nil {
@@ -114730,6 +118029,8 @@ func (c *ClientWithResponses) HostingUninstallWordPressPluginsV1WithBodyWithResp
 }
 
 // HostingUninstallWordPressPluginsV1WithResponse Uninstall WordPress plugins
+//
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall` instead.
 //
 // Uninstall one or more plugins from a WordPress installation.
 //
@@ -114742,6 +118043,7 @@ func (c *ClientWithResponses) HostingUninstallWordPressPluginsV1WithBodyWithResp
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingUninstallWordPressPluginsV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressPluginsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressPluginsV1Response, error) {
 	rsp, err := c.HostingUninstallWordPressPluginsV1(ctx, username, software, body, reqEditors...)
 	if err != nil {
@@ -114911,6 +118213,8 @@ func (c *ClientWithResponses) HostingInstallWordPressThemeV1WithResponse(ctx con
 
 // HostingUninstallWordPressThemesV1WithBodyWithResponse Uninstall WordPress themes
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall` instead.
+//
 // Uninstall one or more themes from a WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -114922,6 +118226,8 @@ func (c *ClientWithResponses) HostingInstallWordPressThemeV1WithResponse(ctx con
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingUninstallWordPressThemesV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressThemesV1Response, error) {
 	rsp, err := c.HostingUninstallWordPressThemesV1WithBody(ctx, username, software, contentType, body, reqEditors...)
 	if err != nil {
@@ -114931,6 +118237,8 @@ func (c *ClientWithResponses) HostingUninstallWordPressThemesV1WithBodyWithRespo
 }
 
 // HostingUninstallWordPressThemesV1WithResponse Uninstall WordPress themes
+//
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall` instead.
 //
 // Uninstall one or more themes from a WordPress installation.
 //
@@ -114943,6 +118251,7 @@ func (c *ClientWithResponses) HostingUninstallWordPressThemesV1WithBodyWithRespo
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingUninstallWordPressThemesV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressThemesV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressThemesV1Response, error) {
 	rsp, err := c.HostingUninstallWordPressThemesV1(ctx, username, software, body, reqEditors...)
 	if err != nil {
@@ -115779,6 +119088,596 @@ func (c *ClientWithResponses) HostingListWordPressThemesV1WithResponse(ctx conte
 		return nil, err
 	}
 	return ParseHostingListWordPressThemesV1Response(rsp)
+}
+
+// HostingDeployStaticSiteArchiveV2WithBodyWithResponse Deploy static site archive
+//
+// Deploy a static application from an archive file.
+//
+// WARNING: this overwrites the website's existing contents and cannot be undone —
+// verify this is intended before calling this endpoint.
+//
+// This endpoint allows you to deploy a static application from an archive
+// file that has been uploaded to the website's directory.
+//
+// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
+// Node.js applications, use `Create NodeJS build from archive` instead, or
+// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
+// use `Import WordPress website`.
+//
+// This operation is asynchronous: the 202 response means the deploy is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deploy to the same website is already queued
+// or running. Poll that job until it finishes, then retry the request.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV2` operationId).
+func (c *ClientWithResponses) HostingDeployStaticSiteArchiveV2WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeployStaticSiteArchiveV2Response, error) {
+	rsp, err := c.HostingDeployStaticSiteArchiveV2WithBody(ctx, username, domain, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingDeployStaticSiteArchiveV2Response(rsp)
+}
+
+// HostingDeployStaticSiteArchiveV2WithResponse Deploy static site archive
+//
+// Deploy a static application from an archive file.
+//
+// WARNING: this overwrites the website's existing contents and cannot be undone —
+// verify this is intended before calling this endpoint.
+//
+// This endpoint allows you to deploy a static application from an archive
+// file that has been uploaded to the website's directory.
+//
+// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
+// Node.js applications, use `Create NodeJS build from archive` instead, or
+// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
+// use `Import WordPress website`.
+//
+// This operation is asynchronous: the 202 response means the deploy is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deploy to the same website is already queued
+// or running. Poll that job until it finishes, then retry the request.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy (the `HostingDeployStaticSiteArchiveV2` operationId).
+func (c *ClientWithResponses) HostingDeployStaticSiteArchiveV2WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployStaticSiteArchiveV2Response, error) {
+	rsp, err := c.HostingDeployStaticSiteArchiveV2(ctx, username, domain, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingDeployStaticSiteArchiveV2Response(rsp)
+}
+
+// HostingUpdatePHPVersionV2WithBodyWithResponse Update PHP version
+//
+// Changes the PHP version of the website.
+//
+// Use the Get PHP details endpoint to see the versions available for the website.
+//
+// This operation is asynchronous: the 202 response means the change is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a PHP version change of the same website is
+// already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV2` operationId).
+func (c *ClientWithResponses) HostingUpdatePHPVersionV2WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUpdatePHPVersionV2Response, error) {
+	rsp, err := c.HostingUpdatePHPVersionV2WithBody(ctx, username, domain, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingUpdatePHPVersionV2Response(rsp)
+}
+
+// HostingUpdatePHPVersionV2WithResponse Update PHP version
+//
+// Changes the PHP version of the website.
+//
+// Use the Get PHP details endpoint to see the versions available for the website.
+//
+// This operation is asynchronous: the 202 response means the change is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a PHP version change of the same website is
+// already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version (the `HostingUpdatePHPVersionV2` operationId).
+func (c *ClientWithResponses) HostingUpdatePHPVersionV2WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingUpdatePHPVersionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUpdatePHPVersionV2Response, error) {
+	rsp, err := c.HostingUpdatePHPVersionV2(ctx, username, domain, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingUpdatePHPVersionV2Response(rsp)
+}
+
+// HostingDeleteWebsiteSubdomainV2WithResponse Delete website subdomain
+//
+// Delete an existing subdomain from the selected website.
+//
+// Use this endpoint to remove subdomains that are no longer needed.
+//
+// This operation is asynchronous: the 202 response means the deletion is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deletion of the same subdomain is already
+// queued or running. Poll that job until it finishes, then retry the request.
+//
+// Deleting a subdomain that does not exist also ends as `succeeded`. Check
+// List website subdomains first if the name may be wrong.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain} (the `HostingDeleteWebsiteSubdomainV2` operationId).
+func (c *ClientWithResponses) HostingDeleteWebsiteSubdomainV2WithResponse(ctx context.Context, username UsernamePath, domain Domain, subdomain SubdomainPath, reqEditors ...RequestEditorFn) (*HostingDeleteWebsiteSubdomainV2Response, error) {
+	rsp, err := c.HostingDeleteWebsiteSubdomainV2(ctx, username, domain, subdomain, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingDeleteWebsiteSubdomainV2Response(rsp)
+}
+
+// HostingDeployWordPressPluginV2WithBodyWithResponse Deploy WordPress plugin
+//
+// Deploy a WordPress plugin from an already uploaded directory.
+//
+// This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
+// The plugin will be activated and made available in the WordPress admin panel.
+//
+// This operation is asynchronous: the 202 response means the deploy is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deploy of the same plugin to the same website
+// is already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV2` operationId).
+func (c *ClientWithResponses) HostingDeployWordPressPluginV2WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeployWordPressPluginV2Response, error) {
+	rsp, err := c.HostingDeployWordPressPluginV2WithBody(ctx, username, domain, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingDeployWordPressPluginV2Response(rsp)
+}
+
+// HostingDeployWordPressPluginV2WithResponse Deploy WordPress plugin
+//
+// Deploy a WordPress plugin from an already uploaded directory.
+//
+// This endpoint allows you to deploy a WordPress plugin that has been uploaded to the website's directory.
+// The plugin will be activated and made available in the WordPress admin panel.
+//
+// This operation is asynchronous: the 202 response means the deploy is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deploy of the same plugin to the same website
+// is already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy (the `HostingDeployWordPressPluginV2` operationId).
+func (c *ClientWithResponses) HostingDeployWordPressPluginV2WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployWordPressPluginV2Response, error) {
+	rsp, err := c.HostingDeployWordPressPluginV2(ctx, username, domain, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingDeployWordPressPluginV2Response(rsp)
+}
+
+// HostingDeployWordPressThemeV2WithBodyWithResponse Deploy WordPress theme
+//
+// Deploy a WordPress theme from an already uploaded directory.
+//
+// This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
+// The theme can be optionally activated after deployment.
+//
+// This operation is asynchronous: the 202 response means the deploy is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deploy of the same theme to the same website
+// is already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV2` operationId).
+func (c *ClientWithResponses) HostingDeployWordPressThemeV2WithBodyWithResponse(ctx context.Context, username UsernamePath, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeployWordPressThemeV2Response, error) {
+	rsp, err := c.HostingDeployWordPressThemeV2WithBody(ctx, username, domain, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingDeployWordPressThemeV2Response(rsp)
+}
+
+// HostingDeployWordPressThemeV2WithResponse Deploy WordPress theme
+//
+// Deploy a WordPress theme from an already uploaded directory.
+//
+// This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
+// The theme can be optionally activated after deployment.
+//
+// This operation is asynchronous: the 202 response means the deploy is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deploy of the same theme to the same website
+// is already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy (the `HostingDeployWordPressThemeV2` operationId).
+func (c *ClientWithResponses) HostingDeployWordPressThemeV2WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployWordPressThemeV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployWordPressThemeV2Response, error) {
+	rsp, err := c.HostingDeployWordPressThemeV2(ctx, username, domain, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingDeployWordPressThemeV2Response(rsp)
+}
+
+// HostingDeleteWordPressInstallationV2WithBodyWithResponse Delete WordPress installation
+//
+// Delete the specified WordPress installation, with optional file and database
+// removal. This removes all associated components including plugins, themes,
+// staging websites and any other related data.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the deletion is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deletion of the same installation is already
+// queued or running. Poll that job until it finishes, then retry the request.
+//
+// The deletion job fails if another change to the installation, such as a core
+// update, is still running. Wait for that job to finish, then retry the deletion.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/hosting/v2/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV2` operationId).
+func (c *ClientWithResponses) HostingDeleteWordPressInstallationV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingDeleteWordPressInstallationV2Response, error) {
+	rsp, err := c.HostingDeleteWordPressInstallationV2WithBody(ctx, username, software, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingDeleteWordPressInstallationV2Response(rsp)
+}
+
+// HostingDeleteWordPressInstallationV2WithResponse Delete WordPress installation
+//
+// Delete the specified WordPress installation, with optional file and database
+// removal. This removes all associated components including plugins, themes,
+// staging websites and any other related data.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the deletion is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a deletion of the same installation is already
+// queued or running. Poll that job until it finishes, then retry the request.
+//
+// The deletion job fails if another change to the installation, such as a core
+// update, is still running. Wait for that job to finish, then retry the deletion.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/hosting/v2/accounts/{username}/wordpress/{software} (the `HostingDeleteWordPressInstallationV2` operationId).
+func (c *ClientWithResponses) HostingDeleteWordPressInstallationV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingDeleteWordPressInstallationV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeleteWordPressInstallationV2Response, error) {
+	rsp, err := c.HostingDeleteWordPressInstallationV2(ctx, username, software, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingDeleteWordPressInstallationV2Response(rsp)
+}
+
+// HostingToggleMemcachedObjectCacheV2WithBodyWithResponse Toggle Memcached object cache
+//
+// Activate or deactivate the Memcached object cache for the specified WordPress
+// installation, based on the `enabled` flag.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the change is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a Memcached change of the same installation is
+// already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV2` operationId).
+func (c *ClientWithResponses) HostingToggleMemcachedObjectCacheV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingToggleMemcachedObjectCacheV2Response, error) {
+	rsp, err := c.HostingToggleMemcachedObjectCacheV2WithBody(ctx, username, software, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingToggleMemcachedObjectCacheV2Response(rsp)
+}
+
+// HostingToggleMemcachedObjectCacheV2WithResponse Toggle Memcached object cache
+//
+// Activate or deactivate the Memcached object cache for the specified WordPress
+// installation, based on the `enabled` flag.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the change is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while a Memcached change of the same installation is
+// already queued or running. Poll that job until it finishes, then retry the
+// request.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle (the `HostingToggleMemcachedObjectCacheV2` operationId).
+func (c *ClientWithResponses) HostingToggleMemcachedObjectCacheV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingToggleMemcachedObjectCacheV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingToggleMemcachedObjectCacheV2Response, error) {
+	rsp, err := c.HostingToggleMemcachedObjectCacheV2(ctx, username, software, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingToggleMemcachedObjectCacheV2Response(rsp)
+}
+
+// HostingActivateWordPressPluginV2WithBodyWithResponse Activate WordPress plugin
+//
+// Activate an installed plugin on a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the activation is queued,
+// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an activation of the same plugin on the same
+// installation is already queued or running. Poll that job until it finishes, then
+// retry the request.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV2` operationId).
+func (c *ClientWithResponses) HostingActivateWordPressPluginV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingActivateWordPressPluginV2Response, error) {
+	rsp, err := c.HostingActivateWordPressPluginV2WithBody(ctx, username, software, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingActivateWordPressPluginV2Response(rsp)
+}
+
+// HostingActivateWordPressPluginV2WithResponse Activate WordPress plugin
+//
+// Activate an installed plugin on a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the activation is queued,
+// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an activation of the same plugin on the same
+// installation is already queued or running. Poll that job until it finishes, then
+// retry the request.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate (the `HostingActivateWordPressPluginV2` operationId).
+func (c *ClientWithResponses) HostingActivateWordPressPluginV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingActivateWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingActivateWordPressPluginV2Response, error) {
+	rsp, err := c.HostingActivateWordPressPluginV2(ctx, username, software, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingActivateWordPressPluginV2Response(rsp)
+}
+
+// HostingUpdateHostingerWordPressPluginV2WithBodyWithResponse Update Hostinger WordPress plugin
+//
+// Update a Hostinger plugin to its latest version on a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the update is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an update of the same plugin on the same
+// installation is already queued or running. Poll that job until it finishes, then
+// retry the request.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV2` operationId).
+func (c *ClientWithResponses) HostingUpdateHostingerWordPressPluginV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUpdateHostingerWordPressPluginV2Response, error) {
+	rsp, err := c.HostingUpdateHostingerWordPressPluginV2WithBody(ctx, username, software, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingUpdateHostingerWordPressPluginV2Response(rsp)
+}
+
+// HostingUpdateHostingerWordPressPluginV2WithResponse Update Hostinger WordPress plugin
+//
+// Update a Hostinger plugin to its latest version on a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the update is queued, not
+// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an update of the same plugin on the same
+// installation is already queued or running. Poll that job until it finishes, then
+// retry the request.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV2` operationId).
+func (c *ClientWithResponses) HostingUpdateHostingerWordPressPluginV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateHostingerWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUpdateHostingerWordPressPluginV2Response, error) {
+	rsp, err := c.HostingUpdateHostingerWordPressPluginV2(ctx, username, software, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingUpdateHostingerWordPressPluginV2Response(rsp)
+}
+
+// HostingUninstallWordPressPluginsV2WithBodyWithResponse Uninstall WordPress plugins
+//
+// Uninstall one or more plugins from a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the uninstall is queued,
+// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
+// same installation is already queued or running. Poll that job until it finishes,
+// then retry the request.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV2` operationId).
+func (c *ClientWithResponses) HostingUninstallWordPressPluginsV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressPluginsV2Response, error) {
+	rsp, err := c.HostingUninstallWordPressPluginsV2WithBody(ctx, username, software, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingUninstallWordPressPluginsV2Response(rsp)
+}
+
+// HostingUninstallWordPressPluginsV2WithResponse Uninstall WordPress plugins
+//
+// Uninstall one or more plugins from a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the uninstall is queued,
+// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
+// same installation is already queued or running. Poll that job until it finishes,
+// then retry the request.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall (the `HostingUninstallWordPressPluginsV2` operationId).
+func (c *ClientWithResponses) HostingUninstallWordPressPluginsV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressPluginsV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressPluginsV2Response, error) {
+	rsp, err := c.HostingUninstallWordPressPluginsV2(ctx, username, software, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingUninstallWordPressPluginsV2Response(rsp)
+}
+
+// HostingUninstallWordPressThemesV2WithBodyWithResponse Uninstall WordPress themes
+//
+// Uninstall one or more themes from a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the uninstall is queued,
+// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an uninstall of the same set of themes on the
+// same installation is already queued or running. Poll that job until it finishes,
+// then retry the request.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV2` operationId).
+func (c *ClientWithResponses) HostingUninstallWordPressThemesV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressThemesV2Response, error) {
+	rsp, err := c.HostingUninstallWordPressThemesV2WithBody(ctx, username, software, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingUninstallWordPressThemesV2Response(rsp)
+}
+
+// HostingUninstallWordPressThemesV2WithResponse Uninstall WordPress themes
+//
+// Uninstall one or more themes from a WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// This operation is asynchronous: the 202 response means the uninstall is queued,
+// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an uninstall of the same set of themes on the
+// same installation is already queued or running. Poll that job until it finishes,
+// then retry the request.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall (the `HostingUninstallWordPressThemesV2` operationId).
+func (c *ClientWithResponses) HostingUninstallWordPressThemesV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressThemesV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUninstallWordPressThemesV2Response, error) {
+	rsp, err := c.HostingUninstallWordPressThemesV2(ctx, username, software, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingUninstallWordPressThemesV2Response(rsp)
 }
 
 // MailDeleteAliasV1WithResponse Delete alias
@@ -133359,6 +137258,593 @@ func ParseHostingListWordPressThemesV1Response(rsp *http.Response) (*HostingList
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingDeployStaticSiteArchiveV2Response parses an HTTP response from a HostingDeployStaticSiteArchiveV2WithResponse call
+func ParseHostingDeployStaticSiteArchiveV2Response(rsp *http.Response) (*HostingDeployStaticSiteArchiveV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingDeployStaticSiteArchiveV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingUpdatePHPVersionV2Response parses an HTTP response from a HostingUpdatePHPVersionV2WithResponse call
+func ParseHostingUpdatePHPVersionV2Response(rsp *http.Response) (*HostingUpdatePHPVersionV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingUpdatePHPVersionV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingDeleteWebsiteSubdomainV2Response parses an HTTP response from a HostingDeleteWebsiteSubdomainV2WithResponse call
+func ParseHostingDeleteWebsiteSubdomainV2Response(rsp *http.Response) (*HostingDeleteWebsiteSubdomainV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingDeleteWebsiteSubdomainV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingDeployWordPressPluginV2Response parses an HTTP response from a HostingDeployWordPressPluginV2WithResponse call
+func ParseHostingDeployWordPressPluginV2Response(rsp *http.Response) (*HostingDeployWordPressPluginV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingDeployWordPressPluginV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingDeployWordPressThemeV2Response parses an HTTP response from a HostingDeployWordPressThemeV2WithResponse call
+func ParseHostingDeployWordPressThemeV2Response(rsp *http.Response) (*HostingDeployWordPressThemeV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingDeployWordPressThemeV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingDeleteWordPressInstallationV2Response parses an HTTP response from a HostingDeleteWordPressInstallationV2WithResponse call
+func ParseHostingDeleteWordPressInstallationV2Response(rsp *http.Response) (*HostingDeleteWordPressInstallationV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingDeleteWordPressInstallationV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingToggleMemcachedObjectCacheV2Response parses an HTTP response from a HostingToggleMemcachedObjectCacheV2WithResponse call
+func ParseHostingToggleMemcachedObjectCacheV2Response(rsp *http.Response) (*HostingToggleMemcachedObjectCacheV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingToggleMemcachedObjectCacheV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingActivateWordPressPluginV2Response parses an HTTP response from a HostingActivateWordPressPluginV2WithResponse call
+func ParseHostingActivateWordPressPluginV2Response(rsp *http.Response) (*HostingActivateWordPressPluginV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingActivateWordPressPluginV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingUpdateHostingerWordPressPluginV2Response parses an HTTP response from a HostingUpdateHostingerWordPressPluginV2WithResponse call
+func ParseHostingUpdateHostingerWordPressPluginV2Response(rsp *http.Response) (*HostingUpdateHostingerWordPressPluginV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingUpdateHostingerWordPressPluginV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingUninstallWordPressPluginsV2Response parses an HTTP response from a HostingUninstallWordPressPluginsV2WithResponse call
+func ParseHostingUninstallWordPressPluginsV2Response(rsp *http.Response) (*HostingUninstallWordPressPluginsV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingUninstallWordPressPluginsV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingUninstallWordPressThemesV2Response parses an HTTP response from a HostingUninstallWordPressThemesV2WithResponse call
+func ParseHostingUninstallWordPressThemesV2Response(rsp *http.Response) (*HostingUninstallWordPressThemesV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingUninstallWordPressThemesV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

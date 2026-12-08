@@ -35,4 +35,5 @@ hostinger hosting php [flags]
 * [hostinger hosting php update-extensions](hostinger_hosting_php_update-extensions.md)	 - Update PHP extensions
 * [hostinger hosting php update-options](hostinger_hosting_php_update-options.md)	 - Update PHP options
 * [hostinger hosting php update-version](hostinger_hosting_php_update-version.md)	 - Update PHP version
+* [hostinger hosting php update-version-deprecated](hostinger_hosting_php_update-version-deprecated.md)	 - Update PHP version
 

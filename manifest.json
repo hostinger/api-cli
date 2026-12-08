@@ -1115,9 +1115,14 @@
     "path": "/api/ecommerce/v1/stores/{store_id}/products/{product_id}/images"
   },
   "hosting_activateWordPressPluginV1": {
-    "command": "hostinger wordpress plugins activate",
+    "command": "hostinger wordpress plugins activate-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/activate"
+  },
+  "hosting_activateWordPressPluginV2": {
+    "command": "hostinger wordpress plugins activate",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/activate"
   },
   "hosting_activateWordPressThemeV1": {
     "command": "hostinger wordpress themes activate",
@@ -1240,9 +1245,14 @@
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/redirects"
   },
   "hosting_deleteWebsiteSubdomainV1": {
-    "command": "hostinger hosting domains delete-website-subdomain",
+    "command": "hostinger hosting domains delete-website-subdomain-deprecated",
     "method": "DELETE",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/subdomains/{subdomain}"
+  },
+  "hosting_deleteWebsiteSubdomainV2": {
+    "command": "hostinger hosting domains delete-website-subdomain",
+    "method": "DELETE",
+    "path": "/api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain}"
   },
   "hosting_deleteWebsiteV1": {
     "command": "hostinger hosting websites delete",
@@ -1250,14 +1260,24 @@
     "path": "/api/hosting/v1/websites/{domain}"
   },
   "hosting_deleteWordPressInstallationV1": {
-    "command": "hostinger wordpress installations delete",
+    "command": "hostinger wordpress installations delete-deprecated",
     "method": "DELETE",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}"
   },
+  "hosting_deleteWordPressInstallationV2": {
+    "command": "hostinger wordpress installations delete",
+    "method": "DELETE",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}"
+  },
   "hosting_deployStaticSiteArchiveV1": {
-    "command": "hostinger hosting websites deploy-static-site-archive",
+    "command": "hostinger hosting websites deploy-static-site-archive-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/deploy"
+  },
+  "hosting_deployStaticSiteArchiveV2": {
+    "command": "hostinger hosting websites deploy-static-site-archive",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/websites/{domain}/deploy"
   },
   "hosting_deployWebsiteGitRepositoryV1": {
     "command": "hostinger hosting git deploy-website-repository",
@@ -1265,14 +1285,24 @@
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/git/repositories/deploy"
   },
   "hosting_deployWordPressPluginV1": {
-    "command": "hostinger wordpress plugins deploy",
+    "command": "hostinger wordpress plugins deploy-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/plugins/deploy"
   },
+  "hosting_deployWordPressPluginV2": {
+    "command": "hostinger wordpress plugins deploy",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/plugins/deploy"
+  },
   "hosting_deployWordPressThemeV1": {
-    "command": "hostinger wordpress themes deploy",
+    "command": "hostinger wordpress themes deploy-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/themes/deploy"
+  },
+  "hosting_deployWordPressThemeV2": {
+    "command": "hostinger wordpress themes deploy",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy"
   },
   "hosting_detectWordPressInstallationsV1": {
     "command": "hostinger wordpress installations detect",
@@ -1680,9 +1710,14 @@
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/maintenance/toggle"
   },
   "hosting_toggleMemcachedObjectCacheV1": {
-    "command": "hostinger wordpress object-cache toggle-memcached",
+    "command": "hostinger wordpress object-cache toggle-memcached-deprecated",
     "method": "PATCH",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/memcached/toggle"
+  },
+  "hosting_toggleMemcachedObjectCacheV2": {
+    "command": "hostinger wordpress object-cache toggle-memcached",
+    "method": "PATCH",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}/memcached/toggle"
   },
   "hosting_toggleWebsiteCacheV1": {
     "command": "hostinger hosting cache toggle-website",
@@ -1695,14 +1730,24 @@
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/ssl"
   },
   "hosting_uninstallWordPressPluginsV1": {
-    "command": "hostinger wordpress plugins uninstall",
+    "command": "hostinger wordpress plugins uninstall-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/uninstall"
   },
+  "hosting_uninstallWordPressPluginsV2": {
+    "command": "hostinger wordpress plugins uninstall",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/uninstall"
+  },
   "hosting_uninstallWordPressThemesV1": {
-    "command": "hostinger wordpress themes uninstall",
+    "command": "hostinger wordpress themes uninstall-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/themes/uninstall"
+  },
+  "hosting_uninstallWordPressThemesV2": {
+    "command": "hostinger wordpress themes uninstall",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall"
   },
   "hosting_updateGitAutoDeploymentSettingsV1": {
     "command": "hostinger hosting git update-auto-deployment-settings",
@@ -1710,9 +1755,14 @@
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings"
   },
   "hosting_updateHostingerWordPressPluginV1": {
-    "command": "hostinger wordpress plugins update-hostinger",
+    "command": "hostinger wordpress plugins update-hostinger-deprecated",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/hostinger/update"
+  },
+  "hosting_updateHostingerWordPressPluginV2": {
+    "command": "hostinger wordpress plugins update-hostinger",
+    "method": "POST",
+    "path": "/api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update"
   },
   "hosting_updateNode.jsBuildSettingsV1": {
     "command": "hostinger hosting nodejs update-build-settings",
@@ -1730,9 +1780,14 @@
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/php/options"
   },
   "hosting_updatePHPVersionV1": {
-    "command": "hostinger hosting php update-version",
+    "command": "hostinger hosting php update-version-deprecated",
     "method": "PATCH",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/php/version"
+  },
+  "hosting_updatePHPVersionV2": {
+    "command": "hostinger hosting php update-version",
+    "method": "PATCH",
+    "path": "/api/hosting/v2/accounts/{username}/websites/{domain}/php/version"
   },
   "hosting_updateWordPressCoreV1": {
     "command": "hostinger wordpress installations update-core",

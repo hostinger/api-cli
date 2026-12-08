@@ -11,6 +11,17 @@ staging websites and any other related data.
 Provide the WordPress installation (software) identifier in the path. It can
 be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 
+This operation is asynchronous: the 202 response means the deletion is queued, not
+finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+seconds until `status` is `succeeded`, or `failed` with the reason in
+`error.message`.
+
+Returns 409 with a `job_id` while a deletion of the same installation is already
+queued or running. Poll that job until it finishes, then retry the request.
+
+The deletion job fails if another change to the installation, such as a core
+update, is still running. Wait for that job to finish, then retry the deletion.
+
 The hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.
 
 ```

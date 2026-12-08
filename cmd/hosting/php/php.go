@@ -19,4 +19,5 @@ func init() {
 	GroupCmd.AddCommand(UpdateExtensionsCmd)
 	GroupCmd.AddCommand(UpdateOptionsCmd)
 	GroupCmd.AddCommand(UpdateVersionCmd)
+	GroupCmd.AddCommand(UpdateVersionDeprecatedCmd)
 }

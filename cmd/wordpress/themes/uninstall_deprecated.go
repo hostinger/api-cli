@@ -1,0 +1,79 @@
+package themes
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+
+	"github.com/hostinger/api-cli/api"
+	"github.com/hostinger/api-cli/output"
+	"github.com/hostinger/api-cli/site"
+	"github.com/hostinger/api-cli/utils"
+	"github.com/spf13/cobra"
+)
+
+var UninstallDeprecatedCmd = &cobra.Command{
+	Use:     "uninstall-deprecated [username] <software>",
+	Short:   "Uninstall WordPress themes",
+	Long:    "Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall` instead.\n\nUninstall one or more themes from a WordPress installation.\n\nProvide the WordPress installation (software) identifier in the path. It can\nbe obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).\n\nThis operation is asynchronous: a successful response only means the uninstall\njob has been queued.\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
+	Example: "  hostinger wordpress themes uninstall-deprecated u123456789 1232456789 --themes twentytwenty,twentytwentyone",
+	ValidArgsFunction: utils.CompleteArgs(&utils.ArgSource{
+		Value: "username",
+		Fetch: func(ctx context.Context, args []string) ([]byte, int, error) {
+			r, err := api.CompletionRequest().HostingListWebsitesV1WithResponse(ctx, nil)
+			if err != nil {
+				return nil, 0, err
+			}
+			return r.Body, r.StatusCode(), nil
+		},
+	}),
+	RunE: func(cmd *cobra.Command, args []string) error {
+		args = utils.PromptedArgs(cmd, args)
+		// A destructive command acts without a question only on a target that was typed.
+		typed := len(args) > 1
+		username, args, err := site.ResolveUsername(cmd, args, 1)
+		if err != nil {
+			return api.CommandError(err)
+		}
+		body, err := uninstallDeprecatedBody(cmd)
+		if err != nil {
+			return err
+		}
+		payload, err := json.Marshal(body)
+		if err != nil {
+			return err
+		}
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.ConfirmScoped(cmd, "Uninstall WordPress themes", append([]string{username}, args...), typed); err != nil {
+			return err
+		}
+		call := func(ctx context.Context) ([]byte, int, error) {
+			r, err := api.Request().HostingUninstallWordPressThemesV1WithBodyWithResponse(ctx, username, args[0], "application/json", bytes.NewReader(payload))
+			if err != nil {
+				return nil, 0, err
+			}
+			return r.Body, r.StatusCode(), nil
+		}
+		respBody, status, err := call(cmd.Context())
+		if err != nil {
+			return err
+		}
+		return output.Format(cmd, respBody, status)
+	},
+}
+
+func init() {
+	utils.RegisterScopedArgs(UninstallDeprecatedCmd, 1, utils.StringArg("username"), utils.StringArg("software"))
+	UninstallDeprecatedCmd.Flags().StringSliceP("themes", "", nil, "Slugs of the installed themes to uninstall.")
+	UninstallDeprecatedCmd.MarkFlagRequired("themes")
+	UninstallDeprecatedCmd.RegisterFlagCompletionFunc("themes", cobra.NoFileCompletions)
+	UninstallDeprecatedCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
+}
+
+func uninstallDeprecatedBody(cmd *cobra.Command) (map[string]any, error) {
+	body := map[string]any{}
+	themesVal, _ := cmd.Flags().GetStringSlice("themes")
+	body["themes"] = themesVal
+	return body, nil
+}

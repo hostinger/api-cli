@@ -15,6 +15,7 @@ var GroupCmd = &cobra.Command{
 func init() {
 	GroupCmd.AddCommand(CheckIfAreValidCmd)
 	GroupCmd.AddCommand(DeleteCmd)
+	GroupCmd.AddCommand(DeleteDeprecatedCmd)
 	GroupCmd.AddCommand(DetectCmd)
 	GroupCmd.AddCommand(ImportWebsiteCmd)
 	GroupCmd.AddCommand(InstallCmd)

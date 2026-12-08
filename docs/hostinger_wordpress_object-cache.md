@@ -31,4 +31,5 @@ hostinger wordpress object-cache [flags]
 * [hostinger wordpress](hostinger_wordpress.md)	 - WordPress commands
 * [hostinger wordpress object-cache show-memcached-status](hostinger_wordpress_object-cache_show-memcached-status.md)	 - Show Memcached object cache status
 * [hostinger wordpress object-cache toggle-memcached](hostinger_wordpress_object-cache_toggle-memcached.md)	 - Toggle Memcached object cache
+* [hostinger wordpress object-cache toggle-memcached-deprecated](hostinger_wordpress_object-cache_toggle-memcached-deprecated.md)	 - Toggle Memcached object cache
 

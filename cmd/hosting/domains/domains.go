@@ -17,6 +17,7 @@ func init() {
 	GroupCmd.AddCommand(CreateWebsiteSubdomainCmd)
 	GroupCmd.AddCommand(DeleteWebsiteParkedCmd)
 	GroupCmd.AddCommand(DeleteWebsiteSubdomainCmd)
+	GroupCmd.AddCommand(DeleteWebsiteSubdomainDeprecatedCmd)
 	GroupCmd.AddCommand(GenerateFreeSubdomainCmd)
 	GroupCmd.AddCommand(ListWebsiteParkedCmd)
 	GroupCmd.AddCommand(ListWebsiteSubdomainsCmd)
