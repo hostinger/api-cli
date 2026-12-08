@@ -2246,6 +2246,24 @@ func (e HostingV1NodeJsBuildSettingsResourcePackageManager) Valid() bool {
 	}
 }
 
+// Defines values for HostingV1NodeJsBuildSettingsResourceRuntime.
+const (
+	HostingV1NodeJsBuildSettingsResourceRuntimeBun  HostingV1NodeJsBuildSettingsResourceRuntime = "bun"
+	HostingV1NodeJsBuildSettingsResourceRuntimeNode HostingV1NodeJsBuildSettingsResourceRuntime = "node"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1NodeJsBuildSettingsResourceRuntime enum.
+func (e HostingV1NodeJsBuildSettingsResourceRuntime) Valid() bool {
+	switch e {
+	case HostingV1NodeJsBuildSettingsResourceRuntimeBun:
+		return true
+	case HostingV1NodeJsBuildSettingsResourceRuntimeNode:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for HostingV1NodeJsStartBuildRequestAppType.
 const (
 	HostingV1NodeJsStartBuildRequestAppTypeAngular        HostingV1NodeJsStartBuildRequestAppType = "angular"
@@ -13617,6 +13635,11 @@ type HostingV1NodeJsBuildSettingsResource struct {
 	//
 	// Example: frontend
 	RootDirectory *string `json:"root_directory"`
+
+	// Runtime JavaScript runtime detected for the application
+	//
+	// Example: node
+	Runtime *HostingV1NodeJsBuildSettingsResourceRuntime `json:"runtime"`
 }
 
 // HostingV1NodeJsBuildSettingsResourceAppType Node.js application type
@@ -13628,6 +13651,11 @@ type HostingV1NodeJsBuildSettingsResourceAppType string
 //
 // Example: npm
 type HostingV1NodeJsBuildSettingsResourcePackageManager string
+
+// HostingV1NodeJsBuildSettingsResourceRuntime JavaScript runtime detected for the application
+//
+// Example: node
+type HostingV1NodeJsBuildSettingsResourceRuntime string
 
 // HostingV1NodeJsEnvVarCollection Array of [`Hosting.V1.NodeJs.EnvVarResource`](#model/hostingv1nodejsenvvarresource)
 type HostingV1NodeJsEnvVarCollection = []HostingV1NodeJsEnvVarResource
