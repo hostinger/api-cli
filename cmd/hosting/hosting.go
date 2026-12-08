@@ -16,6 +16,7 @@ import (
 	"github.com/hostinger/api-cli/cmd/hosting/php"
 	"github.com/hostinger/api-cli/cmd/hosting/pocketbase"
 	"github.com/hostinger/api-cli/cmd/hosting/redirects"
+	"github.com/hostinger/api-cli/cmd/hosting/service_notices"
 	"github.com/hostinger/api-cli/cmd/hosting/ssl"
 	"github.com/hostinger/api-cli/cmd/hosting/websites"
 
@@ -46,6 +47,7 @@ func init() {
 	GroupCmd.AddCommand(php.GroupCmd)
 	GroupCmd.AddCommand(pocketbase.GroupCmd)
 	GroupCmd.AddCommand(redirects.GroupCmd)
+	GroupCmd.AddCommand(service_notices.GroupCmd)
 	GroupCmd.AddCommand(ssl.GroupCmd)
 	GroupCmd.AddCommand(websites.GroupCmd)
 }

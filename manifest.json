@@ -1584,6 +1584,11 @@
     "method": "GET",
     "path": "/api/hosting/v1/orders"
   },
+  "hosting_listServiceNoticesV1": {
+    "command": "hostinger hosting service-notices list",
+    "method": "GET",
+    "path": "/api/hosting/v1/service-notices"
+  },
   "hosting_listSuggestedWordPressPluginsV1": {
     "command": "hostinger wordpress plugins list-suggested",
     "method": "GET",

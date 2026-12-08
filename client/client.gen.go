@@ -3005,6 +3005,93 @@ func (e HostingV1PocketBaseInstanceResourceState) Valid() bool {
 	}
 }
 
+// Defines values for HostingV1ServiceNoticesServiceNoticeResourceReason.
+const (
+	DatabaseLoad       HostingV1ServiceNoticesServiceNoticeResourceReason = "database_load"
+	HighQueryVolume    HostingV1ServiceNoticesServiceNoticeResourceReason = "high_query_volume"
+	ResourceOveruse    HostingV1ServiceNoticesServiceNoticeResourceReason = "resource_overuse"
+	SlowQueries        HostingV1ServiceNoticesServiceNoticeResourceReason = "slow_queries"
+	TooManyConnections HostingV1ServiceNoticesServiceNoticeResourceReason = "too_many_connections"
+	TrafficFlood       HostingV1ServiceNoticesServiceNoticeResourceReason = "traffic_flood"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1ServiceNoticesServiceNoticeResourceReason enum.
+func (e HostingV1ServiceNoticesServiceNoticeResourceReason) Valid() bool {
+	switch e {
+	case DatabaseLoad:
+		return true
+	case HighQueryVolume:
+		return true
+	case ResourceOveruse:
+		return true
+	case SlowQueries:
+		return true
+	case TooManyConnections:
+		return true
+	case TrafficFlood:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1ServiceNoticesServiceNoticeResourceScope.
+const (
+	HostingV1ServiceNoticesServiceNoticeResourceScopeAccount  HostingV1ServiceNoticesServiceNoticeResourceScope = "account"
+	HostingV1ServiceNoticesServiceNoticeResourceScopeDatabase HostingV1ServiceNoticesServiceNoticeResourceScope = "database"
+	HostingV1ServiceNoticesServiceNoticeResourceScopeIp       HostingV1ServiceNoticesServiceNoticeResourceScope = "ip"
+	HostingV1ServiceNoticesServiceNoticeResourceScopeOrder    HostingV1ServiceNoticesServiceNoticeResourceScope = "order"
+	HostingV1ServiceNoticesServiceNoticeResourceScopePath     HostingV1ServiceNoticesServiceNoticeResourceScope = "path"
+	HostingV1ServiceNoticesServiceNoticeResourceScopeVhost    HostingV1ServiceNoticesServiceNoticeResourceScope = "vhost"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1ServiceNoticesServiceNoticeResourceScope enum.
+func (e HostingV1ServiceNoticesServiceNoticeResourceScope) Valid() bool {
+	switch e {
+	case HostingV1ServiceNoticesServiceNoticeResourceScopeAccount:
+		return true
+	case HostingV1ServiceNoticesServiceNoticeResourceScopeDatabase:
+		return true
+	case HostingV1ServiceNoticesServiceNoticeResourceScopeIp:
+		return true
+	case HostingV1ServiceNoticesServiceNoticeResourceScopeOrder:
+		return true
+	case HostingV1ServiceNoticesServiceNoticeResourceScopePath:
+		return true
+	case HostingV1ServiceNoticesServiceNoticeResourceScopeVhost:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1ServiceNoticesServiceNoticeResourceType.
+const (
+	HostingV1ServiceNoticesServiceNoticeResourceTypeDatabaseRestriction HostingV1ServiceNoticesServiceNoticeResourceType = "database_restriction"
+	HostingV1ServiceNoticesServiceNoticeResourceTypeIpDrop              HostingV1ServiceNoticesServiceNoticeResourceType = "ip_drop"
+	HostingV1ServiceNoticesServiceNoticeResourceTypeRecaptcha           HostingV1ServiceNoticesServiceNoticeResourceType = "recaptcha"
+	HostingV1ServiceNoticesServiceNoticeResourceTypeSuspension          HostingV1ServiceNoticesServiceNoticeResourceType = "suspension"
+	HostingV1ServiceNoticesServiceNoticeResourceTypeTemporaryBlock      HostingV1ServiceNoticesServiceNoticeResourceType = "temporary_block"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1ServiceNoticesServiceNoticeResourceType enum.
+func (e HostingV1ServiceNoticesServiceNoticeResourceType) Valid() bool {
+	switch e {
+	case HostingV1ServiceNoticesServiceNoticeResourceTypeDatabaseRestriction:
+		return true
+	case HostingV1ServiceNoticesServiceNoticeResourceTypeIpDrop:
+		return true
+	case HostingV1ServiceNoticesServiceNoticeResourceTypeRecaptcha:
+		return true
+	case HostingV1ServiceNoticesServiceNoticeResourceTypeSuspension:
+		return true
+	case HostingV1ServiceNoticesServiceNoticeResourceTypeTemporaryBlock:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for HostingV1SslSslStatusResourceProvider.
 const (
 	HostingV1SslSslStatusResourceProviderCustom      HostingV1SslSslStatusResourceProvider = "custom"
@@ -6872,6 +6959,33 @@ func (e HostingListOrdersV1ParamsStatuses) Valid() bool {
 	case HostingListOrdersV1ParamsStatusesDeleting:
 		return true
 	case HostingListOrdersV1ParamsStatusesSuspended:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingListServiceNoticesV1ParamsTypes.
+const (
+	HostingListServiceNoticesV1ParamsTypesDatabaseRestriction HostingListServiceNoticesV1ParamsTypes = "database_restriction"
+	HostingListServiceNoticesV1ParamsTypesIpDrop              HostingListServiceNoticesV1ParamsTypes = "ip_drop"
+	HostingListServiceNoticesV1ParamsTypesRecaptcha           HostingListServiceNoticesV1ParamsTypes = "recaptcha"
+	HostingListServiceNoticesV1ParamsTypesSuspension          HostingListServiceNoticesV1ParamsTypes = "suspension"
+	HostingListServiceNoticesV1ParamsTypesTemporaryBlock      HostingListServiceNoticesV1ParamsTypes = "temporary_block"
+)
+
+// Valid indicates whether the value is a known member of the HostingListServiceNoticesV1ParamsTypes enum.
+func (e HostingListServiceNoticesV1ParamsTypes) Valid() bool {
+	switch e {
+	case HostingListServiceNoticesV1ParamsTypesDatabaseRestriction:
+		return true
+	case HostingListServiceNoticesV1ParamsTypesIpDrop:
+		return true
+	case HostingListServiceNoticesV1ParamsTypesRecaptcha:
+		return true
+	case HostingListServiceNoticesV1ParamsTypesSuspension:
+		return true
+	case HostingListServiceNoticesV1ParamsTypesTemporaryBlock:
 		return true
 	default:
 		return false
@@ -15246,6 +15360,109 @@ type HostingV1RedirectsRedirectResource struct {
 	To *string `json:"to,omitempty"`
 }
 
+// HostingV1ServiceNoticesServiceNoticeCollection Array of [`Hosting.V1.ServiceNotices.ServiceNoticeResource`](#model/hostingv1servicenoticesservicenoticeresource)
+type HostingV1ServiceNoticesServiceNoticeCollection = []HostingV1ServiceNoticesServiceNoticeResource
+
+// HostingV1ServiceNoticesServiceNoticeResource A restriction or suspension on the client's hosting
+type HostingV1ServiceNoticesServiceNoticeResource struct {
+	// Database Database when scope is `database`; null otherwise
+	//
+	// Example: u123456789_shop
+	Database *string `json:"database"`
+
+	// Domain Website when scope is `vhost` or `path`; null otherwise, and when the website was deleted
+	//
+	// Example: example.com
+	Domain *string `json:"domain"`
+
+	// EndedAt When it was ended before it ran out; null otherwise
+	//
+	// Example: 2026-10-26T10:45:00Z
+	EndedAt *time.Time `json:"ended_at"`
+
+	// ExpiresAt When it ends by itself; null when it lasts until it is ended
+	//
+	// Example: 2026-10-26T11:30:00Z
+	ExpiresAt *time.Time `json:"expires_at"`
+
+	// Ip Server IP whose traffic is dropped when scope is `ip`; null otherwise
+	//
+	// Example: 185.185.185.185
+	Ip *string `json:"ip"`
+
+	// IsInEffect Whether it applies right now
+	//
+	// Example: true
+	IsInEffect bool `json:"is_in_effect"`
+
+	// Note Message from Hostinger about it, in plain text: the latest note given with a restriction, or the
+	// explanation of a suspension's reason, which can still hold a placeholder Hostinger has no value
+	// for, such as [mailbox]. Null when there is none
+	//
+	// Example: Queries on this database slowed the whole server down
+	Note *string `json:"note"`
+
+	// OrderId Order the notice belongs to
+	//
+	// Example: 123456
+	OrderId int `json:"order_id"`
+
+	// Path Path of the website when scope is `path`; null otherwise
+	//
+	// Example: /shop/
+	Path *string `json:"path"`
+
+	// Reason Latest reason given for it; null when none was given, and for suspensions
+	//
+	// Example: traffic_flood
+	Reason *HostingV1ServiceNoticesServiceNoticeResourceReason `json:"reason"`
+
+	// Scope What it applies to: `order` (the whole plan, every hosting account on it), `account` (one hosting
+	// account, see `username`), `vhost` (one website, see `domain`), `path` (one path of a website, see
+	// `domain` and `path`), `ip` (the server IP, see `ip`) or `database` (one database, see `database`).
+	//
+	// Example: vhost
+	Scope HostingV1ServiceNoticesServiceNoticeResourceScope `json:"scope"`
+
+	// StartedAt When it started
+	//
+	// Example: 2026-10-26T10:30:00Z
+	StartedAt time.Time `json:"started_at"`
+
+	// Type `recaptcha`: visitors must pass a check before the website opens. `temporary_block`: requests
+	// are answered with HTTP 408 for a while. `ip_drop`: traffic to the server IP is dropped.
+	// `suspension`: the website (scope `vhost`) or the whole plan (scope `order`) is suspended.
+	// `database_restriction`: the database's users cannot connect to it for a while.
+	//
+	// Example: recaptcha
+	Type HostingV1ServiceNoticesServiceNoticeResourceType `json:"type"`
+
+	// Username Hosting account when scope is `account`; null otherwise
+	//
+	// Example: u123456789
+	Username *string `json:"username"`
+}
+
+// HostingV1ServiceNoticesServiceNoticeResourceReason Latest reason given for it; null when none was given, and for suspensions
+//
+// Example: traffic_flood
+type HostingV1ServiceNoticesServiceNoticeResourceReason string
+
+// HostingV1ServiceNoticesServiceNoticeResourceScope What it applies to: `order` (the whole plan, every hosting account on it), `account` (one hosting
+// account, see `username`), `vhost` (one website, see `domain`), `path` (one path of a website, see
+// `domain` and `path`), `ip` (the server IP, see `ip`) or `database` (one database, see `database`).
+//
+// Example: vhost
+type HostingV1ServiceNoticesServiceNoticeResourceScope string
+
+// HostingV1ServiceNoticesServiceNoticeResourceType `recaptcha`: visitors must pass a check before the website opens. `temporary_block`: requests
+// are answered with HTTP 408 for a while. `ip_drop`: traffic to the server IP is dropped.
+// `suspension`: the website (scope `vhost`) or the whole plan (scope `order`) is suspended.
+// `database_restriction`: the database's users cannot connect to it for a while.
+//
+// Example: recaptcha
+type HostingV1ServiceNoticesServiceNoticeResourceType string
+
 // HostingV1SslSslStatusResource defines model for Hosting.V1.Ssl.SslStatusResource.
 type HostingV1SslSslStatusResource struct {
 	// ExpiresAt End of the assigned certificate validity period; null when no certificate details are
@@ -21276,6 +21493,18 @@ type Search = string
 // SegmentUuid Example: 550e8400-e09b-41d4-a716-400055000000
 type SegmentUuid = string
 
+// ServiceNoticeIsInEffect Example: true
+type ServiceNoticeIsInEffect = bool
+
+// ServiceNoticeOrderIds Example: [12345,67890]
+type ServiceNoticeOrderIds = []int
+
+// ServiceNoticeTypes Example: ["suspension","ip_drop"]
+type ServiceNoticeTypes = []string
+
+// ServiceNoticeWebsiteDomains Example: ["example.com"]
+type ServiceNoticeWebsiteDomains = []string
+
 // SetupUuid Example: 0193b6d4-fabb-70e0-8ea4-cfe060a45898
 type SetupUuid = openapi_types.UUID
 
@@ -21867,6 +22096,31 @@ type HostingListOrdersV1Params struct {
 
 // HostingListOrdersV1ParamsStatuses defines parameters for HostingListOrdersV1.
 type HostingListOrdersV1ParamsStatuses string
+
+// HostingListServiceNoticesV1Params defines parameters for HostingListServiceNoticesV1.
+type HostingListServiceNoticesV1Params struct {
+	// Page Page number
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage Number of items per page
+	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
+
+	// OrderIds Only notices of these orders
+	OrderIds *ServiceNoticeOrderIds `form:"order_ids,omitempty" json:"order_ids,omitempty"`
+
+	// Types Only notices of these types
+	Types *ServiceNoticeTypes `form:"types,omitempty" json:"types,omitempty"`
+
+	// WebsiteDomains Only what affects these websites: the notices on them and every notice of their plans (whole
+	// plan, account, server IP and database ones). Exact domains, a leading www. is ignored. At most 10.
+	WebsiteDomains *ServiceNoticeWebsiteDomains `form:"website_domains,omitempty" json:"website_domains,omitempty"`
+
+	// IsInEffect When true, returns only the notices that apply right now. When false, only the others. When omitted, all.
+	IsInEffect *ServiceNoticeIsInEffect `form:"is_in_effect,omitempty" json:"is_in_effect,omitempty"`
+}
+
+// HostingListServiceNoticesV1ParamsTypes defines parameters for HostingListServiceNoticesV1.
+type HostingListServiceNoticesV1ParamsTypes string
 
 // HostingListWebsitesV1Params defines parameters for HostingListWebsitesV1.
 type HostingListWebsitesV1Params struct {
@@ -30424,6 +30678,26 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/hosting/v1/orders/{order_id}/onboardings (the `HostingStartWebsiteSetupV1` operationId).
 	HostingStartWebsiteSetupV1(ctx context.Context, orderId HostingOrderIdPath, body HostingStartWebsiteSetupV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingListServiceNoticesV1 List service notices
+	//
+	// Returns the restrictions and suspensions on the Web and Cloud hosting plans the authenticated
+	// client owns or has full access to. It answers why a website is down, unreachable, suspended or
+	// showing a visitor check (captcha), and every parameter is optional.
+	//
+	// Each item has a `type`: `recaptcha` (visitors pass a check before the website opens),
+	// `temporary_block` (requests are answered with HTTP 408 for a while), `ip_drop` (traffic to the
+	// server IP is dropped), `database_restriction` (the database's users cannot connect for a while)
+	// or `suspension` (one website or the whole plan is suspended). `scope` tells what it applies to,
+	// `is_in_effect` whether it applies right now, and `note` carries the message from Hostinger about
+	// it; for a suspension it explains the reason when there is a message for it.
+	//
+	// Items in effect come first, then the newest. Ended ones are included; suspensions are listed
+	// from November 2026. Use `website_domains` to get what affects the given websites: their own
+	// items and the plan-wide ones (whole plan, account, server IP, database).
+	//
+	// Corresponds with GET /api/hosting/v1/service-notices (the `HostingListServiceNoticesV1` operationId).
+	HostingListServiceNoticesV1(ctx context.Context, params *HostingListServiceNoticesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingListWebsitesV1 List websites
 	//
@@ -43887,6 +44161,36 @@ func (c *Client) HostingStartWebsiteSetupV1WithBody(ctx context.Context, orderId
 // Corresponds with POST /api/hosting/v1/orders/{order_id}/onboardings (the `HostingStartWebsiteSetupV1` operationId).
 func (c *Client) HostingStartWebsiteSetupV1(ctx context.Context, orderId HostingOrderIdPath, body HostingStartWebsiteSetupV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingStartWebsiteSetupV1Request(c.Server, orderId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingListServiceNoticesV1 List service notices
+//
+// Returns the restrictions and suspensions on the Web and Cloud hosting plans the authenticated
+// client owns or has full access to. It answers why a website is down, unreachable, suspended or
+// showing a visitor check (captcha), and every parameter is optional.
+//
+// Each item has a `type`: `recaptcha` (visitors pass a check before the website opens),
+// `temporary_block` (requests are answered with HTTP 408 for a while), `ip_drop` (traffic to the
+// server IP is dropped), `database_restriction` (the database's users cannot connect for a while)
+// or `suspension` (one website or the whole plan is suspended). `scope` tells what it applies to,
+// `is_in_effect` whether it applies right now, and `note` carries the message from Hostinger about
+// it; for a suspension it explains the reason when there is a message for it.
+//
+// Items in effect come first, then the newest. Ended ones are included; suspensions are listed
+// from November 2026. Use `website_domains` to get what affects the given websites: their own
+// items and the plan-wide ones (whole plan, account, server IP, database).
+//
+// Corresponds with GET /api/hosting/v1/service-notices (the `HostingListServiceNoticesV1` operationId).
+func (c *Client) HostingListServiceNoticesV1(ctx context.Context, params *HostingListServiceNoticesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingListServiceNoticesV1Request(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -63674,6 +63978,120 @@ func NewHostingStartWebsiteSetupV1RequestWithBody(server string, orderId Hosting
 	return req, nil
 }
 
+// NewHostingListServiceNoticesV1Request constructs an http.Request for the HostingListServiceNoticesV1 method
+func NewHostingListServiceNoticesV1Request(server string, params *HostingListServiceNoticesV1Params) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/service-notices"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OrderIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "order_ids", *params.OrderIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Types != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "types", *params.Types, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WebsiteDomains != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "website_domains", *params.WebsiteDomains, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsInEffect != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_in_effect", *params.IsInEffect, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewHostingListWebsitesV1Request constructs an http.Request for the HostingListWebsitesV1 method
 func NewHostingListWebsitesV1Request(server string, params *HostingListWebsitesV1Params) (*http.Request, error) {
 	var err error
@@ -79959,6 +80377,28 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/hosting/v1/orders/{order_id}/onboardings (the `HostingStartWebsiteSetupV1` operationId).
 	HostingStartWebsiteSetupV1WithResponse(ctx context.Context, orderId HostingOrderIdPath, body HostingStartWebsiteSetupV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingStartWebsiteSetupV1Response, error)
+
+	// HostingListServiceNoticesV1WithResponse List service notices
+	//
+	// Returns the restrictions and suspensions on the Web and Cloud hosting plans the authenticated
+	// client owns or has full access to. It answers why a website is down, unreachable, suspended or
+	// showing a visitor check (captcha), and every parameter is optional.
+	//
+	// Each item has a `type`: `recaptcha` (visitors pass a check before the website opens),
+	// `temporary_block` (requests are answered with HTTP 408 for a while), `ip_drop` (traffic to the
+	// server IP is dropped), `database_restriction` (the database's users cannot connect for a while)
+	// or `suspension` (one website or the whole plan is suspended). `scope` tells what it applies to,
+	// `is_in_effect` whether it applies right now, and `note` carries the message from Hostinger about
+	// it; for a suspension it explains the reason when there is a message for it.
+	//
+	// Items in effect come first, then the newest. Ended ones are included; suspensions are listed
+	// from November 2026. Use `website_domains` to get what affects the given websites: their own
+	// items and the plan-wide ones (whole plan, account, server IP, database).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/service-notices (the `HostingListServiceNoticesV1` operationId).
+	HostingListServiceNoticesV1WithResponse(ctx context.Context, params *HostingListServiceNoticesV1Params, reqEditors ...RequestEditorFn) (*HostingListServiceNoticesV1Response, error)
 
 	// HostingListWebsitesV1WithResponse List websites
 	//
@@ -101054,6 +101494,76 @@ func (r HostingStartWebsiteSetupV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HostingStartWebsiteSetupV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingListServiceNoticesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Data Array of [`Hosting.V1.ServiceNotices.ServiceNoticeResource`](#model/hostingv1servicenoticesservicenoticeresource)
+		Data *HostingV1ServiceNoticesServiceNoticeCollection `json:"data,omitempty"`
+		Meta *CommonSchemaPaginationMetaSchema               `json:"meta,omitempty"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingListServiceNoticesV1Response) GetJSON200() *struct {
+	// Data Array of [`Hosting.V1.ServiceNotices.ServiceNoticeResource`](#model/hostingv1servicenoticesservicenoticeresource)
+	Data *HostingV1ServiceNoticesServiceNoticeCollection `json:"data,omitempty"`
+	Meta *CommonSchemaPaginationMetaSchema               `json:"meta,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingListServiceNoticesV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingListServiceNoticesV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingListServiceNoticesV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingListServiceNoticesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingListServiceNoticesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingListServiceNoticesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingListServiceNoticesV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -122407,6 +122917,34 @@ func (c *ClientWithResponses) HostingStartWebsiteSetupV1WithResponse(ctx context
 	return ParseHostingStartWebsiteSetupV1Response(rsp)
 }
 
+// HostingListServiceNoticesV1WithResponse List service notices
+//
+// Returns the restrictions and suspensions on the Web and Cloud hosting plans the authenticated
+// client owns or has full access to. It answers why a website is down, unreachable, suspended or
+// showing a visitor check (captcha), and every parameter is optional.
+//
+// Each item has a `type`: `recaptcha` (visitors pass a check before the website opens),
+// `temporary_block` (requests are answered with HTTP 408 for a while), `ip_drop` (traffic to the
+// server IP is dropped), `database_restriction` (the database's users cannot connect for a while)
+// or `suspension` (one website or the whole plan is suspended). `scope` tells what it applies to,
+// `is_in_effect` whether it applies right now, and `note` carries the message from Hostinger about
+// it; for a suspension it explains the reason when there is a message for it.
+//
+// Items in effect come first, then the newest. Ended ones are included; suspensions are listed
+// from November 2026. Use `website_domains` to get what affects the given websites: their own
+// items and the plan-wide ones (whole plan, account, server IP, database).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/service-notices (the `HostingListServiceNoticesV1` operationId).
+func (c *ClientWithResponses) HostingListServiceNoticesV1WithResponse(ctx context.Context, params *HostingListServiceNoticesV1Params, reqEditors ...RequestEditorFn) (*HostingListServiceNoticesV1Response, error) {
+	rsp, err := c.HostingListServiceNoticesV1(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingListServiceNoticesV1Response(rsp)
+}
+
 // HostingListWebsitesV1WithResponse List websites
 //
 // Retrieve a paginated list of websites (CloudLinux, Builder, and Horizons) accessible to the
@@ -140879,6 +141417,57 @@ func ParseHostingStartWebsiteSetupV1Response(rsp *http.Response) (*HostingStartW
 			headers.RetryAfter = &value
 		}
 		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseHostingListServiceNoticesV1Response parses an HTTP response from a HostingListServiceNoticesV1WithResponse call
+func ParseHostingListServiceNoticesV1Response(rsp *http.Response) (*HostingListServiceNoticesV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingListServiceNoticesV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Data Array of [`Hosting.V1.ServiceNotices.ServiceNoticeResource`](#model/hostingv1servicenoticesservicenoticeresource)
+			Data *HostingV1ServiceNoticesServiceNoticeCollection `json:"data,omitempty"`
+			Meta *CommonSchemaPaginationMetaSchema               `json:"meta,omitempty"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
 	}
 
 	return response, nil
