@@ -32231,6 +32231,40 @@ type ClientInterface interface {
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
 	ManagedAppsGetApplicationSettingsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ManagedAppsRestartApplicationV1 Restart application
+	//
+	// Restart an installed app's containers on its virtual machine. The containers are kept,
+	// so changes to the .env or images are not applied; save the settings or update the app for that.
+	// The virtual machine must be running.
+	//
+	// The action finishes once the app is ready to use, which can take a few minutes.
+	// Follow it with the returned action ID until it reaches `success` or `error`.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart (the `ManagedAppsRestartApplicationV1` operationId).
+	ManagedAppsRestartApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsStartApplicationV1 Start application
+	//
+	// Start an installed app's stopped containers on its virtual machine.
+	// The virtual machine must be running.
+	//
+	// The action finishes once the app is ready to use, which can take a few minutes.
+	// Follow it with the returned action ID until it reaches `success` or `error`.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start (the `ManagedAppsStartApplicationV1` operationId).
+	ManagedAppsStartApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsStopApplicationV1 Stop application
+	//
+	// Stop an installed app's containers on its virtual machine. Files, the .env and data volumes are kept,
+	// and a stopped app stays stopped when the virtual machine restarts.
+	// The virtual machine must be running.
+	//
+	// Follow the returned action ID until it reaches `success` or `error`.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop (the `ManagedAppsStopApplicationV1` operationId).
+	ManagedAppsStopApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ManagedAppsListCatalogAppsV1 List catalog apps
 	//
 	// Retrieve the complete list of Managed apps catalog apps, ordered by name; the list is the same for every
@@ -46610,6 +46644,70 @@ func (c *Client) ManagedAppsListApplicationsV1(ctx context.Context, virtualMachi
 // Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
 func (c *Client) ManagedAppsGetApplicationSettingsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewManagedAppsGetApplicationSettingsV1Request(c.Server, virtualMachineId, projectName)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsRestartApplicationV1 Restart application
+//
+// Restart an installed app's containers on its virtual machine. The containers are kept,
+// so changes to the .env or images are not applied; save the settings or update the app for that.
+// The virtual machine must be running.
+//
+// The action finishes once the app is ready to use, which can take a few minutes.
+// Follow it with the returned action ID until it reaches `success` or `error`.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart (the `ManagedAppsRestartApplicationV1` operationId).
+func (c *Client) ManagedAppsRestartApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRestartApplicationV1Request(c.Server, virtualMachineId, projectName)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsStartApplicationV1 Start application
+//
+// Start an installed app's stopped containers on its virtual machine.
+// The virtual machine must be running.
+//
+// The action finishes once the app is ready to use, which can take a few minutes.
+// Follow it with the returned action ID until it reaches `success` or `error`.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start (the `ManagedAppsStartApplicationV1` operationId).
+func (c *Client) ManagedAppsStartApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsStartApplicationV1Request(c.Server, virtualMachineId, projectName)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsStopApplicationV1 Stop application
+//
+// Stop an installed app's containers on its virtual machine. Files, the .env and data volumes are kept,
+// and a stopped app stays stopped when the virtual machine restarts.
+// The virtual machine must be running.
+//
+// Follow the returned action ID until it reaches `success` or `error`.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop (the `ManagedAppsStopApplicationV1` operationId).
+func (c *Client) ManagedAppsStopApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsStopApplicationV1Request(c.Server, virtualMachineId, projectName)
 	if err != nil {
 		return nil, err
 	}
@@ -68346,6 +68444,129 @@ func NewManagedAppsGetApplicationSettingsV1Request(server string, virtualMachine
 	return req, nil
 }
 
+// NewManagedAppsRestartApplicationV1Request constructs an http.Request for the ManagedAppsRestartApplicationV1 method
+func NewManagedAppsRestartApplicationV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "projectName", projectName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/applications/" + pathParam1 + "/restart"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsStartApplicationV1Request constructs an http.Request for the ManagedAppsStartApplicationV1 method
+func NewManagedAppsStartApplicationV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "projectName", projectName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/applications/" + pathParam1 + "/start"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsStopApplicationV1Request constructs an http.Request for the ManagedAppsStopApplicationV1 method
+func NewManagedAppsStopApplicationV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "projectName", projectName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/applications/" + pathParam1 + "/stop"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewManagedAppsListCatalogAppsV1Request constructs an http.Request for the ManagedAppsListCatalogAppsV1 method
 func NewManagedAppsListCatalogAppsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
 	var err error
@@ -82312,6 +82533,46 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
 	ManagedAppsGetApplicationSettingsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsGetApplicationSettingsV1Response, error)
+
+	// ManagedAppsRestartApplicationV1WithResponse Restart application
+	//
+	// Restart an installed app's containers on its virtual machine. The containers are kept,
+	// so changes to the .env or images are not applied; save the settings or update the app for that.
+	// The virtual machine must be running.
+	//
+	// The action finishes once the app is ready to use, which can take a few minutes.
+	// Follow it with the returned action ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart (the `ManagedAppsRestartApplicationV1` operationId).
+	ManagedAppsRestartApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsRestartApplicationV1Response, error)
+
+	// ManagedAppsStartApplicationV1WithResponse Start application
+	//
+	// Start an installed app's stopped containers on its virtual machine.
+	// The virtual machine must be running.
+	//
+	// The action finishes once the app is ready to use, which can take a few minutes.
+	// Follow it with the returned action ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start (the `ManagedAppsStartApplicationV1` operationId).
+	ManagedAppsStartApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsStartApplicationV1Response, error)
+
+	// ManagedAppsStopApplicationV1WithResponse Stop application
+	//
+	// Stop an installed app's containers on its virtual machine. Files, the .env and data volumes are kept,
+	// and a stopped app stays stopped when the virtual machine restarts.
+	// The virtual machine must be running.
+	//
+	// Follow the returned action ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop (the `ManagedAppsStopApplicationV1` operationId).
+	ManagedAppsStopApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsStopApplicationV1Response, error)
 
 	// ManagedAppsListCatalogAppsV1WithResponse List catalog apps
 	//
@@ -106718,6 +106979,192 @@ func (r ManagedAppsGetApplicationSettingsV1Response) ContentType() string {
 	return ""
 }
 
+type ManagedAppsRestartApplicationV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsRestartApplicationV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsRestartApplicationV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsRestartApplicationV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsRestartApplicationV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsRestartApplicationV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsRestartApplicationV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsRestartApplicationV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsRestartApplicationV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsStartApplicationV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsStartApplicationV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsStartApplicationV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsStartApplicationV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsStartApplicationV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsStartApplicationV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsStartApplicationV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsStartApplicationV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsStartApplicationV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsStopApplicationV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsStopApplicationV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsStopApplicationV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsStopApplicationV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsStopApplicationV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsStopApplicationV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsStopApplicationV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsStopApplicationV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsStopApplicationV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ManagedAppsListCatalogAppsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -125668,6 +126115,64 @@ func (c *ClientWithResponses) ManagedAppsGetApplicationSettingsV1WithResponse(ct
 		return nil, err
 	}
 	return ParseManagedAppsGetApplicationSettingsV1Response(rsp)
+}
+
+// ManagedAppsRestartApplicationV1WithResponse Restart application
+//
+// Restart an installed app's containers on its virtual machine. The containers are kept,
+// so changes to the .env or images are not applied; save the settings or update the app for that.
+// The virtual machine must be running.
+//
+// The action finishes once the app is ready to use, which can take a few minutes.
+// Follow it with the returned action ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart (the `ManagedAppsRestartApplicationV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRestartApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsRestartApplicationV1Response, error) {
+	rsp, err := c.ManagedAppsRestartApplicationV1(ctx, virtualMachineId, projectName, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRestartApplicationV1Response(rsp)
+}
+
+// ManagedAppsStartApplicationV1WithResponse Start application
+//
+// Start an installed app's stopped containers on its virtual machine.
+// The virtual machine must be running.
+//
+// The action finishes once the app is ready to use, which can take a few minutes.
+// Follow it with the returned action ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start (the `ManagedAppsStartApplicationV1` operationId).
+func (c *ClientWithResponses) ManagedAppsStartApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsStartApplicationV1Response, error) {
+	rsp, err := c.ManagedAppsStartApplicationV1(ctx, virtualMachineId, projectName, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsStartApplicationV1Response(rsp)
+}
+
+// ManagedAppsStopApplicationV1WithResponse Stop application
+//
+// Stop an installed app's containers on its virtual machine. Files, the .env and data volumes are kept,
+// and a stopped app stays stopped when the virtual machine restarts.
+// The virtual machine must be running.
+//
+// Follow the returned action ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop (the `ManagedAppsStopApplicationV1` operationId).
+func (c *ClientWithResponses) ManagedAppsStopApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsStopApplicationV1Response, error) {
+	rsp, err := c.ManagedAppsStopApplicationV1(ctx, virtualMachineId, projectName, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsStopApplicationV1Response(rsp)
 }
 
 // ManagedAppsListCatalogAppsV1WithResponse List catalog apps
@@ -145903,6 +146408,147 @@ func ParseManagedAppsGetApplicationSettingsV1Response(rsp *http.Response) (*Mana
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsRestartApplicationV1Response parses an HTTP response from a ManagedAppsRestartApplicationV1WithResponse call
+func ParseManagedAppsRestartApplicationV1Response(rsp *http.Response) (*ManagedAppsRestartApplicationV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsRestartApplicationV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsStartApplicationV1Response parses an HTTP response from a ManagedAppsStartApplicationV1WithResponse call
+func ParseManagedAppsStartApplicationV1Response(rsp *http.Response) (*ManagedAppsStartApplicationV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsStartApplicationV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsStopApplicationV1Response parses an HTTP response from a ManagedAppsStopApplicationV1WithResponse call
+func ParseManagedAppsStopApplicationV1Response(rsp *http.Response) (*ManagedAppsStopApplicationV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsStopApplicationV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest CommonResponseUnauthorizedResponse

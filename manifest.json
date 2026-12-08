@@ -2089,6 +2089,21 @@
     "method": "GET",
     "path": "/api/managed-apps/v1/virtual-machines"
   },
+  "managed-apps_restartApplicationV1": {
+    "command": "hostinger managed-apps applications restart",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart"
+  },
+  "managed-apps_startApplicationV1": {
+    "command": "hostinger managed-apps applications start",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start"
+  },
+  "managed-apps_stopApplicationV1": {
+    "command": "hostinger managed-apps applications stop",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop"
+  },
   "reach_addFormSubmitterTagsV1": {
     "command": "hostinger reach forms add-submitter-tags",
     "method": "POST",
