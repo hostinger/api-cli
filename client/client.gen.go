@@ -14294,7 +14294,9 @@ type HostingV1NodeJsBuildOptionsResource struct {
 	// Example: build
 	BuildScript *string `json:"build_script"`
 
-	// EntryFile The main entry point file for the application
+	// EntryFile The main entry point file for the application.
+	// It can be JavaScript (`.js`, `.mjs`, `.cjs`) or TypeScript (`.ts`, `.mts`, `.tsx`).
+	// A TypeScript entry file needs the `bun` runtime, because Node.js can't reliably run TypeScript.
 	//
 	// Example: server.js
 	EntryFile *string `json:"entry_file"`
@@ -14411,7 +14413,9 @@ type HostingV1NodeJsBuildSettingsResource struct {
 	// Example: build
 	BuildScript *string `json:"build_script"`
 
-	// EntryFile The main entry point file for the application
+	// EntryFile The main entry point file for the application.
+	// It can be JavaScript (`.js`, `.mjs`, `.cjs`) or TypeScript (`.ts`, `.mts`, `.tsx`).
+	// A TypeScript entry file needs the `bun` runtime, because Node.js can't reliably run TypeScript.
 	//
 	// Example: server.js
 	EntryFile *string `json:"entry_file"`
@@ -14621,7 +14625,9 @@ type HostingV1NodeJsStartBuildRequest struct {
 	// Example: build
 	BuildScript *string `json:"build_script"`
 
-	// EntryFile The main entry point file for the application
+	// EntryFile The main entry point file for the application.
+	// It can be JavaScript (`.js`, `.mjs`, `.cjs`) or TypeScript (`.ts`, `.mts`, `.tsx`).
+	// A TypeScript entry file needs the `bun` runtime, because Node.js can't reliably run TypeScript.
 	//
 	// Example: server.js
 	EntryFile *string `json:"entry_file"`
@@ -14648,6 +14654,7 @@ type HostingV1NodeJsStartBuildRequest struct {
 
 	// Runtime JavaScript runtime that runs the application. Install and build steps still use Node.js.
 	// Omit it to keep the runtime stored in the build settings (node when none are stored).
+	// Use bun for a TypeScript entry file.
 	//
 	// Example: node
 	Runtime *HostingV1NodeJsStartBuildRequestRuntime `json:"runtime"`
@@ -14715,6 +14722,7 @@ type HostingV1NodeJsStartBuildRequestPackageManager string
 
 // HostingV1NodeJsStartBuildRequestRuntime JavaScript runtime that runs the application. Install and build steps still use Node.js.
 // Omit it to keep the runtime stored in the build settings (node when none are stored).
+// Use bun for a TypeScript entry file.
 //
 // Example: node
 type HostingV1NodeJsStartBuildRequestRuntime string
@@ -14737,7 +14745,9 @@ type HostingV1NodeJsStoredBuildSettingsResource struct {
 	// Example: build
 	BuildScript *string `json:"build_script"`
 
-	// EntryFile The main entry point file for the application
+	// EntryFile The main entry point file for the application.
+	// It can be JavaScript (`.js`, `.mjs`, `.cjs`) or TypeScript (`.ts`, `.mts`, `.tsx`).
+	// A TypeScript entry file needs the `bun` runtime, because Node.js can't reliably run TypeScript.
 	//
 	// Example: server.js
 	EntryFile *string `json:"entry_file"`
@@ -14797,7 +14807,9 @@ type HostingV1NodeJsUpdateBuildSettingsRequest struct {
 	BuildScript *string `json:"build_script"`
 
 	// EntryFile The main entry point file for the application
-	// (required for express, fastify, nest, nuxt and hono app types)
+	// (required for express, fastify, nest, nuxt and hono app types).
+	// It can be JavaScript (`.js`, `.mjs`, `.cjs`) or TypeScript (`.ts`, `.mts`, `.tsx`).
+	// A TypeScript entry file needs the `bun` runtime, because Node.js can't reliably run TypeScript.
 	//
 	// Example: server.js
 	EntryFile *string `json:"entry_file"`
@@ -14825,6 +14837,7 @@ type HostingV1NodeJsUpdateBuildSettingsRequest struct {
 
 	// Runtime JavaScript runtime that runs the application. Install and build steps still use Node.js.
 	// Omit it to keep the stored value (node for new settings).
+	// Use bun for a TypeScript entry file.
 	//
 	// Example: node
 	Runtime *HostingV1NodeJsUpdateBuildSettingsRequestRuntime `json:"runtime"`
@@ -14847,6 +14860,7 @@ type HostingV1NodeJsUpdateBuildSettingsRequestPackageManager string
 
 // HostingV1NodeJsUpdateBuildSettingsRequestRuntime JavaScript runtime that runs the application. Install and build steps still use Node.js.
 // Omit it to keep the stored value (node for new settings).
+// Use bun for a TypeScript entry file.
 //
 // Example: node
 type HostingV1NodeJsUpdateBuildSettingsRequestRuntime string

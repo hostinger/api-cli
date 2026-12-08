@@ -31,13 +31,13 @@ hostinger hosting nodejs update-build-settings [domain] [flags]
 ```
       --app-type string           Node.js application framework. Set it explicitly when auto-detection picked the wrong one. (one of: create-react-app, gatsby, vite, angular, react, vue, parcel, next, nuxt, nest, express, fastify, astro, svelte, svelte-kit, hono, react-router, nitro, other)
       --build-script string       The package.json script that builds the application
-      --entry-file string         The main entry point file for the application (required for express, fastify, nest, nuxt and hono app types)
+      --entry-file .js            The main entry point file for the application (required for express, fastify, nest, nuxt and hono app types). It can be JavaScript (.js, `.mjs`, `.cjs`) or TypeScript (`.ts`, `.mts`, `.tsx`). A TypeScript entry file needs the `bun` runtime, because Node.js can't reliably run TypeScript.
   -h, --help[=true|false]         help for update-build-settings
       --node-version int          Node.js major version (one of: 18, 20, 22, 24)
       --output-directory string   Build output directory relative to the root directory
       --package-manager string    Package manager used to install dependencies (one of: npm, yarn, pnpm, bun)
       --root-directory string     Application root directory (where package.json is located) relative to public_html. Omit it, or send ".", for public_html itself.
-      --runtime string            JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the stored value (node for new settings). (one of: node, bun)
+      --runtime string            JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the stored value (node for new settings). Use bun for a TypeScript entry file. (one of: node, bun)
 ```
 
 ### Options inherited from parent commands

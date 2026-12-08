@@ -54,13 +54,13 @@ hostinger hosting nodejs start-build [domain] [flags]
 ```
       --app-type string           Node.js application type (one of: create-react-app, gatsby, vite, angular, react, vue, parcel, next, nuxt, nest, express, fastify, astro, svelte, svelte-kit, hono, react-router, nitro, other)
       --build-script string       Build script that will be ran to build the application
-      --entry-file string         The main entry point file for the application
+      --entry-file .js            The main entry point file for the application. It can be JavaScript (.js, `.mjs`, `.cjs`) or TypeScript (`.ts`, `.mts`, `.tsx`). A TypeScript entry file needs the `bun` runtime, because Node.js can't reliably run TypeScript.
   -h, --help[=true|false]         help for start-build
       --node-version int          Node.js version (one of: 18, 20, 22, 24)
       --output-directory string   Build output directory relative to the root directory
       --package-manager string    Package manager (one of: npm, yarn, pnpm, bun)
       --root-directory string     Application root directory (where package.json is located) relative to public_html
-      --runtime string            JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the runtime stored in the build settings (node when none are stored). (one of: node, bun)
+      --runtime string            JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the runtime stored in the build settings (node when none are stored). Use bun for a TypeScript entry file. (one of: node, bun)
       --source-options archive    Source-specific options. For archive send `archive_path` and a `message` describing the change. For `git` send `owner`, `repository`, `branch` and `installation_uuid`, taken from `List Git installations` and `List Git installation repositories`. (JSON, @file or -; shape in the help above)
       --source-type archive       Where the files come from: archive (an uploaded archive on the website) or `git` (a branch of a repository reachable through a Git installation). (one of: archive, git)
 ```
