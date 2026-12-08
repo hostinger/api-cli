@@ -1999,6 +1999,21 @@
     "method": "PATCH",
     "path": "/api/mail/v1/webhooks/{webhookId}"
   },
+  "managed-apps_getVirtualMachineV1": {
+    "command": "hostinger managed-apps virtual-machines get",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}"
+  },
+  "managed-apps_listDataCentersV1": {
+    "command": "hostinger managed-apps data-centers list",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/data-centers"
+  },
+  "managed-apps_listVirtualMachinesV1": {
+    "command": "hostinger managed-apps virtual-machines list",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines"
+  },
   "reach_addFormSubmitterTagsV1": {
     "command": "hostinger reach forms add-submitter-tags",
     "method": "POST",

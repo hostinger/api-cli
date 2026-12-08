@@ -12,6 +12,7 @@ import (
 	"github.com/hostinger/api-cli/cmd/gpu"
 	"github.com/hostinger/api-cli/cmd/hosting"
 	"github.com/hostinger/api-cli/cmd/mail"
+	"github.com/hostinger/api-cli/cmd/managed_apps"
 	"github.com/hostinger/api-cli/cmd/preview"
 	"github.com/hostinger/api-cli/cmd/reach"
 	"github.com/hostinger/api-cli/cmd/vps"
@@ -130,6 +131,8 @@ func init() {
 	RootCmd.AddCommand(hosting.GroupCmd)
 	mail.GroupCmd.GroupID = groupAPI
 	RootCmd.AddCommand(mail.GroupCmd)
+	managed_apps.GroupCmd.GroupID = groupAPI
+	RootCmd.AddCommand(managed_apps.GroupCmd)
 	reach.GroupCmd.GroupID = groupAPI
 	RootCmd.AddCommand(reach.GroupCmd)
 	vps.GroupCmd.GroupID = groupAPI

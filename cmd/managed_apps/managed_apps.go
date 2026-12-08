@@ -1,0 +1,21 @@
+package managed_apps
+
+import (
+	"github.com/hostinger/api-cli/cmd/managed_apps/data_centers"
+	"github.com/hostinger/api-cli/cmd/managed_apps/virtual_machines"
+
+	"github.com/hostinger/api-cli/utils"
+	"github.com/spf13/cobra"
+)
+
+var GroupCmd = &cobra.Command{
+	Use:   "managed-apps",
+	Short: "Managed Apps commands",
+	Args:  cobra.ArbitraryArgs,
+	RunE:  utils.GroupRunE,
+}
+
+func init() {
+	GroupCmd.AddCommand(data_centers.GroupCmd)
+	GroupCmd.AddCommand(virtual_machines.GroupCmd)
+}

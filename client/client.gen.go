@@ -3296,6 +3296,132 @@ func (e MailV1WebhooksWebhookSecretResourceStatus) Valid() bool {
 	}
 }
 
+// Defines values for ManagedAppsV1ApplicationApplicationResourceState.
+const (
+	ManagedAppsV1ApplicationApplicationResourceStateDeploying ManagedAppsV1ApplicationApplicationResourceState = "deploying"
+	ManagedAppsV1ApplicationApplicationResourceStateFailed    ManagedAppsV1ApplicationApplicationResourceState = "failed"
+	ManagedAppsV1ApplicationApplicationResourceStateRunning   ManagedAppsV1ApplicationApplicationResourceState = "running"
+	ManagedAppsV1ApplicationApplicationResourceStateStarting  ManagedAppsV1ApplicationApplicationResourceState = "starting"
+	ManagedAppsV1ApplicationApplicationResourceStateStopped   ManagedAppsV1ApplicationApplicationResourceState = "stopped"
+	ManagedAppsV1ApplicationApplicationResourceStateStopping  ManagedAppsV1ApplicationApplicationResourceState = "stopping"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1ApplicationApplicationResourceState enum.
+func (e ManagedAppsV1ApplicationApplicationResourceState) Valid() bool {
+	switch e {
+	case ManagedAppsV1ApplicationApplicationResourceStateDeploying:
+		return true
+	case ManagedAppsV1ApplicationApplicationResourceStateFailed:
+		return true
+	case ManagedAppsV1ApplicationApplicationResourceStateRunning:
+		return true
+	case ManagedAppsV1ApplicationApplicationResourceStateStarting:
+		return true
+	case ManagedAppsV1ApplicationApplicationResourceStateStopped:
+		return true
+	case ManagedAppsV1ApplicationApplicationResourceStateStopping:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsV1VirtualMachineDomainResourceState.
+const (
+	ManagedAppsV1VirtualMachineDomainResourceStateActive  ManagedAppsV1VirtualMachineDomainResourceState = "active"
+	ManagedAppsV1VirtualMachineDomainResourceStateDeleted ManagedAppsV1VirtualMachineDomainResourceState = "deleted"
+	ManagedAppsV1VirtualMachineDomainResourceStatePending ManagedAppsV1VirtualMachineDomainResourceState = "pending"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1VirtualMachineDomainResourceState enum.
+func (e ManagedAppsV1VirtualMachineDomainResourceState) Valid() bool {
+	switch e {
+	case ManagedAppsV1VirtualMachineDomainResourceStateActive:
+		return true
+	case ManagedAppsV1VirtualMachineDomainResourceStateDeleted:
+		return true
+	case ManagedAppsV1VirtualMachineDomainResourceStatePending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsV1VirtualMachineVirtualMachineResourceActionLock.
+const (
+	ManagedAppsV1VirtualMachineVirtualMachineResourceActionLockLocked   ManagedAppsV1VirtualMachineVirtualMachineResourceActionLock = "locked"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceActionLockUnlocked ManagedAppsV1VirtualMachineVirtualMachineResourceActionLock = "unlocked"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1VirtualMachineVirtualMachineResourceActionLock enum.
+func (e ManagedAppsV1VirtualMachineVirtualMachineResourceActionLock) Valid() bool {
+	switch e {
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceActionLockLocked:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceActionLockUnlocked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsV1VirtualMachineVirtualMachineResourceState.
+const (
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateCreating     ManagedAppsV1VirtualMachineVirtualMachineResourceState = "creating"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateDestroyed    ManagedAppsV1VirtualMachineVirtualMachineResourceState = "destroyed"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateDestroying   ManagedAppsV1VirtualMachineVirtualMachineResourceState = "destroying"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateError        ManagedAppsV1VirtualMachineVirtualMachineResourceState = "error"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateInitial      ManagedAppsV1VirtualMachineVirtualMachineResourceState = "initial"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateRecreating   ManagedAppsV1VirtualMachineVirtualMachineResourceState = "recreating"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateRestoring    ManagedAppsV1VirtualMachineVirtualMachineResourceState = "restoring"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateRunning      ManagedAppsV1VirtualMachineVirtualMachineResourceState = "running"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateStarting     ManagedAppsV1VirtualMachineVirtualMachineResourceState = "starting"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateStopped      ManagedAppsV1VirtualMachineVirtualMachineResourceState = "stopped"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateStopping     ManagedAppsV1VirtualMachineVirtualMachineResourceState = "stopping"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateSuspended    ManagedAppsV1VirtualMachineVirtualMachineResourceState = "suspended"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateSuspending   ManagedAppsV1VirtualMachineVirtualMachineResourceState = "suspending"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateTransferring ManagedAppsV1VirtualMachineVirtualMachineResourceState = "transferring"
+	ManagedAppsV1VirtualMachineVirtualMachineResourceStateUnsuspending ManagedAppsV1VirtualMachineVirtualMachineResourceState = "unsuspending"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1VirtualMachineVirtualMachineResourceState enum.
+func (e ManagedAppsV1VirtualMachineVirtualMachineResourceState) Valid() bool {
+	switch e {
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateCreating:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateDestroyed:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateDestroying:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateError:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateInitial:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateRecreating:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateRestoring:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateRunning:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateStarting:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateStopped:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateStopping:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateSuspended:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateSuspending:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateTransferring:
+		return true
+	case ManagedAppsV1VirtualMachineVirtualMachineResourceStateUnsuspending:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReachV1AutomationsAutomationResourceStatus.
 const (
 	ReachV1AutomationsAutomationResourceStatusActive ReachV1AutomationsAutomationResourceStatus = "active"
@@ -15951,6 +16077,170 @@ type MailV1WebhooksWebhookTestResultResource struct {
 	IsSuccessful *bool `json:"is_successful,omitempty"`
 }
 
+// ManagedAppsV1ApplicationApplicationCollection Array of [`ManagedApps.V1.Application.ApplicationResource`](#model/managedappsv1applicationapplicationresource)
+type ManagedAppsV1ApplicationApplicationCollection = []ManagedAppsV1ApplicationApplicationResource
+
+// ManagedAppsV1ApplicationApplicationResource defines model for ManagedApps.V1.Application.ApplicationResource.
+type ManagedAppsV1ApplicationApplicationResource struct {
+	Application *ManagedAppsV1CatalogCatalogApplicationSummaryResource `json:"application,omitempty"`
+	CreatedAt   *time.Time                                             `json:"created_at,omitempty"`
+
+	// ProjectName Docker Compose project name of the installed app
+	//
+	// Example: openclaw-x7k2
+	ProjectName *string `json:"project_name,omitempty"`
+
+	// State Example: running
+	State     *ManagedAppsV1ApplicationApplicationResourceState `json:"state,omitempty"`
+	UpdatedAt *time.Time                                        `json:"updated_at,omitempty"`
+}
+
+// ManagedAppsV1ApplicationApplicationResourceState Example: running
+type ManagedAppsV1ApplicationApplicationResourceState string
+
+// ManagedAppsV1CatalogCatalogApplicationSummaryResource defines model for ManagedApps.V1.Catalog.CatalogApplicationSummaryResource.
+type ManagedAppsV1CatalogCatalogApplicationSummaryResource struct {
+	// Id Catalog app ID
+	//
+	// Example: 6
+	Id *int `json:"id,omitempty"`
+
+	// Name Catalog app name
+	//
+	// Example: OpenClaw
+	Name *string `json:"name,omitempty"`
+
+	// Slug Catalog app slug
+	//
+	// Example: openclaw-microvm
+	Slug *string `json:"slug,omitempty"`
+
+	// Version Latest version the catalog offers, `null` when the app does not publish one
+	//
+	// Example: 2026.11.10
+	Version *string `json:"version"`
+}
+
+// ManagedAppsV1DataCenterDataCenterCollection Array of [`ManagedApps.V1.DataCenter.DataCenterResource`](#model/managedappsv1datacenterdatacenterresource)
+type ManagedAppsV1DataCenterDataCenterCollection = []ManagedAppsV1DataCenterDataCenterResource
+
+// ManagedAppsV1DataCenterDataCenterResource defines model for ManagedApps.V1.DataCenter.DataCenterResource.
+type ManagedAppsV1DataCenterDataCenterResource struct {
+	// City Data center location city
+	//
+	// Example: Meppel
+	City *string `json:"city,omitempty"`
+
+	// Code Data center code
+	//
+	// Example: SRV
+	Code *string `json:"code,omitempty"`
+
+	// Continent Data center location continent
+	//
+	// Example: Europe
+	Continent *string `json:"continent,omitempty"`
+
+	// Id Data center ID
+	//
+	// Example: 1
+	Id *int `json:"id,omitempty"`
+
+	// Location Data center location country (two letter code)
+	//
+	// Example: NL
+	Location *string `json:"location,omitempty"`
+
+	// Name Data center name
+	//
+	// Example: srv
+	Name *string `json:"name,omitempty"`
+}
+
+// ManagedAppsV1VirtualMachineDomainCollection Array of [`ManagedApps.V1.VirtualMachine.DomainResource`](#model/managedappsv1virtualmachinedomainresource)
+type ManagedAppsV1VirtualMachineDomainCollection = []ManagedAppsV1VirtualMachineDomainResource
+
+// ManagedAppsV1VirtualMachineDomainResource defines model for ManagedApps.V1.VirtualMachine.DomainResource.
+type ManagedAppsV1VirtualMachineDomainResource struct {
+	// Fqdn Host name without scheme
+	//
+	// Example: swift-maple-482913.hostingersite.com
+	Fqdn *string `json:"fqdn,omitempty"`
+
+	// IsPrimary Whether the app opens on this domain
+	//
+	// Example: true
+	IsPrimary *bool `json:"is_primary,omitempty"`
+
+	// State `pending` until the domain answers, `deleted` once the virtual machine is destroyed
+	//
+	// Example: active
+	State *ManagedAppsV1VirtualMachineDomainResourceState `json:"state,omitempty"`
+}
+
+// ManagedAppsV1VirtualMachineDomainResourceState `pending` until the domain answers, `deleted` once the virtual machine is destroyed
+//
+// Example: active
+type ManagedAppsV1VirtualMachineDomainResourceState string
+
+// ManagedAppsV1VirtualMachineVirtualMachineCollection Array of [`ManagedApps.V1.VirtualMachine.VirtualMachineResource`](#model/managedappsv1virtualmachinevirtualmachineresource)
+type ManagedAppsV1VirtualMachineVirtualMachineCollection = []ManagedAppsV1VirtualMachineVirtualMachineResource
+
+// ManagedAppsV1VirtualMachineVirtualMachineResource defines model for ManagedApps.V1.VirtualMachine.VirtualMachineResource.
+type ManagedAppsV1VirtualMachineVirtualMachineResource struct {
+	// ActionLock Whether an action is in progress on the virtual machine
+	//
+	// Example: unlocked
+	ActionLock *ManagedAppsV1VirtualMachineVirtualMachineResourceActionLock `json:"action_lock,omitempty"`
+
+	// Applications Array of [`ManagedApps.V1.Application.ApplicationResource`](#model/managedappsv1applicationapplicationresource)
+	Applications *ManagedAppsV1ApplicationApplicationCollection `json:"applications,omitempty"`
+
+	// BandwidthBytes Monthly bandwidth quota, `null` until one is assigned
+	//
+	// Example: 10995116277760
+	BandwidthBytes *int `json:"bandwidth_bytes"`
+
+	// CpuCount Example: 2
+	CpuCount  *int       `json:"cpu_count,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// DiskBytes Example: 107374182400
+	DiskBytes *int `json:"disk_bytes,omitempty"`
+
+	// Domains Array of [`ManagedApps.V1.VirtualMachine.DomainResource`](#model/managedappsv1virtualmachinedomainresource)
+	Domains *ManagedAppsV1VirtualMachineDomainCollection `json:"domains,omitempty"`
+
+	// Hostname Example: swift-maple-482913.hostingersite.com
+	Hostname *string `json:"hostname,omitempty"`
+
+	// Id Virtual machine ID
+	//
+	// Example: 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f
+	Id *string `json:"id,omitempty"`
+
+	// IpAddresses Example: ["181.215.69.20","2a02:4780:d:5b6d::1"]
+	IpAddresses *[]string `json:"ip_addresses,omitempty"`
+
+	// MemoryBytes Example: 8589934592
+	MemoryBytes *int `json:"memory_bytes,omitempty"`
+
+	// State `initial` until the virtual machine is set up
+	//
+	// Example: running
+	State *ManagedAppsV1VirtualMachineVirtualMachineResourceState `json:"state,omitempty"`
+}
+
+// ManagedAppsV1VirtualMachineVirtualMachineResourceActionLock Whether an action is in progress on the virtual machine
+//
+// Example: unlocked
+type ManagedAppsV1VirtualMachineVirtualMachineResourceActionLock string
+
+// ManagedAppsV1VirtualMachineVirtualMachineResourceState `initial` until the virtual machine is set up
+//
+// Example: running
+type ManagedAppsV1VirtualMachineVirtualMachineResourceState string
+
 // ReachV1AutomationsAutomationCollection Array of [`Reach.V1.Automations.AutomationResource`](#model/reachv1automationsautomationresource)
 type ReachV1AutomationsAutomationCollection = []ReachV1AutomationsAutomationResource
 
@@ -20340,6 +20630,9 @@ type MailWebhookMailboxFilter = string
 
 // MailWebhookStatus Example: active
 type MailWebhookStatus string
+
+// ManagedAppsVirtualMachineId Example: 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f
+type ManagedAppsVirtualMachineId = openapi_types.UUID
 
 // Name Example: .COM*
 type Name = string
@@ -30396,6 +30689,35 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/mail/v1/webhooks/{webhookId}/test (the `MailTestWebhookV1` operationId).
 	MailTestWebhookV1(ctx context.Context, webhookId MailWebhookIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsListDataCentersV1 List data centers
+	//
+	// Retrieve the complete list of data centers a Managed apps virtual machine can be set up in, ordered by name.
+	//
+	// Use this endpoint to choose a location before setting up a virtual machine.
+	//
+	// Corresponds with GET /api/managed-apps/v1/data-centers (the `ManagedAppsListDataCentersV1` operationId).
+	ManagedAppsListDataCentersV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsListVirtualMachinesV1 List virtual machines
+	//
+	// Retrieve the complete list of your Managed apps virtual machines, newest first, with their domains,
+	// IP addresses and installed apps. Virtual machines waiting for setup are included in the `initial` state,
+	// and destroyed ones stay listed in the `destroyed` state.
+	//
+	// Use this endpoint to find a virtual machine and the app running on it.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines (the `ManagedAppsListVirtualMachinesV1` operationId).
+	ManagedAppsListVirtualMachinesV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsGetVirtualMachineV1 Get virtual machine
+	//
+	// Retrieve a Managed apps virtual machine with its domains, IP addresses and installed apps.
+	//
+	// Use this endpoint to follow the virtual machine `state` and `action_lock`.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId} (the `ManagedAppsGetVirtualMachineV1` operationId).
+	ManagedAppsGetVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachListContactsV1 List contacts
 	//
@@ -44246,6 +44568,65 @@ func (c *Client) MailRegenerateWebhookSecretV1(ctx context.Context, webhookId Ma
 // Corresponds with POST /api/mail/v1/webhooks/{webhookId}/test (the `MailTestWebhookV1` operationId).
 func (c *Client) MailTestWebhookV1(ctx context.Context, webhookId MailWebhookIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailTestWebhookV1Request(c.Server, webhookId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsListDataCentersV1 List data centers
+//
+// Retrieve the complete list of data centers a Managed apps virtual machine can be set up in, ordered by name.
+//
+// Use this endpoint to choose a location before setting up a virtual machine.
+//
+// Corresponds with GET /api/managed-apps/v1/data-centers (the `ManagedAppsListDataCentersV1` operationId).
+func (c *Client) ManagedAppsListDataCentersV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsListDataCentersV1Request(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsListVirtualMachinesV1 List virtual machines
+//
+// Retrieve the complete list of your Managed apps virtual machines, newest first, with their domains,
+// IP addresses and installed apps. Virtual machines waiting for setup are included in the `initial` state,
+// and destroyed ones stay listed in the `destroyed` state.
+//
+// Use this endpoint to find a virtual machine and the app running on it.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines (the `ManagedAppsListVirtualMachinesV1` operationId).
+func (c *Client) ManagedAppsListVirtualMachinesV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsListVirtualMachinesV1Request(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsGetVirtualMachineV1 Get virtual machine
+//
+// Retrieve a Managed apps virtual machine with its domains, IP addresses and installed apps.
+//
+// Use this endpoint to follow the virtual machine `state` and `action_lock`.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId} (the `ManagedAppsGetVirtualMachineV1` operationId).
+func (c *Client) ManagedAppsGetVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsGetVirtualMachineV1Request(c.Server, virtualMachineId)
 	if err != nil {
 		return nil, err
 	}
@@ -65273,6 +65654,94 @@ func NewMailTestWebhookV1Request(server string, webhookId MailWebhookIdPath) (*h
 	return req, nil
 }
 
+// NewManagedAppsListDataCentersV1Request constructs an http.Request for the ManagedAppsListDataCentersV1 method
+func NewManagedAppsListDataCentersV1Request(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/data-centers"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsListVirtualMachinesV1Request constructs an http.Request for the ManagedAppsListVirtualMachinesV1 method
+func NewManagedAppsListVirtualMachinesV1Request(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsGetVirtualMachineV1Request constructs an http.Request for the ManagedAppsGetVirtualMachineV1 method
+func NewManagedAppsGetVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewReachListContactsV1Request constructs an http.Request for the ReachListContactsV1 method
 func NewReachListContactsV1Request(server string, params *ReachListContactsV1Params) (*http.Request, error) {
 	var err error
@@ -78763,6 +79232,41 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/mail/v1/webhooks/{webhookId}/test (the `MailTestWebhookV1` operationId).
 	MailTestWebhookV1WithResponse(ctx context.Context, webhookId MailWebhookIdPath, reqEditors ...RequestEditorFn) (*MailTestWebhookV1Response, error)
+
+	// ManagedAppsListDataCentersV1WithResponse List data centers
+	//
+	// Retrieve the complete list of data centers a Managed apps virtual machine can be set up in, ordered by name.
+	//
+	// Use this endpoint to choose a location before setting up a virtual machine.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/data-centers (the `ManagedAppsListDataCentersV1` operationId).
+	ManagedAppsListDataCentersV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ManagedAppsListDataCentersV1Response, error)
+
+	// ManagedAppsListVirtualMachinesV1WithResponse List virtual machines
+	//
+	// Retrieve the complete list of your Managed apps virtual machines, newest first, with their domains,
+	// IP addresses and installed apps. Virtual machines waiting for setup are included in the `initial` state,
+	// and destroyed ones stay listed in the `destroyed` state.
+	//
+	// Use this endpoint to find a virtual machine and the app running on it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines (the `ManagedAppsListVirtualMachinesV1` operationId).
+	ManagedAppsListVirtualMachinesV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ManagedAppsListVirtualMachinesV1Response, error)
+
+	// ManagedAppsGetVirtualMachineV1WithResponse Get virtual machine
+	//
+	// Retrieve a Managed apps virtual machine with its domains, IP addresses and installed apps.
+	//
+	// Use this endpoint to follow the virtual machine `state` and `action_lock`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId} (the `ManagedAppsGetVirtualMachineV1` operationId).
+	ManagedAppsGetVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsGetVirtualMachineV1Response, error)
 
 	// ReachListContactsV1WithResponse List contacts
 	//
@@ -102229,6 +102733,178 @@ func (r MailTestWebhookV1Response) ContentType() string {
 	return ""
 }
 
+type ManagedAppsListDataCentersV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1DataCenterDataCenterCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsListDataCentersV1Response) GetJSON200() *ManagedAppsV1DataCenterDataCenterCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsListDataCentersV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsListDataCentersV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsListDataCentersV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsListDataCentersV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsListDataCentersV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsListDataCentersV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsListVirtualMachinesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1VirtualMachineVirtualMachineCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsListVirtualMachinesV1Response) GetJSON200() *ManagedAppsV1VirtualMachineVirtualMachineCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsListVirtualMachinesV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsListVirtualMachinesV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsListVirtualMachinesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsListVirtualMachinesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsListVirtualMachinesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsListVirtualMachinesV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsGetVirtualMachineV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1VirtualMachineVirtualMachineResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsGetVirtualMachineV1Response) GetJSON200() *ManagedAppsV1VirtualMachineVirtualMachineResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsGetVirtualMachineV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsGetVirtualMachineV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsGetVirtualMachineV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsGetVirtualMachineV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsGetVirtualMachineV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsGetVirtualMachineV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsGetVirtualMachineV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ReachListContactsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -120534,6 +121210,59 @@ func (c *ClientWithResponses) MailTestWebhookV1WithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParseMailTestWebhookV1Response(rsp)
+}
+
+// ManagedAppsListDataCentersV1WithResponse List data centers
+//
+// Retrieve the complete list of data centers a Managed apps virtual machine can be set up in, ordered by name.
+//
+// Use this endpoint to choose a location before setting up a virtual machine.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/data-centers (the `ManagedAppsListDataCentersV1` operationId).
+func (c *ClientWithResponses) ManagedAppsListDataCentersV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ManagedAppsListDataCentersV1Response, error) {
+	rsp, err := c.ManagedAppsListDataCentersV1(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsListDataCentersV1Response(rsp)
+}
+
+// ManagedAppsListVirtualMachinesV1WithResponse List virtual machines
+//
+// Retrieve the complete list of your Managed apps virtual machines, newest first, with their domains,
+// IP addresses and installed apps. Virtual machines waiting for setup are included in the `initial` state,
+// and destroyed ones stay listed in the `destroyed` state.
+//
+// Use this endpoint to find a virtual machine and the app running on it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines (the `ManagedAppsListVirtualMachinesV1` operationId).
+func (c *ClientWithResponses) ManagedAppsListVirtualMachinesV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ManagedAppsListVirtualMachinesV1Response, error) {
+	rsp, err := c.ManagedAppsListVirtualMachinesV1(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsListVirtualMachinesV1Response(rsp)
+}
+
+// ManagedAppsGetVirtualMachineV1WithResponse Get virtual machine
+//
+// Retrieve a Managed apps virtual machine with its domains, IP addresses and installed apps.
+//
+// Use this endpoint to follow the virtual machine `state` and `action_lock`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId} (the `ManagedAppsGetVirtualMachineV1` operationId).
+func (c *ClientWithResponses) ManagedAppsGetVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsGetVirtualMachineV1Response, error) {
+	rsp, err := c.ManagedAppsGetVirtualMachineV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsGetVirtualMachineV1Response(rsp)
 }
 
 // ReachListContactsV1WithResponse List contacts
@@ -140058,6 +140787,133 @@ func ParseMailTestWebhookV1Response(rsp *http.Response) (*MailTestWebhookV1Respo
 			return nil, err
 		}
 		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsListDataCentersV1Response parses an HTTP response from a ManagedAppsListDataCentersV1WithResponse call
+func ParseManagedAppsListDataCentersV1Response(rsp *http.Response) (*ManagedAppsListDataCentersV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsListDataCentersV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1DataCenterDataCenterCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsListVirtualMachinesV1Response parses an HTTP response from a ManagedAppsListVirtualMachinesV1WithResponse call
+func ParseManagedAppsListVirtualMachinesV1Response(rsp *http.Response) (*ManagedAppsListVirtualMachinesV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsListVirtualMachinesV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1VirtualMachineVirtualMachineCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsGetVirtualMachineV1Response parses an HTTP response from a ManagedAppsGetVirtualMachineV1WithResponse call
+func ParseManagedAppsGetVirtualMachineV1Response(rsp *http.Response) (*ManagedAppsGetVirtualMachineV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsGetVirtualMachineV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1VirtualMachineVirtualMachineResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse
