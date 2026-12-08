@@ -2039,10 +2039,20 @@
     "method": "PATCH",
     "path": "/api/mail/v1/webhooks/{webhookId}"
   },
+  "managed-apps_getActionV1": {
+    "command": "hostinger managed-apps actions get",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions/{actionId}"
+  },
   "managed-apps_getApplicationSettingsV1": {
     "command": "hostinger managed-apps applications settings",
     "method": "GET",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}"
+  },
+  "managed-apps_getCatalogAppV1": {
+    "command": "hostinger managed-apps catalog get",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}"
   },
   "managed-apps_getVirtualMachineMetricsV1": {
     "command": "hostinger managed-apps virtual-machines metrics",
@@ -2054,10 +2064,20 @@
     "method": "GET",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}"
   },
+  "managed-apps_listActionsV1": {
+    "command": "hostinger managed-apps actions list",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions"
+  },
   "managed-apps_listApplicationsV1": {
     "command": "hostinger managed-apps applications list",
     "method": "GET",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications"
+  },
+  "managed-apps_listCatalogAppsV1": {
+    "command": "hostinger managed-apps catalog list",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog"
   },
   "managed-apps_listDataCentersV1": {
     "command": "hostinger managed-apps data-centers list",

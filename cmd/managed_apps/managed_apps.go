@@ -1,7 +1,9 @@
 package managed_apps
 
 import (
+	"github.com/hostinger/api-cli/cmd/managed_apps/actions"
 	"github.com/hostinger/api-cli/cmd/managed_apps/applications"
+	"github.com/hostinger/api-cli/cmd/managed_apps/catalog"
 	"github.com/hostinger/api-cli/cmd/managed_apps/data_centers"
 	"github.com/hostinger/api-cli/cmd/managed_apps/virtual_machines"
 
@@ -17,7 +19,9 @@ var GroupCmd = &cobra.Command{
 }
 
 func init() {
+	GroupCmd.AddCommand(actions.GroupCmd)
 	GroupCmd.AddCommand(applications.GroupCmd)
+	GroupCmd.AddCommand(catalog.GroupCmd)
 	GroupCmd.AddCommand(data_centers.GroupCmd)
 	GroupCmd.AddCommand(virtual_machines.GroupCmd)
 }

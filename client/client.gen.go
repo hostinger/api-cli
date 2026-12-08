@@ -3506,6 +3506,36 @@ func (e MailV1WebhooksWebhookSecretResourceStatus) Valid() bool {
 	}
 }
 
+// Defines values for ManagedAppsV1ActionActionResourceState.
+const (
+	ManagedAppsV1ActionActionResourceStateCreated ManagedAppsV1ActionActionResourceState = "created"
+	ManagedAppsV1ActionActionResourceStateDelayed ManagedAppsV1ActionActionResourceState = "delayed"
+	ManagedAppsV1ActionActionResourceStateError   ManagedAppsV1ActionActionResourceState = "error"
+	ManagedAppsV1ActionActionResourceStatePending ManagedAppsV1ActionActionResourceState = "pending"
+	ManagedAppsV1ActionActionResourceStateStarted ManagedAppsV1ActionActionResourceState = "started"
+	ManagedAppsV1ActionActionResourceStateSuccess ManagedAppsV1ActionActionResourceState = "success"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1ActionActionResourceState enum.
+func (e ManagedAppsV1ActionActionResourceState) Valid() bool {
+	switch e {
+	case ManagedAppsV1ActionActionResourceStateCreated:
+		return true
+	case ManagedAppsV1ActionActionResourceStateDelayed:
+		return true
+	case ManagedAppsV1ActionActionResourceStateError:
+		return true
+	case ManagedAppsV1ActionActionResourceStatePending:
+		return true
+	case ManagedAppsV1ActionActionResourceStateStarted:
+		return true
+	case ManagedAppsV1ActionActionResourceStateSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ManagedAppsV1ApplicationApplicationResourceState.
 const (
 	ManagedAppsV1ApplicationApplicationResourceStateDeploying ManagedAppsV1ApplicationApplicationResourceState = "deploying"
@@ -3530,6 +3560,84 @@ func (e ManagedAppsV1ApplicationApplicationResourceState) Valid() bool {
 	case ManagedAppsV1ApplicationApplicationResourceStateStopped:
 		return true
 	case ManagedAppsV1ApplicationApplicationResourceStateStopping:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsV1CatalogChannelResourceAccess.
+const (
+	PairingCode     ManagedAppsV1CatalogChannelResourceAccess = "pairing_code"
+	QrCode          ManagedAppsV1CatalogChannelResourceAccess = "qr_code"
+	UserIdAllowlist ManagedAppsV1CatalogChannelResourceAccess = "user_id_allowlist"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1CatalogChannelResourceAccess enum.
+func (e ManagedAppsV1CatalogChannelResourceAccess) Valid() bool {
+	switch e {
+	case PairingCode:
+		return true
+	case QrCode:
+		return true
+	case UserIdAllowlist:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsV1CatalogVariableResourceRole.
+const (
+	AdminEmail    ManagedAppsV1CatalogVariableResourceRole = "admin_email"
+	AdminName     ManagedAppsV1CatalogVariableResourceRole = "admin_name"
+	AdminPassword ManagedAppsV1CatalogVariableResourceRole = "admin_password"
+	AiProviderKey ManagedAppsV1CatalogVariableResourceRole = "ai_provider_key"
+	LoginSecret   ManagedAppsV1CatalogVariableResourceRole = "login_secret"
+	PlatformKey   ManagedAppsV1CatalogVariableResourceRole = "platform_key"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1CatalogVariableResourceRole enum.
+func (e ManagedAppsV1CatalogVariableResourceRole) Valid() bool {
+	switch e {
+	case AdminEmail:
+		return true
+	case AdminName:
+		return true
+	case AdminPassword:
+		return true
+	case AiProviderKey:
+		return true
+	case LoginSecret:
+		return true
+	case PlatformKey:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsV1CatalogVariableResourceType.
+const (
+	ManagedAppsV1CatalogVariableResourceTypeEmail    ManagedAppsV1CatalogVariableResourceType = "email"
+	ManagedAppsV1CatalogVariableResourceTypePassword ManagedAppsV1CatalogVariableResourceType = "password"
+	ManagedAppsV1CatalogVariableResourceTypeText     ManagedAppsV1CatalogVariableResourceType = "text"
+	ManagedAppsV1CatalogVariableResourceTypeTextarea ManagedAppsV1CatalogVariableResourceType = "textarea"
+	ManagedAppsV1CatalogVariableResourceTypeUrl      ManagedAppsV1CatalogVariableResourceType = "url"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1CatalogVariableResourceType enum.
+func (e ManagedAppsV1CatalogVariableResourceType) Valid() bool {
+	switch e {
+	case ManagedAppsV1CatalogVariableResourceTypeEmail:
+		return true
+	case ManagedAppsV1CatalogVariableResourceTypePassword:
+		return true
+	case ManagedAppsV1CatalogVariableResourceTypeText:
+		return true
+	case ManagedAppsV1CatalogVariableResourceTypeTextarea:
+		return true
+	case ManagedAppsV1CatalogVariableResourceTypeUrl:
 		return true
 	default:
 		return false
@@ -16746,6 +16854,38 @@ type MailV1WebhooksWebhookTestResultResource struct {
 	IsSuccessful *bool `json:"is_successful,omitempty"`
 }
 
+// ManagedAppsV1ActionActionCollection Array of [`ManagedApps.V1.Action.ActionResource`](#model/managedappsv1actionactionresource)
+type ManagedAppsV1ActionActionCollection = []ManagedAppsV1ActionActionResource
+
+// ManagedAppsV1ActionActionResource defines model for ManagedApps.V1.Action.ActionResource.
+type ManagedAppsV1ActionActionResource struct {
+	// Action What the action does, such as `virtual_machine_restart` or `docker_compose_restart`
+	//
+	// Example: docker_compose_restart
+	Action    *string    `json:"action,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// Id Action ID
+	//
+	// Example: 1831
+	Id *int `json:"id,omitempty"`
+
+	// State `success` and `error` are final; the other states mean the action is queued or running
+	//
+	// Example: success
+	State *ManagedAppsV1ActionActionResourceState `json:"state,omitempty"`
+
+	// VirtualMachineId Virtual machine ID
+	//
+	// Example: 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f
+	VirtualMachineId *string `json:"virtual_machine_id,omitempty"`
+}
+
+// ManagedAppsV1ActionActionResourceState `success` and `error` are final; the other states mean the action is queued or running
+//
+// Example: success
+type ManagedAppsV1ActionActionResourceState string
+
 // ManagedAppsV1ApplicationApplicationCollection Array of [`ManagedApps.V1.Application.ApplicationResource`](#model/managedappsv1applicationapplicationresource)
 type ManagedAppsV1ApplicationApplicationCollection = []ManagedAppsV1ApplicationApplicationResource
 
@@ -16788,6 +16928,106 @@ type ManagedAppsV1ApplicationApplicationSettingsResource struct {
 	ProjectName *string `json:"project_name,omitempty"`
 }
 
+// ManagedAppsV1CatalogCatalogApplicationCollection Array of [`ManagedApps.V1.Catalog.CatalogApplicationResource`](#model/managedappsv1catalogcatalogapplicationresource)
+type ManagedAppsV1CatalogCatalogApplicationCollection = []ManagedAppsV1CatalogCatalogApplicationResource
+
+// ManagedAppsV1CatalogCatalogApplicationDetailsResource defines model for ManagedApps.V1.Catalog.CatalogApplicationDetailsResource.
+type ManagedAppsV1CatalogCatalogApplicationDetailsResource struct {
+	// Category Example: AI/ML
+	Category *string `json:"category,omitempty"`
+
+	// Channels Array of [`ManagedApps.V1.Catalog.ChannelResource`](#model/managedappsv1catalogchannelresource)
+	Channels *ManagedAppsV1CatalogChannelCollection `json:"channels,omitempty"`
+
+	// DocumentationUrl Example: https://docs.openclaw.ai/
+	DocumentationUrl *string `json:"documentation_url"`
+
+	// Family Product the app belongs to; apps of one family are variants of the same product.
+	// Currently `openclaw`, `hermes`, `n8n` or `paperclip`; more are added as new apps ship.
+	//
+	// Example: openclaw
+	Family *string `json:"family"`
+
+	// Id Catalog app ID
+	//
+	// Example: 6
+	Id *int `json:"id,omitempty"`
+
+	// IsRecommended Example: true
+	IsRecommended *bool `json:"is_recommended,omitempty"`
+
+	// KbUrl Hostinger knowledge base article
+	//
+	// Example: https://www.hostinger.com/support/openclaw
+	KbUrl *string `json:"kb_url"`
+
+	// LoginUsername Fixed username for signing in to the app, `null` when sign-in needs only the login secret
+	//
+	// Example: hermes
+	LoginUsername *string `json:"login_username"`
+
+	// Name Example: OpenClaw
+	Name *string `json:"name,omitempty"`
+
+	// Slug Example: openclaw-microvm
+	Slug *string `json:"slug,omitempty"`
+
+	// Variables Array of [`ManagedApps.V1.Catalog.VariableResource`](#model/managedappsv1catalogvariableresource)
+	Variables *ManagedAppsV1CatalogVariableCollection `json:"variables,omitempty"`
+
+	// Version Latest version the catalog offers, `null` when the app does not publish one
+	//
+	// Example: 2026.11.10
+	Version *string `json:"version"`
+}
+
+// ManagedAppsV1CatalogCatalogApplicationResource defines model for ManagedApps.V1.Catalog.CatalogApplicationResource.
+type ManagedAppsV1CatalogCatalogApplicationResource struct {
+	// Category Example: AI/ML
+	Category *string `json:"category,omitempty"`
+
+	// Channels Array of [`ManagedApps.V1.Catalog.ChannelResource`](#model/managedappsv1catalogchannelresource)
+	Channels *ManagedAppsV1CatalogChannelCollection `json:"channels,omitempty"`
+
+	// DocumentationUrl Example: https://docs.openclaw.ai/
+	DocumentationUrl *string `json:"documentation_url"`
+
+	// Family Product the app belongs to; apps of one family are variants of the same product.
+	// Currently `openclaw`, `hermes`, `n8n` or `paperclip`; more are added as new apps ship.
+	//
+	// Example: openclaw
+	Family *string `json:"family"`
+
+	// Id Catalog app ID
+	//
+	// Example: 6
+	Id *int `json:"id,omitempty"`
+
+	// IsRecommended Example: true
+	IsRecommended *bool `json:"is_recommended,omitempty"`
+
+	// KbUrl Hostinger knowledge base article
+	//
+	// Example: https://www.hostinger.com/support/openclaw
+	KbUrl *string `json:"kb_url"`
+
+	// LoginUsername Fixed username for signing in to the app, `null` when sign-in needs only the login secret
+	//
+	// Example: hermes
+	LoginUsername *string `json:"login_username"`
+
+	// Name Example: OpenClaw
+	Name *string `json:"name,omitempty"`
+
+	// Slug Example: openclaw-microvm
+	Slug *string `json:"slug,omitempty"`
+
+	// Version Latest version the catalog offers, `null` when the app does not publish one
+	//
+	// Example: 2026.11.10
+	Version *string `json:"version"`
+}
+
 // ManagedAppsV1CatalogCatalogApplicationSummaryResource defines model for ManagedApps.V1.Catalog.CatalogApplicationSummaryResource.
 type ManagedAppsV1CatalogCatalogApplicationSummaryResource struct {
 	// Id Catalog app ID
@@ -16810,6 +17050,79 @@ type ManagedAppsV1CatalogCatalogApplicationSummaryResource struct {
 	// Example: 2026.11.10
 	Version *string `json:"version"`
 }
+
+// ManagedAppsV1CatalogChannelCollection Array of [`ManagedApps.V1.Catalog.ChannelResource`](#model/managedappsv1catalogchannelresource)
+type ManagedAppsV1CatalogChannelCollection = []ManagedAppsV1CatalogChannelResource
+
+// ManagedAppsV1CatalogChannelResource defines model for ManagedApps.V1.Catalog.ChannelResource.
+type ManagedAppsV1CatalogChannelResource struct {
+	// Access How you get access to the bot once the channel is connected
+	//
+	// Example: pairing_code
+	Access *ManagedAppsV1CatalogChannelResourceAccess `json:"access,omitempty"`
+
+	// Channel Messaging channel the bot connects to. Currently `telegram` or `whatsapp`; more may follow.
+	//
+	// Example: telegram
+	Channel *string `json:"channel,omitempty"`
+}
+
+// ManagedAppsV1CatalogChannelResourceAccess How you get access to the bot once the channel is connected
+//
+// Example: pairing_code
+type ManagedAppsV1CatalogChannelResourceAccess string
+
+// ManagedAppsV1CatalogVariableCollection Array of [`ManagedApps.V1.Catalog.VariableResource`](#model/managedappsv1catalogvariableresource)
+type ManagedAppsV1CatalogVariableCollection = []ManagedAppsV1CatalogVariableResource
+
+// ManagedAppsV1CatalogVariableResource defines model for ManagedApps.V1.Catalog.VariableResource.
+type ManagedAppsV1CatalogVariableResource struct {
+	// Default Suggested value: generated for this virtual machine, or the catalog default
+	//
+	// Example: q8XvP2mLr0TzK4nWb7YcA1sD9fGh3JkE
+	Default *string `json:"default"`
+
+	// Description Example: Key to sign in to the OpenClaw dashboard
+	Description *string `json:"description"`
+
+	// IsInputVisible Whether the user is expected to supply this value at setup
+	//
+	// Example: true
+	IsInputVisible *bool `json:"is_input_visible,omitempty"`
+
+	// IsRequired Example: true
+	IsRequired *bool `json:"is_required,omitempty"`
+
+	// Label Example: Access key
+	Label *string `json:"label"`
+
+	// Name .env variable name
+	//
+	// Example: OPENCLAW_GATEWAY_TOKEN
+	Name *string `json:"name,omitempty"`
+
+	// Provider AI provider whose key the variable holds, set only when `role` is `ai_provider_key`.
+	// Currently `ai-router`, `openai`, `anthropic`, `xai` or `gemini`; more are added as providers ship.
+	//
+	// Example: openai
+	Provider *string `json:"provider"`
+
+	// Role What the variable holds, `null` for a variable without a special role
+	//
+	// Example: login_secret
+	Role *ManagedAppsV1CatalogVariableResourceRole `json:"role"`
+
+	// Type Example: password
+	Type *ManagedAppsV1CatalogVariableResourceType `json:"type,omitempty"`
+}
+
+// ManagedAppsV1CatalogVariableResourceRole What the variable holds, `null` for a variable without a special role
+//
+// Example: login_secret
+type ManagedAppsV1CatalogVariableResourceRole string
+
+// ManagedAppsV1CatalogVariableResourceType Example: password
+type ManagedAppsV1CatalogVariableResourceType string
 
 // ManagedAppsV1DataCenterDataCenterCollection Array of [`ManagedApps.V1.DataCenter.DataCenterResource`](#model/managedappsv1datacenterdatacenterresource)
 type ManagedAppsV1DataCenterDataCenterCollection = []ManagedAppsV1DataCenterDataCenterResource
@@ -21409,6 +21722,12 @@ type MailWebhookMailboxFilter = string
 // MailWebhookStatus Example: active
 type MailWebhookStatus string
 
+// ManagedAppsActionId Example: 1831
+type ManagedAppsActionId = int
+
+// ManagedAppsCatalogApplicationId Example: 6
+type ManagedAppsCatalogApplicationId = int
+
 // ManagedAppsMetricsPeriod Example: daily
 type ManagedAppsMetricsPeriod string
 
@@ -22468,6 +22787,12 @@ type MailListWebhookDeliveryLogsV1Params struct {
 
 	// PerPage Number of items per page
 	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
+}
+
+// ManagedAppsListActionsV1Params defines parameters for ManagedAppsListActionsV1.
+type ManagedAppsListActionsV1Params struct {
+	// Page Page number
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 }
 
 // ManagedAppsGetVirtualMachineMetricsV1Params defines parameters for ManagedAppsGetVirtualMachineMetricsV1.
@@ -31851,6 +32176,25 @@ type ClientInterface interface {
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId} (the `ManagedAppsGetVirtualMachineV1` operationId).
 	ManagedAppsGetVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ManagedAppsListActionsV1 List actions
+	//
+	// Retrieve the actions run on a Managed apps virtual machine, such as setup, start, restart, app deploys and
+	// changes, newest first, 50 per page, each with its state.
+	//
+	// Use this endpoint to see what happened to a virtual machine and whether its last change finished.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions (the `ManagedAppsListActionsV1` operationId).
+	ManagedAppsListActionsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsListActionsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsGetActionV1 Get action
+	//
+	// Retrieve one action run on a Managed apps virtual machine, with its state.
+	//
+	// Use this endpoint to follow an action you started until it reaches `success` or `error`.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions/{actionId} (the `ManagedAppsGetActionV1` operationId).
+	ManagedAppsGetActionV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, actionId ManagedAppsActionId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ManagedAppsListApplicationsV1 List applications
 	//
 	// Retrieve the complete list of apps installed on a Managed apps virtual machine, with their Docker Compose
@@ -31872,6 +32216,26 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
 	ManagedAppsGetApplicationSettingsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsListCatalogAppsV1 List catalog apps
+	//
+	// Retrieve the complete list of Managed apps catalog apps, ordered by name; the list is the same for every
+	// virtual machine.
+	//
+	// Use this endpoint to choose an app and find its catalog app ID.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog (the `ManagedAppsListCatalogAppsV1` operationId).
+	ManagedAppsListCatalogAppsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsGetCatalogAppV1 Get catalog app
+	//
+	// Retrieve a catalog app with the variables its .env takes. Each variable's `default` is the value generated
+	// for this virtual machine, such as a fresh access key, or the catalog default.
+	//
+	// Use this endpoint to see which variables an app needs before deploying it.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} (the `ManagedAppsGetCatalogAppV1` operationId).
+	ManagedAppsGetCatalogAppV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ManagedAppsGetVirtualMachineMetricsV1 Get virtual machine metrics
 	//
@@ -46161,6 +46525,45 @@ func (c *Client) ManagedAppsGetVirtualMachineV1(ctx context.Context, virtualMach
 	return c.Client.Do(req)
 }
 
+// ManagedAppsListActionsV1 List actions
+//
+// Retrieve the actions run on a Managed apps virtual machine, such as setup, start, restart, app deploys and
+// changes, newest first, 50 per page, each with its state.
+//
+// Use this endpoint to see what happened to a virtual machine and whether its last change finished.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions (the `ManagedAppsListActionsV1` operationId).
+func (c *Client) ManagedAppsListActionsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsListActionsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsListActionsV1Request(c.Server, virtualMachineId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsGetActionV1 Get action
+//
+// Retrieve one action run on a Managed apps virtual machine, with its state.
+//
+// Use this endpoint to follow an action you started until it reaches `success` or `error`.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions/{actionId} (the `ManagedAppsGetActionV1` operationId).
+func (c *Client) ManagedAppsGetActionV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, actionId ManagedAppsActionId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsGetActionV1Request(c.Server, virtualMachineId, actionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ManagedAppsListApplicationsV1 List applications
 //
 // Retrieve the complete list of apps installed on a Managed apps virtual machine, with their Docker Compose
@@ -46193,6 +46596,46 @@ func (c *Client) ManagedAppsListApplicationsV1(ctx context.Context, virtualMachi
 // Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
 func (c *Client) ManagedAppsGetApplicationSettingsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewManagedAppsGetApplicationSettingsV1Request(c.Server, virtualMachineId, projectName)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsListCatalogAppsV1 List catalog apps
+//
+// Retrieve the complete list of Managed apps catalog apps, ordered by name; the list is the same for every
+// virtual machine.
+//
+// Use this endpoint to choose an app and find its catalog app ID.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog (the `ManagedAppsListCatalogAppsV1` operationId).
+func (c *Client) ManagedAppsListCatalogAppsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsListCatalogAppsV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsGetCatalogAppV1 Get catalog app
+//
+// Retrieve a catalog app with the variables its .env takes. Each variable's `default` is the value generated
+// for this virtual machine, such as a fresh access key, or the catalog default.
+//
+// Use this endpoint to see which variables an app needs before deploying it.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} (the `ManagedAppsGetCatalogAppV1` operationId).
+func (c *Client) ManagedAppsGetCatalogAppV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsGetCatalogAppV1Request(c.Server, virtualMachineId, catalogApplicationId)
 	if err != nil {
 		return nil, err
 	}
@@ -67712,6 +68155,108 @@ func NewManagedAppsGetVirtualMachineV1Request(server string, virtualMachineId Ma
 	return req, nil
 }
 
+// NewManagedAppsListActionsV1Request constructs an http.Request for the ManagedAppsListActionsV1 method
+func NewManagedAppsListActionsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsListActionsV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/actions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsGetActionV1Request constructs an http.Request for the ManagedAppsGetActionV1 method
+func NewManagedAppsGetActionV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, actionId ManagedAppsActionId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "actionId", actionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/actions/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewManagedAppsListApplicationsV1Request constructs an http.Request for the ManagedAppsListApplicationsV1 method
 func NewManagedAppsListApplicationsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
 	var err error
@@ -67770,6 +68315,81 @@ func NewManagedAppsGetApplicationSettingsV1Request(server string, virtualMachine
 	}
 
 	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/applications/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsListCatalogAppsV1Request constructs an http.Request for the ManagedAppsListCatalogAppsV1 method
+func NewManagedAppsListCatalogAppsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/catalog"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsGetCatalogAppV1Request constructs an http.Request for the ManagedAppsGetCatalogAppV1 method
+func NewManagedAppsGetCatalogAppV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "catalogApplicationId", catalogApplicationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/catalog/" + pathParam1
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -81630,6 +82250,29 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId} (the `ManagedAppsGetVirtualMachineV1` operationId).
 	ManagedAppsGetVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsGetVirtualMachineV1Response, error)
 
+	// ManagedAppsListActionsV1WithResponse List actions
+	//
+	// Retrieve the actions run on a Managed apps virtual machine, such as setup, start, restart, app deploys and
+	// changes, newest first, 50 per page, each with its state.
+	//
+	// Use this endpoint to see what happened to a virtual machine and whether its last change finished.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions (the `ManagedAppsListActionsV1` operationId).
+	ManagedAppsListActionsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsListActionsV1Params, reqEditors ...RequestEditorFn) (*ManagedAppsListActionsV1Response, error)
+
+	// ManagedAppsGetActionV1WithResponse Get action
+	//
+	// Retrieve one action run on a Managed apps virtual machine, with its state.
+	//
+	// Use this endpoint to follow an action you started until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions/{actionId} (the `ManagedAppsGetActionV1` operationId).
+	ManagedAppsGetActionV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, actionId ManagedAppsActionId, reqEditors ...RequestEditorFn) (*ManagedAppsGetActionV1Response, error)
+
 	// ManagedAppsListApplicationsV1WithResponse List applications
 	//
 	// Retrieve the complete list of apps installed on a Managed apps virtual machine, with their Docker Compose
@@ -81655,6 +82298,30 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
 	ManagedAppsGetApplicationSettingsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsGetApplicationSettingsV1Response, error)
+
+	// ManagedAppsListCatalogAppsV1WithResponse List catalog apps
+	//
+	// Retrieve the complete list of Managed apps catalog apps, ordered by name; the list is the same for every
+	// virtual machine.
+	//
+	// Use this endpoint to choose an app and find its catalog app ID.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog (the `ManagedAppsListCatalogAppsV1` operationId).
+	ManagedAppsListCatalogAppsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsListCatalogAppsV1Response, error)
+
+	// ManagedAppsGetCatalogAppV1WithResponse Get catalog app
+	//
+	// Retrieve a catalog app with the variables its .env takes. Each variable's `default` is the value generated
+	// for this virtual machine, such as a fresh access key, or the catalog default.
+	//
+	// Use this endpoint to see which variables an app needs before deploying it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} (the `ManagedAppsGetCatalogAppV1` operationId).
+	ManagedAppsGetCatalogAppV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, reqEditors ...RequestEditorFn) (*ManagedAppsGetCatalogAppV1Response, error)
 
 	// ManagedAppsGetVirtualMachineMetricsV1WithResponse Get virtual machine metrics
 	//
@@ -105781,6 +106448,138 @@ func (r ManagedAppsGetVirtualMachineV1Response) ContentType() string {
 	return ""
 }
 
+type ManagedAppsListActionsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Data Array of [`ManagedApps.V1.Action.ActionResource`](#model/managedappsv1actionactionresource)
+		Data *ManagedAppsV1ActionActionCollection `json:"data,omitempty"`
+		Meta *CommonSchemaPaginationMetaSchema    `json:"meta,omitempty"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsListActionsV1Response) GetJSON200() *struct {
+	// Data Array of [`ManagedApps.V1.Action.ActionResource`](#model/managedappsv1actionactionresource)
+	Data *ManagedAppsV1ActionActionCollection `json:"data,omitempty"`
+	Meta *CommonSchemaPaginationMetaSchema    `json:"meta,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsListActionsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsListActionsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsListActionsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsListActionsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsListActionsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsListActionsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsListActionsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsGetActionV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsGetActionV1Response) GetJSON200() *ManagedAppsV1ActionActionResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsGetActionV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsGetActionV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsGetActionV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsGetActionV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsGetActionV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsGetActionV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsGetActionV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ManagedAppsListApplicationsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -105899,6 +106698,130 @@ func (r ManagedAppsGetApplicationSettingsV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ManagedAppsGetApplicationSettingsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsListCatalogAppsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1CatalogCatalogApplicationCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsListCatalogAppsV1Response) GetJSON200() *ManagedAppsV1CatalogCatalogApplicationCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsListCatalogAppsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsListCatalogAppsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsListCatalogAppsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsListCatalogAppsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsListCatalogAppsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsListCatalogAppsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsListCatalogAppsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsGetCatalogAppV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1CatalogCatalogApplicationDetailsResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsGetCatalogAppV1Response) GetJSON200() *ManagedAppsV1CatalogCatalogApplicationDetailsResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsGetCatalogAppV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsGetCatalogAppV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsGetCatalogAppV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsGetCatalogAppV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsGetCatalogAppV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsGetCatalogAppV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsGetCatalogAppV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -124660,6 +125583,41 @@ func (c *ClientWithResponses) ManagedAppsGetVirtualMachineV1WithResponse(ctx con
 	return ParseManagedAppsGetVirtualMachineV1Response(rsp)
 }
 
+// ManagedAppsListActionsV1WithResponse List actions
+//
+// Retrieve the actions run on a Managed apps virtual machine, such as setup, start, restart, app deploys and
+// changes, newest first, 50 per page, each with its state.
+//
+// Use this endpoint to see what happened to a virtual machine and whether its last change finished.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions (the `ManagedAppsListActionsV1` operationId).
+func (c *ClientWithResponses) ManagedAppsListActionsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsListActionsV1Params, reqEditors ...RequestEditorFn) (*ManagedAppsListActionsV1Response, error) {
+	rsp, err := c.ManagedAppsListActionsV1(ctx, virtualMachineId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsListActionsV1Response(rsp)
+}
+
+// ManagedAppsGetActionV1WithResponse Get action
+//
+// Retrieve one action run on a Managed apps virtual machine, with its state.
+//
+// Use this endpoint to follow an action you started until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions/{actionId} (the `ManagedAppsGetActionV1` operationId).
+func (c *ClientWithResponses) ManagedAppsGetActionV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, actionId ManagedAppsActionId, reqEditors ...RequestEditorFn) (*ManagedAppsGetActionV1Response, error) {
+	rsp, err := c.ManagedAppsGetActionV1(ctx, virtualMachineId, actionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsGetActionV1Response(rsp)
+}
+
 // ManagedAppsListApplicationsV1WithResponse List applications
 //
 // Retrieve the complete list of apps installed on a Managed apps virtual machine, with their Docker Compose
@@ -124696,6 +125654,42 @@ func (c *ClientWithResponses) ManagedAppsGetApplicationSettingsV1WithResponse(ct
 		return nil, err
 	}
 	return ParseManagedAppsGetApplicationSettingsV1Response(rsp)
+}
+
+// ManagedAppsListCatalogAppsV1WithResponse List catalog apps
+//
+// Retrieve the complete list of Managed apps catalog apps, ordered by name; the list is the same for every
+// virtual machine.
+//
+// Use this endpoint to choose an app and find its catalog app ID.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog (the `ManagedAppsListCatalogAppsV1` operationId).
+func (c *ClientWithResponses) ManagedAppsListCatalogAppsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsListCatalogAppsV1Response, error) {
+	rsp, err := c.ManagedAppsListCatalogAppsV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsListCatalogAppsV1Response(rsp)
+}
+
+// ManagedAppsGetCatalogAppV1WithResponse Get catalog app
+//
+// Retrieve a catalog app with the variables its .env takes. Each variable's `default` is the value generated
+// for this virtual machine, such as a fresh access key, or the catalog default.
+//
+// Use this endpoint to see which variables an app needs before deploying it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} (the `ManagedAppsGetCatalogAppV1` operationId).
+func (c *ClientWithResponses) ManagedAppsGetCatalogAppV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, reqEditors ...RequestEditorFn) (*ManagedAppsGetCatalogAppV1Response, error) {
+	rsp, err := c.ManagedAppsGetCatalogAppV1(ctx, virtualMachineId, catalogApplicationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsGetCatalogAppV1Response(rsp)
 }
 
 // ManagedAppsGetVirtualMachineMetricsV1WithResponse Get virtual machine metrics
@@ -144730,6 +145724,104 @@ func ParseManagedAppsGetVirtualMachineV1Response(rsp *http.Response) (*ManagedAp
 	return response, nil
 }
 
+// ParseManagedAppsListActionsV1Response parses an HTTP response from a ManagedAppsListActionsV1WithResponse call
+func ParseManagedAppsListActionsV1Response(rsp *http.Response) (*ManagedAppsListActionsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsListActionsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Data Array of [`ManagedApps.V1.Action.ActionResource`](#model/managedappsv1actionactionresource)
+			Data *ManagedAppsV1ActionActionCollection `json:"data,omitempty"`
+			Meta *CommonSchemaPaginationMetaSchema    `json:"meta,omitempty"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsGetActionV1Response parses an HTTP response from a ManagedAppsGetActionV1WithResponse call
+func ParseManagedAppsGetActionV1Response(rsp *http.Response) (*ManagedAppsGetActionV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsGetActionV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseManagedAppsListApplicationsV1Response parses an HTTP response from a ManagedAppsListApplicationsV1WithResponse call
 func ParseManagedAppsListApplicationsV1Response(rsp *http.Response) (*ManagedAppsListApplicationsV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -144793,6 +145885,100 @@ func ParseManagedAppsGetApplicationSettingsV1Response(rsp *http.Response) (*Mana
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ManagedAppsV1ApplicationApplicationSettingsResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsListCatalogAppsV1Response parses an HTTP response from a ManagedAppsListCatalogAppsV1WithResponse call
+func ParseManagedAppsListCatalogAppsV1Response(rsp *http.Response) (*ManagedAppsListCatalogAppsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsListCatalogAppsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1CatalogCatalogApplicationCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsGetCatalogAppV1Response parses an HTTP response from a ManagedAppsGetCatalogAppV1WithResponse call
+func ParseManagedAppsGetCatalogAppV1Response(rsp *http.Response) (*ManagedAppsGetCatalogAppV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsGetCatalogAppV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1CatalogCatalogApplicationDetailsResource
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
