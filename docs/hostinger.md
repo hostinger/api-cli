@@ -37,6 +37,7 @@ Documentation: https://github.com/hostinger/api-cli/tree/main/docs
 
 * [hostinger agency-hosting](hostinger_agency-hosting.md)	 - Agency Hosting commands
 * [hostinger agent-readiness](hostinger_agent-readiness.md)	 - Agent Readiness commands
+* [hostinger ai-router](hostinger_ai-router.md)	 - AI Router commands
 * [hostinger auth](hostinger_auth.md)	 - Sign in and check which credentials are used
 * [hostinger billing](hostinger_billing.md)	 - Billing commands
 * [hostinger completion](hostinger_completion.md)	 - Generate the autocompletion script for the specified shell

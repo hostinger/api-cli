@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"github.com/hostinger/api-cli/cmd/agency_hosting"
 	"github.com/hostinger/api-cli/cmd/agent_readiness"
+	"github.com/hostinger/api-cli/cmd/ai_router"
 	"github.com/hostinger/api-cli/cmd/billing"
 	"github.com/hostinger/api-cli/cmd/dns"
 	"github.com/hostinger/api-cli/cmd/domains"
@@ -118,6 +119,8 @@ func init() {
 	RootCmd.AddCommand(agency_hosting.GroupCmd)
 	agent_readiness.GroupCmd.GroupID = groupAPI
 	RootCmd.AddCommand(agent_readiness.GroupCmd)
+	ai_router.GroupCmd.GroupID = groupAPI
+	RootCmd.AddCommand(ai_router.GroupCmd)
 	billing.GroupCmd.GroupID = groupAPI
 	RootCmd.AddCommand(billing.GroupCmd)
 	dns.GroupCmd.GroupID = groupAPI

@@ -649,6 +649,26 @@
     "method": "POST",
     "path": "/api/agent-readiness/v1/scans"
   },
+  "ai-router_createAIRouterAPIKeyV1": {
+    "command": "hostinger ai-router api-keys create",
+    "method": "POST",
+    "path": "/api/ai-router/v1/keys"
+  },
+  "ai-router_deleteAIRouterAPIKeyV1": {
+    "command": "hostinger ai-router api-keys delete",
+    "method": "DELETE",
+    "path": "/api/ai-router/v1/keys/{keyId}"
+  },
+  "ai-router_getAIRouterAPIKeysV1": {
+    "command": "hostinger ai-router api-keys list",
+    "method": "GET",
+    "path": "/api/ai-router/v1/keys"
+  },
+  "ai-router_setAIRouterAPIKeyLimitsV1": {
+    "command": "hostinger ai-router api-keys set-limits",
+    "method": "PATCH",
+    "path": "/api/ai-router/v1/keys/{keyId}"
+  },
   "billing_claimPromotionV1": {
     "command": "hostinger billing promotions claim",
     "method": "POST",

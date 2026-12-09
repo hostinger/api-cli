@@ -7796,6 +7796,170 @@ func (e VPSGetMetricsV2ParamsPeriod) Valid() bool {
 	}
 }
 
+// AIRouterV1KeyKeyCollection Array of [`AIRouter.V1.Key.KeyResource`](#model/airouterv1keykeyresource)
+type AIRouterV1KeyKeyCollection = []AIRouterV1KeyKeyResource
+
+// AIRouterV1KeyKeyResource defines model for AIRouter.V1.Key.KeyResource.
+type AIRouterV1KeyKeyResource struct {
+	// BlockedModels Model codes this key cannot call
+	BlockedModels *[]string `json:"blocked_models,omitempty"`
+
+	// BudgetDaily Daily spend cap in credits (1 credit = $0.01), `null` when unlimited
+	//
+	// Example: 1050.00
+	BudgetDaily *string `json:"budget_daily"`
+
+	// BudgetMonthly Monthly spend cap in credits (1 credit = $0.01), `null` when unlimited
+	//
+	// Example: 10000.00
+	BudgetMonthly *string `json:"budget_monthly"`
+
+	// CreatedAt Example: 2026-12-01T10:00:00Z
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// ExpiresAt When the key stops working, `null` when it never expires
+	//
+	// Example: 2030-01-01T00:00:00Z
+	ExpiresAt *time.Time `json:"expires_at"`
+
+	// Id API key ID
+	//
+	// Example: 42
+	Id *int `json:"id,omitempty"`
+
+	// IsDefault Whether this is the account's default key
+	//
+	// Example: true
+	IsDefault *bool `json:"is_default,omitempty"`
+
+	// IsStrictParameterMode Whether request parameters the model does not support are stripped before it is called
+	//
+	// Example: false
+	IsStrictParameterMode *bool `json:"is_strict_parameter_mode,omitempty"`
+
+	// MaskedApiKey Masked key for display, `null` when the plaintext key is not stored
+	//
+	// Example: sk-hstgr-ab......c912
+	MaskedApiKey *string `json:"masked_api_key"`
+
+	// Name Example: Production
+	Name *string `json:"name,omitempty"`
+}
+
+// AIRouterV1KeyKeySecretResource defines model for AIRouter.V1.Key.KeySecretResource.
+type AIRouterV1KeyKeySecretResource struct {
+	// ApiKey Plaintext API key. Store it securely and pass it as a Bearer token to the AI Router
+	//
+	// Example: sk-hstgr-abcdef0123456789abcdef0123456789c912
+	ApiKey *string `json:"api_key,omitempty"`
+
+	// BlockedModels Model codes this key cannot call
+	BlockedModels *[]string `json:"blocked_models,omitempty"`
+
+	// BudgetDaily Daily spend cap in credits (1 credit = $0.01), `null` when unlimited
+	//
+	// Example: 1050.00
+	BudgetDaily *string `json:"budget_daily"`
+
+	// BudgetMonthly Monthly spend cap in credits (1 credit = $0.01), `null` when unlimited
+	//
+	// Example: 10000.00
+	BudgetMonthly *string `json:"budget_monthly"`
+
+	// CreatedAt Example: 2026-12-01T10:00:00Z
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// ExpiresAt When the key stops working, `null` when it never expires
+	//
+	// Example: 2030-01-01T00:00:00Z
+	ExpiresAt *time.Time `json:"expires_at"`
+
+	// Id API key ID
+	//
+	// Example: 42
+	Id *int `json:"id,omitempty"`
+
+	// IsDefault Whether this is the account's default key
+	//
+	// Example: true
+	IsDefault *bool `json:"is_default,omitempty"`
+
+	// IsStrictParameterMode Whether request parameters the model does not support are stripped before it is called
+	//
+	// Example: false
+	IsStrictParameterMode *bool `json:"is_strict_parameter_mode,omitempty"`
+
+	// MaskedApiKey Masked key for display, `null` when the plaintext key is not stored
+	//
+	// Example: sk-hstgr-ab......c912
+	MaskedApiKey *string `json:"masked_api_key"`
+
+	// Name Example: Production
+	Name *string `json:"name,omitempty"`
+}
+
+// AIRouterV1KeyStoreRequest defines model for AIRouter.V1.Key.StoreRequest.
+type AIRouterV1KeyStoreRequest struct {
+	// BlockedModels Model codes this key cannot call, from the AI Router model catalog
+	BlockedModels *[]string `json:"blocked_models"`
+
+	// BudgetDaily Daily spend cap in credits (1 credit = $0.01), at most 10 decimal places. `0` or `null` means unlimited, otherwise at least 1
+	//
+	// Example: 1050
+	BudgetDaily *float32 `json:"budget_daily"`
+
+	// BudgetMonthly Monthly spend cap in credits (1 credit = $0.01), at most 10 decimal places. `0` or `null` means unlimited, otherwise at least 1
+	//
+	// Example: 10000
+	BudgetMonthly *float32 `json:"budget_monthly"`
+
+	// ExpiresAt When the key stops working, in the future and no later than 2038-01-19T03:14:07Z. `null` means it never expires
+	//
+	// Example: 2030-01-01T00:00:00Z
+	ExpiresAt *time.Time `json:"expires_at"`
+
+	// IsStrictParameterMode Strip request parameters the model does not support before it is called
+	//
+	// Example: false
+	IsStrictParameterMode *bool `json:"is_strict_parameter_mode,omitempty"`
+
+	// Name API key name
+	//
+	// Example: Production
+	Name string `json:"name"`
+}
+
+// AIRouterV1KeyUpdateRequest defines model for AIRouter.V1.Key.UpdateRequest.
+type AIRouterV1KeyUpdateRequest struct {
+	// BlockedModels Model codes this key cannot call, from the AI Router model catalog. Replaces the current list; `null` clears it
+	BlockedModels *[]string `json:"blocked_models"`
+
+	// BudgetDaily Daily spend cap in credits (1 credit = $0.01), at most 10 decimal places. `0` or `null` means unlimited, otherwise at least 1
+	//
+	// Example: 1050
+	BudgetDaily *float32 `json:"budget_daily"`
+
+	// BudgetMonthly Monthly spend cap in credits (1 credit = $0.01), at most 10 decimal places. `0` or `null` means unlimited, otherwise at least 1. Must not be below `budget_daily`
+	//
+	// Example: 10000
+	BudgetMonthly *float32 `json:"budget_monthly"`
+
+	// ExpiresAt When the key stops working, in the future and no later than 2038-01-19T03:14:07Z. `null` means it never expires
+	//
+	// Example: 2030-01-01T00:00:00Z
+	ExpiresAt *time.Time `json:"expires_at"`
+
+	// IsDefault `true` makes this the account's default key and unsets the previous one; `false` on the current default key leaves the account without one
+	//
+	// Example: true
+	IsDefault *bool `json:"is_default,omitempty"`
+
+	// IsStrictParameterMode Strip request parameters the model does not support before it is called
+	//
+	// Example: false
+	IsStrictParameterMode *bool `json:"is_strict_parameter_mode,omitempty"`
+}
+
 // AgencyHostingV1DatacentersCoordinatesResource defines model for AgencyHosting.V1.Datacenters.CoordinatesResource.
 type AgencyHostingV1DatacentersCoordinatesResource struct {
 	// Latitude Latitude coordinate
@@ -22196,6 +22360,9 @@ type IsEnabled = bool
 // JobIdPath Example: 01920f3e-7c4b-7a1e-9f3d-2b6c8e4a1d57
 type JobIdPath = openapi_types.UUID
 
+// KeyId Example: 42
+type KeyId = int
+
 // MailAccessLogHasDeletions Example: false
 type MailAccessLogHasDeletions = bool
 
@@ -23623,6 +23790,12 @@ type AgencyHostingChangeWordPressVersionV1JSONRequestBody = AgencyHostingV1WordP
 
 // AgentReadinessRunAgentReadinessScanV1JSONRequestBody defines body for AgentReadinessRunAgentReadinessScanV1 for application/json ContentType.
 type AgentReadinessRunAgentReadinessScanV1JSONRequestBody = AgentReadinessV1ScansRunScanRequest
+
+// AiRouterCreateAIRouterAPIKeyV1JSONRequestBody defines body for AiRouterCreateAIRouterAPIKeyV1 for application/json ContentType.
+type AiRouterCreateAIRouterAPIKeyV1JSONRequestBody = AIRouterV1KeyStoreRequest
+
+// AiRouterSetAIRouterAPIKeyLimitsV1JSONRequestBody defines body for AiRouterSetAIRouterAPIKeyLimitsV1 for application/json ContentType.
+type AiRouterSetAIRouterAPIKeyLimitsV1JSONRequestBody = AIRouterV1KeyUpdateRequest
 
 // BillingCreatePurchaseOrderV1JSONRequestBody defines body for BillingCreatePurchaseOrderV1 for application/json ContentType.
 type BillingCreatePurchaseOrderV1JSONRequestBody = BillingV1OrderPurchaseRequest
@@ -26436,6 +26609,92 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/agent-readiness/v1/scans/{domain} (the `AgentReadinessGetAgentReadinessScanV1` operationId).
 	AgentReadinessGetAgentReadinessScanV1(ctx context.Context, domain AgentReadinessDomainPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AiRouterGetAIRouterAPIKeysV1 Get AI Router API keys
+	//
+	// Retrieve all AI Router API keys of your account, newest first, with their spend caps, blocked models
+	// and expiry. Plaintext keys are never included; each key shows a masked version for display.
+	//
+	// Use this endpoint to review the keys that can call the AI Router and the limits set on each.
+	//
+	// Corresponds with GET /api/ai-router/v1/keys (the `AiRouterGetAIRouterAPIKeysV1` operationId).
+	AiRouterGetAIRouterAPIKeysV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AiRouterCreateAIRouterAPIKeyV1WithBody Create AI Router API key
+	//
+	// Create a new AI Router API key, optionally with daily and monthly spend caps in credits
+	// (1 credit = $0.01), blocked models and an expiry date.
+	//
+	// The response contains the plaintext key in `api_key`. Store it securely: pass it as a Bearer token in
+	// the `Authorization` header of your AI Router requests. The first key of an account becomes its
+	// default key. An account can have up to 256 keys.
+	//
+	// Use this endpoint to give an application or teammate its own key to the AI Router.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/ai-router/v1/keys (the `AiRouterCreateAIRouterAPIKeyV1` operationId).
+	AiRouterCreateAIRouterAPIKeyV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AiRouterCreateAIRouterAPIKeyV1 Create AI Router API key
+	//
+	// Create a new AI Router API key, optionally with daily and monthly spend caps in credits
+	// (1 credit = $0.01), blocked models and an expiry date.
+	//
+	// The response contains the plaintext key in `api_key`. Store it securely: pass it as a Bearer token in
+	// the `Authorization` header of your AI Router requests. The first key of an account becomes its
+	// default key. An account can have up to 256 keys.
+	//
+	// Use this endpoint to give an application or teammate its own key to the AI Router.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/ai-router/v1/keys (the `AiRouterCreateAIRouterAPIKeyV1` operationId).
+	AiRouterCreateAIRouterAPIKeyV1(ctx context.Context, body AiRouterCreateAIRouterAPIKeyV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AiRouterDeleteAIRouterAPIKeyV1 Delete AI Router API key
+	//
+	// Delete a specified AI Router API key.
+	//
+	// The key stops working immediately: every request made with it is rejected from then on. This cannot
+	// be undone, and a deleted key cannot be restored. Create a new key if you need access again.
+	//
+	// Use this endpoint to revoke a key that is no longer needed or may have leaked.
+	//
+	// Corresponds with DELETE /api/ai-router/v1/keys/{keyId} (the `AiRouterDeleteAIRouterAPIKeyV1` operationId).
+	AiRouterDeleteAIRouterAPIKeyV1(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AiRouterSetAIRouterAPIKeyLimitsV1WithBody Set AI Router API key limits
+	//
+	// Set the limits of a specified AI Router API key: its daily and monthly spend caps in credits
+	// (1 credit = $0.01), blocked models, expiry date, whether it is the default key and whether unsupported
+	// request parameters are stripped.
+	//
+	// Only the fields you send are changed. Send `null` to clear a cap, the blocked models or the expiry.
+	// A key's name cannot be changed.
+	//
+	// Use this endpoint to cap spending or restrict models on an existing key.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/ai-router/v1/keys/{keyId} (the `AiRouterSetAIRouterAPIKeyLimitsV1` operationId).
+	AiRouterSetAIRouterAPIKeyLimitsV1WithBody(ctx context.Context, keyId KeyId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AiRouterSetAIRouterAPIKeyLimitsV1 Set AI Router API key limits
+	//
+	// Set the limits of a specified AI Router API key: its daily and monthly spend caps in credits
+	// (1 credit = $0.01), blocked models, expiry date, whether it is the default key and whether unsupported
+	// request parameters are stripped.
+	//
+	// Only the fields you send are changed. Send `null` to clear a cap, the blocked models or the expiry.
+	// A key's name cannot be changed.
+	//
+	// Use this endpoint to cap spending or restrict models on an existing key.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/ai-router/v1/keys/{keyId} (the `AiRouterSetAIRouterAPIKeyLimitsV1` operationId).
+	AiRouterSetAIRouterAPIKeyLimitsV1(ctx context.Context, keyId KeyId, body AiRouterSetAIRouterAPIKeyLimitsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BillingGetCatalogItemListV1 Get catalog item list
 	//
@@ -36974,6 +37233,152 @@ func (c *Client) AgentReadinessRunAgentReadinessScanV1(ctx context.Context, body
 // Corresponds with GET /api/agent-readiness/v1/scans/{domain} (the `AgentReadinessGetAgentReadinessScanV1` operationId).
 func (c *Client) AgentReadinessGetAgentReadinessScanV1(ctx context.Context, domain AgentReadinessDomainPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAgentReadinessGetAgentReadinessScanV1Request(c.Server, domain)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterGetAIRouterAPIKeysV1 Get AI Router API keys
+//
+// Retrieve all AI Router API keys of your account, newest first, with their spend caps, blocked models
+// and expiry. Plaintext keys are never included; each key shows a masked version for display.
+//
+// Use this endpoint to review the keys that can call the AI Router and the limits set on each.
+//
+// Corresponds with GET /api/ai-router/v1/keys (the `AiRouterGetAIRouterAPIKeysV1` operationId).
+func (c *Client) AiRouterGetAIRouterAPIKeysV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterGetAIRouterAPIKeysV1Request(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterCreateAIRouterAPIKeyV1WithBody Create AI Router API key
+//
+// Create a new AI Router API key, optionally with daily and monthly spend caps in credits
+// (1 credit = $0.01), blocked models and an expiry date.
+//
+// The response contains the plaintext key in `api_key`. Store it securely: pass it as a Bearer token in
+// the `Authorization` header of your AI Router requests. The first key of an account becomes its
+// default key. An account can have up to 256 keys.
+//
+// Use this endpoint to give an application or teammate its own key to the AI Router.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/ai-router/v1/keys (the `AiRouterCreateAIRouterAPIKeyV1` operationId).
+func (c *Client) AiRouterCreateAIRouterAPIKeyV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterCreateAIRouterAPIKeyV1RequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterCreateAIRouterAPIKeyV1 Create AI Router API key
+//
+// Create a new AI Router API key, optionally with daily and monthly spend caps in credits
+// (1 credit = $0.01), blocked models and an expiry date.
+//
+// The response contains the plaintext key in `api_key`. Store it securely: pass it as a Bearer token in
+// the `Authorization` header of your AI Router requests. The first key of an account becomes its
+// default key. An account can have up to 256 keys.
+//
+// Use this endpoint to give an application or teammate its own key to the AI Router.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/ai-router/v1/keys (the `AiRouterCreateAIRouterAPIKeyV1` operationId).
+func (c *Client) AiRouterCreateAIRouterAPIKeyV1(ctx context.Context, body AiRouterCreateAIRouterAPIKeyV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterCreateAIRouterAPIKeyV1Request(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterDeleteAIRouterAPIKeyV1 Delete AI Router API key
+//
+// Delete a specified AI Router API key.
+//
+// The key stops working immediately: every request made with it is rejected from then on. This cannot
+// be undone, and a deleted key cannot be restored. Create a new key if you need access again.
+//
+// Use this endpoint to revoke a key that is no longer needed or may have leaked.
+//
+// Corresponds with DELETE /api/ai-router/v1/keys/{keyId} (the `AiRouterDeleteAIRouterAPIKeyV1` operationId).
+func (c *Client) AiRouterDeleteAIRouterAPIKeyV1(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterDeleteAIRouterAPIKeyV1Request(c.Server, keyId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterSetAIRouterAPIKeyLimitsV1WithBody Set AI Router API key limits
+//
+// Set the limits of a specified AI Router API key: its daily and monthly spend caps in credits
+// (1 credit = $0.01), blocked models, expiry date, whether it is the default key and whether unsupported
+// request parameters are stripped.
+//
+// Only the fields you send are changed. Send `null` to clear a cap, the blocked models or the expiry.
+// A key's name cannot be changed.
+//
+// Use this endpoint to cap spending or restrict models on an existing key.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/ai-router/v1/keys/{keyId} (the `AiRouterSetAIRouterAPIKeyLimitsV1` operationId).
+func (c *Client) AiRouterSetAIRouterAPIKeyLimitsV1WithBody(ctx context.Context, keyId KeyId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterSetAIRouterAPIKeyLimitsV1RequestWithBody(c.Server, keyId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterSetAIRouterAPIKeyLimitsV1 Set AI Router API key limits
+//
+// Set the limits of a specified AI Router API key: its daily and monthly spend caps in credits
+// (1 credit = $0.01), blocked models, expiry date, whether it is the default key and whether unsupported
+// request parameters are stripped.
+//
+// Only the fields you send are changed. Send `null` to clear a cap, the blocked models or the expiry.
+// A key's name cannot be changed.
+//
+// Use this endpoint to cap spending or restrict models on an existing key.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/ai-router/v1/keys/{keyId} (the `AiRouterSetAIRouterAPIKeyLimitsV1` operationId).
+func (c *Client) AiRouterSetAIRouterAPIKeyLimitsV1(ctx context.Context, keyId KeyId, body AiRouterSetAIRouterAPIKeyLimitsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterSetAIRouterAPIKeyLimitsV1Request(c.Server, keyId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -54647,6 +55052,154 @@ func NewAgentReadinessGetAgentReadinessScanV1Request(server string, domain Agent
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewAiRouterGetAIRouterAPIKeysV1Request constructs an http.Request for the AiRouterGetAIRouterAPIKeysV1 method
+func NewAiRouterGetAIRouterAPIKeysV1Request(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ai-router/v1/keys"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAiRouterCreateAIRouterAPIKeyV1Request calls the generic AiRouterCreateAIRouterAPIKeyV1 builder with application/json body
+func NewAiRouterCreateAIRouterAPIKeyV1Request(server string, body AiRouterCreateAIRouterAPIKeyV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAiRouterCreateAIRouterAPIKeyV1RequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAiRouterCreateAIRouterAPIKeyV1RequestWithBody constructs an http.Request for the AiRouterCreateAIRouterAPIKeyV1 method, with any body, and a specified content type
+func NewAiRouterCreateAIRouterAPIKeyV1RequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ai-router/v1/keys"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAiRouterDeleteAIRouterAPIKeyV1Request constructs an http.Request for the AiRouterDeleteAIRouterAPIKeyV1 method
+func NewAiRouterDeleteAIRouterAPIKeyV1Request(server string, keyId KeyId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "keyId", keyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ai-router/v1/keys/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAiRouterSetAIRouterAPIKeyLimitsV1Request calls the generic AiRouterSetAIRouterAPIKeyLimitsV1 builder with application/json body
+func NewAiRouterSetAIRouterAPIKeyLimitsV1Request(server string, keyId KeyId, body AiRouterSetAIRouterAPIKeyLimitsV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAiRouterSetAIRouterAPIKeyLimitsV1RequestWithBody(server, keyId, "application/json", bodyReader)
+}
+
+// NewAiRouterSetAIRouterAPIKeyLimitsV1RequestWithBody constructs an http.Request for the AiRouterSetAIRouterAPIKeyLimitsV1 method, with any body, and a specified content type
+func NewAiRouterSetAIRouterAPIKeyLimitsV1RequestWithBody(server string, keyId KeyId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "keyId", keyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ai-router/v1/keys/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -77820,6 +78373,96 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/agent-readiness/v1/scans/{domain} (the `AgentReadinessGetAgentReadinessScanV1` operationId).
 	AgentReadinessGetAgentReadinessScanV1WithResponse(ctx context.Context, domain AgentReadinessDomainPath, reqEditors ...RequestEditorFn) (*AgentReadinessGetAgentReadinessScanV1Response, error)
 
+	// AiRouterGetAIRouterAPIKeysV1WithResponse Get AI Router API keys
+	//
+	// Retrieve all AI Router API keys of your account, newest first, with their spend caps, blocked models
+	// and expiry. Plaintext keys are never included; each key shows a masked version for display.
+	//
+	// Use this endpoint to review the keys that can call the AI Router and the limits set on each.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ai-router/v1/keys (the `AiRouterGetAIRouterAPIKeysV1` operationId).
+	AiRouterGetAIRouterAPIKeysV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AiRouterGetAIRouterAPIKeysV1Response, error)
+
+	// AiRouterCreateAIRouterAPIKeyV1WithBodyWithResponse Create AI Router API key
+	//
+	// Create a new AI Router API key, optionally with daily and monthly spend caps in credits
+	// (1 credit = $0.01), blocked models and an expiry date.
+	//
+	// The response contains the plaintext key in `api_key`. Store it securely: pass it as a Bearer token in
+	// the `Authorization` header of your AI Router requests. The first key of an account becomes its
+	// default key. An account can have up to 256 keys.
+	//
+	// Use this endpoint to give an application or teammate its own key to the AI Router.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ai-router/v1/keys (the `AiRouterCreateAIRouterAPIKeyV1` operationId).
+	AiRouterCreateAIRouterAPIKeyV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AiRouterCreateAIRouterAPIKeyV1Response, error)
+
+	// AiRouterCreateAIRouterAPIKeyV1WithResponse Create AI Router API key
+	//
+	// Create a new AI Router API key, optionally with daily and monthly spend caps in credits
+	// (1 credit = $0.01), blocked models and an expiry date.
+	//
+	// The response contains the plaintext key in `api_key`. Store it securely: pass it as a Bearer token in
+	// the `Authorization` header of your AI Router requests. The first key of an account becomes its
+	// default key. An account can have up to 256 keys.
+	//
+	// Use this endpoint to give an application or teammate its own key to the AI Router.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ai-router/v1/keys (the `AiRouterCreateAIRouterAPIKeyV1` operationId).
+	AiRouterCreateAIRouterAPIKeyV1WithResponse(ctx context.Context, body AiRouterCreateAIRouterAPIKeyV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AiRouterCreateAIRouterAPIKeyV1Response, error)
+
+	// AiRouterDeleteAIRouterAPIKeyV1WithResponse Delete AI Router API key
+	//
+	// Delete a specified AI Router API key.
+	//
+	// The key stops working immediately: every request made with it is rejected from then on. This cannot
+	// be undone, and a deleted key cannot be restored. Create a new key if you need access again.
+	//
+	// Use this endpoint to revoke a key that is no longer needed or may have leaked.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/ai-router/v1/keys/{keyId} (the `AiRouterDeleteAIRouterAPIKeyV1` operationId).
+	AiRouterDeleteAIRouterAPIKeyV1WithResponse(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*AiRouterDeleteAIRouterAPIKeyV1Response, error)
+
+	// AiRouterSetAIRouterAPIKeyLimitsV1WithBodyWithResponse Set AI Router API key limits
+	//
+	// Set the limits of a specified AI Router API key: its daily and monthly spend caps in credits
+	// (1 credit = $0.01), blocked models, expiry date, whether it is the default key and whether unsupported
+	// request parameters are stripped.
+	//
+	// Only the fields you send are changed. Send `null` to clear a cap, the blocked models or the expiry.
+	// A key's name cannot be changed.
+	//
+	// Use this endpoint to cap spending or restrict models on an existing key.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ai-router/v1/keys/{keyId} (the `AiRouterSetAIRouterAPIKeyLimitsV1` operationId).
+	AiRouterSetAIRouterAPIKeyLimitsV1WithBodyWithResponse(ctx context.Context, keyId KeyId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AiRouterSetAIRouterAPIKeyLimitsV1Response, error)
+
+	// AiRouterSetAIRouterAPIKeyLimitsV1WithResponse Set AI Router API key limits
+	//
+	// Set the limits of a specified AI Router API key: its daily and monthly spend caps in credits
+	// (1 credit = $0.01), blocked models, expiry date, whether it is the default key and whether unsupported
+	// request parameters are stripped.
+	//
+	// Only the fields you send are changed. Send `null` to clear a cap, the blocked models or the expiry.
+	// A key's name cannot be changed.
+	//
+	// Use this endpoint to cap spending or restrict models on an existing key.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ai-router/v1/keys/{keyId} (the `AiRouterSetAIRouterAPIKeyLimitsV1` operationId).
+	AiRouterSetAIRouterAPIKeyLimitsV1WithResponse(ctx context.Context, keyId KeyId, body AiRouterSetAIRouterAPIKeyLimitsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AiRouterSetAIRouterAPIKeyLimitsV1Response, error)
+
 	// BillingGetCatalogItemListV1WithResponse Get catalog item list
 	//
 	// Retrieve catalog items available for order.
@@ -90269,6 +90912,254 @@ func (r AgentReadinessGetAgentReadinessScanV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AgentReadinessGetAgentReadinessScanV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AiRouterGetAIRouterAPIKeysV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AIRouterV1KeyKeyCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AiRouterGetAIRouterAPIKeysV1Response) GetJSON200() *AIRouterV1KeyKeyCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AiRouterGetAIRouterAPIKeysV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AiRouterGetAIRouterAPIKeysV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AiRouterGetAIRouterAPIKeysV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AiRouterGetAIRouterAPIKeysV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AiRouterGetAIRouterAPIKeysV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AiRouterGetAIRouterAPIKeysV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AiRouterCreateAIRouterAPIKeyV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AIRouterV1KeyKeySecretResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AiRouterCreateAIRouterAPIKeyV1Response) GetJSON200() *AIRouterV1KeyKeySecretResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AiRouterCreateAIRouterAPIKeyV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AiRouterCreateAIRouterAPIKeyV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AiRouterCreateAIRouterAPIKeyV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AiRouterCreateAIRouterAPIKeyV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AiRouterCreateAIRouterAPIKeyV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AiRouterCreateAIRouterAPIKeyV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AiRouterCreateAIRouterAPIKeyV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AiRouterDeleteAIRouterAPIKeyV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AiRouterDeleteAIRouterAPIKeyV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AiRouterDeleteAIRouterAPIKeyV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AiRouterDeleteAIRouterAPIKeyV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AiRouterDeleteAIRouterAPIKeyV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AiRouterDeleteAIRouterAPIKeyV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AiRouterDeleteAIRouterAPIKeyV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AiRouterDeleteAIRouterAPIKeyV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AiRouterDeleteAIRouterAPIKeyV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AiRouterSetAIRouterAPIKeyLimitsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AIRouterV1KeyKeyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AiRouterSetAIRouterAPIKeyLimitsV1Response) GetJSON200() *AIRouterV1KeyKeyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AiRouterSetAIRouterAPIKeyLimitsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AiRouterSetAIRouterAPIKeyLimitsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AiRouterSetAIRouterAPIKeyLimitsV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AiRouterSetAIRouterAPIKeyLimitsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AiRouterSetAIRouterAPIKeyLimitsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AiRouterSetAIRouterAPIKeyLimitsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AiRouterSetAIRouterAPIKeyLimitsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AiRouterSetAIRouterAPIKeyLimitsV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -120079,6 +120970,132 @@ func (c *ClientWithResponses) AgentReadinessGetAgentReadinessScanV1WithResponse(
 	return ParseAgentReadinessGetAgentReadinessScanV1Response(rsp)
 }
 
+// AiRouterGetAIRouterAPIKeysV1WithResponse Get AI Router API keys
+//
+// Retrieve all AI Router API keys of your account, newest first, with their spend caps, blocked models
+// and expiry. Plaintext keys are never included; each key shows a masked version for display.
+//
+// Use this endpoint to review the keys that can call the AI Router and the limits set on each.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ai-router/v1/keys (the `AiRouterGetAIRouterAPIKeysV1` operationId).
+func (c *ClientWithResponses) AiRouterGetAIRouterAPIKeysV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AiRouterGetAIRouterAPIKeysV1Response, error) {
+	rsp, err := c.AiRouterGetAIRouterAPIKeysV1(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterGetAIRouterAPIKeysV1Response(rsp)
+}
+
+// AiRouterCreateAIRouterAPIKeyV1WithBodyWithResponse Create AI Router API key
+//
+// Create a new AI Router API key, optionally with daily and monthly spend caps in credits
+// (1 credit = $0.01), blocked models and an expiry date.
+//
+// The response contains the plaintext key in `api_key`. Store it securely: pass it as a Bearer token in
+// the `Authorization` header of your AI Router requests. The first key of an account becomes its
+// default key. An account can have up to 256 keys.
+//
+// Use this endpoint to give an application or teammate its own key to the AI Router.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ai-router/v1/keys (the `AiRouterCreateAIRouterAPIKeyV1` operationId).
+func (c *ClientWithResponses) AiRouterCreateAIRouterAPIKeyV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AiRouterCreateAIRouterAPIKeyV1Response, error) {
+	rsp, err := c.AiRouterCreateAIRouterAPIKeyV1WithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterCreateAIRouterAPIKeyV1Response(rsp)
+}
+
+// AiRouterCreateAIRouterAPIKeyV1WithResponse Create AI Router API key
+//
+// Create a new AI Router API key, optionally with daily and monthly spend caps in credits
+// (1 credit = $0.01), blocked models and an expiry date.
+//
+// The response contains the plaintext key in `api_key`. Store it securely: pass it as a Bearer token in
+// the `Authorization` header of your AI Router requests. The first key of an account becomes its
+// default key. An account can have up to 256 keys.
+//
+// Use this endpoint to give an application or teammate its own key to the AI Router.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ai-router/v1/keys (the `AiRouterCreateAIRouterAPIKeyV1` operationId).
+func (c *ClientWithResponses) AiRouterCreateAIRouterAPIKeyV1WithResponse(ctx context.Context, body AiRouterCreateAIRouterAPIKeyV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AiRouterCreateAIRouterAPIKeyV1Response, error) {
+	rsp, err := c.AiRouterCreateAIRouterAPIKeyV1(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterCreateAIRouterAPIKeyV1Response(rsp)
+}
+
+// AiRouterDeleteAIRouterAPIKeyV1WithResponse Delete AI Router API key
+//
+// Delete a specified AI Router API key.
+//
+// The key stops working immediately: every request made with it is rejected from then on. This cannot
+// be undone, and a deleted key cannot be restored. Create a new key if you need access again.
+//
+// Use this endpoint to revoke a key that is no longer needed or may have leaked.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/ai-router/v1/keys/{keyId} (the `AiRouterDeleteAIRouterAPIKeyV1` operationId).
+func (c *ClientWithResponses) AiRouterDeleteAIRouterAPIKeyV1WithResponse(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*AiRouterDeleteAIRouterAPIKeyV1Response, error) {
+	rsp, err := c.AiRouterDeleteAIRouterAPIKeyV1(ctx, keyId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterDeleteAIRouterAPIKeyV1Response(rsp)
+}
+
+// AiRouterSetAIRouterAPIKeyLimitsV1WithBodyWithResponse Set AI Router API key limits
+//
+// Set the limits of a specified AI Router API key: its daily and monthly spend caps in credits
+// (1 credit = $0.01), blocked models, expiry date, whether it is the default key and whether unsupported
+// request parameters are stripped.
+//
+// Only the fields you send are changed. Send `null` to clear a cap, the blocked models or the expiry.
+// A key's name cannot be changed.
+//
+// Use this endpoint to cap spending or restrict models on an existing key.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ai-router/v1/keys/{keyId} (the `AiRouterSetAIRouterAPIKeyLimitsV1` operationId).
+func (c *ClientWithResponses) AiRouterSetAIRouterAPIKeyLimitsV1WithBodyWithResponse(ctx context.Context, keyId KeyId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AiRouterSetAIRouterAPIKeyLimitsV1Response, error) {
+	rsp, err := c.AiRouterSetAIRouterAPIKeyLimitsV1WithBody(ctx, keyId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterSetAIRouterAPIKeyLimitsV1Response(rsp)
+}
+
+// AiRouterSetAIRouterAPIKeyLimitsV1WithResponse Set AI Router API key limits
+//
+// Set the limits of a specified AI Router API key: its daily and monthly spend caps in credits
+// (1 credit = $0.01), blocked models, expiry date, whether it is the default key and whether unsupported
+// request parameters are stripped.
+//
+// Only the fields you send are changed. Send `null` to clear a cap, the blocked models or the expiry.
+// A key's name cannot be changed.
+//
+// Use this endpoint to cap spending or restrict models on an existing key.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ai-router/v1/keys/{keyId} (the `AiRouterSetAIRouterAPIKeyLimitsV1` operationId).
+func (c *ClientWithResponses) AiRouterSetAIRouterAPIKeyLimitsV1WithResponse(ctx context.Context, keyId KeyId, body AiRouterSetAIRouterAPIKeyLimitsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AiRouterSetAIRouterAPIKeyLimitsV1Response, error) {
+	rsp, err := c.AiRouterSetAIRouterAPIKeyLimitsV1(ctx, keyId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterSetAIRouterAPIKeyLimitsV1Response(rsp)
+}
+
 // BillingGetCatalogItemListV1WithResponse Get catalog item list
 //
 // Retrieve catalog items available for order.
@@ -135672,6 +136689,194 @@ func ParseAgentReadinessGetAgentReadinessScanV1Response(rsp *http.Response) (*Ag
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAiRouterGetAIRouterAPIKeysV1Response parses an HTTP response from a AiRouterGetAIRouterAPIKeysV1WithResponse call
+func ParseAiRouterGetAIRouterAPIKeysV1Response(rsp *http.Response) (*AiRouterGetAIRouterAPIKeysV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AiRouterGetAIRouterAPIKeysV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AIRouterV1KeyKeyCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAiRouterCreateAIRouterAPIKeyV1Response parses an HTTP response from a AiRouterCreateAIRouterAPIKeyV1WithResponse call
+func ParseAiRouterCreateAIRouterAPIKeyV1Response(rsp *http.Response) (*AiRouterCreateAIRouterAPIKeyV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AiRouterCreateAIRouterAPIKeyV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AIRouterV1KeyKeySecretResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAiRouterDeleteAIRouterAPIKeyV1Response parses an HTTP response from a AiRouterDeleteAIRouterAPIKeyV1WithResponse call
+func ParseAiRouterDeleteAIRouterAPIKeyV1Response(rsp *http.Response) (*AiRouterDeleteAIRouterAPIKeyV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AiRouterDeleteAIRouterAPIKeyV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAiRouterSetAIRouterAPIKeyLimitsV1Response parses an HTTP response from a AiRouterSetAIRouterAPIKeyLimitsV1WithResponse call
+func ParseAiRouterSetAIRouterAPIKeyLimitsV1Response(rsp *http.Response) (*AiRouterSetAIRouterAPIKeyLimitsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AiRouterSetAIRouterAPIKeyLimitsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AIRouterV1KeyKeyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse
