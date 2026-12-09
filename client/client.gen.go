@@ -1868,6 +1868,135 @@ func (e HorizonsV1WebsitesWebsiteResourceStatus) Valid() bool {
 	}
 }
 
+// Defines values for HostingV1BackupsBackupRequestResourceStatus.
+const (
+	HostingV1BackupsBackupRequestResourceStatusCompleted HostingV1BackupsBackupRequestResourceStatus = "completed"
+	HostingV1BackupsBackupRequestResourceStatusFailed    HostingV1BackupsBackupRequestResourceStatus = "failed"
+	HostingV1BackupsBackupRequestResourceStatusPending   HostingV1BackupsBackupRequestResourceStatus = "pending"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1BackupsBackupRequestResourceStatus enum.
+func (e HostingV1BackupsBackupRequestResourceStatus) Valid() bool {
+	switch e {
+	case HostingV1BackupsBackupRequestResourceStatusCompleted:
+		return true
+	case HostingV1BackupsBackupRequestResourceStatusFailed:
+		return true
+	case HostingV1BackupsBackupRequestResourceStatusPending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1BackupsBackupRequestResourceType.
+const (
+	Create          HostingV1BackupsBackupRequestResourceType = "create"
+	DownloadPrepare HostingV1BackupsBackupRequestResourceType = "download_prepare"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1BackupsBackupRequestResourceType enum.
+func (e HostingV1BackupsBackupRequestResourceType) Valid() bool {
+	switch e {
+	case Create:
+		return true
+	case DownloadPrepare:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1BackupsBackupRestoreResourceStatus.
+const (
+	HostingV1BackupsBackupRestoreResourceStatusCompleted  HostingV1BackupsBackupRestoreResourceStatus = "completed"
+	HostingV1BackupsBackupRestoreResourceStatusFailed     HostingV1BackupsBackupRestoreResourceStatus = "failed"
+	HostingV1BackupsBackupRestoreResourceStatusProcessing HostingV1BackupsBackupRestoreResourceStatus = "processing"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1BackupsBackupRestoreResourceStatus enum.
+func (e HostingV1BackupsBackupRestoreResourceStatus) Valid() bool {
+	switch e {
+	case HostingV1BackupsBackupRestoreResourceStatusCompleted:
+		return true
+	case HostingV1BackupsBackupRestoreResourceStatusFailed:
+		return true
+	case HostingV1BackupsBackupRestoreResourceStatusProcessing:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1BackupsBackupRestoreResourceType.
+const (
+	HostingV1BackupsBackupRestoreResourceTypeDatabases HostingV1BackupsBackupRestoreResourceType = "databases"
+	HostingV1BackupsBackupRestoreResourceTypeFiles     HostingV1BackupsBackupRestoreResourceType = "files"
+	HostingV1BackupsBackupRestoreResourceTypeWebsites  HostingV1BackupsBackupRestoreResourceType = "websites"
+	HostingV1BackupsBackupRestoreResourceTypeWordpress HostingV1BackupsBackupRestoreResourceType = "wordpress"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1BackupsBackupRestoreResourceType enum.
+func (e HostingV1BackupsBackupRestoreResourceType) Valid() bool {
+	switch e {
+	case HostingV1BackupsBackupRestoreResourceTypeDatabases:
+		return true
+	case HostingV1BackupsBackupRestoreResourceTypeFiles:
+		return true
+	case HostingV1BackupsBackupRestoreResourceTypeWebsites:
+		return true
+	case HostingV1BackupsBackupRestoreResourceTypeWordpress:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1BackupsBackupRestoreStepResourceStatus.
+const (
+	HostingV1BackupsBackupRestoreStepResourceStatusCompleted  HostingV1BackupsBackupRestoreStepResourceStatus = "completed"
+	HostingV1BackupsBackupRestoreStepResourceStatusFailed     HostingV1BackupsBackupRestoreStepResourceStatus = "failed"
+	HostingV1BackupsBackupRestoreStepResourceStatusProcessing HostingV1BackupsBackupRestoreStepResourceStatus = "processing"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1BackupsBackupRestoreStepResourceStatus enum.
+func (e HostingV1BackupsBackupRestoreStepResourceStatus) Valid() bool {
+	switch e {
+	case HostingV1BackupsBackupRestoreStepResourceStatusCompleted:
+		return true
+	case HostingV1BackupsBackupRestoreStepResourceStatusFailed:
+		return true
+	case HostingV1BackupsBackupRestoreStepResourceStatusProcessing:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1BackupsBackupRestoreStepResourceType.
+const (
+	HostingV1BackupsBackupRestoreStepResourceTypeDatabases HostingV1BackupsBackupRestoreStepResourceType = "databases"
+	HostingV1BackupsBackupRestoreStepResourceTypeFiles     HostingV1BackupsBackupRestoreStepResourceType = "files"
+	HostingV1BackupsBackupRestoreStepResourceTypeWebsites  HostingV1BackupsBackupRestoreStepResourceType = "websites"
+	HostingV1BackupsBackupRestoreStepResourceTypeWordpress HostingV1BackupsBackupRestoreStepResourceType = "wordpress"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1BackupsBackupRestoreStepResourceType enum.
+func (e HostingV1BackupsBackupRestoreStepResourceType) Valid() bool {
+	switch e {
+	case HostingV1BackupsBackupRestoreStepResourceTypeDatabases:
+		return true
+	case HostingV1BackupsBackupRestoreStepResourceTypeFiles:
+		return true
+	case HostingV1BackupsBackupRestoreStepResourceTypeWebsites:
+		return true
+	case HostingV1BackupsBackupRestoreStepResourceTypeWordpress:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for HostingV1ContentGenerateImagesRequestImageType.
 const (
 	HostingV1ContentGenerateImagesRequestImageTypeBackground HostingV1ContentGenerateImagesRequestImageType = "background"
@@ -6818,6 +6947,30 @@ func (e EcommerceListProductsV1ParamsInclude) Valid() bool {
 	case Media:
 		return true
 	case Variants:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingListAccountBackupRestoresV1ParamsTypes.
+const (
+	HostingListAccountBackupRestoresV1ParamsTypesDatabases HostingListAccountBackupRestoresV1ParamsTypes = "databases"
+	HostingListAccountBackupRestoresV1ParamsTypesFiles     HostingListAccountBackupRestoresV1ParamsTypes = "files"
+	HostingListAccountBackupRestoresV1ParamsTypesWebsites  HostingListAccountBackupRestoresV1ParamsTypes = "websites"
+	HostingListAccountBackupRestoresV1ParamsTypesWordpress HostingListAccountBackupRestoresV1ParamsTypes = "wordpress"
+)
+
+// Valid indicates whether the value is a known member of the HostingListAccountBackupRestoresV1ParamsTypes enum.
+func (e HostingListAccountBackupRestoresV1ParamsTypes) Valid() bool {
+	switch e {
+	case HostingListAccountBackupRestoresV1ParamsTypesDatabases:
+		return true
+	case HostingListAccountBackupRestoresV1ParamsTypesFiles:
+		return true
+	case HostingListAccountBackupRestoresV1ParamsTypesWebsites:
+		return true
+	case HostingListAccountBackupRestoresV1ParamsTypesWordpress:
 		return true
 	default:
 		return false
@@ -13146,6 +13299,203 @@ type HorizonsV1WebsitesWebsiteUrlResource struct {
 	// Example: https://ai-builder.hostinger.com/123e4567-e89b-12d3-a456-426614174000?location=chatgpt
 	WebsiteUrl string `json:"website_url"`
 }
+
+// HostingV1BackupsBackupRequestCollection Array of [`Hosting.V1.Backups.BackupRequestResource`](#model/hostingv1backupsbackuprequestresource)
+type HostingV1BackupsBackupRequestCollection = []HostingV1BackupsBackupRequestResource
+
+// HostingV1BackupsBackupRequestResource Backup operation running in the background.
+type HostingV1BackupsBackupRequestResource struct {
+	// ArchiveId ID of the created backup, `null` until a `create` request is `completed`
+	//
+	// Example: 0a1b2c3d4e5f60718293a4b5c6d7e8f9
+	ArchiveId *string `json:"archive_id"`
+
+	// CreatedAt When the backup operation was requested
+	//
+	// Example: 2026-11-19T08:15:00Z
+	CreatedAt time.Time `json:"created_at"`
+
+	// Error Why the operation failed, `null` unless the status is `failed`
+	//
+	// Example: A backup was created recently, try again later
+	Error *string `json:"error"`
+
+	// Id Backup request ID (UUID), as returned when the backup was requested
+	//
+	// Example: 01920f3e-7c4b-7a1e-9f3d-2b6c8e4a1d57
+	Id string `json:"id"`
+
+	// SnapshotId ID of the backup part being prepared for download, `null` unless the type is `download_prepare`
+	//
+	// Example: 121dba56
+	SnapshotId *string `json:"snapshot_id"`
+
+	// Status `pending` while the operation runs, then `completed` or `failed`
+	//
+	// Example: completed
+	Status HostingV1BackupsBackupRequestResourceStatus `json:"status"`
+
+	// Type `create` for a backup of the account, such as one requested through this API;
+	// `download_prepare` for a backup being prepared for download in hPanel.
+	//
+	// Example: create
+	Type HostingV1BackupsBackupRequestResourceType `json:"type"`
+
+	// UpdatedAt When the status last changed
+	//
+	// Example: 2026-11-19T08:21:10Z
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// HostingV1BackupsBackupRequestResourceStatus `pending` while the operation runs, then `completed` or `failed`
+//
+// Example: completed
+type HostingV1BackupsBackupRequestResourceStatus string
+
+// HostingV1BackupsBackupRequestResourceType `create` for a backup of the account, such as one requested through this API;
+// `download_prepare` for a backup being prepared for download in hPanel.
+//
+// Example: create
+type HostingV1BackupsBackupRequestResourceType string
+
+// HostingV1BackupsBackupRestoreCollection Array of [`Hosting.V1.Backups.BackupRestoreResource`](#model/hostingv1backupsbackuprestoreresource)
+type HostingV1BackupsBackupRestoreCollection = []HostingV1BackupsBackupRestoreResource
+
+// HostingV1BackupsBackupRestoreResource Backup restore of a hosting account.
+type HostingV1BackupsBackupRestoreResource struct {
+	// Children Array of [`Hosting.V1.Backups.BackupRestoreStepResource`](#model/hostingv1backupsbackuprestorestepresource)
+	Children HostingV1BackupsBackupRestoreStepCollection `json:"children"`
+
+	// CompletedAt When the restore finished, `null` while it is processing
+	//
+	// Example: 2026-11-10T08:17:30Z
+	CompletedAt *time.Time `json:"completed_at"`
+
+	// CreatedAt When the restore was started
+	//
+	// Example: 2026-11-10T08:15:00Z
+	CreatedAt time.Time `json:"created_at"`
+
+	// DatabaseName Restored database; website and WordPress restores show the database of their database step. `null` when the restore has no database
+	//
+	// Example: u123456789_wp
+	DatabaseName *string `json:"database_name"`
+
+	// Domain Domain of the restored website, followed by its subdirectory when it has one; `null` for other restores
+	//
+	// Example: example.com
+	Domain *string `json:"domain"`
+
+	// Error Why the restore failed, `null` when it did not fail or no reason was recorded
+	//
+	// Example: Not enough disk space to restore the backup. Free up space or upgrade the plan and try again.
+	Error *string `json:"error"`
+
+	// ErrorCode Machine-readable reason of `error`, such as `disk_quota_exceeded`, `null` when `error` is `null`. A restore with steps reports the failure of the step that failed; `unknown` when the failure is not recognised. New codes can be added, so handle unlisted values
+	//
+	// Example: disk_quota_exceeded
+	ErrorCode *string `json:"error_code"`
+
+	// Id ID of the restore
+	//
+	// Example: 123456
+	Id int `json:"id"`
+
+	// Paths Restored files and directories, each the account username followed by the path inside the home directory; the username alone means the whole home directory. Website and WordPress restores list the paths of their files step. `null` when the whole files backup was restored, the restore has no files, or the paths were not recorded
+	//
+	// Example: ["u123456789/domains/example.com/public_html/wp-content"]
+	Paths *[]string `json:"paths"`
+
+	// SnapshotName Name of the restored backup part, `null` for website and WordPress restores
+	//
+	// Example: files-u123456789-20261104194506-hostbackup
+	SnapshotName *string `json:"snapshot_name"`
+
+	// Status `processing` while the restore runs, then `completed` or `failed`
+	//
+	// Example: failed
+	Status HostingV1BackupsBackupRestoreResourceStatus `json:"status"`
+
+	// Type What was restored
+	//
+	// Example: files
+	Type HostingV1BackupsBackupRestoreResourceType `json:"type"`
+}
+
+// HostingV1BackupsBackupRestoreResourceStatus `processing` while the restore runs, then `completed` or `failed`
+//
+// Example: failed
+type HostingV1BackupsBackupRestoreResourceStatus string
+
+// HostingV1BackupsBackupRestoreResourceType What was restored
+//
+// Example: files
+type HostingV1BackupsBackupRestoreResourceType string
+
+// HostingV1BackupsBackupRestoreStepCollection Array of [`Hosting.V1.Backups.BackupRestoreStepResource`](#model/hostingv1backupsbackuprestorestepresource)
+type HostingV1BackupsBackupRestoreStepCollection = []HostingV1BackupsBackupRestoreStepResource
+
+// HostingV1BackupsBackupRestoreStepResource Step of a website or WordPress backup restore.
+type HostingV1BackupsBackupRestoreStepResource struct {
+	// CompletedAt When the step finished, `null` while it is processing
+	//
+	// Example: 2026-11-10T08:21:05Z
+	CompletedAt *time.Time `json:"completed_at"`
+
+	// CreatedAt When the step was started
+	//
+	// Example: 2026-11-10T08:15:02Z
+	CreatedAt time.Time `json:"created_at"`
+
+	// DatabaseName Restored database, `null` when the step has no database
+	//
+	// Example: u123456789_wp
+	DatabaseName *string `json:"database_name"`
+
+	// Domain Domain of the restored website, `null` when the step has none
+	Domain *string `json:"domain"`
+
+	// Error Why the step failed, `null` when it did not fail or no reason was recorded
+	Error *string `json:"error"`
+
+	// ErrorCode Machine-readable reason of `error`, `null` when `error` is `null`
+	ErrorCode *string `json:"error_code"`
+
+	// Id ID of the restore step
+	//
+	// Example: 123457
+	Id int `json:"id"`
+
+	// Paths Restored files and directories, each the account username followed by the path inside the home directory; `null` when the step restored no files or the paths were not recorded
+	//
+	// Example: ["u123456789/domains/example.com/public_html"]
+	Paths *[]string `json:"paths"`
+
+	// SnapshotName Name of the restored backup part
+	//
+	// Example: files-u123456789-20261104194506-hostbackup
+	SnapshotName *string `json:"snapshot_name"`
+
+	// Status `processing` while the step runs, then `completed` or `failed`
+	//
+	// Example: completed
+	Status HostingV1BackupsBackupRestoreStepResourceStatus `json:"status"`
+
+	// Type What the step restores
+	//
+	// Example: files
+	Type HostingV1BackupsBackupRestoreStepResourceType `json:"type"`
+}
+
+// HostingV1BackupsBackupRestoreStepResourceStatus `processing` while the step runs, then `completed` or `failed`
+//
+// Example: completed
+type HostingV1BackupsBackupRestoreStepResourceStatus string
+
+// HostingV1BackupsBackupRestoreStepResourceType What the step restores
+//
+// Example: files
+type HostingV1BackupsBackupRestoreStepResourceType string
 
 // HostingV1CacheCacheStatusResource defines model for Hosting.V1.Cache.CacheStatusResource.
 type HostingV1CacheCacheStatusResource struct {
@@ -21631,6 +21981,9 @@ type GitInstallationUuidPath = openapi_types.UUID
 // GroupUuid Example: 550e8400-e29b-41d4-a716-446655440000
 type GroupUuid = string
 
+// HostingBackupRestoreTypes Example: ["files","databases"]
+type HostingBackupRestoreTypes = []string
+
 // HostingOrderIdPath Example: 12345
 type HostingOrderIdPath = int
 
@@ -21968,6 +22321,24 @@ type CommonResponseUnprocessableContentResponse struct {
 	Message *string `json:"message,omitempty"`
 }
 
+// HostingV1ResponseBackupRequestConflictResponse defines model for Hosting.V1.Response.BackupRequestConflictResponse.
+type HostingV1ResponseBackupRequestConflictResponse struct {
+	// BackupRequestId ID (UUID) of the backup request that is already pending
+	//
+	// Example: 01920f3e-7c4b-7a1e-9f3d-2b6c8e4a1d57
+	BackupRequestId *string `json:"backup_request_id"`
+
+	// CorrelationId Request correlation ID
+	//
+	// Example: 26a91bd9-f8c8-4a83-9df9-83e23d696fe3
+	CorrelationId *string `json:"correlation_id,omitempty"`
+
+	// Message Message of the error
+	//
+	// Example: Error message
+	Message string `json:"message"`
+}
+
 // HostingV1ResponseJobConflictResponse defines model for Hosting.V1.Response.JobConflictResponse.
 type HostingV1ResponseJobConflictResponse struct {
 	// CorrelationId Request correlation ID
@@ -22189,6 +22560,15 @@ type EcommerceListProductVariantsV1Params struct {
 	// Page Page number
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 }
+
+// HostingListAccountBackupRestoresV1Params defines parameters for HostingListAccountBackupRestoresV1.
+type HostingListAccountBackupRestoresV1Params struct {
+	// Types Filter by restore type, e.g. files,databases. Accepts a comma-separated list. When omitted, restores of every type are listed.
+	Types *HostingBackupRestoreTypes `form:"types,omitempty" json:"types,omitempty"`
+}
+
+// HostingListAccountBackupRestoresV1ParamsTypes defines parameters for HostingListAccountBackupRestoresV1.
+type HostingListAccountBackupRestoresV1ParamsTypes string
 
 // HostingListAccountDatabasesV1Params defines parameters for HostingListAccountDatabasesV1.
 type HostingListAccountDatabasesV1Params struct {
@@ -28230,6 +28610,63 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/horizons/v1/websites/{websiteId}/tasks/{taskId} (the `HorizonsGetWebsiteBuildTaskV1` operationId).
 	HorizonsGetWebsiteBuildTaskV1(ctx context.Context, websiteId WebsiteIdPath, taskId TaskIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingCreateAccountBackupV1 Create account backup
+	//
+	// Requests a new backup of the whole hosting account: its files and databases. Use it to
+	// take a fresh backup before changing a website, such as updating WordPress or its plugins.
+	//
+	// The backup is created in the background: the response returns right away with the backup
+	// request in `status: pending`. Poll
+	// GET /api/hosting/v1/accounts/{username}/backups/requests every minute or so and find the
+	// request by its `id`: it becomes `completed` with the `archive_id` of the new backup, or
+	// `failed` with the reason in `error`. Requests are listed for a few hours only.
+	//
+	// Only one backup of an account can be created at a time: while one is pending the endpoint
+	// returns 409 with its `backup_request_id`; follow that request instead of retrying.
+	//
+	// A backup cannot be requested within 24 hours of the previous manual backup, or within
+	// 1 hour of an automatic one: the endpoint then returns 429 with a `Retry-After` header
+	// giving the seconds to wait. Do not retry before then.
+	//
+	// Returns 422 when the hosting plan does not include manual backups: they come with Business
+	// and higher plans, not with Starter, Premium or free trial plans.
+	// Provide the hosting account username in the path; it can be obtained from
+	// GET /api/hosting/v1/websites (the `username` field).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/backups (the `HostingCreateAccountBackupV1` operationId).
+	HostingCreateAccountBackupV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingListAccountBackupRequestsV1 List account backup requests
+	//
+	// Returns the recent backup requests of the hosting account, newest first. Use it to follow a
+	// backup requested with POST /api/hosting/v1/accounts/{username}/backups: find the request by
+	// its `id`. It stays `pending` while the backup is created, then becomes `completed` with the
+	// `archive_id` of the new backup, or `failed` with the reason in `error`.
+	//
+	// Backups requested through this API have the type `create`. The list can also contain
+	// `download_prepare` requests, which follow a backup being prepared for download in hPanel.
+	//
+	// Requests are listed for a few hours only; a request that no longer appears is not running.
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/requests (the `HostingListAccountBackupRequestsV1` operationId).
+	HostingListAccountBackupRequestsV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingListAccountBackupRestoresV1 List account backup restores
+	//
+	// Returns the 10 most recent backup restores of the hosting account, newest first, in any
+	// status. Use it to check whether a restore is still `processing`, has `completed`, or has
+	// `failed`; a failed restore gives the reason in `error` and `error_code` when one was
+	// recorded. A restore of the account is running when any listed restore is `processing`.
+	//
+	// Each restore says what it restored: `domain` for a website, `paths` for files and
+	// `database_name` for a database. Website and WordPress restores list their files and
+	// database steps under `children`, each with its own status.
+	//
+	// Use `types` to list only restores of some types, e.g. `types=files,databases`.
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/restores (the `HostingListAccountBackupRestoresV1` operationId).
+	HostingListAccountBackupRestoresV1(ctx context.Context, username UsernamePath, params *HostingListAccountBackupRestoresV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingListAccountCronJobsV1 List account cron jobs
 	//
@@ -40152,6 +40589,93 @@ func (c *Client) HorizonsPublishWebsiteV1(ctx context.Context, websiteId Website
 // Corresponds with GET /api/horizons/v1/websites/{websiteId}/tasks/{taskId} (the `HorizonsGetWebsiteBuildTaskV1` operationId).
 func (c *Client) HorizonsGetWebsiteBuildTaskV1(ctx context.Context, websiteId WebsiteIdPath, taskId TaskIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHorizonsGetWebsiteBuildTaskV1Request(c.Server, websiteId, taskId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingCreateAccountBackupV1 Create account backup
+//
+// Requests a new backup of the whole hosting account: its files and databases. Use it to
+// take a fresh backup before changing a website, such as updating WordPress or its plugins.
+//
+// The backup is created in the background: the response returns right away with the backup
+// request in `status: pending`. Poll
+// GET /api/hosting/v1/accounts/{username}/backups/requests every minute or so and find the
+// request by its `id`: it becomes `completed` with the `archive_id` of the new backup, or
+// `failed` with the reason in `error`. Requests are listed for a few hours only.
+//
+// Only one backup of an account can be created at a time: while one is pending the endpoint
+// returns 409 with its `backup_request_id`; follow that request instead of retrying.
+//
+// A backup cannot be requested within 24 hours of the previous manual backup, or within
+// 1 hour of an automatic one: the endpoint then returns 429 with a `Retry-After` header
+// giving the seconds to wait. Do not retry before then.
+//
+// Returns 422 when the hosting plan does not include manual backups: they come with Business
+// and higher plans, not with Starter, Premium or free trial plans.
+// Provide the hosting account username in the path; it can be obtained from
+// GET /api/hosting/v1/websites (the `username` field).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/backups (the `HostingCreateAccountBackupV1` operationId).
+func (c *Client) HostingCreateAccountBackupV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingCreateAccountBackupV1Request(c.Server, username)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingListAccountBackupRequestsV1 List account backup requests
+//
+// Returns the recent backup requests of the hosting account, newest first. Use it to follow a
+// backup requested with POST /api/hosting/v1/accounts/{username}/backups: find the request by
+// its `id`. It stays `pending` while the backup is created, then becomes `completed` with the
+// `archive_id` of the new backup, or `failed` with the reason in `error`.
+//
+// Backups requested through this API have the type `create`. The list can also contain
+// `download_prepare` requests, which follow a backup being prepared for download in hPanel.
+//
+// Requests are listed for a few hours only; a request that no longer appears is not running.
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/requests (the `HostingListAccountBackupRequestsV1` operationId).
+func (c *Client) HostingListAccountBackupRequestsV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingListAccountBackupRequestsV1Request(c.Server, username)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingListAccountBackupRestoresV1 List account backup restores
+//
+// Returns the 10 most recent backup restores of the hosting account, newest first, in any
+// status. Use it to check whether a restore is still `processing`, has `completed`, or has
+// `failed`; a failed restore gives the reason in `error` and `error_code` when one was
+// recorded. A restore of the account is running when any listed restore is `processing`.
+//
+// Each restore says what it restored: `domain` for a website, `paths` for files and
+// `database_name` for a database. Website and WordPress restores list their files and
+// database steps under `children`, each with its own status.
+//
+// Use `types` to list only restores of some types, e.g. `types=files,databases`.
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/restores (the `HostingListAccountBackupRestoresV1` operationId).
+func (c *Client) HostingListAccountBackupRestoresV1(ctx context.Context, username UsernamePath, params *HostingListAccountBackupRestoresV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingListAccountBackupRestoresV1Request(c.Server, username, params)
 	if err != nil {
 		return nil, err
 	}
@@ -58397,6 +58921,135 @@ func NewHorizonsGetWebsiteBuildTaskV1Request(server string, websiteId WebsiteIdP
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHostingCreateAccountBackupV1Request constructs an http.Request for the HostingCreateAccountBackupV1 method
+func NewHostingCreateAccountBackupV1Request(server string, username UsernamePath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/backups"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHostingListAccountBackupRequestsV1Request constructs an http.Request for the HostingListAccountBackupRequestsV1 method
+func NewHostingListAccountBackupRequestsV1Request(server string, username UsernamePath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/backups/requests"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHostingListAccountBackupRestoresV1Request constructs an http.Request for the HostingListAccountBackupRestoresV1 method
+func NewHostingListAccountBackupRestoresV1Request(server string, username UsernamePath, params *HostingListAccountBackupRestoresV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/backups/restores"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Types != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "types", *params.Types, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -78454,6 +79107,69 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/horizons/v1/websites/{websiteId}/tasks/{taskId} (the `HorizonsGetWebsiteBuildTaskV1` operationId).
 	HorizonsGetWebsiteBuildTaskV1WithResponse(ctx context.Context, websiteId WebsiteIdPath, taskId TaskIdPath, reqEditors ...RequestEditorFn) (*HorizonsGetWebsiteBuildTaskV1Response, error)
 
+	// HostingCreateAccountBackupV1WithResponse Create account backup
+	//
+	// Requests a new backup of the whole hosting account: its files and databases. Use it to
+	// take a fresh backup before changing a website, such as updating WordPress or its plugins.
+	//
+	// The backup is created in the background: the response returns right away with the backup
+	// request in `status: pending`. Poll
+	// GET /api/hosting/v1/accounts/{username}/backups/requests every minute or so and find the
+	// request by its `id`: it becomes `completed` with the `archive_id` of the new backup, or
+	// `failed` with the reason in `error`. Requests are listed for a few hours only.
+	//
+	// Only one backup of an account can be created at a time: while one is pending the endpoint
+	// returns 409 with its `backup_request_id`; follow that request instead of retrying.
+	//
+	// A backup cannot be requested within 24 hours of the previous manual backup, or within
+	// 1 hour of an automatic one: the endpoint then returns 429 with a `Retry-After` header
+	// giving the seconds to wait. Do not retry before then.
+	//
+	// Returns 422 when the hosting plan does not include manual backups: they come with Business
+	// and higher plans, not with Starter, Premium or free trial plans.
+	// Provide the hosting account username in the path; it can be obtained from
+	// GET /api/hosting/v1/websites (the `username` field).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/backups (the `HostingCreateAccountBackupV1` operationId).
+	HostingCreateAccountBackupV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingCreateAccountBackupV1Response, error)
+
+	// HostingListAccountBackupRequestsV1WithResponse List account backup requests
+	//
+	// Returns the recent backup requests of the hosting account, newest first. Use it to follow a
+	// backup requested with POST /api/hosting/v1/accounts/{username}/backups: find the request by
+	// its `id`. It stays `pending` while the backup is created, then becomes `completed` with the
+	// `archive_id` of the new backup, or `failed` with the reason in `error`.
+	//
+	// Backups requested through this API have the type `create`. The list can also contain
+	// `download_prepare` requests, which follow a backup being prepared for download in hPanel.
+	//
+	// Requests are listed for a few hours only; a request that no longer appears is not running.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/requests (the `HostingListAccountBackupRequestsV1` operationId).
+	HostingListAccountBackupRequestsV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingListAccountBackupRequestsV1Response, error)
+
+	// HostingListAccountBackupRestoresV1WithResponse List account backup restores
+	//
+	// Returns the 10 most recent backup restores of the hosting account, newest first, in any
+	// status. Use it to check whether a restore is still `processing`, has `completed`, or has
+	// `failed`; a failed restore gives the reason in `error` and `error_code` when one was
+	// recorded. A restore of the account is running when any listed restore is `processing`.
+	//
+	// Each restore says what it restored: `domain` for a website, `paths` for files and
+	// `database_name` for a database. Website and WordPress restores list their files and
+	// database steps under `children`, each with its own status.
+	//
+	// Use `types` to list only restores of some types, e.g. `types=files,databases`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/restores (the `HostingListAccountBackupRestoresV1` operationId).
+	HostingListAccountBackupRestoresV1WithResponse(ctx context.Context, username UsernamePath, params *HostingListAccountBackupRestoresV1Params, reqEditors ...RequestEditorFn) (*HostingListAccountBackupRestoresV1Response, error)
+
 	// HostingListAccountCronJobsV1WithResponse List account cron jobs
 	//
 	// Returns the list of cron jobs configured for the specified account, including their schedule and command.
@@ -95319,6 +96035,206 @@ func (r HorizonsGetWebsiteBuildTaskV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HorizonsGetWebsiteBuildTaskV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingCreateAccountBackupV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1BackupsBackupRequestResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseBackupRequestConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingCreateAccountBackupV1Response) GetJSON202() *HostingV1BackupsBackupRequestResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingCreateAccountBackupV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingCreateAccountBackupV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingCreateAccountBackupV1Response) GetJSON409() *HostingV1ResponseBackupRequestConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingCreateAccountBackupV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r HostingCreateAccountBackupV1Response) GetJSON429() *CommonResponseErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingCreateAccountBackupV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingCreateAccountBackupV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingCreateAccountBackupV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingCreateAccountBackupV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingCreateAccountBackupV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingListAccountBackupRequestsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostingV1BackupsBackupRequestCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingListAccountBackupRequestsV1Response) GetJSON200() *HostingV1BackupsBackupRequestCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingListAccountBackupRequestsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingListAccountBackupRequestsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingListAccountBackupRequestsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingListAccountBackupRequestsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingListAccountBackupRequestsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingListAccountBackupRequestsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingListAccountBackupRestoresV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostingV1BackupsBackupRestoreCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingListAccountBackupRestoresV1Response) GetJSON200() *HostingV1BackupsBackupRestoreCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingListAccountBackupRestoresV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingListAccountBackupRestoresV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingListAccountBackupRestoresV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingListAccountBackupRestoresV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingListAccountBackupRestoresV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingListAccountBackupRestoresV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingListAccountBackupRestoresV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -120622,6 +121538,87 @@ func (c *ClientWithResponses) HorizonsGetWebsiteBuildTaskV1WithResponse(ctx cont
 	return ParseHorizonsGetWebsiteBuildTaskV1Response(rsp)
 }
 
+// HostingCreateAccountBackupV1WithResponse Create account backup
+//
+// Requests a new backup of the whole hosting account: its files and databases. Use it to
+// take a fresh backup before changing a website, such as updating WordPress or its plugins.
+//
+// The backup is created in the background: the response returns right away with the backup
+// request in `status: pending`. Poll
+// GET /api/hosting/v1/accounts/{username}/backups/requests every minute or so and find the
+// request by its `id`: it becomes `completed` with the `archive_id` of the new backup, or
+// `failed` with the reason in `error`. Requests are listed for a few hours only.
+//
+// Only one backup of an account can be created at a time: while one is pending the endpoint
+// returns 409 with its `backup_request_id`; follow that request instead of retrying.
+//
+// A backup cannot be requested within 24 hours of the previous manual backup, or within
+// 1 hour of an automatic one: the endpoint then returns 429 with a `Retry-After` header
+// giving the seconds to wait. Do not retry before then.
+//
+// Returns 422 when the hosting plan does not include manual backups: they come with Business
+// and higher plans, not with Starter, Premium or free trial plans.
+// Provide the hosting account username in the path; it can be obtained from
+// GET /api/hosting/v1/websites (the `username` field).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/backups (the `HostingCreateAccountBackupV1` operationId).
+func (c *ClientWithResponses) HostingCreateAccountBackupV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingCreateAccountBackupV1Response, error) {
+	rsp, err := c.HostingCreateAccountBackupV1(ctx, username, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingCreateAccountBackupV1Response(rsp)
+}
+
+// HostingListAccountBackupRequestsV1WithResponse List account backup requests
+//
+// Returns the recent backup requests of the hosting account, newest first. Use it to follow a
+// backup requested with POST /api/hosting/v1/accounts/{username}/backups: find the request by
+// its `id`. It stays `pending` while the backup is created, then becomes `completed` with the
+// `archive_id` of the new backup, or `failed` with the reason in `error`.
+//
+// Backups requested through this API have the type `create`. The list can also contain
+// `download_prepare` requests, which follow a backup being prepared for download in hPanel.
+//
+// Requests are listed for a few hours only; a request that no longer appears is not running.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/requests (the `HostingListAccountBackupRequestsV1` operationId).
+func (c *ClientWithResponses) HostingListAccountBackupRequestsV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingListAccountBackupRequestsV1Response, error) {
+	rsp, err := c.HostingListAccountBackupRequestsV1(ctx, username, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingListAccountBackupRequestsV1Response(rsp)
+}
+
+// HostingListAccountBackupRestoresV1WithResponse List account backup restores
+//
+// Returns the 10 most recent backup restores of the hosting account, newest first, in any
+// status. Use it to check whether a restore is still `processing`, has `completed`, or has
+// `failed`; a failed restore gives the reason in `error` and `error_code` when one was
+// recorded. A restore of the account is running when any listed restore is `processing`.
+//
+// Each restore says what it restored: `domain` for a website, `paths` for files and
+// `database_name` for a database. Website and WordPress restores list their files and
+// database steps under `children`, each with its own status.
+//
+// Use `types` to list only restores of some types, e.g. `types=files,databases`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/restores (the `HostingListAccountBackupRestoresV1` operationId).
+func (c *ClientWithResponses) HostingListAccountBackupRestoresV1WithResponse(ctx context.Context, username UsernamePath, params *HostingListAccountBackupRestoresV1Params, reqEditors ...RequestEditorFn) (*HostingListAccountBackupRestoresV1Response, error) {
+	rsp, err := c.HostingListAccountBackupRestoresV1(ctx, username, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingListAccountBackupRestoresV1Response(rsp)
+}
+
 // HostingListAccountCronJobsV1WithResponse List account cron jobs
 //
 // Returns the list of cron jobs configured for the specified account, including their schedule and command.
@@ -137716,6 +138713,161 @@ func ParseHorizonsGetWebsiteBuildTaskV1Response(rsp *http.Response) (*HorizonsGe
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingCreateAccountBackupV1Response parses an HTTP response from a HostingCreateAccountBackupV1WithResponse call
+func ParseHostingCreateAccountBackupV1Response(rsp *http.Response) (*HostingCreateAccountBackupV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingCreateAccountBackupV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1BackupsBackupRequestResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseBackupRequestConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingListAccountBackupRequestsV1Response parses an HTTP response from a HostingListAccountBackupRequestsV1WithResponse call
+func ParseHostingListAccountBackupRequestsV1Response(rsp *http.Response) (*HostingListAccountBackupRequestsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingListAccountBackupRequestsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostingV1BackupsBackupRequestCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingListAccountBackupRestoresV1Response parses an HTTP response from a HostingListAccountBackupRestoresV1WithResponse call
+func ParseHostingListAccountBackupRestoresV1Response(rsp *http.Response) (*HostingListAccountBackupRestoresV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingListAccountBackupRestoresV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostingV1BackupsBackupRestoreCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

@@ -1194,6 +1194,11 @@
     "method": "DELETE",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/cache/clear"
   },
+  "hosting_createAccountBackupV1": {
+    "command": "hostinger hosting backups create",
+    "method": "POST",
+    "path": "/api/hosting/v1/accounts/{username}/backups"
+  },
   "hosting_createAccountCronJobV1": {
     "command": "hostinger hosting cron-jobs create",
     "method": "POST",
@@ -1513,6 +1518,16 @@
     "command": "hostinger wordpress installations install",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/installations"
+  },
+  "hosting_listAccountBackupRequestsV1": {
+    "command": "hostinger hosting backups list-requests",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/backups/requests"
+  },
+  "hosting_listAccountBackupRestoresV1": {
+    "command": "hostinger hosting backups list-restores",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/backups/restores"
   },
   "hosting_listAccountCronJobsV1": {
     "command": "hostinger hosting cron-jobs list",

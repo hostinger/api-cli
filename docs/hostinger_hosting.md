@@ -29,6 +29,7 @@ hostinger hosting [flags]
 ### SEE ALSO
 
 * [hostinger](hostinger.md)	 - Hostinger API Command Line Interface
+* [hostinger hosting backups](hostinger_hosting_backups.md)	 - Backups commands
 * [hostinger hosting cache](hostinger_hosting_cache.md)	 - Cache commands
 * [hostinger hosting cdn](hostinger_hosting_cdn.md)	 - CDN commands
 * [hostinger hosting cron-jobs](hostinger_hosting_cron-jobs.md)	 - Cron Jobs commands

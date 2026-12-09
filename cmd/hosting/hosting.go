@@ -1,6 +1,7 @@
 package hosting
 
 import (
+	"github.com/hostinger/api-cli/cmd/hosting/backups"
 	"github.com/hostinger/api-cli/cmd/hosting/cache"
 	"github.com/hostinger/api-cli/cmd/hosting/cdn"
 	"github.com/hostinger/api-cli/cmd/hosting/cron_jobs"
@@ -32,6 +33,7 @@ var GroupCmd = &cobra.Command{
 }
 
 func init() {
+	GroupCmd.AddCommand(backups.GroupCmd)
 	GroupCmd.AddCommand(cache.GroupCmd)
 	GroupCmd.AddCommand(cdn.GroupCmd)
 	GroupCmd.AddCommand(cron_jobs.GroupCmd)
