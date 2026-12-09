@@ -24,8 +24,12 @@ type tusServer struct {
 	failNext   int // PATCH requests to fail before accepting
 	failStatus int // what they fail with; 500 when zero
 	failCreate int // creation POSTs to fail with 429 before accepting
-	path       string
-	headers    http.Header
+	// completing PATCHes to store and then answer 500, as if the response was lost; the server then
+	// forgets the upload, as the real one does once an upload is complete
+	loseCompletion int
+	creates        int
+	path           string
+	headers        http.Header
 }
 
 func (s *tusServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -46,9 +50,14 @@ func (s *tusServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		s.length, _ = strconv.ParseInt(r.Header.Get("Upload-Length"), 10, 64)
 		s.created = true
+		s.creates++
 		s.data = nil
 		w.WriteHeader(http.StatusCreated)
 	case http.MethodHead:
+		if !s.created {
+			w.WriteHeader(http.StatusNotFound)
+			return
+		}
 		w.Header().Set("Upload-Offset", strconv.Itoa(len(s.data)))
 		w.WriteHeader(http.StatusOK)
 	case http.MethodPatch:
@@ -57,13 +66,23 @@ func (s *tusServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			w.WriteHeader(cmp.Or(s.failStatus, http.StatusInternalServerError))
 			return
 		}
+		if !s.created {
+			w.WriteHeader(http.StatusNotFound)
+			return
+		}
 		offset, _ := strconv.ParseInt(r.Header.Get("Upload-Offset"), 10, 64)
-		if !s.created || offset != int64(len(s.data)) || r.Header.Get("Content-Type") != "application/offset+octet-stream" {
+		if offset != int64(len(s.data)) || r.Header.Get("Content-Type") != "application/offset+octet-stream" {
 			w.WriteHeader(http.StatusConflict)
 			return
 		}
 		body, _ := io.ReadAll(r.Body)
 		s.data = append(s.data, body...)
+		if s.loseCompletion > 0 && int64(len(s.data)) == s.length {
+			s.loseCompletion--
+			s.created = false
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
 		w.Header().Set("Upload-Offset", strconv.Itoa(len(s.data)))
 		w.WriteHeader(http.StatusNoContent)
 	default:
@@ -143,6 +162,44 @@ func TestUploadRetriesRateLimitAndLock(t *testing.T) {
 		if !bytes.Equal(srv.data, content) {
 			t.Errorf("HTTP %d: server got %d bytes, want %d", status, len(srv.data), len(content))
 		}
+	}
+}
+
+func TestUploadStartsAgainWhenTheServerForgetsIt(t *testing.T) {
+	ChunkSize = 16
+	RetryDelays = []time.Duration{time.Millisecond, time.Millisecond}
+	t.Cleanup(func() { ChunkSize = 10 * 1024 * 1024 })
+	srv := &tusServer{loseCompletion: 1}
+	ts := httptest.NewServer(srv)
+	defer ts.Close()
+
+	content := bytes.Repeat([]byte("x"), 40)
+	err := Upload(context.Background(), Credentials{URL: ts.URL, AuthKey: "auth", RestAuthKey: "rest"}, tempFile(t, content), "site.zip", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(srv.data, content) {
+		t.Errorf("server got %d bytes, want %d", len(srv.data), len(content))
+	}
+	if srv.creates != 2 {
+		t.Errorf("creates = %d, want 2", srv.creates)
+	}
+}
+
+func TestUploadStopsAfterTheServerKeepsForgettingIt(t *testing.T) {
+	ChunkSize = 16
+	RetryDelays = []time.Duration{time.Millisecond, time.Millisecond}
+	t.Cleanup(func() { ChunkSize = 10 * 1024 * 1024 })
+	srv := &tusServer{loseCompletion: 100}
+	ts := httptest.NewServer(srv)
+	defer ts.Close()
+
+	err := Upload(context.Background(), Credentials{URL: ts.URL, AuthKey: "auth", RestAuthKey: "rest"}, tempFile(t, bytes.Repeat([]byte("x"), 40)), "site.zip", nil)
+	if err == nil {
+		t.Fatal("expected an error")
+	}
+	if srv.creates != 3 {
+		t.Errorf("creates = %d, want 3", srv.creates)
 	}
 }
 

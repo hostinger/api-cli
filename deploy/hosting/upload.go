@@ -63,27 +63,45 @@ func Upload(ctx context.Context, creds Credentials, localPath, remotePath string
 		req.Header.Set("Tus-Resumable", "1.0.0")
 	}
 
-	for attempt := 0; ; attempt++ {
-		req, err := http.NewRequestWithContext(ctx, http.MethodPost, target, nil)
-		if err != nil {
-			return err
-		}
-		auth(req)
-		req.Header.Set("Upload-Length", strconv.FormatInt(size, 10))
-		req.Header.Set("Upload-Offset", "0")
-		status, body, err := send(req)
-		if err == nil && status == http.StatusCreated {
-			break
-		}
-		if !retryable(status, err) || attempt >= len(RetryDelays) {
+	create := func() error {
+		for attempt := 0; ; attempt++ {
+			req, err := http.NewRequestWithContext(ctx, http.MethodPost, target, nil)
 			if err != nil {
-				return fmt.Errorf("starting upload: %w", err)
+				return err
 			}
-			return fmt.Errorf("starting upload: HTTP %d: %s", status, strings.TrimSpace(string(body)))
+			auth(req)
+			req.Header.Set("Upload-Length", strconv.FormatInt(size, 10))
+			req.Header.Set("Upload-Offset", "0")
+			status, body, err := send(req)
+			if err == nil && status == http.StatusCreated {
+				return nil
+			}
+			if !retryable(status, err) || attempt >= len(RetryDelays) {
+				if err != nil {
+					return fmt.Errorf("starting upload: %w", err)
+				}
+				return fmt.Errorf("starting upload: HTTP %d: %s", status, strings.TrimSpace(string(body)))
+			}
+			if err := wait(ctx, RetryDelays[attempt]); err != nil {
+				return err
+			}
 		}
-		if err := wait(ctx, RetryDelays[attempt]); err != nil {
-			return err
+	}
+	if err := create(); err != nil {
+		return err
+	}
+
+	// The upload server forgets an upload once it is complete, and answers 404 for it after that.
+	// A retry after a finished chunk whose response was lost then gets a 404: the upload is created
+	// again and sent from the start (override=true replaces the file), at most maxRestarts times.
+	const maxRestarts = 2
+	restarts := 0
+	restart := func() error {
+		if restarts >= maxRestarts {
+			return fmt.Errorf("upload failed: the server lost the upload %d times", restarts+1)
 		}
+		restarts++
+		return create()
 	}
 
 	var offset int64
@@ -117,6 +135,13 @@ func Upload(ctx context.Context, creds Credentials, localPath, remotePath string
 			if progress != nil {
 				progress(offset, size)
 			}
+			continue
+		}
+		if err == nil && status == http.StatusNotFound {
+			if err := restart(); err != nil {
+				return err
+			}
+			offset, attempt = 0, 0
 			continue
 		}
 		if !retryable(status, err) {
