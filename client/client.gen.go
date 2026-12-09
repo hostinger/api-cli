@@ -26696,6 +26696,31 @@ type ClientInterface interface {
 	// Corresponds with PATCH /api/ai-router/v1/keys/{keyId} (the `AiRouterSetAIRouterAPIKeyLimitsV1` operationId).
 	AiRouterSetAIRouterAPIKeyLimitsV1(ctx context.Context, keyId KeyId, body AiRouterSetAIRouterAPIKeyLimitsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AiRouterRevealAIRouterAPIKeyV1 Reveal AI Router API key
+	//
+	// Retrieve the plaintext value of a specified AI Router API key in `api_key`.
+	//
+	// Returns 404 when the key does not exist or its plaintext value is not stored. A key without a stored
+	// plaintext value has `masked_api_key` set to `null` in the key list; rotate it to get a new plaintext value.
+	//
+	// Use this endpoint to copy an existing key into another application or integration.
+	//
+	// Corresponds with GET /api/ai-router/v1/keys/{keyId}/reveal (the `AiRouterRevealAIRouterAPIKeyV1` operationId).
+	AiRouterRevealAIRouterAPIKeyV1(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AiRouterRotateAIRouterAPIKeyV1 Rotate AI Router API key
+	//
+	// Generate a new plaintext value for a specified AI Router API key, keeping its name, limits and ID.
+	//
+	// The current key stops working immediately: every request made with it is rejected from then on. This
+	// cannot be undone, and the old key cannot be restored. The response contains the new plaintext key in
+	// `api_key`; update every application that used the old key.
+	//
+	// Use this endpoint to replace a key that may have leaked.
+	//
+	// Corresponds with POST /api/ai-router/v1/keys/{keyId}/rotate (the `AiRouterRotateAIRouterAPIKeyV1` operationId).
+	AiRouterRotateAIRouterAPIKeyV1(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// BillingGetCatalogItemListV1 Get catalog item list
 	//
 	// Retrieve catalog items available for order.
@@ -37379,6 +37404,51 @@ func (c *Client) AiRouterSetAIRouterAPIKeyLimitsV1WithBody(ctx context.Context, 
 // Corresponds with PATCH /api/ai-router/v1/keys/{keyId} (the `AiRouterSetAIRouterAPIKeyLimitsV1` operationId).
 func (c *Client) AiRouterSetAIRouterAPIKeyLimitsV1(ctx context.Context, keyId KeyId, body AiRouterSetAIRouterAPIKeyLimitsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAiRouterSetAIRouterAPIKeyLimitsV1Request(c.Server, keyId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterRevealAIRouterAPIKeyV1 Reveal AI Router API key
+//
+// Retrieve the plaintext value of a specified AI Router API key in `api_key`.
+//
+// Returns 404 when the key does not exist or its plaintext value is not stored. A key without a stored
+// plaintext value has `masked_api_key` set to `null` in the key list; rotate it to get a new plaintext value.
+//
+// Use this endpoint to copy an existing key into another application or integration.
+//
+// Corresponds with GET /api/ai-router/v1/keys/{keyId}/reveal (the `AiRouterRevealAIRouterAPIKeyV1` operationId).
+func (c *Client) AiRouterRevealAIRouterAPIKeyV1(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterRevealAIRouterAPIKeyV1Request(c.Server, keyId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterRotateAIRouterAPIKeyV1 Rotate AI Router API key
+//
+// Generate a new plaintext value for a specified AI Router API key, keeping its name, limits and ID.
+//
+// The current key stops working immediately: every request made with it is rejected from then on. This
+// cannot be undone, and the old key cannot be restored. The response contains the new plaintext key in
+// `api_key`; update every application that used the old key.
+//
+// Use this endpoint to replace a key that may have leaked.
+//
+// Corresponds with POST /api/ai-router/v1/keys/{keyId}/rotate (the `AiRouterRotateAIRouterAPIKeyV1` operationId).
+func (c *Client) AiRouterRotateAIRouterAPIKeyV1(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterRotateAIRouterAPIKeyV1Request(c.Server, keyId)
 	if err != nil {
 		return nil, err
 	}
@@ -55200,6 +55270,74 @@ func NewAiRouterSetAIRouterAPIKeyLimitsV1RequestWithBody(server string, keyId Ke
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAiRouterRevealAIRouterAPIKeyV1Request constructs an http.Request for the AiRouterRevealAIRouterAPIKeyV1 method
+func NewAiRouterRevealAIRouterAPIKeyV1Request(server string, keyId KeyId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "keyId", keyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ai-router/v1/keys/" + pathParam0 + "/reveal"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAiRouterRotateAIRouterAPIKeyV1Request constructs an http.Request for the AiRouterRotateAIRouterAPIKeyV1 method
+func NewAiRouterRotateAIRouterAPIKeyV1Request(server string, keyId KeyId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "keyId", keyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ai-router/v1/keys/" + pathParam0 + "/rotate"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -78463,6 +78601,35 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /api/ai-router/v1/keys/{keyId} (the `AiRouterSetAIRouterAPIKeyLimitsV1` operationId).
 	AiRouterSetAIRouterAPIKeyLimitsV1WithResponse(ctx context.Context, keyId KeyId, body AiRouterSetAIRouterAPIKeyLimitsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AiRouterSetAIRouterAPIKeyLimitsV1Response, error)
 
+	// AiRouterRevealAIRouterAPIKeyV1WithResponse Reveal AI Router API key
+	//
+	// Retrieve the plaintext value of a specified AI Router API key in `api_key`.
+	//
+	// Returns 404 when the key does not exist or its plaintext value is not stored. A key without a stored
+	// plaintext value has `masked_api_key` set to `null` in the key list; rotate it to get a new plaintext value.
+	//
+	// Use this endpoint to copy an existing key into another application or integration.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ai-router/v1/keys/{keyId}/reveal (the `AiRouterRevealAIRouterAPIKeyV1` operationId).
+	AiRouterRevealAIRouterAPIKeyV1WithResponse(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*AiRouterRevealAIRouterAPIKeyV1Response, error)
+
+	// AiRouterRotateAIRouterAPIKeyV1WithResponse Rotate AI Router API key
+	//
+	// Generate a new plaintext value for a specified AI Router API key, keeping its name, limits and ID.
+	//
+	// The current key stops working immediately: every request made with it is rejected from then on. This
+	// cannot be undone, and the old key cannot be restored. The response contains the new plaintext key in
+	// `api_key`; update every application that used the old key.
+	//
+	// Use this endpoint to replace a key that may have leaked.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ai-router/v1/keys/{keyId}/rotate (the `AiRouterRotateAIRouterAPIKeyV1` operationId).
+	AiRouterRotateAIRouterAPIKeyV1WithResponse(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*AiRouterRotateAIRouterAPIKeyV1Response, error)
+
 	// BillingGetCatalogItemListV1WithResponse Get catalog item list
 	//
 	// Retrieve catalog items available for order.
@@ -91160,6 +91327,130 @@ func (r AiRouterSetAIRouterAPIKeyLimitsV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AiRouterSetAIRouterAPIKeyLimitsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AiRouterRevealAIRouterAPIKeyV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AIRouterV1KeyKeySecretResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AiRouterRevealAIRouterAPIKeyV1Response) GetJSON200() *AIRouterV1KeyKeySecretResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AiRouterRevealAIRouterAPIKeyV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AiRouterRevealAIRouterAPIKeyV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AiRouterRevealAIRouterAPIKeyV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AiRouterRevealAIRouterAPIKeyV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AiRouterRevealAIRouterAPIKeyV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AiRouterRevealAIRouterAPIKeyV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AiRouterRevealAIRouterAPIKeyV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AiRouterRotateAIRouterAPIKeyV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AIRouterV1KeyKeySecretResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AiRouterRotateAIRouterAPIKeyV1Response) GetJSON200() *AIRouterV1KeyKeySecretResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AiRouterRotateAIRouterAPIKeyV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AiRouterRotateAIRouterAPIKeyV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AiRouterRotateAIRouterAPIKeyV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AiRouterRotateAIRouterAPIKeyV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AiRouterRotateAIRouterAPIKeyV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AiRouterRotateAIRouterAPIKeyV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AiRouterRotateAIRouterAPIKeyV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -121096,6 +121387,47 @@ func (c *ClientWithResponses) AiRouterSetAIRouterAPIKeyLimitsV1WithResponse(ctx 
 	return ParseAiRouterSetAIRouterAPIKeyLimitsV1Response(rsp)
 }
 
+// AiRouterRevealAIRouterAPIKeyV1WithResponse Reveal AI Router API key
+//
+// Retrieve the plaintext value of a specified AI Router API key in `api_key`.
+//
+// Returns 404 when the key does not exist or its plaintext value is not stored. A key without a stored
+// plaintext value has `masked_api_key` set to `null` in the key list; rotate it to get a new plaintext value.
+//
+// Use this endpoint to copy an existing key into another application or integration.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ai-router/v1/keys/{keyId}/reveal (the `AiRouterRevealAIRouterAPIKeyV1` operationId).
+func (c *ClientWithResponses) AiRouterRevealAIRouterAPIKeyV1WithResponse(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*AiRouterRevealAIRouterAPIKeyV1Response, error) {
+	rsp, err := c.AiRouterRevealAIRouterAPIKeyV1(ctx, keyId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterRevealAIRouterAPIKeyV1Response(rsp)
+}
+
+// AiRouterRotateAIRouterAPIKeyV1WithResponse Rotate AI Router API key
+//
+// Generate a new plaintext value for a specified AI Router API key, keeping its name, limits and ID.
+//
+// The current key stops working immediately: every request made with it is rejected from then on. This
+// cannot be undone, and the old key cannot be restored. The response contains the new plaintext key in
+// `api_key`; update every application that used the old key.
+//
+// Use this endpoint to replace a key that may have leaked.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ai-router/v1/keys/{keyId}/rotate (the `AiRouterRotateAIRouterAPIKeyV1` operationId).
+func (c *ClientWithResponses) AiRouterRotateAIRouterAPIKeyV1WithResponse(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*AiRouterRotateAIRouterAPIKeyV1Response, error) {
+	rsp, err := c.AiRouterRotateAIRouterAPIKeyV1(ctx, keyId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterRotateAIRouterAPIKeyV1Response(rsp)
+}
+
 // BillingGetCatalogItemListV1WithResponse Get catalog item list
 //
 // Retrieve catalog items available for order.
@@ -136877,6 +137209,100 @@ func ParseAiRouterSetAIRouterAPIKeyLimitsV1Response(rsp *http.Response) (*AiRout
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAiRouterRevealAIRouterAPIKeyV1Response parses an HTTP response from a AiRouterRevealAIRouterAPIKeyV1WithResponse call
+func ParseAiRouterRevealAIRouterAPIKeyV1Response(rsp *http.Response) (*AiRouterRevealAIRouterAPIKeyV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AiRouterRevealAIRouterAPIKeyV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AIRouterV1KeyKeySecretResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAiRouterRotateAIRouterAPIKeyV1Response parses an HTTP response from a AiRouterRotateAIRouterAPIKeyV1WithResponse call
+func ParseAiRouterRotateAIRouterAPIKeyV1Response(rsp *http.Response) (*AiRouterRotateAIRouterAPIKeyV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AiRouterRotateAIRouterAPIKeyV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AIRouterV1KeyKeySecretResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

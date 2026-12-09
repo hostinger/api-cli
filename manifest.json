@@ -664,6 +664,16 @@
     "method": "GET",
     "path": "/api/ai-router/v1/keys"
   },
+  "ai-router_revealAIRouterAPIKeyV1": {
+    "command": "hostinger ai-router api-keys reveal",
+    "method": "GET",
+    "path": "/api/ai-router/v1/keys/{keyId}/reveal"
+  },
+  "ai-router_rotateAIRouterAPIKeyV1": {
+    "command": "hostinger ai-router api-keys rotate",
+    "method": "POST",
+    "path": "/api/ai-router/v1/keys/{keyId}/rotate"
+  },
   "ai-router_setAIRouterAPIKeyLimitsV1": {
     "command": "hostinger ai-router api-keys set-limits",
     "method": "PATCH",

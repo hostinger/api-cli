@@ -32,5 +32,7 @@ hostinger ai-router api-keys [flags]
 * [hostinger ai-router api-keys create](hostinger_ai-router_api-keys_create.md)	 - Create AI Router API key
 * [hostinger ai-router api-keys delete](hostinger_ai-router_api-keys_delete.md)	 - Delete AI Router API key
 * [hostinger ai-router api-keys list](hostinger_ai-router_api-keys_list.md)	 - Get AI Router API keys
+* [hostinger ai-router api-keys reveal](hostinger_ai-router_api-keys_reveal.md)	 - Reveal AI Router API key
+* [hostinger ai-router api-keys rotate](hostinger_ai-router_api-keys_rotate.md)	 - Rotate AI Router API key
 * [hostinger ai-router api-keys set-limits](hostinger_ai-router_api-keys_set-limits.md)	 - Set AI Router API key limits
 

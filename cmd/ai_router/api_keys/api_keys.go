@@ -16,5 +16,7 @@ func init() {
 	GroupCmd.AddCommand(CreateCmd)
 	GroupCmd.AddCommand(DeleteCmd)
 	GroupCmd.AddCommand(ListCmd)
+	GroupCmd.AddCommand(RevealCmd)
+	GroupCmd.AddCommand(RotateCmd)
 	GroupCmd.AddCommand(SetLimitsCmd)
 }
