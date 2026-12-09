@@ -5284,13 +5284,16 @@ func (e ReachV1FormsFormDetailsResourceStatus) Valid() bool {
 
 // Defines values for ReachV1FormsFormDetailsResourceType.
 const (
-	ReachV1FormsFormDetailsResourceTypeForm ReachV1FormsFormDetailsResourceType = "form"
+	ReachV1FormsFormDetailsResourceTypeForm  ReachV1FormsFormDetailsResourceType = "form"
+	ReachV1FormsFormDetailsResourceTypePopup ReachV1FormsFormDetailsResourceType = "popup"
 )
 
 // Valid indicates whether the value is a known member of the ReachV1FormsFormDetailsResourceType enum.
 func (e ReachV1FormsFormDetailsResourceType) Valid() bool {
 	switch e {
 	case ReachV1FormsFormDetailsResourceTypeForm:
+		return true
+	case ReachV1FormsFormDetailsResourceTypePopup:
 		return true
 	default:
 		return false
@@ -5320,13 +5323,37 @@ func (e ReachV1FormsFormResourceStatus) Valid() bool {
 
 // Defines values for ReachV1FormsFormResourceType.
 const (
-	ReachV1FormsFormResourceTypeForm ReachV1FormsFormResourceType = "form"
+	ReachV1FormsFormResourceTypeForm  ReachV1FormsFormResourceType = "form"
+	ReachV1FormsFormResourceTypePopup ReachV1FormsFormResourceType = "popup"
 )
 
 // Valid indicates whether the value is a known member of the ReachV1FormsFormResourceType enum.
 func (e ReachV1FormsFormResourceType) Valid() bool {
 	switch e {
 	case ReachV1FormsFormResourceTypeForm:
+		return true
+	case ReachV1FormsFormResourceTypePopup:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReachV1FormsFormResourceVariant.
+const (
+	Classic ReachV1FormsFormResourceVariant = "classic"
+	Scratch ReachV1FormsFormResourceVariant = "scratch"
+	Wheel   ReachV1FormsFormResourceVariant = "wheel"
+)
+
+// Valid indicates whether the value is a known member of the ReachV1FormsFormResourceVariant enum.
+func (e ReachV1FormsFormResourceVariant) Valid() bool {
+	switch e {
+	case Classic:
+		return true
+	case Scratch:
+		return true
+	case Wheel:
 		return true
 	default:
 		return false
@@ -7703,6 +7730,24 @@ func (e ReachListFormsV1ParamsStatus) Valid() bool {
 	case ReachListFormsV1ParamsStatusDraft:
 		return true
 	case ReachListFormsV1ParamsStatusPaused:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReachListFormsV1ParamsType.
+const (
+	ReachListFormsV1ParamsTypeForm  ReachListFormsV1ParamsType = "form"
+	ReachListFormsV1ParamsTypePopup ReachListFormsV1ParamsType = "popup"
+)
+
+// Valid indicates whether the value is a known member of the ReachListFormsV1ParamsType enum.
+func (e ReachListFormsV1ParamsType) Valid() bool {
+	switch e {
+	case ReachListFormsV1ParamsTypeForm:
+		return true
+	case ReachListFormsV1ParamsTypePopup:
 		return true
 	default:
 		return false
@@ -17250,6 +17295,16 @@ type ManagedAppsV1ActionActionResource struct {
 // Example: success
 type ManagedAppsV1ActionActionResourceState string
 
+// ManagedAppsV1ApplicationActionResultResource What the app answered; the keys depend on the action and keep the app's own camelCase names.
+// For example `gateway.status`: `{status, version, imageVersion}`; `channels.telegram.status`: `{enabled,
+// configured, running, connected, botUsername, ...}`; `channels.telegram.pairing.list`: `{requests: [{code, id,
+// createdAt}]}`; `channels.telegram.pairing.approve`: `{ok, code}`; `channels.<channel>.settings.get`:
+// the channel's settings with the bot token redacted, `{}` when the channel is not set up; `owner.reset`:
+// `{reset}`.
+//
+// Example: {"imageVersion":"2026.11.2","status":"online","version":"2026.11.2"}
+type ManagedAppsV1ApplicationActionResultResource map[string]any
+
 // ManagedAppsV1ApplicationApplicationCollection Array of [`ManagedApps.V1.Application.ApplicationResource`](#model/managedappsv1applicationapplicationresource)
 type ManagedAppsV1ApplicationApplicationCollection = []ManagedAppsV1ApplicationApplicationResource
 
@@ -17318,6 +17373,14 @@ type ManagedAppsV1ApplicationContainerResource struct {
 	State *string `json:"state,omitempty"`
 }
 
+// ManagedAppsV1ApplicationDeployRequest defines model for ManagedApps.V1.Application.DeployRequest.
+type ManagedAppsV1ApplicationDeployRequest struct {
+	// Environment .env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD set the owner account: the password is stored only as a hash, and both settings are removed once the app runs
+	//
+	// Example: OPENCLAW_GATEWAY_TOKEN=4f9c2e
+	Environment *string `json:"environment"`
+}
+
 // ManagedAppsV1ApplicationLogCollection Array of [`ManagedApps.V1.Application.LogResource`](#model/managedappsv1applicationlogresource)
 type ManagedAppsV1ApplicationLogCollection = []ManagedAppsV1ApplicationLogResource
 
@@ -17346,6 +17409,14 @@ type ManagedAppsV1ApplicationLogResource struct {
 	//
 	// Example: openclaw-1
 	Service *string `json:"service,omitempty"`
+}
+
+// ManagedAppsV1ApplicationRunActionRequest defines model for ManagedApps.V1.Application.RunActionRequest.
+type ManagedAppsV1ApplicationRunActionRequest struct {
+	// Params Action parameters, such as `code` for `channels.telegram.pairing.approve`; checked per action, unknown keys are dropped
+	//
+	// Example: {"code":"AB12CD34"}
+	Params *map[string]any `json:"params,omitempty"`
 }
 
 // ManagedAppsV1ApplicationSaveSettingsRequest Send `content`, `environment` or both. A field left out keeps the file that is on the virtual machine.
@@ -19179,6 +19250,14 @@ type ReachV1FormsFormResource struct {
 
 	// Uuid Example: 550e8400-e29b-41d4-a716-446655440000
 	Uuid *string `json:"uuid,omitempty"`
+
+	// Variant The popup's type, or null for an inline form. Only the forms list reports it: creating, updating and duplicating a form always return null here, even for a popup.
+	//
+	// Example: wheel
+	Variant *ReachV1FormsFormResourceVariant `json:"variant"`
+
+	// Websites Domains the popup is limited to. Empty when it shows on every connected website, and for an inline form. Only the forms list reports it: creating, updating and duplicating a form always return an empty list here, even for a popup.
+	Websites *[]string `json:"websites,omitempty"`
 }
 
 // ReachV1FormsFormResourceStatus A `paused` form keeps its template online but stops accepting submissions.
@@ -19188,6 +19267,11 @@ type ReachV1FormsFormResourceStatus string
 
 // ReachV1FormsFormResourceType Example: form
 type ReachV1FormsFormResourceType string
+
+// ReachV1FormsFormResourceVariant The popup's type, or null for an inline form. Only the forms list reports it: creating, updating and duplicating a form always return null here, even for a popup.
+//
+// Example: wheel
+type ReachV1FormsFormResourceVariant string
 
 // ReachV1FormsFormTagResource A tag applied to every contact this form captures.
 type ReachV1FormsFormTagResource struct {
@@ -22199,6 +22283,9 @@ type MailWebhookStatus string
 // ManagedAppsActionId Example: 1831
 type ManagedAppsActionId = int
 
+// ManagedAppsApplicationAction Example: gateway.status
+type ManagedAppsApplicationAction = string
+
 // ManagedAppsCatalogApplicationId Example: 6
 type ManagedAppsCatalogApplicationId = int
 
@@ -23409,10 +23496,16 @@ type ReachListFormsV1Params struct {
 
 	// Status Return only forms with this status.
 	Status *ReachListFormsV1ParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Type Return only forms of this type. Defaults to `form`.
+	Type *ReachListFormsV1ParamsType `form:"type,omitempty" json:"type,omitempty"`
 }
 
 // ReachListFormsV1ParamsStatus defines parameters for ReachListFormsV1.
 type ReachListFormsV1ParamsStatus string
+
+// ReachListFormsV1ParamsType defines parameters for ReachListFormsV1.
+type ReachListFormsV1ParamsType string
 
 // ReachListProfileSegmentsV1Params defines parameters for ReachListProfileSegmentsV1.
 type ReachListProfileSegmentsV1Params struct {
@@ -23906,8 +23999,14 @@ type MailCreateMailboxV1JSONRequestBody = MailV1SchemaCreateMailboxRequestSchema
 // MailUpdateWebhookV1JSONRequestBody defines body for MailUpdateWebhookV1 for application/json ContentType.
 type MailUpdateWebhookV1JSONRequestBody = MailV1SchemaUpdateWebhookRequestSchema
 
+// ManagedAppsRunApplicationActionV1JSONRequestBody defines body for ManagedAppsRunApplicationActionV1 for application/json ContentType.
+type ManagedAppsRunApplicationActionV1JSONRequestBody = ManagedAppsV1ApplicationRunActionRequest
+
 // ManagedAppsSaveApplicationSettingsV1JSONRequestBody defines body for ManagedAppsSaveApplicationSettingsV1 for application/json ContentType.
 type ManagedAppsSaveApplicationSettingsV1JSONRequestBody = ManagedAppsV1ApplicationSaveSettingsRequest
+
+// ManagedAppsDeployApplicationV1JSONRequestBody defines body for ManagedAppsDeployApplicationV1 for application/json ContentType.
+type ManagedAppsDeployApplicationV1JSONRequestBody = ManagedAppsV1ApplicationDeployRequest
 
 // ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody defines body for ManagedAppsChangeVirtualMachineApplicationV1 for application/json ContentType.
 type ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody = ManagedAppsV1VirtualMachineRecreateRequest
@@ -32840,6 +32939,52 @@ type ClientInterface interface {
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
 	ManagedAppsGetApplicationSettingsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ManagedAppsRunApplicationActionV1WithBody Run application action
+	//
+	// Run one action inside an installed app and get the app's answer, within about 45 seconds.
+	//
+	// - OpenClaw: `gateway.status`, `gateway.restart`, `channels.{telegram|whatsapp}.status`,
+	//   `channels.{telegram|whatsapp}.settings.get`, `channels.{telegram|whatsapp}.settings.update`,
+	//   `channels.{telegram|whatsapp}.disconnect`, `channels.telegram.pairing.list`,
+	//   `channels.telegram.pairing.approve` (`params.code`) and `channels.whatsapp.pairing.{start|poll|cancel}`.
+	// - Hermes: `gateway.status` and `channels.telegram.{status|settings.get|settings.update|disconnect}`.
+	// - OpenClaw and Hermes: `models.auth.openai.{start|status|cancel|logout}`, the ChatGPT sign-in.
+	// - n8n: `gateway.status` and `owner.reset` (`params.email`, `params.password`: the owner's new sign-in;
+	//   the app is redeployed with it).
+	// - Paperclip: `gateway.status`.
+	//
+	// `gateway.status` answers `offline` instead of an error when the virtual machine or the app is not running;
+	// other actions need a running virtual machine. A change waits up to 5 seconds for another change to the
+	// same app to finish.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction} (the `ManagedAppsRunApplicationActionV1` operationId).
+	ManagedAppsRunApplicationActionV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, applicationAction ManagedAppsApplicationAction, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsRunApplicationActionV1 Run application action
+	//
+	// Run one action inside an installed app and get the app's answer, within about 45 seconds.
+	//
+	// - OpenClaw: `gateway.status`, `gateway.restart`, `channels.{telegram|whatsapp}.status`,
+	//   `channels.{telegram|whatsapp}.settings.get`, `channels.{telegram|whatsapp}.settings.update`,
+	//   `channels.{telegram|whatsapp}.disconnect`, `channels.telegram.pairing.list`,
+	//   `channels.telegram.pairing.approve` (`params.code`) and `channels.whatsapp.pairing.{start|poll|cancel}`.
+	// - Hermes: `gateway.status` and `channels.telegram.{status|settings.get|settings.update|disconnect}`.
+	// - OpenClaw and Hermes: `models.auth.openai.{start|status|cancel|logout}`, the ChatGPT sign-in.
+	// - n8n: `gateway.status` and `owner.reset` (`params.email`, `params.password`: the owner's new sign-in;
+	//   the app is redeployed with it).
+	// - Paperclip: `gateway.status`.
+	//
+	// `gateway.status` answers `offline` instead of an error when the virtual machine or the app is not running;
+	// other actions need a running virtual machine. A change waits up to 5 seconds for another change to the
+	// same app to finish.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction} (the `ManagedAppsRunApplicationActionV1` operationId).
+	ManagedAppsRunApplicationActionV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, applicationAction ManagedAppsApplicationAction, body ManagedAppsRunApplicationActionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ManagedAppsGetApplicationContainersV1 Get application containers
 	//
 	// Read the state of every container of an installed app, such as `redis` restarting or the app `unhealthy`.
@@ -32957,6 +33102,40 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} (the `ManagedAppsGetCatalogAppV1` operationId).
 	ManagedAppsGetCatalogAppV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsDeployApplicationV1WithBody Deploy application
+	//
+	// Deploy a catalog app on a Managed apps virtual machine that has no app,
+	// or redeploy the installed app with a new .env.
+	// A virtual machine runs one app, so do not deploy a different app next to the installed one:
+	// to switch apps, change the virtual machine's app instead.
+	// A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
+	// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
+	// keeps the current one on a redeploy and is refused on a new install.
+	//
+	// Follow the returned action ID until it reaches `success` or `error`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy (the `ManagedAppsDeployApplicationV1` operationId).
+	ManagedAppsDeployApplicationV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsDeployApplicationV1 Deploy application
+	//
+	// Deploy a catalog app on a Managed apps virtual machine that has no app,
+	// or redeploy the installed app with a new .env.
+	// A virtual machine runs one app, so do not deploy a different app next to the installed one:
+	// to switch apps, change the virtual machine's app instead.
+	// A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
+	// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
+	// keeps the current one on a redeploy and is refused on a new install.
+	//
+	// Follow the returned action ID until it reaches `success` or `error`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy (the `ManagedAppsDeployApplicationV1` operationId).
+	ManagedAppsDeployApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, body ManagedAppsDeployApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ManagedAppsGetVirtualMachineMetricsV1 Get virtual machine metrics
 	//
@@ -33670,6 +33849,9 @@ type ClientInterface interface {
 	//
 	// Each form carries a reference to the template that renders it. Get the form details for a
 	// directly usable template URL and for the tags the form puts on the contacts it captures.
+	//
+	// Inline forms are listed by default. Set `type` to `popup` to list popups instead, with each
+	// popup's `variant` and the `websites` it shows on.
 	//
 	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/forms (the `ReachListFormsV1` operationId).
 	ReachListFormsV1(ctx context.Context, profileUuid ProfileUuid, params *ReachListFormsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -47563,6 +47745,72 @@ func (c *Client) ManagedAppsGetApplicationSettingsV1(ctx context.Context, virtua
 	return c.Client.Do(req)
 }
 
+// ManagedAppsRunApplicationActionV1WithBody Run application action
+//
+// Run one action inside an installed app and get the app's answer, within about 45 seconds.
+//
+//   - OpenClaw: `gateway.status`, `gateway.restart`, `channels.{telegram|whatsapp}.status`,
+//     `channels.{telegram|whatsapp}.settings.get`, `channels.{telegram|whatsapp}.settings.update`,
+//     `channels.{telegram|whatsapp}.disconnect`, `channels.telegram.pairing.list`,
+//     `channels.telegram.pairing.approve` (`params.code`) and `channels.whatsapp.pairing.{start|poll|cancel}`.
+//   - Hermes: `gateway.status` and `channels.telegram.{status|settings.get|settings.update|disconnect}`.
+//   - OpenClaw and Hermes: `models.auth.openai.{start|status|cancel|logout}`, the ChatGPT sign-in.
+//   - n8n: `gateway.status` and `owner.reset` (`params.email`, `params.password`: the owner's new sign-in;
+//     the app is redeployed with it).
+//   - Paperclip: `gateway.status`.
+//
+// `gateway.status` answers `offline` instead of an error when the virtual machine or the app is not running;
+// other actions need a running virtual machine. A change waits up to 5 seconds for another change to the
+// same app to finish.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction} (the `ManagedAppsRunApplicationActionV1` operationId).
+func (c *Client) ManagedAppsRunApplicationActionV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, applicationAction ManagedAppsApplicationAction, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRunApplicationActionV1RequestWithBody(c.Server, virtualMachineId, projectName, applicationAction, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsRunApplicationActionV1 Run application action
+//
+// Run one action inside an installed app and get the app's answer, within about 45 seconds.
+//
+//   - OpenClaw: `gateway.status`, `gateway.restart`, `channels.{telegram|whatsapp}.status`,
+//     `channels.{telegram|whatsapp}.settings.get`, `channels.{telegram|whatsapp}.settings.update`,
+//     `channels.{telegram|whatsapp}.disconnect`, `channels.telegram.pairing.list`,
+//     `channels.telegram.pairing.approve` (`params.code`) and `channels.whatsapp.pairing.{start|poll|cancel}`.
+//   - Hermes: `gateway.status` and `channels.telegram.{status|settings.get|settings.update|disconnect}`.
+//   - OpenClaw and Hermes: `models.auth.openai.{start|status|cancel|logout}`, the ChatGPT sign-in.
+//   - n8n: `gateway.status` and `owner.reset` (`params.email`, `params.password`: the owner's new sign-in;
+//     the app is redeployed with it).
+//   - Paperclip: `gateway.status`.
+//
+// `gateway.status` answers `offline` instead of an error when the virtual machine or the app is not running;
+// other actions need a running virtual machine. A change waits up to 5 seconds for another change to the
+// same app to finish.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction} (the `ManagedAppsRunApplicationActionV1` operationId).
+func (c *Client) ManagedAppsRunApplicationActionV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, applicationAction ManagedAppsApplicationAction, body ManagedAppsRunApplicationActionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRunApplicationActionV1Request(c.Server, virtualMachineId, projectName, applicationAction, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ManagedAppsGetApplicationContainersV1 Get application containers
 //
 // Read the state of every container of an installed app, such as `redis` restarting or the app `unhealthy`.
@@ -47771,6 +48019,60 @@ func (c *Client) ManagedAppsListCatalogAppsV1(ctx context.Context, virtualMachin
 // Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} (the `ManagedAppsGetCatalogAppV1` operationId).
 func (c *Client) ManagedAppsGetCatalogAppV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewManagedAppsGetCatalogAppV1Request(c.Server, virtualMachineId, catalogApplicationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsDeployApplicationV1WithBody Deploy application
+//
+// Deploy a catalog app on a Managed apps virtual machine that has no app,
+// or redeploy the installed app with a new .env.
+// A virtual machine runs one app, so do not deploy a different app next to the installed one:
+// to switch apps, change the virtual machine's app instead.
+// A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
+// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
+// keeps the current one on a redeploy and is refused on a new install.
+//
+// Follow the returned action ID until it reaches `success` or `error`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy (the `ManagedAppsDeployApplicationV1` operationId).
+func (c *Client) ManagedAppsDeployApplicationV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsDeployApplicationV1RequestWithBody(c.Server, virtualMachineId, catalogApplicationId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsDeployApplicationV1 Deploy application
+//
+// Deploy a catalog app on a Managed apps virtual machine that has no app,
+// or redeploy the installed app with a new .env.
+// A virtual machine runs one app, so do not deploy a different app next to the installed one:
+// to switch apps, change the virtual machine's app instead.
+// A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
+// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
+// keeps the current one on a redeploy and is refused on a new install.
+//
+// Follow the returned action ID until it reaches `success` or `error`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy (the `ManagedAppsDeployApplicationV1` operationId).
+func (c *Client) ManagedAppsDeployApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, body ManagedAppsDeployApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsDeployApplicationV1Request(c.Server, virtualMachineId, catalogApplicationId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -48998,6 +49300,9 @@ func (c *Client) ReachListPlanFeatureAccessV1(ctx context.Context, profileUuid P
 //
 // Each form carries a reference to the template that renders it. Get the form details for a
 // directly usable template URL and for the tags the form puts on the contacts it captures.
+//
+// Inline forms are listed by default. Set `type` to `popup` to list popups instead, with each
+// popup's `variant` and the `websites` it shows on.
 //
 // Corresponds with GET /api/reach/v1/profiles/{profileUuid}/forms (the `ReachListFormsV1` operationId).
 func (c *Client) ReachListFormsV1(ctx context.Context, profileUuid ProfileUuid, params *ReachListFormsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -69801,6 +70106,67 @@ func NewManagedAppsGetApplicationSettingsV1Request(server string, virtualMachine
 	return req, nil
 }
 
+// NewManagedAppsRunApplicationActionV1Request calls the generic ManagedAppsRunApplicationActionV1 builder with application/json body
+func NewManagedAppsRunApplicationActionV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, applicationAction ManagedAppsApplicationAction, body ManagedAppsRunApplicationActionV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewManagedAppsRunApplicationActionV1RequestWithBody(server, virtualMachineId, projectName, applicationAction, "application/json", bodyReader)
+}
+
+// NewManagedAppsRunApplicationActionV1RequestWithBody constructs an http.Request for the ManagedAppsRunApplicationActionV1 method, with any body, and a specified content type
+func NewManagedAppsRunApplicationActionV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, applicationAction ManagedAppsApplicationAction, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "projectName", projectName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "applicationAction", applicationAction, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/applications/" + pathParam1 + "/actions/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewManagedAppsGetApplicationContainersV1Request constructs an http.Request for the ManagedAppsGetApplicationContainersV1 method
 func NewManagedAppsGetApplicationContainersV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName) (*http.Request, error) {
 	var err error
@@ -70172,6 +70538,60 @@ func NewManagedAppsGetCatalogAppV1Request(server string, virtualMachineId Manage
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewManagedAppsDeployApplicationV1Request calls the generic ManagedAppsDeployApplicationV1 builder with application/json body
+func NewManagedAppsDeployApplicationV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, body ManagedAppsDeployApplicationV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewManagedAppsDeployApplicationV1RequestWithBody(server, virtualMachineId, catalogApplicationId, "application/json", bodyReader)
+}
+
+// NewManagedAppsDeployApplicationV1RequestWithBody constructs an http.Request for the ManagedAppsDeployApplicationV1 method, with any body, and a specified content type
+func NewManagedAppsDeployApplicationV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "catalogApplicationId", catalogApplicationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/catalog/" + pathParam1 + "/deploy"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -72021,6 +72441,18 @@ func NewReachListFormsV1Request(server string, profileUuid ProfileUuid, params *
 		if params.Status != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Type != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", *params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -84278,6 +84710,52 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
 	ManagedAppsGetApplicationSettingsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsGetApplicationSettingsV1Response, error)
 
+	// ManagedAppsRunApplicationActionV1WithBodyWithResponse Run application action
+	//
+	// Run one action inside an installed app and get the app's answer, within about 45 seconds.
+	//
+	// - OpenClaw: `gateway.status`, `gateway.restart`, `channels.{telegram|whatsapp}.status`,
+	//   `channels.{telegram|whatsapp}.settings.get`, `channels.{telegram|whatsapp}.settings.update`,
+	//   `channels.{telegram|whatsapp}.disconnect`, `channels.telegram.pairing.list`,
+	//   `channels.telegram.pairing.approve` (`params.code`) and `channels.whatsapp.pairing.{start|poll|cancel}`.
+	// - Hermes: `gateway.status` and `channels.telegram.{status|settings.get|settings.update|disconnect}`.
+	// - OpenClaw and Hermes: `models.auth.openai.{start|status|cancel|logout}`, the ChatGPT sign-in.
+	// - n8n: `gateway.status` and `owner.reset` (`params.email`, `params.password`: the owner's new sign-in;
+	//   the app is redeployed with it).
+	// - Paperclip: `gateway.status`.
+	//
+	// `gateway.status` answers `offline` instead of an error when the virtual machine or the app is not running;
+	// other actions need a running virtual machine. A change waits up to 5 seconds for another change to the
+	// same app to finish.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction} (the `ManagedAppsRunApplicationActionV1` operationId).
+	ManagedAppsRunApplicationActionV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, applicationAction ManagedAppsApplicationAction, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsRunApplicationActionV1Response, error)
+
+	// ManagedAppsRunApplicationActionV1WithResponse Run application action
+	//
+	// Run one action inside an installed app and get the app's answer, within about 45 seconds.
+	//
+	// - OpenClaw: `gateway.status`, `gateway.restart`, `channels.{telegram|whatsapp}.status`,
+	//   `channels.{telegram|whatsapp}.settings.get`, `channels.{telegram|whatsapp}.settings.update`,
+	//   `channels.{telegram|whatsapp}.disconnect`, `channels.telegram.pairing.list`,
+	//   `channels.telegram.pairing.approve` (`params.code`) and `channels.whatsapp.pairing.{start|poll|cancel}`.
+	// - Hermes: `gateway.status` and `channels.telegram.{status|settings.get|settings.update|disconnect}`.
+	// - OpenClaw and Hermes: `models.auth.openai.{start|status|cancel|logout}`, the ChatGPT sign-in.
+	// - n8n: `gateway.status` and `owner.reset` (`params.email`, `params.password`: the owner's new sign-in;
+	//   the app is redeployed with it).
+	// - Paperclip: `gateway.status`.
+	//
+	// `gateway.status` answers `offline` instead of an error when the virtual machine or the app is not running;
+	// other actions need a running virtual machine. A change waits up to 5 seconds for another change to the
+	// same app to finish.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction} (the `ManagedAppsRunApplicationActionV1` operationId).
+	ManagedAppsRunApplicationActionV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, applicationAction ManagedAppsApplicationAction, body ManagedAppsRunApplicationActionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsRunApplicationActionV1Response, error)
+
 	// ManagedAppsGetApplicationContainersV1WithResponse Get application containers
 	//
 	// Read the state of every container of an installed app, such as `redis` restarting or the app `unhealthy`.
@@ -84411,6 +84889,40 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} (the `ManagedAppsGetCatalogAppV1` operationId).
 	ManagedAppsGetCatalogAppV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, reqEditors ...RequestEditorFn) (*ManagedAppsGetCatalogAppV1Response, error)
+
+	// ManagedAppsDeployApplicationV1WithBodyWithResponse Deploy application
+	//
+	// Deploy a catalog app on a Managed apps virtual machine that has no app,
+	// or redeploy the installed app with a new .env.
+	// A virtual machine runs one app, so do not deploy a different app next to the installed one:
+	// to switch apps, change the virtual machine's app instead.
+	// A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
+	// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
+	// keeps the current one on a redeploy and is refused on a new install.
+	//
+	// Follow the returned action ID until it reaches `success` or `error`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy (the `ManagedAppsDeployApplicationV1` operationId).
+	ManagedAppsDeployApplicationV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsDeployApplicationV1Response, error)
+
+	// ManagedAppsDeployApplicationV1WithResponse Deploy application
+	//
+	// Deploy a catalog app on a Managed apps virtual machine that has no app,
+	// or redeploy the installed app with a new .env.
+	// A virtual machine runs one app, so do not deploy a different app next to the installed one:
+	// to switch apps, change the virtual machine's app instead.
+	// A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
+	// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
+	// keeps the current one on a redeploy and is refused on a new install.
+	//
+	// Follow the returned action ID until it reaches `success` or `error`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy (the `ManagedAppsDeployApplicationV1` operationId).
+	ManagedAppsDeployApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, body ManagedAppsDeployApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsDeployApplicationV1Response, error)
 
 	// ManagedAppsGetVirtualMachineMetricsV1WithResponse Get virtual machine metrics
 	//
@@ -85170,6 +85682,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// Each form carries a reference to the template that renders it. Get the form details for a
 	// directly usable template URL and for the tags the form puts on the contacts it captures.
+	//
+	// Inline forms are listed by default. Set `type` to `popup` to list popups instead, with each
+	// popup's `variant` and the `websites` it shows on.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -109194,6 +109709,75 @@ func (r ManagedAppsGetApplicationSettingsV1Response) ContentType() string {
 	return ""
 }
 
+type ManagedAppsRunApplicationActionV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1ApplicationActionResultResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsRunApplicationActionV1Response) GetJSON200() *ManagedAppsV1ApplicationActionResultResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsRunApplicationActionV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsRunApplicationActionV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsRunApplicationActionV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsRunApplicationActionV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsRunApplicationActionV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsRunApplicationActionV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsRunApplicationActionV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsRunApplicationActionV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ManagedAppsGetApplicationContainersV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -109753,6 +110337,75 @@ func (r ManagedAppsGetCatalogAppV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ManagedAppsGetCatalogAppV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsDeployApplicationV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsDeployApplicationV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsDeployApplicationV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsDeployApplicationV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsDeployApplicationV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsDeployApplicationV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsDeployApplicationV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsDeployApplicationV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsDeployApplicationV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsDeployApplicationV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -128876,6 +129529,64 @@ func (c *ClientWithResponses) ManagedAppsGetApplicationSettingsV1WithResponse(ct
 	return ParseManagedAppsGetApplicationSettingsV1Response(rsp)
 }
 
+// ManagedAppsRunApplicationActionV1WithBodyWithResponse Run application action
+//
+// Run one action inside an installed app and get the app's answer, within about 45 seconds.
+//
+//   - OpenClaw: `gateway.status`, `gateway.restart`, `channels.{telegram|whatsapp}.status`,
+//     `channels.{telegram|whatsapp}.settings.get`, `channels.{telegram|whatsapp}.settings.update`,
+//     `channels.{telegram|whatsapp}.disconnect`, `channels.telegram.pairing.list`,
+//     `channels.telegram.pairing.approve` (`params.code`) and `channels.whatsapp.pairing.{start|poll|cancel}`.
+//   - Hermes: `gateway.status` and `channels.telegram.{status|settings.get|settings.update|disconnect}`.
+//   - OpenClaw and Hermes: `models.auth.openai.{start|status|cancel|logout}`, the ChatGPT sign-in.
+//   - n8n: `gateway.status` and `owner.reset` (`params.email`, `params.password`: the owner's new sign-in;
+//     the app is redeployed with it).
+//   - Paperclip: `gateway.status`.
+//
+// `gateway.status` answers `offline` instead of an error when the virtual machine or the app is not running;
+// other actions need a running virtual machine. A change waits up to 5 seconds for another change to the
+// same app to finish.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction} (the `ManagedAppsRunApplicationActionV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRunApplicationActionV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, applicationAction ManagedAppsApplicationAction, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsRunApplicationActionV1Response, error) {
+	rsp, err := c.ManagedAppsRunApplicationActionV1WithBody(ctx, virtualMachineId, projectName, applicationAction, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRunApplicationActionV1Response(rsp)
+}
+
+// ManagedAppsRunApplicationActionV1WithResponse Run application action
+//
+// Run one action inside an installed app and get the app's answer, within about 45 seconds.
+//
+//   - OpenClaw: `gateway.status`, `gateway.restart`, `channels.{telegram|whatsapp}.status`,
+//     `channels.{telegram|whatsapp}.settings.get`, `channels.{telegram|whatsapp}.settings.update`,
+//     `channels.{telegram|whatsapp}.disconnect`, `channels.telegram.pairing.list`,
+//     `channels.telegram.pairing.approve` (`params.code`) and `channels.whatsapp.pairing.{start|poll|cancel}`.
+//   - Hermes: `gateway.status` and `channels.telegram.{status|settings.get|settings.update|disconnect}`.
+//   - OpenClaw and Hermes: `models.auth.openai.{start|status|cancel|logout}`, the ChatGPT sign-in.
+//   - n8n: `gateway.status` and `owner.reset` (`params.email`, `params.password`: the owner's new sign-in;
+//     the app is redeployed with it).
+//   - Paperclip: `gateway.status`.
+//
+// `gateway.status` answers `offline` instead of an error when the virtual machine or the app is not running;
+// other actions need a running virtual machine. A change waits up to 5 seconds for another change to the
+// same app to finish.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction} (the `ManagedAppsRunApplicationActionV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRunApplicationActionV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, applicationAction ManagedAppsApplicationAction, body ManagedAppsRunApplicationActionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsRunApplicationActionV1Response, error) {
+	rsp, err := c.ManagedAppsRunApplicationActionV1(ctx, virtualMachineId, projectName, applicationAction, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRunApplicationActionV1Response(rsp)
+}
+
 // ManagedAppsGetApplicationContainersV1WithResponse Get application containers
 //
 // Read the state of every container of an installed app, such as `redis` restarting or the app `unhealthy`.
@@ -129068,6 +129779,52 @@ func (c *ClientWithResponses) ManagedAppsGetCatalogAppV1WithResponse(ctx context
 		return nil, err
 	}
 	return ParseManagedAppsGetCatalogAppV1Response(rsp)
+}
+
+// ManagedAppsDeployApplicationV1WithBodyWithResponse Deploy application
+//
+// Deploy a catalog app on a Managed apps virtual machine that has no app,
+// or redeploy the installed app with a new .env.
+// A virtual machine runs one app, so do not deploy a different app next to the installed one:
+// to switch apps, change the virtual machine's app instead.
+// A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
+// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
+// keeps the current one on a redeploy and is refused on a new install.
+//
+// Follow the returned action ID until it reaches `success` or `error`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy (the `ManagedAppsDeployApplicationV1` operationId).
+func (c *ClientWithResponses) ManagedAppsDeployApplicationV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsDeployApplicationV1Response, error) {
+	rsp, err := c.ManagedAppsDeployApplicationV1WithBody(ctx, virtualMachineId, catalogApplicationId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsDeployApplicationV1Response(rsp)
+}
+
+// ManagedAppsDeployApplicationV1WithResponse Deploy application
+//
+// Deploy a catalog app on a Managed apps virtual machine that has no app,
+// or redeploy the installed app with a new .env.
+// A virtual machine runs one app, so do not deploy a different app next to the installed one:
+// to switch apps, change the virtual machine's app instead.
+// A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
+// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
+// keeps the current one on a redeploy and is refused on a new install.
+//
+// Follow the returned action ID until it reaches `success` or `error`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy (the `ManagedAppsDeployApplicationV1` operationId).
+func (c *ClientWithResponses) ManagedAppsDeployApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, body ManagedAppsDeployApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsDeployApplicationV1Response, error) {
+	rsp, err := c.ManagedAppsDeployApplicationV1(ctx, virtualMachineId, catalogApplicationId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsDeployApplicationV1Response(rsp)
 }
 
 // ManagedAppsGetVirtualMachineMetricsV1WithResponse Get virtual machine metrics
@@ -130133,6 +130890,9 @@ func (c *ClientWithResponses) ReachListPlanFeatureAccessV1WithResponse(ctx conte
 //
 // Each form carries a reference to the template that renders it. Get the form details for a
 // directly usable template URL and for the tags the form puts on the contacts it captures.
+//
+// Inline forms are listed by default. Set `type` to `popup` to list popups instead, with each
+// popup's `variant` and the `websites` it shows on.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149644,6 +150404,60 @@ func ParseManagedAppsGetApplicationSettingsV1Response(rsp *http.Response) (*Mana
 	return response, nil
 }
 
+// ParseManagedAppsRunApplicationActionV1Response parses an HTTP response from a ManagedAppsRunApplicationActionV1WithResponse call
+func ParseManagedAppsRunApplicationActionV1Response(rsp *http.Response) (*ManagedAppsRunApplicationActionV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsRunApplicationActionV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1ApplicationActionResultResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseManagedAppsGetApplicationContainersV1Response parses an HTTP response from a ManagedAppsGetApplicationContainersV1WithResponse call
 func ParseManagedAppsGetApplicationContainersV1Response(rsp *http.Response) (*ManagedAppsGetApplicationContainersV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -150061,6 +150875,60 @@ func ParseManagedAppsGetCatalogAppV1Response(rsp *http.Response) (*ManagedAppsGe
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsDeployApplicationV1Response parses an HTTP response from a ManagedAppsDeployApplicationV1WithResponse call
+func ParseManagedAppsDeployApplicationV1Response(rsp *http.Response) (*ManagedAppsDeployApplicationV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsDeployApplicationV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

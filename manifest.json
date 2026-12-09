@@ -2069,6 +2069,11 @@
     "method": "DELETE",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}"
   },
+  "managed-apps_deployApplicationV1": {
+    "command": "hostinger managed-apps applications deploy",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy"
+  },
   "managed-apps_getActionV1": {
     "command": "hostinger managed-apps actions get",
     "method": "GET",
@@ -2133,6 +2138,11 @@
     "command": "hostinger managed-apps applications restart",
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart"
+  },
+  "managed-apps_runApplicationActionV1": {
+    "command": "hostinger managed-apps applications run-action",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction}"
   },
   "managed-apps_saveApplicationSettingsV1": {
     "command": "hostinger managed-apps applications save-settings",

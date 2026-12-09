@@ -9,6 +9,9 @@ Get a paginated list of the signup forms in a profile.
 Each form carries a reference to the template that renders it. Get the form details for a
 directly usable template URL and for the tags the form puts on the contacts it captures.
 
+Inline forms are listed by default. Set `type` to `popup` to list popups instead, with each
+popup's `variant` and the `websites` it shows on.
+
 ```
 hostinger reach forms list <profile-uuid> [flags]
 ```
@@ -27,6 +30,7 @@ hostinger reach forms list <profile-uuid> [flags]
       --page int            Page number
       --per-page int        Number of items per page (default 25)
       --status string       Return only forms with this status. (one of: active, paused, draft)
+      --type form           Return only forms of this type. Defaults to form. (one of: form, popup) (default "form")
 ```
 
 ### Options inherited from parent commands
