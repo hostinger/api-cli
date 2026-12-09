@@ -32541,7 +32541,8 @@ type ClientInterface interface {
 	// domain or an alias.
 	//
 	// Returns 404 when the domain does not exist or does not belong to the
-	// authenticated client.
+	// authenticated client. Returns 409 while the website is still being set up,
+	// or while its domain is being changed; retry after the `Retry-After` header.
 	//
 	// Website removal is processed asynchronously and can take a few minutes to
 	// complete. The response returns before the removal finishes.
@@ -46871,7 +46872,8 @@ func (c *Client) HostingCreateWebsiteV1(ctx context.Context, body HostingCreateW
 // domain or an alias.
 //
 // Returns 404 when the domain does not exist or does not belong to the
-// authenticated client.
+// authenticated client. Returns 409 while the website is still being set up,
+// or while its domain is being changed; retry after the `Retry-After` header.
 //
 // Website removal is processed asynchronously and can take a few minutes to
 // complete. The response returns before the removal finishes.
@@ -85430,7 +85432,8 @@ type ClientWithResponsesInterface interface {
 	// domain or an alias.
 	//
 	// Returns 404 when the domain does not exist or does not belong to the
-	// authenticated client.
+	// authenticated client. Returns 409 while the website is still being set up,
+	// or while its domain is being changed; retry after the `Retry-After` header.
 	//
 	// Website removal is processed asynchronously and can take a few minutes to
 	// complete. The response returns before the removal finishes.
@@ -107922,6 +107925,11 @@ func (r HostingCreateWebsiteV1Response) ContentType() string {
 	return ""
 }
 
+// HostingDeleteWebsiteV1Response409Headers the declared response headers of an HTTP 409 response for HostingDeleteWebsiteV1
+type HostingDeleteWebsiteV1Response409Headers struct {
+	RetryAfter *int
+}
+
 type HostingDeleteWebsiteV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -107929,10 +107937,14 @@ type HostingDeleteWebsiteV1Response struct {
 	JSON200 *CommonSuccessEmptyResource
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *CommonResponseUnprocessableContentResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *HostingDeleteWebsiteV1Response409Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -107943,6 +107955,11 @@ func (r HostingDeleteWebsiteV1Response) GetJSON200() *CommonSuccessEmptyResource
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r HostingDeleteWebsiteV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingDeleteWebsiteV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -130959,7 +130976,8 @@ func (c *ClientWithResponses) HostingCreateWebsiteV1WithResponse(ctx context.Con
 // domain or an alias.
 //
 // Returns 404 when the domain does not exist or does not belong to the
-// authenticated client.
+// authenticated client. Returns 409 while the website is still being set up,
+// or while its domain is being changed; retry after the `Retry-After` header.
 //
 // Website removal is processed asynchronously and can take a few minutes to
 // complete. The response returns before the removal finishes.
@@ -150744,6 +150762,13 @@ func ParseHostingDeleteWebsiteV1Response(rsp *http.Response) (*HostingDeleteWebs
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest CommonResponseUnprocessableContentResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -150758,6 +150783,19 @@ func ParseHostingDeleteWebsiteV1Response(rsp *http.Response) (*HostingDeleteWebs
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers HostingDeleteWebsiteV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil
