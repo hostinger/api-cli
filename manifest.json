@@ -2059,6 +2059,11 @@
     "method": "PATCH",
     "path": "/api/mail/v1/webhooks/{webhookId}"
   },
+  "managed-apps_changeVirtualMachineApplicationV1": {
+    "command": "hostinger managed-apps virtual-machines change-application",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate"
+  },
   "managed-apps_deleteApplicationV1": {
     "command": "hostinger managed-apps applications delete",
     "method": "DELETE",
@@ -2133,6 +2138,11 @@
     "command": "hostinger managed-apps applications save-settings",
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy"
+  },
+  "managed-apps_setupVirtualMachineV1": {
+    "command": "hostinger managed-apps virtual-machines setup",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup"
   },
   "managed-apps_startApplicationV1": {
     "command": "hostinger managed-apps applications start",

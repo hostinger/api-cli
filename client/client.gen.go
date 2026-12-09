@@ -17714,6 +17714,37 @@ type ManagedAppsV1VirtualMachineDomainResource struct {
 // Example: active
 type ManagedAppsV1VirtualMachineDomainResourceState string
 
+// ManagedAppsV1VirtualMachineRecreateRequest defines model for ManagedApps.V1.VirtualMachine.RecreateRequest.
+type ManagedAppsV1VirtualMachineRecreateRequest struct {
+	// CatalogApplicationId Catalog app to deploy on the recreated virtual machine; may be the app it already runs
+	//
+	// Example: 6
+	CatalogApplicationId int `json:"catalog_application_id"`
+
+	// Environment .env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a `__REDACTED__` value, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs
+	//
+	// Example: OPENCLAW_GATEWAY_TOKEN=4f9c2e
+	Environment *string `json:"environment"`
+}
+
+// ManagedAppsV1VirtualMachineSetupRequest defines model for ManagedApps.V1.VirtualMachine.SetupRequest.
+type ManagedAppsV1VirtualMachineSetupRequest struct {
+	// CatalogApplicationId Catalog app to deploy once the virtual machine is running
+	//
+	// Example: 6
+	CatalogApplicationId int `json:"catalog_application_id"`
+
+	// DataCenterId Data center to create the virtual machine in
+	//
+	// Example: 11
+	DataCenterId int `json:"data_center_id"`
+
+	// Environment .env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a `__REDACTED__` value, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs
+	//
+	// Example: OPENCLAW_GATEWAY_TOKEN=4f9c2e
+	Environment *string `json:"environment"`
+}
+
 // ManagedAppsV1VirtualMachineVirtualMachineCollection Array of [`ManagedApps.V1.VirtualMachine.VirtualMachineResource`](#model/managedappsv1virtualmachinevirtualmachineresource)
 type ManagedAppsV1VirtualMachineVirtualMachineCollection = []ManagedAppsV1VirtualMachineVirtualMachineResource
 
@@ -23877,6 +23908,12 @@ type MailUpdateWebhookV1JSONRequestBody = MailV1SchemaUpdateWebhookRequestSchema
 
 // ManagedAppsSaveApplicationSettingsV1JSONRequestBody defines body for ManagedAppsSaveApplicationSettingsV1 for application/json ContentType.
 type ManagedAppsSaveApplicationSettingsV1JSONRequestBody = ManagedAppsV1ApplicationSaveSettingsRequest
+
+// ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody defines body for ManagedAppsChangeVirtualMachineApplicationV1 for application/json ContentType.
+type ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody = ManagedAppsV1VirtualMachineRecreateRequest
+
+// ManagedAppsSetupVirtualMachineV1JSONRequestBody defines body for ManagedAppsSetupVirtualMachineV1 for application/json ContentType.
+type ManagedAppsSetupVirtualMachineV1JSONRequestBody = ManagedAppsV1VirtualMachineSetupRequest
 
 // ReachCreateANewContactV1JSONRequestBody defines body for ReachCreateANewContactV1 for application/json ContentType.
 //
@@ -32930,6 +32967,62 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics (the `ManagedAppsGetVirtualMachineMetricsV1` operationId).
 	ManagedAppsGetVirtualMachineMetricsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsChangeVirtualMachineApplicationV1WithBody Change virtual machine application
+	//
+	// Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
+	// catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
+	// snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.
+	//
+	// Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+	// runs as a second action after it, listed in the virtual machine's actions.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
+	ManagedAppsChangeVirtualMachineApplicationV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsChangeVirtualMachineApplicationV1 Change virtual machine application
+	//
+	// Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
+	// catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
+	// snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.
+	//
+	// Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+	// runs as a second action after it, listed in the virtual machine's actions.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
+	ManagedAppsChangeVirtualMachineApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsSetupVirtualMachineV1WithBody Setup virtual machine
+	//
+	// Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
+	// The virtual machine is created first and the app is deployed once it is running; settings the catalog
+	// generates are filled in, and the time zone comes from the data center.
+	//
+	// Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+	// runs as a second action after it, listed in the virtual machine's actions.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
+	ManagedAppsSetupVirtualMachineV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsSetupVirtualMachineV1 Setup virtual machine
+	//
+	// Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
+	// The virtual machine is created first and the app is deployed once it is running; settings the catalog
+	// generates are filled in, and the time zone comes from the data center.
+	//
+	// Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+	// runs as a second action after it, listed in the virtual machine's actions.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
+	ManagedAppsSetupVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachListContactsV1 List contacts
 	//
@@ -47698,6 +47791,102 @@ func (c *Client) ManagedAppsGetCatalogAppV1(ctx context.Context, virtualMachineI
 // Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics (the `ManagedAppsGetVirtualMachineMetricsV1` operationId).
 func (c *Client) ManagedAppsGetVirtualMachineMetricsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewManagedAppsGetVirtualMachineMetricsV1Request(c.Server, virtualMachineId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsChangeVirtualMachineApplicationV1WithBody Change virtual machine application
+//
+// Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
+// catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
+// snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.
+//
+// Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+// runs as a second action after it, listed in the virtual machine's actions.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
+func (c *Client) ManagedAppsChangeVirtualMachineApplicationV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsChangeVirtualMachineApplicationV1RequestWithBody(c.Server, virtualMachineId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsChangeVirtualMachineApplicationV1 Change virtual machine application
+//
+// Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
+// catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
+// snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.
+//
+// Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+// runs as a second action after it, listed in the virtual machine's actions.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
+func (c *Client) ManagedAppsChangeVirtualMachineApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsChangeVirtualMachineApplicationV1Request(c.Server, virtualMachineId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsSetupVirtualMachineV1WithBody Setup virtual machine
+//
+// Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
+// The virtual machine is created first and the app is deployed once it is running; settings the catalog
+// generates are filled in, and the time zone comes from the data center.
+//
+// Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+// runs as a second action after it, listed in the virtual machine's actions.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
+func (c *Client) ManagedAppsSetupVirtualMachineV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsSetupVirtualMachineV1RequestWithBody(c.Server, virtualMachineId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsSetupVirtualMachineV1 Setup virtual machine
+//
+// Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
+// The virtual machine is created first and the app is deployed once it is running; settings the catalog
+// generates are filled in, and the time zone comes from the data center.
+//
+// Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+// runs as a second action after it, listed in the virtual machine's actions.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
+func (c *Client) ManagedAppsSetupVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsSetupVirtualMachineV1Request(c.Server, virtualMachineId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -70044,6 +70233,100 @@ func NewManagedAppsGetVirtualMachineMetricsV1Request(server string, virtualMachi
 	return req, nil
 }
 
+// NewManagedAppsChangeVirtualMachineApplicationV1Request calls the generic ManagedAppsChangeVirtualMachineApplicationV1 builder with application/json body
+func NewManagedAppsChangeVirtualMachineApplicationV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewManagedAppsChangeVirtualMachineApplicationV1RequestWithBody(server, virtualMachineId, "application/json", bodyReader)
+}
+
+// NewManagedAppsChangeVirtualMachineApplicationV1RequestWithBody constructs an http.Request for the ManagedAppsChangeVirtualMachineApplicationV1 method, with any body, and a specified content type
+func NewManagedAppsChangeVirtualMachineApplicationV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/recreate"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewManagedAppsSetupVirtualMachineV1Request calls the generic ManagedAppsSetupVirtualMachineV1 builder with application/json body
+func NewManagedAppsSetupVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewManagedAppsSetupVirtualMachineV1RequestWithBody(server, virtualMachineId, "application/json", bodyReader)
+}
+
+// NewManagedAppsSetupVirtualMachineV1RequestWithBody constructs an http.Request for the ManagedAppsSetupVirtualMachineV1 method, with any body, and a specified content type
+func NewManagedAppsSetupVirtualMachineV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/setup"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewReachListContactsV1Request constructs an http.Request for the ReachListContactsV1 method
 func NewReachListContactsV1Request(server string, params *ReachListContactsV1Params) (*http.Request, error) {
 	var err error
@@ -84140,6 +84423,62 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics (the `ManagedAppsGetVirtualMachineMetricsV1` operationId).
 	ManagedAppsGetVirtualMachineMetricsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params, reqEditors ...RequestEditorFn) (*ManagedAppsGetVirtualMachineMetricsV1Response, error)
+
+	// ManagedAppsChangeVirtualMachineApplicationV1WithBodyWithResponse Change virtual machine application
+	//
+	// Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
+	// catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
+	// snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.
+	//
+	// Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+	// runs as a second action after it, listed in the virtual machine's actions.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
+	ManagedAppsChangeVirtualMachineApplicationV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsChangeVirtualMachineApplicationV1Response, error)
+
+	// ManagedAppsChangeVirtualMachineApplicationV1WithResponse Change virtual machine application
+	//
+	// Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
+	// catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
+	// snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.
+	//
+	// Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+	// runs as a second action after it, listed in the virtual machine's actions.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
+	ManagedAppsChangeVirtualMachineApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsChangeVirtualMachineApplicationV1Response, error)
+
+	// ManagedAppsSetupVirtualMachineV1WithBodyWithResponse Setup virtual machine
+	//
+	// Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
+	// The virtual machine is created first and the app is deployed once it is running; settings the catalog
+	// generates are filled in, and the time zone comes from the data center.
+	//
+	// Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+	// runs as a second action after it, listed in the virtual machine's actions.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
+	ManagedAppsSetupVirtualMachineV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsSetupVirtualMachineV1Response, error)
+
+	// ManagedAppsSetupVirtualMachineV1WithResponse Setup virtual machine
+	//
+	// Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
+	// The virtual machine is created first and the app is deployed once it is running; settings the catalog
+	// generates are filled in, and the time zone comes from the data center.
+	//
+	// Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+	// runs as a second action after it, listed in the virtual machine's actions.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
+	ManagedAppsSetupVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsSetupVirtualMachineV1Response, error)
 
 	// ReachListContactsV1WithResponse List contacts
 	//
@@ -109489,6 +109828,144 @@ func (r ManagedAppsGetVirtualMachineMetricsV1Response) ContentType() string {
 	return ""
 }
 
+type ManagedAppsChangeVirtualMachineApplicationV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsChangeVirtualMachineApplicationV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsChangeVirtualMachineApplicationV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsChangeVirtualMachineApplicationV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsChangeVirtualMachineApplicationV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsChangeVirtualMachineApplicationV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsChangeVirtualMachineApplicationV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsChangeVirtualMachineApplicationV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsChangeVirtualMachineApplicationV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsChangeVirtualMachineApplicationV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsSetupVirtualMachineV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsSetupVirtualMachineV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsSetupVirtualMachineV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsSetupVirtualMachineV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsSetupVirtualMachineV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsSetupVirtualMachineV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsSetupVirtualMachineV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsSetupVirtualMachineV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsSetupVirtualMachineV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsSetupVirtualMachineV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ReachListContactsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -128609,6 +129086,86 @@ func (c *ClientWithResponses) ManagedAppsGetVirtualMachineMetricsV1WithResponse(
 		return nil, err
 	}
 	return ParseManagedAppsGetVirtualMachineMetricsV1Response(rsp)
+}
+
+// ManagedAppsChangeVirtualMachineApplicationV1WithBodyWithResponse Change virtual machine application
+//
+// Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
+// catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
+// snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.
+//
+// Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+// runs as a second action after it, listed in the virtual machine's actions.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
+func (c *ClientWithResponses) ManagedAppsChangeVirtualMachineApplicationV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsChangeVirtualMachineApplicationV1Response, error) {
+	rsp, err := c.ManagedAppsChangeVirtualMachineApplicationV1WithBody(ctx, virtualMachineId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsChangeVirtualMachineApplicationV1Response(rsp)
+}
+
+// ManagedAppsChangeVirtualMachineApplicationV1WithResponse Change virtual machine application
+//
+// Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
+// catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
+// snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.
+//
+// Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+// runs as a second action after it, listed in the virtual machine's actions.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
+func (c *ClientWithResponses) ManagedAppsChangeVirtualMachineApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsChangeVirtualMachineApplicationV1Response, error) {
+	rsp, err := c.ManagedAppsChangeVirtualMachineApplicationV1(ctx, virtualMachineId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsChangeVirtualMachineApplicationV1Response(rsp)
+}
+
+// ManagedAppsSetupVirtualMachineV1WithBodyWithResponse Setup virtual machine
+//
+// Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
+// The virtual machine is created first and the app is deployed once it is running; settings the catalog
+// generates are filled in, and the time zone comes from the data center.
+//
+// Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+// runs as a second action after it, listed in the virtual machine's actions.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
+func (c *ClientWithResponses) ManagedAppsSetupVirtualMachineV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsSetupVirtualMachineV1Response, error) {
+	rsp, err := c.ManagedAppsSetupVirtualMachineV1WithBody(ctx, virtualMachineId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsSetupVirtualMachineV1Response(rsp)
+}
+
+// ManagedAppsSetupVirtualMachineV1WithResponse Setup virtual machine
+//
+// Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
+// The virtual machine is created first and the app is deployed once it is running; settings the catalog
+// generates are filled in, and the time zone comes from the data center.
+//
+// Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+// runs as a second action after it, listed in the virtual machine's actions.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
+func (c *ClientWithResponses) ManagedAppsSetupVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsSetupVirtualMachineV1Response, error) {
+	rsp, err := c.ManagedAppsSetupVirtualMachineV1(ctx, virtualMachineId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsSetupVirtualMachineV1Response(rsp)
 }
 
 // ReachListContactsV1WithResponse List contacts
@@ -149537,6 +150094,114 @@ func ParseManagedAppsGetVirtualMachineMetricsV1Response(rsp *http.Response) (*Ma
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsChangeVirtualMachineApplicationV1Response parses an HTTP response from a ManagedAppsChangeVirtualMachineApplicationV1WithResponse call
+func ParseManagedAppsChangeVirtualMachineApplicationV1Response(rsp *http.Response) (*ManagedAppsChangeVirtualMachineApplicationV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsChangeVirtualMachineApplicationV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsSetupVirtualMachineV1Response parses an HTTP response from a ManagedAppsSetupVirtualMachineV1WithResponse call
+func ParseManagedAppsSetupVirtualMachineV1Response(rsp *http.Response) (*ManagedAppsSetupVirtualMachineV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsSetupVirtualMachineV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest CommonResponseUnauthorizedResponse

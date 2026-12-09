@@ -1,0 +1,80 @@
+package virtual_machines
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+
+	"github.com/google/uuid"
+	"github.com/hostinger/api-cli/api"
+	"github.com/hostinger/api-cli/output"
+	"github.com/hostinger/api-cli/utils"
+	"github.com/spf13/cobra"
+)
+
+var SetupCmd = &cobra.Command{
+	Use:     "setup <virtual-machine-id>",
+	Short:   "Setup virtual machine",
+	Long:    "Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.\nThe virtual machine is created first and the app is deployed once it is running; settings the catalog\ngenerates are filled in, and the time zone comes from the data center.\n\nReturns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy\nruns as a second action after it, listed in the virtual machine's actions.",
+	Example: "  hostinger managed-apps virtual-machines setup 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f --catalog-application-id 6 --data-center-id 11",
+	ValidArgsFunction: utils.CompleteArgs(
+		&utils.ArgSource{
+			Value: "id",
+			Fetch: func(ctx context.Context, args []string) ([]byte, int, error) {
+				r, err := api.CompletionRequest().ManagedAppsListVirtualMachinesV1WithResponse(ctx)
+				if err != nil {
+					return nil, 0, err
+				}
+				return r.Body, r.StatusCode(), nil
+			},
+		},
+	),
+	RunE: func(cmd *cobra.Command, args []string) error {
+		args = utils.PromptedArgs(cmd, args)
+		body, err := setupBody(cmd)
+		if err != nil {
+			return err
+		}
+		payload, err := json.Marshal(body)
+		if err != nil {
+			return err
+		}
+		call := func(ctx context.Context) ([]byte, int, error) {
+			r, err := api.Request().ManagedAppsSetupVirtualMachineV1WithBodyWithResponse(ctx, uuid.MustParse(args[0]), "application/json", bytes.NewReader(payload))
+			if err != nil {
+				return nil, 0, err
+			}
+			return r.Body, r.StatusCode(), nil
+		}
+		respBody, status, err := call(cmd.Context())
+		if err != nil {
+			return err
+		}
+		return output.Format(cmd, respBody, status)
+	},
+}
+
+func init() {
+	utils.RegisterArgs(SetupCmd, utils.UUIDArg("virtual-machine-id"))
+	SetupCmd.Flags().IntP("catalog-application-id", "", 0, "Catalog app to deploy once the virtual machine is running")
+	SetupCmd.Flags().IntP("data-center-id", "", 0, "Data center to create the virtual machine in")
+	SetupCmd.Flags().StringP("environment", "", "", ".env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a `REDACTED` value, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs")
+	SetupCmd.MarkFlagRequired("catalog-application-id")
+	SetupCmd.MarkFlagRequired("data-center-id")
+	SetupCmd.RegisterFlagCompletionFunc("catalog-application-id", cobra.NoFileCompletions)
+	SetupCmd.RegisterFlagCompletionFunc("data-center-id", cobra.NoFileCompletions)
+	SetupCmd.RegisterFlagCompletionFunc("environment", cobra.NoFileCompletions)
+}
+
+func setupBody(cmd *cobra.Command) (map[string]any, error) {
+	body := map[string]any{}
+	catalogApplicationIdVal, _ := cmd.Flags().GetInt("catalog-application-id")
+	body["catalog_application_id"] = catalogApplicationIdVal
+	dataCenterIdVal, _ := cmd.Flags().GetInt("data-center-id")
+	body["data_center_id"] = dataCenterIdVal
+	if cmd.Flags().Changed("environment") {
+		v, _ := cmd.Flags().GetString("environment")
+		body["environment"] = v
+	}
+	return body, nil
+}
