@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: fireactions-c2-m4
     environment: release
     steps:
       - name: Get GitHub token
