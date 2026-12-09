@@ -6272,6 +6272,30 @@ func (e AgencyTimeFrameHours) Valid() bool {
 	}
 }
 
+// Defines values for AiRouterUsagePeriod.
+const (
+	AiRouterUsagePeriodN1h  AiRouterUsagePeriod = "1h"
+	AiRouterUsagePeriodN24h AiRouterUsagePeriod = "24h"
+	AiRouterUsagePeriodN30d AiRouterUsagePeriod = "30d"
+	AiRouterUsagePeriodN7d  AiRouterUsagePeriod = "7d"
+)
+
+// Valid indicates whether the value is a known member of the AiRouterUsagePeriod enum.
+func (e AiRouterUsagePeriod) Valid() bool {
+	switch e {
+	case AiRouterUsagePeriodN1h:
+		return true
+	case AiRouterUsagePeriodN24h:
+		return true
+	case AiRouterUsagePeriodN30d:
+		return true
+	case AiRouterUsagePeriodN7d:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Category.
 const (
 	CategoryDOMAIN  Category = "DOMAIN"
@@ -6785,6 +6809,54 @@ func (e AgencyHostingListAgencyPlanWebsitesV1ParamsWebsiteTypes) Valid() bool {
 	case AgencyHostingListAgencyPlanWebsitesV1ParamsWebsiteTypesOther:
 		return true
 	case AgencyHostingListAgencyPlanWebsitesV1ParamsWebsiteTypesWordpress:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiRouterGetAIRouterAccountUsageV1ParamsPeriod.
+const (
+	AiRouterGetAIRouterAccountUsageV1ParamsPeriodN1h  AiRouterGetAIRouterAccountUsageV1ParamsPeriod = "1h"
+	AiRouterGetAIRouterAccountUsageV1ParamsPeriodN24h AiRouterGetAIRouterAccountUsageV1ParamsPeriod = "24h"
+	AiRouterGetAIRouterAccountUsageV1ParamsPeriodN30d AiRouterGetAIRouterAccountUsageV1ParamsPeriod = "30d"
+	AiRouterGetAIRouterAccountUsageV1ParamsPeriodN7d  AiRouterGetAIRouterAccountUsageV1ParamsPeriod = "7d"
+)
+
+// Valid indicates whether the value is a known member of the AiRouterGetAIRouterAccountUsageV1ParamsPeriod enum.
+func (e AiRouterGetAIRouterAccountUsageV1ParamsPeriod) Valid() bool {
+	switch e {
+	case AiRouterGetAIRouterAccountUsageV1ParamsPeriodN1h:
+		return true
+	case AiRouterGetAIRouterAccountUsageV1ParamsPeriodN24h:
+		return true
+	case AiRouterGetAIRouterAccountUsageV1ParamsPeriodN30d:
+		return true
+	case AiRouterGetAIRouterAccountUsageV1ParamsPeriodN7d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriod.
+const (
+	AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriodN1h  AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriod = "1h"
+	AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriodN24h AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriod = "24h"
+	AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriodN30d AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriod = "30d"
+	AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriodN7d  AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriod = "7d"
+)
+
+// Valid indicates whether the value is a known member of the AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriod enum.
+func (e AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriod) Valid() bool {
+	switch e {
+	case AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriodN1h:
+		return true
+	case AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriodN24h:
+		return true
+	case AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriodN30d:
+		return true
+	case AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriodN7d:
 		return true
 	default:
 		return false
@@ -7796,6 +7868,32 @@ func (e VPSGetMetricsV2ParamsPeriod) Valid() bool {
 	}
 }
 
+// AIRouterV1BudgetBudgetResource defines model for AIRouter.V1.Budget.BudgetResource.
+type AIRouterV1BudgetBudgetResource struct {
+	// BudgetDaily Account-wide daily spend cap in credits (1 credit = $0.01), `null` when unlimited
+	//
+	// Example: 1050.00
+	BudgetDaily *string `json:"budget_daily"`
+
+	// BudgetMonthly Account-wide monthly spend cap in credits (1 credit = $0.01), `null` when unlimited
+	//
+	// Example: 10000.00
+	BudgetMonthly *string `json:"budget_monthly"`
+}
+
+// AIRouterV1BudgetUpdateRequest defines model for AIRouter.V1.Budget.UpdateRequest.
+type AIRouterV1BudgetUpdateRequest struct {
+	// BudgetDaily Account-wide daily spend cap in credits (1 credit = $0.01), at most 10 decimal places. `0` or `null` means unlimited, otherwise at least 1
+	//
+	// Example: 1050
+	BudgetDaily *float32 `json:"budget_daily"`
+
+	// BudgetMonthly Account-wide monthly spend cap in credits (1 credit = $0.01), at most 10 decimal places. `0` or `null` means unlimited, otherwise at least 1. Must not be below `budget_daily`
+	//
+	// Example: 10000
+	BudgetMonthly *float32 `json:"budget_monthly"`
+}
+
 // AIRouterV1KeyKeyCollection Array of [`AIRouter.V1.Key.KeyResource`](#model/airouterv1keykeyresource)
 type AIRouterV1KeyKeyCollection = []AIRouterV1KeyKeyResource
 
@@ -7958,6 +8056,239 @@ type AIRouterV1KeyUpdateRequest struct {
 	//
 	// Example: false
 	IsStrictParameterMode *bool `json:"is_strict_parameter_mode,omitempty"`
+}
+
+// AIRouterV1ModelModelCollection Array of [`AIRouter.V1.Model.ModelResource`](#model/airouterv1modelmodelresource)
+type AIRouterV1ModelModelCollection = []AIRouterV1ModelModelResource
+
+// AIRouterV1ModelModelPricingResource defines model for AIRouter.V1.Model.ModelPricingResource.
+type AIRouterV1ModelModelPricingResource struct {
+	// CacheReadCostPerToken Credits (1 credit = $0.01) per input token read from the cache, 10 decimal places, `null` when not priced
+	//
+	// Example: 0.0000125000
+	CacheReadCostPerToken *string `json:"cache_read_cost_per_token"`
+
+	// CacheWrite1hCostPerToken Credits (1 credit = $0.01) per input token written to the one-hour cache, 10 decimal places, `null` when not priced
+	//
+	// Example: 0.0002500000
+	CacheWrite1hCostPerToken *string `json:"cache_write_1h_cost_per_token"`
+
+	// CacheWriteCostPerToken Credits (1 credit = $0.01) per input token written to the cache, 10 decimal places, `null` when not priced
+	//
+	// Example: 0.0001562500
+	CacheWriteCostPerToken *string `json:"cache_write_cost_per_token"`
+
+	// InputCostPerToken Credits (1 credit = $0.01) per input token, 10 decimal places
+	//
+	// Example: 0.0001250000
+	InputCostPerToken *string `json:"input_cost_per_token,omitempty"`
+
+	// OutputCostPerToken Credits (1 credit = $0.01) per output token, 10 decimal places
+	//
+	// Example: 0.0010000000
+	OutputCostPerToken *string `json:"output_cost_per_token,omitempty"`
+}
+
+// AIRouterV1ModelModelResource defines model for AIRouter.V1.Model.ModelResource.
+type AIRouterV1ModelModelResource struct {
+	// Code Model code to pass as `model` in AI Router requests and in a key's `blocked_models`
+	//
+	// Example: gpt-5
+	Code *string `json:"code,omitempty"`
+
+	// ContextSize Context window in tokens
+	//
+	// Example: 400000
+	ContextSize *int `json:"context_size,omitempty"`
+
+	// CreatedAt Example: 2026-09-01T10:00:00Z
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// ExpirationDate When the model stops being available, `null` when no date is set
+	//
+	// Example: 2027-06-30T00:00:00Z
+	ExpirationDate *time.Time `json:"expiration_date"`
+
+	// Id Model ID
+	//
+	// Example: 7
+	Id *int `json:"id,omitempty"`
+
+	// IsFeatured Whether the model is highlighted in the catalog
+	//
+	// Example: true
+	IsFeatured *bool `json:"is_featured,omitempty"`
+
+	// Labels Display labels, in catalog order
+	Labels *[]string `json:"labels,omitempty"`
+
+	// MaxInputTokens Most input tokens a request can send
+	//
+	// Example: 272000
+	MaxInputTokens *int `json:"max_input_tokens"`
+
+	// MaxOutputTokens Most tokens a response can contain
+	//
+	// Example: 128000
+	MaxOutputTokens *int `json:"max_output_tokens"`
+
+	// Name Example: GPT-5
+	Name *string `json:"name,omitempty"`
+
+	// OwnedBy Model provider
+	//
+	// Example: openai
+	OwnedBy *string                              `json:"owned_by"`
+	Pricing *AIRouterV1ModelModelPricingResource `json:"pricing,omitempty"`
+
+	// SupportedEndpoints AI Router endpoints the model can be called through
+	SupportedEndpoints *[]string `json:"supported_endpoints,omitempty"`
+
+	// SupportedParameters Request parameters the model accepts, `null` when not declared
+	SupportedParameters *[]string `json:"supported_parameters"`
+}
+
+// AIRouterV1UsageUsageMetricsResource defines model for AIRouter.V1.Usage.UsageMetricsResource.
+type AIRouterV1UsageUsageMetricsResource struct {
+	// AvgLatencyMs Mean request latency in milliseconds, `0` when there were no requests
+	//
+	// Example: 812
+	AvgLatencyMs *int `json:"avg_latency_ms,omitempty"`
+
+	// CacheOptimization Credits saved by prompt caching (1 credit = $0.01), 8 decimal places, informational only
+	//
+	// Example: 3.21000000
+	CacheOptimization *string `json:"cache_optimization,omitempty"`
+
+	// CacheReadTokens Example: 700
+	CacheReadTokens *int `json:"cache_read_tokens,omitempty"`
+
+	// CacheWriteTokens Example: 0
+	CacheWriteTokens *int `json:"cache_write_tokens,omitempty"`
+
+	// ChargedCost Credits charged (1 credit = $0.01), 8 decimal places
+	//
+	// Example: 12.34567800
+	ChargedCost *string `json:"charged_cost,omitempty"`
+
+	// Errors Example: 3
+	Errors *int `json:"errors,omitempty"`
+
+	// InputTokens Example: 12500
+	InputTokens *int `json:"input_tokens,omitempty"`
+
+	// OutputTokens Example: 4300
+	OutputTokens *int `json:"output_tokens,omitempty"`
+
+	// Requests Example: 128
+	Requests *int `json:"requests,omitempty"`
+}
+
+// AIRouterV1UsageUsageStatsBucketResource defines model for AIRouter.V1.Usage.UsageStatsBucketResource.
+type AIRouterV1UsageUsageStatsBucketResource struct {
+	// AvgLatencyMs Mean request latency in milliseconds, `0` when there were no requests
+	//
+	// Example: 812
+	AvgLatencyMs *int `json:"avg_latency_ms,omitempty"`
+
+	// CacheOptimization Credits saved by prompt caching (1 credit = $0.01), 8 decimal places, informational only
+	//
+	// Example: 3.21000000
+	CacheOptimization *string `json:"cache_optimization,omitempty"`
+
+	// CacheReadTokens Example: 700
+	CacheReadTokens *int `json:"cache_read_tokens,omitempty"`
+
+	// CacheWriteTokens Example: 0
+	CacheWriteTokens *int `json:"cache_write_tokens,omitempty"`
+
+	// ChargedCost Credits charged (1 credit = $0.01), 8 decimal places
+	//
+	// Example: 12.34567800
+	ChargedCost *string `json:"charged_cost,omitempty"`
+
+	// Date Bucket start in UTC, formatted `Y-m-d H:i:s`. Daily buckets start at 00:00:00
+	//
+	// Example: 2026-12-01 00:00:00
+	Date *string `json:"date,omitempty"`
+
+	// Errors Example: 3
+	Errors *int `json:"errors,omitempty"`
+
+	// InputTokens Example: 12500
+	InputTokens *int `json:"input_tokens,omitempty"`
+
+	// Models Usage in this bucket per model, ordered by model code
+	Models *[]AIRouterV1UsageUsageStatsModelResource `json:"models,omitempty"`
+
+	// OutputTokens Example: 4300
+	OutputTokens *int `json:"output_tokens,omitempty"`
+
+	// Requests Example: 128
+	Requests *int `json:"requests,omitempty"`
+}
+
+// AIRouterV1UsageUsageStatsModelResource defines model for AIRouter.V1.Usage.UsageStatsModelResource.
+type AIRouterV1UsageUsageStatsModelResource struct {
+	// AvgLatencyMs Mean request latency in milliseconds, `0` when there were no requests
+	//
+	// Example: 812
+	AvgLatencyMs *int `json:"avg_latency_ms,omitempty"`
+
+	// CacheOptimization Credits saved by prompt caching (1 credit = $0.01), 8 decimal places, informational only
+	//
+	// Example: 3.21000000
+	CacheOptimization *string `json:"cache_optimization,omitempty"`
+
+	// CacheReadTokens Example: 700
+	CacheReadTokens *int `json:"cache_read_tokens,omitempty"`
+
+	// CacheWriteTokens Example: 0
+	CacheWriteTokens *int `json:"cache_write_tokens,omitempty"`
+
+	// ChargedCost Credits charged (1 credit = $0.01), 8 decimal places
+	//
+	// Example: 12.34567800
+	ChargedCost *string `json:"charged_cost,omitempty"`
+
+	// Errors Example: 3
+	Errors *int `json:"errors,omitempty"`
+
+	// InputTokens Example: 12500
+	InputTokens *int `json:"input_tokens,omitempty"`
+
+	// Model Model code
+	//
+	// Example: gpt-5
+	Model *string `json:"model,omitempty"`
+
+	// Name Model name from the catalog, `null` when the model is no longer in it
+	//
+	// Example: GPT-5
+	Name *string `json:"name"`
+
+	// OutputTokens Example: 4300
+	OutputTokens *int `json:"output_tokens,omitempty"`
+
+	// Requests Example: 128
+	Requests *int `json:"requests,omitempty"`
+}
+
+// AIRouterV1UsageUsageStatsResource defines model for AIRouter.V1.Usage.UsageStatsResource.
+type AIRouterV1UsageUsageStatsResource struct {
+	// Since Start of the period
+	//
+	// Example: 2026-11-30T10:00:00Z
+	Since *time.Time `json:"since,omitempty"`
+
+	// Stats Buckets sized by `period`, oldest first. Buckets without traffic are omitted
+	Stats  *[]AIRouterV1UsageUsageStatsBucketResource `json:"stats,omitempty"`
+	Totals *AIRouterV1UsageUsageMetricsResource       `json:"totals,omitempty"`
+
+	// Until End of the period, when the stats were generated
+	//
+	// Example: 2026-12-01T10:00:00Z
+	Until *time.Time `json:"until,omitempty"`
 }
 
 // AgencyHostingV1DatacentersCoordinatesResource defines model for AgencyHosting.V1.Datacenters.CoordinatesResource.
@@ -22258,6 +22589,9 @@ type AgencyTimeFrameHours int
 // AgentReadinessDomainPath Example: example.com
 type AgentReadinessDomainPath = string
 
+// AiRouterUsagePeriod Example: 7d
+type AiRouterUsagePeriod string
+
 // AutomationUuid Example: 550e8400-e09b-41d4-a716-400055000000
 type AutomationUuid = string
 
@@ -22801,6 +23135,24 @@ type AgencyHostingListWebsiteDatabasesV1Params struct {
 	// PerPage Number of items per page
 	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
 }
+
+// AiRouterGetAIRouterAccountUsageV1Params defines parameters for AiRouterGetAIRouterAccountUsageV1.
+type AiRouterGetAIRouterAccountUsageV1Params struct {
+	// Period Trailing time range ending now: `1h` or `24h` (hourly buckets), `7d` or `30d` (daily buckets)
+	Period *AiRouterGetAIRouterAccountUsageV1ParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
+}
+
+// AiRouterGetAIRouterAccountUsageV1ParamsPeriod defines parameters for AiRouterGetAIRouterAccountUsageV1.
+type AiRouterGetAIRouterAccountUsageV1ParamsPeriod string
+
+// AiRouterGetAIRouterAPIKeyUsageV1Params defines parameters for AiRouterGetAIRouterAPIKeyUsageV1.
+type AiRouterGetAIRouterAPIKeyUsageV1Params struct {
+	// Period Trailing time range ending now: `1h` or `24h` (hourly buckets), `7d` or `30d` (daily buckets)
+	Period *AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
+}
+
+// AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriod defines parameters for AiRouterGetAIRouterAPIKeyUsageV1.
+type AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriod string
 
 // BillingGetCatalogItemListV1Params defines parameters for BillingGetCatalogItemListV1.
 type BillingGetCatalogItemListV1Params struct {
@@ -23790,6 +24142,9 @@ type AgencyHostingChangeWordPressVersionV1JSONRequestBody = AgencyHostingV1WordP
 
 // AgentReadinessRunAgentReadinessScanV1JSONRequestBody defines body for AgentReadinessRunAgentReadinessScanV1 for application/json ContentType.
 type AgentReadinessRunAgentReadinessScanV1JSONRequestBody = AgentReadinessV1ScansRunScanRequest
+
+// AiRouterSetAIRouterAccountBudgetV1JSONRequestBody defines body for AiRouterSetAIRouterAccountBudgetV1 for application/json ContentType.
+type AiRouterSetAIRouterAccountBudgetV1JSONRequestBody = AIRouterV1BudgetUpdateRequest
 
 // AiRouterCreateAIRouterAPIKeyV1JSONRequestBody defines body for AiRouterCreateAIRouterAPIKeyV1 for application/json ContentType.
 type AiRouterCreateAIRouterAPIKeyV1JSONRequestBody = AIRouterV1KeyStoreRequest
@@ -26610,6 +26965,52 @@ type ClientInterface interface {
 	// Corresponds with GET /api/agent-readiness/v1/scans/{domain} (the `AgentReadinessGetAgentReadinessScanV1` operationId).
 	AgentReadinessGetAgentReadinessScanV1(ctx context.Context, domain AgentReadinessDomainPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AiRouterGetAIRouterAccountBudgetV1 Get AI Router account budget
+	//
+	// Retrieve the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all
+	// API keys together, on top of each key's own caps.
+	//
+	// Returns 404 until the account has created its first API key.
+	//
+	// Use this endpoint to check how much the account can spend through the AI Router.
+	//
+	// Corresponds with GET /api/ai-router/v1/budget (the `AiRouterGetAIRouterAccountBudgetV1` operationId).
+	AiRouterGetAIRouterAccountBudgetV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AiRouterSetAIRouterAccountBudgetV1WithBody Set AI Router account budget
+	//
+	// Set the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all API
+	// keys together, on top of each key's own caps.
+	//
+	// Send both fields every time: this replaces both caps. Send `0` or `null` to make a cap unlimited.
+	// The daily cap must not exceed the monthly cap.
+	//
+	// Returns 404 until the account has created its first API key.
+	//
+	// Use this endpoint to cap what the whole account can spend through the AI Router.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/ai-router/v1/budget (the `AiRouterSetAIRouterAccountBudgetV1` operationId).
+	AiRouterSetAIRouterAccountBudgetV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AiRouterSetAIRouterAccountBudgetV1 Set AI Router account budget
+	//
+	// Set the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all API
+	// keys together, on top of each key's own caps.
+	//
+	// Send both fields every time: this replaces both caps. Send `0` or `null` to make a cap unlimited.
+	// The daily cap must not exceed the monthly cap.
+	//
+	// Returns 404 until the account has created its first API key.
+	//
+	// Use this endpoint to cap what the whole account can spend through the AI Router.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/ai-router/v1/budget (the `AiRouterSetAIRouterAccountBudgetV1` operationId).
+	AiRouterSetAIRouterAccountBudgetV1(ctx context.Context, body AiRouterSetAIRouterAccountBudgetV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AiRouterGetAIRouterAPIKeysV1 Get AI Router API keys
 	//
 	// Retrieve all AI Router API keys of your account, newest first, with their spend caps, blocked models
@@ -26720,6 +27121,38 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/ai-router/v1/keys/{keyId}/rotate (the `AiRouterRotateAIRouterAPIKeyV1` operationId).
 	AiRouterRotateAIRouterAPIKeyV1(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AiRouterGetAIRouterModelsV1 Get AI Router models
+	//
+	// Retrieve the models available through the AI Router, with their context size, token limits, supported
+	// endpoints and parameters, and per-token prices in credits (1 credit = $0.01).
+	//
+	// Use this endpoint to pick a model code to call, or to list in an API key's `blocked_models`.
+	//
+	// Corresponds with GET /api/ai-router/v1/models (the `AiRouterGetAIRouterModelsV1` operationId).
+	AiRouterGetAIRouterModelsV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AiRouterGetAIRouterAccountUsageV1 Get AI Router account usage
+	//
+	// Retrieve AI Router usage of your whole account over a trailing period: requests, errors, token counts,
+	// average latency and credits charged (1 credit = $0.01). The response holds totals for the period and
+	// hourly or daily buckets, each broken down per model.
+	//
+	// Use this endpoint to track spending and traffic across all of your API keys.
+	//
+	// Corresponds with GET /api/ai-router/v1/usage (the `AiRouterGetAIRouterAccountUsageV1` operationId).
+	AiRouterGetAIRouterAccountUsageV1(ctx context.Context, params *AiRouterGetAIRouterAccountUsageV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AiRouterGetAIRouterAPIKeyUsageV1 Get AI Router API key usage
+	//
+	// Retrieve AI Router usage of a specified API key over a trailing period: requests, errors, token counts,
+	// average latency and credits charged (1 credit = $0.01). The response holds totals for the period and
+	// hourly or daily buckets, each broken down per model.
+	//
+	// Use this endpoint to see what a single application or teammate spends through its key.
+	//
+	// Corresponds with GET /api/ai-router/v1/usage/keys/{keyId} (the `AiRouterGetAIRouterAPIKeyUsageV1` operationId).
+	AiRouterGetAIRouterAPIKeyUsageV1(ctx context.Context, keyId KeyId, params *AiRouterGetAIRouterAPIKeyUsageV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// BillingGetCatalogItemListV1 Get catalog item list
 	//
@@ -37268,6 +37701,82 @@ func (c *Client) AgentReadinessGetAgentReadinessScanV1(ctx context.Context, doma
 	return c.Client.Do(req)
 }
 
+// AiRouterGetAIRouterAccountBudgetV1 Get AI Router account budget
+//
+// Retrieve the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all
+// API keys together, on top of each key's own caps.
+//
+// Returns 404 until the account has created its first API key.
+//
+// Use this endpoint to check how much the account can spend through the AI Router.
+//
+// Corresponds with GET /api/ai-router/v1/budget (the `AiRouterGetAIRouterAccountBudgetV1` operationId).
+func (c *Client) AiRouterGetAIRouterAccountBudgetV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterGetAIRouterAccountBudgetV1Request(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterSetAIRouterAccountBudgetV1WithBody Set AI Router account budget
+//
+// Set the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all API
+// keys together, on top of each key's own caps.
+//
+// Send both fields every time: this replaces both caps. Send `0` or `null` to make a cap unlimited.
+// The daily cap must not exceed the monthly cap.
+//
+// Returns 404 until the account has created its first API key.
+//
+// Use this endpoint to cap what the whole account can spend through the AI Router.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/ai-router/v1/budget (the `AiRouterSetAIRouterAccountBudgetV1` operationId).
+func (c *Client) AiRouterSetAIRouterAccountBudgetV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterSetAIRouterAccountBudgetV1RequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterSetAIRouterAccountBudgetV1 Set AI Router account budget
+//
+// Set the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all API
+// keys together, on top of each key's own caps.
+//
+// Send both fields every time: this replaces both caps. Send `0` or `null` to make a cap unlimited.
+// The daily cap must not exceed the monthly cap.
+//
+// Returns 404 until the account has created its first API key.
+//
+// Use this endpoint to cap what the whole account can spend through the AI Router.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/ai-router/v1/budget (the `AiRouterSetAIRouterAccountBudgetV1` operationId).
+func (c *Client) AiRouterSetAIRouterAccountBudgetV1(ctx context.Context, body AiRouterSetAIRouterAccountBudgetV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterSetAIRouterAccountBudgetV1Request(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AiRouterGetAIRouterAPIKeysV1 Get AI Router API keys
 //
 // Retrieve all AI Router API keys of your account, newest first, with their spend caps, blocked models
@@ -37449,6 +37958,68 @@ func (c *Client) AiRouterRevealAIRouterAPIKeyV1(ctx context.Context, keyId KeyId
 // Corresponds with POST /api/ai-router/v1/keys/{keyId}/rotate (the `AiRouterRotateAIRouterAPIKeyV1` operationId).
 func (c *Client) AiRouterRotateAIRouterAPIKeyV1(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAiRouterRotateAIRouterAPIKeyV1Request(c.Server, keyId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterGetAIRouterModelsV1 Get AI Router models
+//
+// Retrieve the models available through the AI Router, with their context size, token limits, supported
+// endpoints and parameters, and per-token prices in credits (1 credit = $0.01).
+//
+// Use this endpoint to pick a model code to call, or to list in an API key's `blocked_models`.
+//
+// Corresponds with GET /api/ai-router/v1/models (the `AiRouterGetAIRouterModelsV1` operationId).
+func (c *Client) AiRouterGetAIRouterModelsV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterGetAIRouterModelsV1Request(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterGetAIRouterAccountUsageV1 Get AI Router account usage
+//
+// Retrieve AI Router usage of your whole account over a trailing period: requests, errors, token counts,
+// average latency and credits charged (1 credit = $0.01). The response holds totals for the period and
+// hourly or daily buckets, each broken down per model.
+//
+// Use this endpoint to track spending and traffic across all of your API keys.
+//
+// Corresponds with GET /api/ai-router/v1/usage (the `AiRouterGetAIRouterAccountUsageV1` operationId).
+func (c *Client) AiRouterGetAIRouterAccountUsageV1(ctx context.Context, params *AiRouterGetAIRouterAccountUsageV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterGetAIRouterAccountUsageV1Request(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AiRouterGetAIRouterAPIKeyUsageV1 Get AI Router API key usage
+//
+// Retrieve AI Router usage of a specified API key over a trailing period: requests, errors, token counts,
+// average latency and credits charged (1 credit = $0.01). The response holds totals for the period and
+// hourly or daily buckets, each broken down per model.
+//
+// Use this endpoint to see what a single application or teammate spends through its key.
+//
+// Corresponds with GET /api/ai-router/v1/usage/keys/{keyId} (the `AiRouterGetAIRouterAPIKeyUsageV1` operationId).
+func (c *Client) AiRouterGetAIRouterAPIKeyUsageV1(ctx context.Context, keyId KeyId, params *AiRouterGetAIRouterAPIKeyUsageV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAiRouterGetAIRouterAPIKeyUsageV1Request(c.Server, keyId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -55126,6 +55697,73 @@ func NewAgentReadinessGetAgentReadinessScanV1Request(server string, domain Agent
 	return req, nil
 }
 
+// NewAiRouterGetAIRouterAccountBudgetV1Request constructs an http.Request for the AiRouterGetAIRouterAccountBudgetV1 method
+func NewAiRouterGetAIRouterAccountBudgetV1Request(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ai-router/v1/budget"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAiRouterSetAIRouterAccountBudgetV1Request calls the generic AiRouterSetAIRouterAccountBudgetV1 builder with application/json body
+func NewAiRouterSetAIRouterAccountBudgetV1Request(server string, body AiRouterSetAIRouterAccountBudgetV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAiRouterSetAIRouterAccountBudgetV1RequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewAiRouterSetAIRouterAccountBudgetV1RequestWithBody constructs an http.Request for the AiRouterSetAIRouterAccountBudgetV1 method, with any body, and a specified content type
+func NewAiRouterSetAIRouterAccountBudgetV1RequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ai-router/v1/budget"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewAiRouterGetAIRouterAPIKeysV1Request constructs an http.Request for the AiRouterGetAIRouterAPIKeysV1 method
 func NewAiRouterGetAIRouterAPIKeysV1Request(server string) (*http.Request, error) {
 	var err error
@@ -55335,6 +55973,148 @@ func NewAiRouterRotateAIRouterAPIKeyV1Request(server string, keyId KeyId) (*http
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAiRouterGetAIRouterModelsV1Request constructs an http.Request for the AiRouterGetAIRouterModelsV1 method
+func NewAiRouterGetAIRouterModelsV1Request(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ai-router/v1/models"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAiRouterGetAIRouterAccountUsageV1Request constructs an http.Request for the AiRouterGetAIRouterAccountUsageV1 method
+func NewAiRouterGetAIRouterAccountUsageV1Request(server string, params *AiRouterGetAIRouterAccountUsageV1Params) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ai-router/v1/usage"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Period != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAiRouterGetAIRouterAPIKeyUsageV1Request constructs an http.Request for the AiRouterGetAIRouterAPIKeyUsageV1 method
+func NewAiRouterGetAIRouterAPIKeyUsageV1Request(server string, keyId KeyId, params *AiRouterGetAIRouterAPIKeyUsageV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "keyId", keyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ai-router/v1/usage/keys/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Period != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -78511,6 +79291,54 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/agent-readiness/v1/scans/{domain} (the `AgentReadinessGetAgentReadinessScanV1` operationId).
 	AgentReadinessGetAgentReadinessScanV1WithResponse(ctx context.Context, domain AgentReadinessDomainPath, reqEditors ...RequestEditorFn) (*AgentReadinessGetAgentReadinessScanV1Response, error)
 
+	// AiRouterGetAIRouterAccountBudgetV1WithResponse Get AI Router account budget
+	//
+	// Retrieve the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all
+	// API keys together, on top of each key's own caps.
+	//
+	// Returns 404 until the account has created its first API key.
+	//
+	// Use this endpoint to check how much the account can spend through the AI Router.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ai-router/v1/budget (the `AiRouterGetAIRouterAccountBudgetV1` operationId).
+	AiRouterGetAIRouterAccountBudgetV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AiRouterGetAIRouterAccountBudgetV1Response, error)
+
+	// AiRouterSetAIRouterAccountBudgetV1WithBodyWithResponse Set AI Router account budget
+	//
+	// Set the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all API
+	// keys together, on top of each key's own caps.
+	//
+	// Send both fields every time: this replaces both caps. Send `0` or `null` to make a cap unlimited.
+	// The daily cap must not exceed the monthly cap.
+	//
+	// Returns 404 until the account has created its first API key.
+	//
+	// Use this endpoint to cap what the whole account can spend through the AI Router.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/ai-router/v1/budget (the `AiRouterSetAIRouterAccountBudgetV1` operationId).
+	AiRouterSetAIRouterAccountBudgetV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AiRouterSetAIRouterAccountBudgetV1Response, error)
+
+	// AiRouterSetAIRouterAccountBudgetV1WithResponse Set AI Router account budget
+	//
+	// Set the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all API
+	// keys together, on top of each key's own caps.
+	//
+	// Send both fields every time: this replaces both caps. Send `0` or `null` to make a cap unlimited.
+	// The daily cap must not exceed the monthly cap.
+	//
+	// Returns 404 until the account has created its first API key.
+	//
+	// Use this endpoint to cap what the whole account can spend through the AI Router.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/ai-router/v1/budget (the `AiRouterSetAIRouterAccountBudgetV1` operationId).
+	AiRouterSetAIRouterAccountBudgetV1WithResponse(ctx context.Context, body AiRouterSetAIRouterAccountBudgetV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AiRouterSetAIRouterAccountBudgetV1Response, error)
+
 	// AiRouterGetAIRouterAPIKeysV1WithResponse Get AI Router API keys
 	//
 	// Retrieve all AI Router API keys of your account, newest first, with their spend caps, blocked models
@@ -78629,6 +79457,44 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/ai-router/v1/keys/{keyId}/rotate (the `AiRouterRotateAIRouterAPIKeyV1` operationId).
 	AiRouterRotateAIRouterAPIKeyV1WithResponse(ctx context.Context, keyId KeyId, reqEditors ...RequestEditorFn) (*AiRouterRotateAIRouterAPIKeyV1Response, error)
+
+	// AiRouterGetAIRouterModelsV1WithResponse Get AI Router models
+	//
+	// Retrieve the models available through the AI Router, with their context size, token limits, supported
+	// endpoints and parameters, and per-token prices in credits (1 credit = $0.01).
+	//
+	// Use this endpoint to pick a model code to call, or to list in an API key's `blocked_models`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ai-router/v1/models (the `AiRouterGetAIRouterModelsV1` operationId).
+	AiRouterGetAIRouterModelsV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AiRouterGetAIRouterModelsV1Response, error)
+
+	// AiRouterGetAIRouterAccountUsageV1WithResponse Get AI Router account usage
+	//
+	// Retrieve AI Router usage of your whole account over a trailing period: requests, errors, token counts,
+	// average latency and credits charged (1 credit = $0.01). The response holds totals for the period and
+	// hourly or daily buckets, each broken down per model.
+	//
+	// Use this endpoint to track spending and traffic across all of your API keys.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ai-router/v1/usage (the `AiRouterGetAIRouterAccountUsageV1` operationId).
+	AiRouterGetAIRouterAccountUsageV1WithResponse(ctx context.Context, params *AiRouterGetAIRouterAccountUsageV1Params, reqEditors ...RequestEditorFn) (*AiRouterGetAIRouterAccountUsageV1Response, error)
+
+	// AiRouterGetAIRouterAPIKeyUsageV1WithResponse Get AI Router API key usage
+	//
+	// Retrieve AI Router usage of a specified API key over a trailing period: requests, errors, token counts,
+	// average latency and credits charged (1 credit = $0.01). The response holds totals for the period and
+	// hourly or daily buckets, each broken down per model.
+	//
+	// Use this endpoint to see what a single application or teammate spends through its key.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ai-router/v1/usage/keys/{keyId} (the `AiRouterGetAIRouterAPIKeyUsageV1` operationId).
+	AiRouterGetAIRouterAPIKeyUsageV1WithResponse(ctx context.Context, keyId KeyId, params *AiRouterGetAIRouterAPIKeyUsageV1Params, reqEditors ...RequestEditorFn) (*AiRouterGetAIRouterAPIKeyUsageV1Response, error)
 
 	// BillingGetCatalogItemListV1WithResponse Get catalog item list
 	//
@@ -91085,6 +91951,137 @@ func (r AgentReadinessGetAgentReadinessScanV1Response) ContentType() string {
 	return ""
 }
 
+type AiRouterGetAIRouterAccountBudgetV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AIRouterV1BudgetBudgetResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AiRouterGetAIRouterAccountBudgetV1Response) GetJSON200() *AIRouterV1BudgetBudgetResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AiRouterGetAIRouterAccountBudgetV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AiRouterGetAIRouterAccountBudgetV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AiRouterGetAIRouterAccountBudgetV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AiRouterGetAIRouterAccountBudgetV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AiRouterGetAIRouterAccountBudgetV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AiRouterGetAIRouterAccountBudgetV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AiRouterGetAIRouterAccountBudgetV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AiRouterSetAIRouterAccountBudgetV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AIRouterV1BudgetBudgetResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AiRouterSetAIRouterAccountBudgetV1Response) GetJSON200() *AIRouterV1BudgetBudgetResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AiRouterSetAIRouterAccountBudgetV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AiRouterSetAIRouterAccountBudgetV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AiRouterSetAIRouterAccountBudgetV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AiRouterSetAIRouterAccountBudgetV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AiRouterSetAIRouterAccountBudgetV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AiRouterSetAIRouterAccountBudgetV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AiRouterSetAIRouterAccountBudgetV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AiRouterSetAIRouterAccountBudgetV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type AiRouterGetAIRouterAPIKeysV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -91451,6 +92448,192 @@ func (r AiRouterRotateAIRouterAPIKeyV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AiRouterRotateAIRouterAPIKeyV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AiRouterGetAIRouterModelsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AIRouterV1ModelModelCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AiRouterGetAIRouterModelsV1Response) GetJSON200() *AIRouterV1ModelModelCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AiRouterGetAIRouterModelsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AiRouterGetAIRouterModelsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AiRouterGetAIRouterModelsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AiRouterGetAIRouterModelsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AiRouterGetAIRouterModelsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AiRouterGetAIRouterModelsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AiRouterGetAIRouterAccountUsageV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AIRouterV1UsageUsageStatsResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AiRouterGetAIRouterAccountUsageV1Response) GetJSON200() *AIRouterV1UsageUsageStatsResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AiRouterGetAIRouterAccountUsageV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AiRouterGetAIRouterAccountUsageV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AiRouterGetAIRouterAccountUsageV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AiRouterGetAIRouterAccountUsageV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AiRouterGetAIRouterAccountUsageV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AiRouterGetAIRouterAccountUsageV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AiRouterGetAIRouterAccountUsageV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AiRouterGetAIRouterAPIKeyUsageV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AIRouterV1UsageUsageStatsResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AiRouterGetAIRouterAPIKeyUsageV1Response) GetJSON200() *AIRouterV1UsageUsageStatsResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AiRouterGetAIRouterAPIKeyUsageV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AiRouterGetAIRouterAPIKeyUsageV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AiRouterGetAIRouterAPIKeyUsageV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AiRouterGetAIRouterAPIKeyUsageV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AiRouterGetAIRouterAPIKeyUsageV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AiRouterGetAIRouterAPIKeyUsageV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AiRouterGetAIRouterAPIKeyUsageV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AiRouterGetAIRouterAPIKeyUsageV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -121261,6 +122444,72 @@ func (c *ClientWithResponses) AgentReadinessGetAgentReadinessScanV1WithResponse(
 	return ParseAgentReadinessGetAgentReadinessScanV1Response(rsp)
 }
 
+// AiRouterGetAIRouterAccountBudgetV1WithResponse Get AI Router account budget
+//
+// Retrieve the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all
+// API keys together, on top of each key's own caps.
+//
+// Returns 404 until the account has created its first API key.
+//
+// Use this endpoint to check how much the account can spend through the AI Router.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ai-router/v1/budget (the `AiRouterGetAIRouterAccountBudgetV1` operationId).
+func (c *ClientWithResponses) AiRouterGetAIRouterAccountBudgetV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AiRouterGetAIRouterAccountBudgetV1Response, error) {
+	rsp, err := c.AiRouterGetAIRouterAccountBudgetV1(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterGetAIRouterAccountBudgetV1Response(rsp)
+}
+
+// AiRouterSetAIRouterAccountBudgetV1WithBodyWithResponse Set AI Router account budget
+//
+// Set the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all API
+// keys together, on top of each key's own caps.
+//
+// Send both fields every time: this replaces both caps. Send `0` or `null` to make a cap unlimited.
+// The daily cap must not exceed the monthly cap.
+//
+// Returns 404 until the account has created its first API key.
+//
+// Use this endpoint to cap what the whole account can spend through the AI Router.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/ai-router/v1/budget (the `AiRouterSetAIRouterAccountBudgetV1` operationId).
+func (c *ClientWithResponses) AiRouterSetAIRouterAccountBudgetV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AiRouterSetAIRouterAccountBudgetV1Response, error) {
+	rsp, err := c.AiRouterSetAIRouterAccountBudgetV1WithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterSetAIRouterAccountBudgetV1Response(rsp)
+}
+
+// AiRouterSetAIRouterAccountBudgetV1WithResponse Set AI Router account budget
+//
+// Set the account-wide daily and monthly spend caps in credits (1 credit = $0.01). They apply to all API
+// keys together, on top of each key's own caps.
+//
+// Send both fields every time: this replaces both caps. Send `0` or `null` to make a cap unlimited.
+// The daily cap must not exceed the monthly cap.
+//
+// Returns 404 until the account has created its first API key.
+//
+// Use this endpoint to cap what the whole account can spend through the AI Router.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/ai-router/v1/budget (the `AiRouterSetAIRouterAccountBudgetV1` operationId).
+func (c *ClientWithResponses) AiRouterSetAIRouterAccountBudgetV1WithResponse(ctx context.Context, body AiRouterSetAIRouterAccountBudgetV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AiRouterSetAIRouterAccountBudgetV1Response, error) {
+	rsp, err := c.AiRouterSetAIRouterAccountBudgetV1(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterSetAIRouterAccountBudgetV1Response(rsp)
+}
+
 // AiRouterGetAIRouterAPIKeysV1WithResponse Get AI Router API keys
 //
 // Retrieve all AI Router API keys of your account, newest first, with their spend caps, blocked models
@@ -121426,6 +122675,62 @@ func (c *ClientWithResponses) AiRouterRotateAIRouterAPIKeyV1WithResponse(ctx con
 		return nil, err
 	}
 	return ParseAiRouterRotateAIRouterAPIKeyV1Response(rsp)
+}
+
+// AiRouterGetAIRouterModelsV1WithResponse Get AI Router models
+//
+// Retrieve the models available through the AI Router, with their context size, token limits, supported
+// endpoints and parameters, and per-token prices in credits (1 credit = $0.01).
+//
+// Use this endpoint to pick a model code to call, or to list in an API key's `blocked_models`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ai-router/v1/models (the `AiRouterGetAIRouterModelsV1` operationId).
+func (c *ClientWithResponses) AiRouterGetAIRouterModelsV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AiRouterGetAIRouterModelsV1Response, error) {
+	rsp, err := c.AiRouterGetAIRouterModelsV1(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterGetAIRouterModelsV1Response(rsp)
+}
+
+// AiRouterGetAIRouterAccountUsageV1WithResponse Get AI Router account usage
+//
+// Retrieve AI Router usage of your whole account over a trailing period: requests, errors, token counts,
+// average latency and credits charged (1 credit = $0.01). The response holds totals for the period and
+// hourly or daily buckets, each broken down per model.
+//
+// Use this endpoint to track spending and traffic across all of your API keys.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ai-router/v1/usage (the `AiRouterGetAIRouterAccountUsageV1` operationId).
+func (c *ClientWithResponses) AiRouterGetAIRouterAccountUsageV1WithResponse(ctx context.Context, params *AiRouterGetAIRouterAccountUsageV1Params, reqEditors ...RequestEditorFn) (*AiRouterGetAIRouterAccountUsageV1Response, error) {
+	rsp, err := c.AiRouterGetAIRouterAccountUsageV1(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterGetAIRouterAccountUsageV1Response(rsp)
+}
+
+// AiRouterGetAIRouterAPIKeyUsageV1WithResponse Get AI Router API key usage
+//
+// Retrieve AI Router usage of a specified API key over a trailing period: requests, errors, token counts,
+// average latency and credits charged (1 credit = $0.01). The response holds totals for the period and
+// hourly or daily buckets, each broken down per model.
+//
+// Use this endpoint to see what a single application or teammate spends through its key.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ai-router/v1/usage/keys/{keyId} (the `AiRouterGetAIRouterAPIKeyUsageV1` operationId).
+func (c *ClientWithResponses) AiRouterGetAIRouterAPIKeyUsageV1WithResponse(ctx context.Context, keyId KeyId, params *AiRouterGetAIRouterAPIKeyUsageV1Params, reqEditors ...RequestEditorFn) (*AiRouterGetAIRouterAPIKeyUsageV1Response, error) {
+	rsp, err := c.AiRouterGetAIRouterAPIKeyUsageV1(ctx, keyId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAiRouterGetAIRouterAPIKeyUsageV1Response(rsp)
 }
 
 // BillingGetCatalogItemListV1WithResponse Get catalog item list
@@ -137034,6 +138339,107 @@ func ParseAgentReadinessGetAgentReadinessScanV1Response(rsp *http.Response) (*Ag
 	return response, nil
 }
 
+// ParseAiRouterGetAIRouterAccountBudgetV1Response parses an HTTP response from a AiRouterGetAIRouterAccountBudgetV1WithResponse call
+func ParseAiRouterGetAIRouterAccountBudgetV1Response(rsp *http.Response) (*AiRouterGetAIRouterAccountBudgetV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AiRouterGetAIRouterAccountBudgetV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AIRouterV1BudgetBudgetResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAiRouterSetAIRouterAccountBudgetV1Response parses an HTTP response from a AiRouterSetAIRouterAccountBudgetV1WithResponse call
+func ParseAiRouterSetAIRouterAccountBudgetV1Response(rsp *http.Response) (*AiRouterSetAIRouterAccountBudgetV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AiRouterSetAIRouterAccountBudgetV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AIRouterV1BudgetBudgetResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseAiRouterGetAIRouterAPIKeysV1Response parses an HTTP response from a AiRouterGetAIRouterAPIKeysV1WithResponse call
 func ParseAiRouterGetAIRouterAPIKeysV1Response(rsp *http.Response) (*AiRouterGetAIRouterAPIKeysV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -137303,6 +138709,147 @@ func ParseAiRouterRotateAIRouterAPIKeyV1Response(rsp *http.Response) (*AiRouterR
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAiRouterGetAIRouterModelsV1Response parses an HTTP response from a AiRouterGetAIRouterModelsV1WithResponse call
+func ParseAiRouterGetAIRouterModelsV1Response(rsp *http.Response) (*AiRouterGetAIRouterModelsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AiRouterGetAIRouterModelsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AIRouterV1ModelModelCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAiRouterGetAIRouterAccountUsageV1Response parses an HTTP response from a AiRouterGetAIRouterAccountUsageV1WithResponse call
+func ParseAiRouterGetAIRouterAccountUsageV1Response(rsp *http.Response) (*AiRouterGetAIRouterAccountUsageV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AiRouterGetAIRouterAccountUsageV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AIRouterV1UsageUsageStatsResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAiRouterGetAIRouterAPIKeyUsageV1Response parses an HTTP response from a AiRouterGetAIRouterAPIKeyUsageV1WithResponse call
+func ParseAiRouterGetAIRouterAPIKeyUsageV1Response(rsp *http.Response) (*AiRouterGetAIRouterAPIKeyUsageV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AiRouterGetAIRouterAPIKeyUsageV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AIRouterV1UsageUsageStatsResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

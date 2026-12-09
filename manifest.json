@@ -659,10 +659,30 @@
     "method": "DELETE",
     "path": "/api/ai-router/v1/keys/{keyId}"
   },
+  "ai-router_getAIRouterAPIKeyUsageV1": {
+    "command": "hostinger ai-router usage api-key",
+    "method": "GET",
+    "path": "/api/ai-router/v1/usage/keys/{keyId}"
+  },
   "ai-router_getAIRouterAPIKeysV1": {
     "command": "hostinger ai-router api-keys list",
     "method": "GET",
     "path": "/api/ai-router/v1/keys"
+  },
+  "ai-router_getAIRouterAccountBudgetV1": {
+    "command": "hostinger ai-router budget get",
+    "method": "GET",
+    "path": "/api/ai-router/v1/budget"
+  },
+  "ai-router_getAIRouterAccountUsageV1": {
+    "command": "hostinger ai-router usage get",
+    "method": "GET",
+    "path": "/api/ai-router/v1/usage"
+  },
+  "ai-router_getAIRouterModelsV1": {
+    "command": "hostinger ai-router models list",
+    "method": "GET",
+    "path": "/api/ai-router/v1/models"
   },
   "ai-router_revealAIRouterAPIKeyV1": {
     "command": "hostinger ai-router api-keys reveal",
@@ -678,6 +698,11 @@
     "command": "hostinger ai-router api-keys set-limits",
     "method": "PATCH",
     "path": "/api/ai-router/v1/keys/{keyId}"
+  },
+  "ai-router_setAIRouterAccountBudgetV1": {
+    "command": "hostinger ai-router budget set",
+    "method": "PUT",
+    "path": "/api/ai-router/v1/budget"
   },
   "billing_claimPromotionV1": {
     "command": "hostinger billing promotions claim",

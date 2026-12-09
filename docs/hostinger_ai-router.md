@@ -30,4 +30,7 @@ hostinger ai-router [flags]
 
 * [hostinger](hostinger.md)	 - Hostinger API Command Line Interface
 * [hostinger ai-router api-keys](hostinger_ai-router_api-keys.md)	 - API keys commands
+* [hostinger ai-router budget](hostinger_ai-router_budget.md)	 - Budget commands
+* [hostinger ai-router models](hostinger_ai-router_models.md)	 - Models commands
+* [hostinger ai-router usage](hostinger_ai-router_usage.md)	 - Usage commands
 
