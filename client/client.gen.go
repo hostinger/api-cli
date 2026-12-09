@@ -14203,7 +14203,7 @@ type HostingV1HeadlessStoreAgentReportRequestSchemaVersion string
 
 // HostingV1JobsAcceptedJobResource Operation that was queued and runs in the background.
 type HostingV1JobsAcceptedJobResource struct {
-	// JobId Job ID (UUID) used to poll GET /api/hosting/v1/jobs/{job_id} for the status
+	// JobId Job ID (UUID) to poll with `Get job status` for the status
 	//
 	// Example: 01920f3e-7c4b-7a1e-9f3d-2b6c8e4a1d57
 	JobId string `json:"job_id"`
@@ -30147,8 +30147,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the change is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a maintenance mode change of the same installation
 	// is already queued or running. Poll that job until it finishes, then retry the request.
@@ -30167,8 +30167,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the change is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a maintenance mode change of the same installation
 	// is already queued or running. Poll that job until it finishes, then retry the request.
@@ -30621,8 +30621,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the update is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a core update of the same installation is already
 	// queued or running. Poll that job until it finishes, then retry the request.
@@ -30641,8 +30641,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the update is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a core update of the same installation is already
 	// queued or running. Poll that job until it finishes, then retry the request.
@@ -31231,9 +31231,8 @@ type ClientInterface interface {
 	// use `Import WordPress website`.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deploy to the same website is already queued
 	// or running. Poll that job until it finishes, then retry the request.
@@ -31259,9 +31258,8 @@ type ClientInterface interface {
 	// use `Import WordPress website`.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deploy to the same website is already queued
 	// or running. Poll that job until it finishes, then retry the request.
@@ -31278,9 +31276,8 @@ type ClientInterface interface {
 	// Use the Get PHP details endpoint to see the versions available for the website.
 	//
 	// This operation is asynchronous: the 202 response means the change is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a PHP version change of the same website is
 	// already queued or running. Poll that job until it finishes, then retry the
@@ -31298,9 +31295,8 @@ type ClientInterface interface {
 	// Use the Get PHP details endpoint to see the versions available for the website.
 	//
 	// This operation is asynchronous: the 202 response means the change is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a PHP version change of the same website is
 	// already queued or running. Poll that job until it finishes, then retry the
@@ -31318,9 +31314,8 @@ type ClientInterface interface {
 	// Use this endpoint to remove subdomains that are no longer needed.
 	//
 	// This operation is asynchronous: the 202 response means the deletion is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deletion of the same subdomain is already
 	// queued or running. Poll that job until it finishes, then retry the request.
@@ -31339,9 +31334,8 @@ type ClientInterface interface {
 	// The plugin will be activated and made available in the WordPress admin panel.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deploy of the same plugin to the same website
 	// is already queued or running. Poll that job until it finishes, then retry the
@@ -31360,9 +31354,8 @@ type ClientInterface interface {
 	// The plugin will be activated and made available in the WordPress admin panel.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deploy of the same plugin to the same website
 	// is already queued or running. Poll that job until it finishes, then retry the
@@ -31381,9 +31374,8 @@ type ClientInterface interface {
 	// The theme can be optionally activated after deployment.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deploy of the same theme to the same website
 	// is already queued or running. Poll that job until it finishes, then retry the
@@ -31402,9 +31394,8 @@ type ClientInterface interface {
 	// The theme can be optionally activated after deployment.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deploy of the same theme to the same website
 	// is already queued or running. Poll that job until it finishes, then retry the
@@ -31425,9 +31416,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the deletion is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deletion of the same installation is already
 	// queued or running. Poll that job until it finishes, then retry the request.
@@ -31450,9 +31440,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the deletion is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deletion of the same installation is already
 	// queued or running. Poll that job until it finishes, then retry the request.
@@ -31474,9 +31463,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the change is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a Memcached change of the same installation is
 	// already queued or running. Poll that job until it finishes, then retry the
@@ -31496,9 +31484,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the change is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a Memcached change of the same installation is
 	// already queued or running. Poll that job until it finishes, then retry the
@@ -31517,8 +31504,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the activation is queued,
-	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
 	// `error.message`.
 	//
 	// Returns 409 with a `job_id` while an activation of the same plugin on the same
@@ -31538,8 +31525,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the activation is queued,
-	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
 	// `error.message`.
 	//
 	// Returns 409 with a `job_id` while an activation of the same plugin on the same
@@ -31559,9 +31546,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the update is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while an update of the same plugin on the same
 	// installation is already queued or running. Poll that job until it finishes, then
@@ -31580,9 +31566,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the update is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while an update of the same plugin on the same
 	// installation is already queued or running. Poll that job until it finishes, then
@@ -31601,8 +31586,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the uninstall is queued,
-	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
 	// `error.message`.
 	//
 	// Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
@@ -31622,8 +31607,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the uninstall is queued,
-	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
 	// `error.message`.
 	//
 	// Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
@@ -31643,8 +31628,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the uninstall is queued,
-	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
 	// `error.message`.
 	//
 	// Returns 409 with a `job_id` while an uninstall of the same set of themes on the
@@ -31664,8 +31649,8 @@ type ClientInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the uninstall is queued,
-	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
 	// `error.message`.
 	//
 	// Returns 409 with a `job_id` while an uninstall of the same set of themes on the
@@ -43248,8 +43233,8 @@ func (c *Client) HostingShowMaintenanceStatusV1(ctx context.Context, username Us
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the change is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a maintenance mode change of the same installation
 // is already queued or running. Poll that job until it finishes, then retry the request.
@@ -43278,8 +43263,8 @@ func (c *Client) HostingToggleMaintenanceModeV1WithBody(ctx context.Context, use
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the change is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a maintenance mode change of the same installation
 // is already queued or running. Poll that job until it finishes, then retry the request.
@@ -43992,8 +43977,8 @@ func (c *Client) HostingUpdateWordPressThemesV1(ctx context.Context, username Us
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the update is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a core update of the same installation is already
 // queued or running. Poll that job until it finishes, then retry the request.
@@ -44022,8 +44007,8 @@ func (c *Client) HostingUpdateWordPressCoreV1WithBody(ctx context.Context, usern
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the update is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a core update of the same installation is already
 // queued or running. Poll that job until it finishes, then retry the request.
@@ -44894,9 +44879,8 @@ func (c *Client) HostingListWordPressThemesV1(ctx context.Context, params *Hosti
 // use `Import WordPress website`.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deploy to the same website is already queued
 // or running. Poll that job until it finishes, then retry the request.
@@ -44932,9 +44916,8 @@ func (c *Client) HostingDeployStaticSiteArchiveV2WithBody(ctx context.Context, u
 // use `Import WordPress website`.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deploy to the same website is already queued
 // or running. Poll that job until it finishes, then retry the request.
@@ -44961,9 +44944,8 @@ func (c *Client) HostingDeployStaticSiteArchiveV2(ctx context.Context, username 
 // Use the Get PHP details endpoint to see the versions available for the website.
 //
 // This operation is asynchronous: the 202 response means the change is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a PHP version change of the same website is
 // already queued or running. Poll that job until it finishes, then retry the
@@ -44991,9 +44973,8 @@ func (c *Client) HostingUpdatePHPVersionV2WithBody(ctx context.Context, username
 // Use the Get PHP details endpoint to see the versions available for the website.
 //
 // This operation is asynchronous: the 202 response means the change is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a PHP version change of the same website is
 // already queued or running. Poll that job until it finishes, then retry the
@@ -45021,9 +45002,8 @@ func (c *Client) HostingUpdatePHPVersionV2(ctx context.Context, username Usernam
 // Use this endpoint to remove subdomains that are no longer needed.
 //
 // This operation is asynchronous: the 202 response means the deletion is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deletion of the same subdomain is already
 // queued or running. Poll that job until it finishes, then retry the request.
@@ -45052,9 +45032,8 @@ func (c *Client) HostingDeleteWebsiteSubdomainV2(ctx context.Context, username U
 // The plugin will be activated and made available in the WordPress admin panel.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deploy of the same plugin to the same website
 // is already queued or running. Poll that job until it finishes, then retry the
@@ -45083,9 +45062,8 @@ func (c *Client) HostingDeployWordPressPluginV2WithBody(ctx context.Context, use
 // The plugin will be activated and made available in the WordPress admin panel.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deploy of the same plugin to the same website
 // is already queued or running. Poll that job until it finishes, then retry the
@@ -45114,9 +45092,8 @@ func (c *Client) HostingDeployWordPressPluginV2(ctx context.Context, username Us
 // The theme can be optionally activated after deployment.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deploy of the same theme to the same website
 // is already queued or running. Poll that job until it finishes, then retry the
@@ -45145,9 +45122,8 @@ func (c *Client) HostingDeployWordPressThemeV2WithBody(ctx context.Context, user
 // The theme can be optionally activated after deployment.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deploy of the same theme to the same website
 // is already queued or running. Poll that job until it finishes, then retry the
@@ -45178,9 +45154,8 @@ func (c *Client) HostingDeployWordPressThemeV2(ctx context.Context, username Use
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the deletion is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deletion of the same installation is already
 // queued or running. Poll that job until it finishes, then retry the request.
@@ -45213,9 +45188,8 @@ func (c *Client) HostingDeleteWordPressInstallationV2WithBody(ctx context.Contex
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the deletion is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deletion of the same installation is already
 // queued or running. Poll that job until it finishes, then retry the request.
@@ -45247,9 +45221,8 @@ func (c *Client) HostingDeleteWordPressInstallationV2(ctx context.Context, usern
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the change is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a Memcached change of the same installation is
 // already queued or running. Poll that job until it finishes, then retry the
@@ -45279,9 +45252,8 @@ func (c *Client) HostingToggleMemcachedObjectCacheV2WithBody(ctx context.Context
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the change is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a Memcached change of the same installation is
 // already queued or running. Poll that job until it finishes, then retry the
@@ -45310,8 +45282,8 @@ func (c *Client) HostingToggleMemcachedObjectCacheV2(ctx context.Context, userna
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the activation is queued,
-// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
 // `error.message`.
 //
 // Returns 409 with a `job_id` while an activation of the same plugin on the same
@@ -45341,8 +45313,8 @@ func (c *Client) HostingActivateWordPressPluginV2WithBody(ctx context.Context, u
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the activation is queued,
-// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
 // `error.message`.
 //
 // Returns 409 with a `job_id` while an activation of the same plugin on the same
@@ -45372,9 +45344,8 @@ func (c *Client) HostingActivateWordPressPluginV2(ctx context.Context, username 
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the update is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while an update of the same plugin on the same
 // installation is already queued or running. Poll that job until it finishes, then
@@ -45403,9 +45374,8 @@ func (c *Client) HostingUpdateHostingerWordPressPluginV2WithBody(ctx context.Con
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the update is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while an update of the same plugin on the same
 // installation is already queued or running. Poll that job until it finishes, then
@@ -45434,8 +45404,8 @@ func (c *Client) HostingUpdateHostingerWordPressPluginV2(ctx context.Context, us
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the uninstall is queued,
-// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
 // `error.message`.
 //
 // Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
@@ -45465,8 +45435,8 @@ func (c *Client) HostingUninstallWordPressPluginsV2WithBody(ctx context.Context,
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the uninstall is queued,
-// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
 // `error.message`.
 //
 // Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
@@ -45496,8 +45466,8 @@ func (c *Client) HostingUninstallWordPressPluginsV2(ctx context.Context, usernam
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the uninstall is queued,
-// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
 // `error.message`.
 //
 // Returns 409 with a `job_id` while an uninstall of the same set of themes on the
@@ -45527,8 +45497,8 @@ func (c *Client) HostingUninstallWordPressThemesV2WithBody(ctx context.Context, 
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the uninstall is queued,
-// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
 // `error.message`.
 //
 // Returns 409 with a `job_id` while an uninstall of the same set of themes on the
@@ -80336,8 +80306,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the change is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a maintenance mode change of the same installation
 	// is already queued or running. Poll that job until it finishes, then retry the request.
@@ -80356,8 +80326,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the change is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a maintenance mode change of the same installation
 	// is already queued or running. Poll that job until it finishes, then retry the request.
@@ -80818,8 +80788,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the update is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a core update of the same installation is already
 	// queued or running. Poll that job until it finishes, then retry the request.
@@ -80838,8 +80808,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the update is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a core update of the same installation is already
 	// queued or running. Poll that job until it finishes, then retry the request.
@@ -81462,9 +81432,8 @@ type ClientWithResponsesInterface interface {
 	// use `Import WordPress website`.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deploy to the same website is already queued
 	// or running. Poll that job until it finishes, then retry the request.
@@ -81490,9 +81459,8 @@ type ClientWithResponsesInterface interface {
 	// use `Import WordPress website`.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deploy to the same website is already queued
 	// or running. Poll that job until it finishes, then retry the request.
@@ -81509,9 +81477,8 @@ type ClientWithResponsesInterface interface {
 	// Use the Get PHP details endpoint to see the versions available for the website.
 	//
 	// This operation is asynchronous: the 202 response means the change is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a PHP version change of the same website is
 	// already queued or running. Poll that job until it finishes, then retry the
@@ -81529,9 +81496,8 @@ type ClientWithResponsesInterface interface {
 	// Use the Get PHP details endpoint to see the versions available for the website.
 	//
 	// This operation is asynchronous: the 202 response means the change is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a PHP version change of the same website is
 	// already queued or running. Poll that job until it finishes, then retry the
@@ -81549,9 +81515,8 @@ type ClientWithResponsesInterface interface {
 	// Use this endpoint to remove subdomains that are no longer needed.
 	//
 	// This operation is asynchronous: the 202 response means the deletion is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deletion of the same subdomain is already
 	// queued or running. Poll that job until it finishes, then retry the request.
@@ -81572,9 +81537,8 @@ type ClientWithResponsesInterface interface {
 	// The plugin will be activated and made available in the WordPress admin panel.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deploy of the same plugin to the same website
 	// is already queued or running. Poll that job until it finishes, then retry the
@@ -81593,9 +81557,8 @@ type ClientWithResponsesInterface interface {
 	// The plugin will be activated and made available in the WordPress admin panel.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deploy of the same plugin to the same website
 	// is already queued or running. Poll that job until it finishes, then retry the
@@ -81614,9 +81577,8 @@ type ClientWithResponsesInterface interface {
 	// The theme can be optionally activated after deployment.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deploy of the same theme to the same website
 	// is already queued or running. Poll that job until it finishes, then retry the
@@ -81635,9 +81597,8 @@ type ClientWithResponsesInterface interface {
 	// The theme can be optionally activated after deployment.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deploy of the same theme to the same website
 	// is already queued or running. Poll that job until it finishes, then retry the
@@ -81658,9 +81619,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the deletion is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deletion of the same installation is already
 	// queued or running. Poll that job until it finishes, then retry the request.
@@ -81683,9 +81643,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the deletion is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a deletion of the same installation is already
 	// queued or running. Poll that job until it finishes, then retry the request.
@@ -81707,9 +81666,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the change is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a Memcached change of the same installation is
 	// already queued or running. Poll that job until it finishes, then retry the
@@ -81729,9 +81687,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the change is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while a Memcached change of the same installation is
 	// already queued or running. Poll that job until it finishes, then retry the
@@ -81750,8 +81707,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the activation is queued,
-	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
 	// `error.message`.
 	//
 	// Returns 409 with a `job_id` while an activation of the same plugin on the same
@@ -81771,8 +81728,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the activation is queued,
-	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
 	// `error.message`.
 	//
 	// Returns 409 with a `job_id` while an activation of the same plugin on the same
@@ -81792,9 +81749,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the update is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while an update of the same plugin on the same
 	// installation is already queued or running. Poll that job until it finishes, then
@@ -81813,9 +81769,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the update is queued, not
-	// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-	// seconds until `status` is `succeeded`, or `failed` with the reason in
-	// `error.message`.
+	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+	// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 	//
 	// Returns 409 with a `job_id` while an update of the same plugin on the same
 	// installation is already queued or running. Poll that job until it finishes, then
@@ -81834,8 +81789,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the uninstall is queued,
-	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
 	// `error.message`.
 	//
 	// Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
@@ -81855,8 +81810,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the uninstall is queued,
-	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
 	// `error.message`.
 	//
 	// Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
@@ -81876,8 +81831,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the uninstall is queued,
-	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
 	// `error.message`.
 	//
 	// Returns 409 with a `job_id` while an uninstall of the same set of themes on the
@@ -81897,8 +81852,8 @@ type ClientWithResponsesInterface interface {
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
 	// This operation is asynchronous: the 202 response means the uninstall is queued,
-	// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-	// few seconds until `status` is `succeeded`, or `failed` with the reason in
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
 	// `error.message`.
 	//
 	// Returns 409 with a `job_id` while an uninstall of the same set of themes on the
@@ -123123,8 +123078,8 @@ func (c *ClientWithResponses) HostingShowMaintenanceStatusV1WithResponse(ctx con
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the change is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a maintenance mode change of the same installation
 // is already queued or running. Poll that job until it finishes, then retry the request.
@@ -123149,8 +123104,8 @@ func (c *ClientWithResponses) HostingToggleMaintenanceModeV1WithBodyWithResponse
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the change is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a maintenance mode change of the same installation
 // is already queued or running. Poll that job until it finishes, then retry the request.
@@ -123768,8 +123723,8 @@ func (c *ClientWithResponses) HostingUpdateWordPressThemesV1WithResponse(ctx con
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the update is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a core update of the same installation is already
 // queued or running. Poll that job until it finishes, then retry the request.
@@ -123794,8 +123749,8 @@ func (c *ClientWithResponses) HostingUpdateWordPressCoreV1WithBodyWithResponse(c
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the update is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a core update of the same installation is already
 // queued or running. Poll that job until it finishes, then retry the request.
@@ -124589,9 +124544,8 @@ func (c *ClientWithResponses) HostingListWordPressThemesV1WithResponse(ctx conte
 // use `Import WordPress website`.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deploy to the same website is already queued
 // or running. Poll that job until it finishes, then retry the request.
@@ -124623,9 +124577,8 @@ func (c *ClientWithResponses) HostingDeployStaticSiteArchiveV2WithBodyWithRespon
 // use `Import WordPress website`.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deploy to the same website is already queued
 // or running. Poll that job until it finishes, then retry the request.
@@ -124648,9 +124601,8 @@ func (c *ClientWithResponses) HostingDeployStaticSiteArchiveV2WithResponse(ctx c
 // Use the Get PHP details endpoint to see the versions available for the website.
 //
 // This operation is asynchronous: the 202 response means the change is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a PHP version change of the same website is
 // already queued or running. Poll that job until it finishes, then retry the
@@ -124674,9 +124626,8 @@ func (c *ClientWithResponses) HostingUpdatePHPVersionV2WithBodyWithResponse(ctx 
 // Use the Get PHP details endpoint to see the versions available for the website.
 //
 // This operation is asynchronous: the 202 response means the change is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a PHP version change of the same website is
 // already queued or running. Poll that job until it finishes, then retry the
@@ -124700,9 +124651,8 @@ func (c *ClientWithResponses) HostingUpdatePHPVersionV2WithResponse(ctx context.
 // Use this endpoint to remove subdomains that are no longer needed.
 //
 // This operation is asynchronous: the 202 response means the deletion is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deletion of the same subdomain is already
 // queued or running. Poll that job until it finishes, then retry the request.
@@ -124729,9 +124679,8 @@ func (c *ClientWithResponses) HostingDeleteWebsiteSubdomainV2WithResponse(ctx co
 // The plugin will be activated and made available in the WordPress admin panel.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deploy of the same plugin to the same website
 // is already queued or running. Poll that job until it finishes, then retry the
@@ -124756,9 +124705,8 @@ func (c *ClientWithResponses) HostingDeployWordPressPluginV2WithBodyWithResponse
 // The plugin will be activated and made available in the WordPress admin panel.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deploy of the same plugin to the same website
 // is already queued or running. Poll that job until it finishes, then retry the
@@ -124783,9 +124731,8 @@ func (c *ClientWithResponses) HostingDeployWordPressPluginV2WithResponse(ctx con
 // The theme can be optionally activated after deployment.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deploy of the same theme to the same website
 // is already queued or running. Poll that job until it finishes, then retry the
@@ -124810,9 +124757,8 @@ func (c *ClientWithResponses) HostingDeployWordPressThemeV2WithBodyWithResponse(
 // The theme can be optionally activated after deployment.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deploy of the same theme to the same website
 // is already queued or running. Poll that job until it finishes, then retry the
@@ -124839,9 +124785,8 @@ func (c *ClientWithResponses) HostingDeployWordPressThemeV2WithResponse(ctx cont
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the deletion is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deletion of the same installation is already
 // queued or running. Poll that job until it finishes, then retry the request.
@@ -124870,9 +124815,8 @@ func (c *ClientWithResponses) HostingDeleteWordPressInstallationV2WithBodyWithRe
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the deletion is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a deletion of the same installation is already
 // queued or running. Poll that job until it finishes, then retry the request.
@@ -124900,9 +124844,8 @@ func (c *ClientWithResponses) HostingDeleteWordPressInstallationV2WithResponse(c
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the change is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a Memcached change of the same installation is
 // already queued or running. Poll that job until it finishes, then retry the
@@ -124928,9 +124871,8 @@ func (c *ClientWithResponses) HostingToggleMemcachedObjectCacheV2WithBodyWithRes
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the change is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while a Memcached change of the same installation is
 // already queued or running. Poll that job until it finishes, then retry the
@@ -124955,8 +124897,8 @@ func (c *ClientWithResponses) HostingToggleMemcachedObjectCacheV2WithResponse(ct
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the activation is queued,
-// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
 // `error.message`.
 //
 // Returns 409 with a `job_id` while an activation of the same plugin on the same
@@ -124982,8 +124924,8 @@ func (c *ClientWithResponses) HostingActivateWordPressPluginV2WithBodyWithRespon
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the activation is queued,
-// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
 // `error.message`.
 //
 // Returns 409 with a `job_id` while an activation of the same plugin on the same
@@ -125009,9 +124951,8 @@ func (c *ClientWithResponses) HostingActivateWordPressPluginV2WithResponse(ctx c
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the update is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while an update of the same plugin on the same
 // installation is already queued or running. Poll that job until it finishes, then
@@ -125036,9 +124977,8 @@ func (c *ClientWithResponses) HostingUpdateHostingerWordPressPluginV2WithBodyWit
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the update is queued, not
-// finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-// seconds until `status` is `succeeded`, or `failed` with the reason in
-// `error.message`.
+// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+// until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 //
 // Returns 409 with a `job_id` while an update of the same plugin on the same
 // installation is already queued or running. Poll that job until it finishes, then
@@ -125063,8 +125003,8 @@ func (c *ClientWithResponses) HostingUpdateHostingerWordPressPluginV2WithRespons
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the uninstall is queued,
-// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
 // `error.message`.
 //
 // Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
@@ -125090,8 +125030,8 @@ func (c *ClientWithResponses) HostingUninstallWordPressPluginsV2WithBodyWithResp
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the uninstall is queued,
-// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
 // `error.message`.
 //
 // Returns 409 with a `job_id` while an uninstall of the same set of plugins on the
@@ -125117,8 +125057,8 @@ func (c *ClientWithResponses) HostingUninstallWordPressPluginsV2WithResponse(ctx
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the uninstall is queued,
-// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
 // `error.message`.
 //
 // Returns 409 with a `job_id` while an uninstall of the same set of themes on the
@@ -125144,8 +125084,8 @@ func (c *ClientWithResponses) HostingUninstallWordPressThemesV2WithBodyWithRespo
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
 // This operation is asynchronous: the 202 response means the uninstall is queued,
-// not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
-// few seconds until `status` is `succeeded`, or `failed` with the reason in
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
 // `error.message`.
 //
 // Returns 409 with a `job_id` while an uninstall of the same set of themes on the

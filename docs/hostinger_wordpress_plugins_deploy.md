@@ -10,9 +10,8 @@ This endpoint allows you to deploy a WordPress plugin that has been uploaded to 
 The plugin will be activated and made available in the WordPress admin panel.
 
 This operation is asynchronous: the 202 response means the deploy is queued, not
-finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-seconds until `status` is `succeeded`, or `failed` with the reason in
-`error.message`.
+finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 
 Returns 409 with a `job_id` while a deploy of the same plugin to the same website
 is already queued or running. Poll that job until it finishes, then retry the
