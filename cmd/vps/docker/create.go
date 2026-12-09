@@ -14,7 +14,7 @@ import (
 var CreateCmd = &cobra.Command{
 	Use:     "create <virtual-machine-id>",
 	Short:   "Create new project",
-	Long:    "Deploy new project from docker-compose.yaml contents or download contents from URL.\n\nURL can be Github repository url in format https://github.com/[user]/[repo]\nand it will be automatically resolved to docker-compose.yaml file in\nmaster branch. Any other URL provided must return docker-compose.yaml\nfile contents.\n\nIf project with the same name already exists, existing project will be replaced.",
+	Long:    "Deploy new project from docker-compose.yaml contents or download contents from URL.\n\nURL can be Github repository url in format https://github.com/[user]/[repo]\nand it will be automatically resolved to docker-compose.yaml file in\nmaster branch. Any other URL provided must return docker-compose.yaml\nfile contents.\n\nIf project with the same name already exists, existing project will be replaced.\n\nImages must be prebuilt: services with a `build` section are not supported and fail to deploy.\nUse `image` instead.\n\nThis operation is asynchronous and returns an action. A `success` action does not yet guarantee\nthat the containers are running: after the action finishes, check the project with the\n`Get project containers` endpoint. An empty container list means the deploy failed.",
 	Example: "  hostinger vps docker create 1268054 --content value --project-name my-project-1",
 	ValidArgsFunction: utils.CompleteArgs(
 		&utils.ArgSource{

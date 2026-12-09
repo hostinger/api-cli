@@ -34704,6 +34704,13 @@ type ClientInterface interface {
 	//
 	// If project with the same name already exists, existing project will be replaced.
 	//
+	// Images must be prebuilt: services with a `build` section are not supported and fail to deploy.
+	// Use `image` instead.
+	//
+	// This operation is asynchronous and returns an action. A `success` action does not yet guarantee
+	// that the containers are running: after the action finishes, check the project with the
+	// `Get project containers` endpoint. An empty container list means the deploy failed.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/vps/v1/virtual-machines/{virtualMachineId}/docker (the `VPSCreateNewProjectV1` operationId).
@@ -34719,6 +34726,13 @@ type ClientInterface interface {
 	// file contents.
 	//
 	// If project with the same name already exists, existing project will be replaced.
+	//
+	// Images must be prebuilt: services with a `build` section are not supported and fail to deploy.
+	// Use `image` instead.
+	//
+	// This operation is asynchronous and returns an action. A `success` action does not yet guarantee
+	// that the containers are running: after the action finishes, check the project with the
+	// `Get project containers` endpoint. An empty container list means the deploy failed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -50766,6 +50780,13 @@ func (c *Client) VPSGetProjectListV1(ctx context.Context, virtualMachineId Virtu
 //
 // If project with the same name already exists, existing project will be replaced.
 //
+// Images must be prebuilt: services with a `build` section are not supported and fail to deploy.
+// Use `image` instead.
+//
+// This operation is asynchronous and returns an action. A `success` action does not yet guarantee
+// that the containers are running: after the action finishes, check the project with the
+// `Get project containers` endpoint. An empty container list means the deploy failed.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/vps/v1/virtual-machines/{virtualMachineId}/docker (the `VPSCreateNewProjectV1` operationId).
@@ -50791,6 +50812,13 @@ func (c *Client) VPSCreateNewProjectV1WithBody(ctx context.Context, virtualMachi
 // file contents.
 //
 // If project with the same name already exists, existing project will be replaced.
+//
+// Images must be prebuilt: services with a `build` section are not supported and fail to deploy.
+// Use `image` instead.
+//
+// This operation is asynchronous and returns an action. A `success` action does not yet guarantee
+// that the containers are running: after the action finishes, check the project with the
+// `Get project containers` endpoint. An empty container list means the deploy failed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -85582,6 +85610,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// If project with the same name already exists, existing project will be replaced.
 	//
+	// Images must be prebuilt: services with a `build` section are not supported and fail to deploy.
+	// Use `image` instead.
+	//
+	// This operation is asynchronous and returns an action. A `success` action does not yet guarantee
+	// that the containers are running: after the action finishes, check the project with the
+	// `Get project containers` endpoint. An empty container list means the deploy failed.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/vps/v1/virtual-machines/{virtualMachineId}/docker (the `VPSCreateNewProjectV1` operationId).
@@ -85597,6 +85632,13 @@ type ClientWithResponsesInterface interface {
 	// file contents.
 	//
 	// If project with the same name already exists, existing project will be replaced.
+	//
+	// Images must be prebuilt: services with a `build` section are not supported and fail to deploy.
+	// Use `image` instead.
+	//
+	// This operation is asynchronous and returns an action. A `success` action does not yet guarantee
+	// that the containers are running: after the action finishes, check the project with the
+	// `Get project containers` endpoint. An empty container list means the deploy failed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -130468,6 +130510,13 @@ func (c *ClientWithResponses) VPSGetProjectListV1WithResponse(ctx context.Contex
 //
 // If project with the same name already exists, existing project will be replaced.
 //
+// Images must be prebuilt: services with a `build` section are not supported and fail to deploy.
+// Use `image` instead.
+//
+// This operation is asynchronous and returns an action. A `success` action does not yet guarantee
+// that the containers are running: after the action finishes, check the project with the
+// `Get project containers` endpoint. An empty container list means the deploy failed.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/vps/v1/virtual-machines/{virtualMachineId}/docker (the `VPSCreateNewProjectV1` operationId).
@@ -130489,6 +130538,13 @@ func (c *ClientWithResponses) VPSCreateNewProjectV1WithBodyWithResponse(ctx cont
 // file contents.
 //
 // If project with the same name already exists, existing project will be replaced.
+//
+// Images must be prebuilt: services with a `build` section are not supported and fail to deploy.
+// Use `image` instead.
+//
+// This operation is asynchronous and returns an action. A `success` action does not yet guarantee
+// that the containers are running: after the action finishes, check the project with the
+// `Get project containers` endpoint. An empty container list means the deploy failed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
