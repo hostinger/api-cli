@@ -18293,6 +18293,16 @@ type ManagedAppsV1VirtualMachineRecreateRequest struct {
 	Environment *string `json:"environment"`
 }
 
+// ManagedAppsV1VirtualMachineRootPasswordUpdateRequest defines model for ManagedApps.V1.VirtualMachine.RootPasswordUpdateRequest.
+type ManagedAppsV1VirtualMachineRootPasswordUpdateRequest struct {
+	// Password Root password for the virtual machine.
+	// 12 to 50 latin letters, numbers and symbols, with an uppercase letter, a lowercase letter, a number and
+	// at least one of -().&@?'#;/,+ (no other symbols). Known compromised passwords are rejected.
+	//
+	// Example: oMeNRustosIO7#
+	Password string `json:"password"`
+}
+
 // ManagedAppsV1VirtualMachineSetupRequest defines model for ManagedApps.V1.VirtualMachine.SetupRequest.
 type ManagedAppsV1VirtualMachineSetupRequest struct {
 	// CatalogApplicationId Catalog app to deploy once the virtual machine is running
@@ -24538,6 +24548,9 @@ type ManagedAppsDeployApplicationV1JSONRequestBody = ManagedAppsV1ApplicationDep
 
 // ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody defines body for ManagedAppsChangeVirtualMachineApplicationV1 for application/json ContentType.
 type ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody = ManagedAppsV1VirtualMachineRecreateRequest
+
+// ManagedAppsSetVirtualMachineRootPasswordV1JSONRequestBody defines body for ManagedAppsSetVirtualMachineRootPasswordV1 for application/json ContentType.
+type ManagedAppsSetVirtualMachineRootPasswordV1JSONRequestBody = ManagedAppsV1VirtualMachineRootPasswordUpdateRequest
 
 // ManagedAppsSetupVirtualMachineV1JSONRequestBody defines body for ManagedAppsSetupVirtualMachineV1 for application/json ContentType.
 type ManagedAppsSetupVirtualMachineV1JSONRequestBody = ManagedAppsV1VirtualMachineSetupRequest
@@ -33892,6 +33905,42 @@ type ClientInterface interface {
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
 	ManagedAppsChangeVirtualMachineApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ManagedAppsRebootVirtualMachineV1 Reboot virtual machine
+	//
+	// Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first,
+	// so work they have not saved is lost. A stopped virtual machine is started.
+	//
+	// Returns the restart action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart (the `ManagedAppsRebootVirtualMachineV1` operationId).
+	ManagedAppsRebootVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsSetVirtualMachineRootPasswordV1WithBody Set virtual machine root password
+	//
+	// Set the password of the `root` user on a Managed apps virtual machine. The virtual machine must be running.
+	// A password that does not meet the rules, or that appears in known data leaks, is refused before anything
+	// changes.
+	//
+	// Returns the action that sets the password. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password (the `ManagedAppsSetVirtualMachineRootPasswordV1` operationId).
+	ManagedAppsSetVirtualMachineRootPasswordV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsSetVirtualMachineRootPasswordV1 Set virtual machine root password
+	//
+	// Set the password of the `root` user on a Managed apps virtual machine. The virtual machine must be running.
+	// A password that does not meet the rules, or that appears in known data leaks, is refused before anything
+	// changes.
+	//
+	// Returns the action that sets the password. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password (the `ManagedAppsSetVirtualMachineRootPasswordV1` operationId).
+	ManagedAppsSetVirtualMachineRootPasswordV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetVirtualMachineRootPasswordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ManagedAppsSetupVirtualMachineV1WithBody Setup virtual machine
 	//
 	// Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
@@ -33919,6 +33968,15 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
 	ManagedAppsSetupVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsPowerOnVirtualMachineV1 Power on virtual machine
+	//
+	// Start a stopped Managed apps virtual machine. Its apps start with it.
+	//
+	// Returns the start action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start (the `ManagedAppsPowerOnVirtualMachineV1` operationId).
+	ManagedAppsPowerOnVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachListContactsV1 List contacts
 	//
@@ -49197,6 +49255,72 @@ func (c *Client) ManagedAppsChangeVirtualMachineApplicationV1(ctx context.Contex
 	return c.Client.Do(req)
 }
 
+// ManagedAppsRebootVirtualMachineV1 Reboot virtual machine
+//
+// Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first,
+// so work they have not saved is lost. A stopped virtual machine is started.
+//
+// Returns the restart action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart (the `ManagedAppsRebootVirtualMachineV1` operationId).
+func (c *Client) ManagedAppsRebootVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRebootVirtualMachineV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsSetVirtualMachineRootPasswordV1WithBody Set virtual machine root password
+//
+// Set the password of the `root` user on a Managed apps virtual machine. The virtual machine must be running.
+// A password that does not meet the rules, or that appears in known data leaks, is refused before anything
+// changes.
+//
+// Returns the action that sets the password. Follow it with its ID until it reaches `success` or `error`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password (the `ManagedAppsSetVirtualMachineRootPasswordV1` operationId).
+func (c *Client) ManagedAppsSetVirtualMachineRootPasswordV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsSetVirtualMachineRootPasswordV1RequestWithBody(c.Server, virtualMachineId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsSetVirtualMachineRootPasswordV1 Set virtual machine root password
+//
+// Set the password of the `root` user on a Managed apps virtual machine. The virtual machine must be running.
+// A password that does not meet the rules, or that appears in known data leaks, is refused before anything
+// changes.
+//
+// Returns the action that sets the password. Follow it with its ID until it reaches `success` or `error`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password (the `ManagedAppsSetVirtualMachineRootPasswordV1` operationId).
+func (c *Client) ManagedAppsSetVirtualMachineRootPasswordV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetVirtualMachineRootPasswordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsSetVirtualMachineRootPasswordV1Request(c.Server, virtualMachineId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ManagedAppsSetupVirtualMachineV1WithBody Setup virtual machine
 //
 // Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
@@ -49235,6 +49359,25 @@ func (c *Client) ManagedAppsSetupVirtualMachineV1WithBody(ctx context.Context, v
 // Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
 func (c *Client) ManagedAppsSetupVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewManagedAppsSetupVirtualMachineV1Request(c.Server, virtualMachineId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsPowerOnVirtualMachineV1 Power on virtual machine
+//
+// Start a stopped Managed apps virtual machine. Its apps start with it.
+//
+// Returns the start action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start (the `ManagedAppsPowerOnVirtualMachineV1` operationId).
+func (c *Client) ManagedAppsPowerOnVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsPowerOnVirtualMachineV1Request(c.Server, virtualMachineId)
 	if err != nil {
 		return nil, err
 	}
@@ -72171,6 +72314,87 @@ func NewManagedAppsChangeVirtualMachineApplicationV1RequestWithBody(server strin
 	return req, nil
 }
 
+// NewManagedAppsRebootVirtualMachineV1Request constructs an http.Request for the ManagedAppsRebootVirtualMachineV1 method
+func NewManagedAppsRebootVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/restart"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsSetVirtualMachineRootPasswordV1Request calls the generic ManagedAppsSetVirtualMachineRootPasswordV1 builder with application/json body
+func NewManagedAppsSetVirtualMachineRootPasswordV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetVirtualMachineRootPasswordV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewManagedAppsSetVirtualMachineRootPasswordV1RequestWithBody(server, virtualMachineId, "application/json", bodyReader)
+}
+
+// NewManagedAppsSetVirtualMachineRootPasswordV1RequestWithBody constructs an http.Request for the ManagedAppsSetVirtualMachineRootPasswordV1 method, with any body, and a specified content type
+func NewManagedAppsSetVirtualMachineRootPasswordV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/root-password"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewManagedAppsSetupVirtualMachineV1Request calls the generic ManagedAppsSetupVirtualMachineV1 builder with application/json body
 func NewManagedAppsSetupVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -72214,6 +72438,40 @@ func NewManagedAppsSetupVirtualMachineV1RequestWithBody(server string, virtualMa
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewManagedAppsPowerOnVirtualMachineV1Request constructs an http.Request for the ManagedAppsPowerOnVirtualMachineV1 method
+func NewManagedAppsPowerOnVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/start"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -86640,6 +86898,44 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
 	ManagedAppsChangeVirtualMachineApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsChangeVirtualMachineApplicationV1Response, error)
 
+	// ManagedAppsRebootVirtualMachineV1WithResponse Reboot virtual machine
+	//
+	// Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first,
+	// so work they have not saved is lost. A stopped virtual machine is started.
+	//
+	// Returns the restart action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart (the `ManagedAppsRebootVirtualMachineV1` operationId).
+	ManagedAppsRebootVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsRebootVirtualMachineV1Response, error)
+
+	// ManagedAppsSetVirtualMachineRootPasswordV1WithBodyWithResponse Set virtual machine root password
+	//
+	// Set the password of the `root` user on a Managed apps virtual machine. The virtual machine must be running.
+	// A password that does not meet the rules, or that appears in known data leaks, is refused before anything
+	// changes.
+	//
+	// Returns the action that sets the password. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password (the `ManagedAppsSetVirtualMachineRootPasswordV1` operationId).
+	ManagedAppsSetVirtualMachineRootPasswordV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsSetVirtualMachineRootPasswordV1Response, error)
+
+	// ManagedAppsSetVirtualMachineRootPasswordV1WithResponse Set virtual machine root password
+	//
+	// Set the password of the `root` user on a Managed apps virtual machine. The virtual machine must be running.
+	// A password that does not meet the rules, or that appears in known data leaks, is refused before anything
+	// changes.
+	//
+	// Returns the action that sets the password. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password (the `ManagedAppsSetVirtualMachineRootPasswordV1` operationId).
+	ManagedAppsSetVirtualMachineRootPasswordV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetVirtualMachineRootPasswordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsSetVirtualMachineRootPasswordV1Response, error)
+
 	// ManagedAppsSetupVirtualMachineV1WithBodyWithResponse Setup virtual machine
 	//
 	// Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
@@ -86667,6 +86963,17 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
 	ManagedAppsSetupVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsSetupVirtualMachineV1Response, error)
+
+	// ManagedAppsPowerOnVirtualMachineV1WithResponse Power on virtual machine
+	//
+	// Start a stopped Managed apps virtual machine. Its apps start with it.
+	//
+	// Returns the start action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start (the `ManagedAppsPowerOnVirtualMachineV1` operationId).
+	ManagedAppsPowerOnVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsPowerOnVirtualMachineV1Response, error)
 
 	// ReachListContactsV1WithResponse List contacts
 	//
@@ -112915,6 +113222,137 @@ func (r ManagedAppsChangeVirtualMachineApplicationV1Response) ContentType() stri
 	return ""
 }
 
+type ManagedAppsRebootVirtualMachineV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsRebootVirtualMachineV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsRebootVirtualMachineV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsRebootVirtualMachineV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsRebootVirtualMachineV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsRebootVirtualMachineV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsRebootVirtualMachineV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsRebootVirtualMachineV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsRebootVirtualMachineV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsSetVirtualMachineRootPasswordV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsSetVirtualMachineRootPasswordV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsSetVirtualMachineRootPasswordV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsSetVirtualMachineRootPasswordV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsSetVirtualMachineRootPasswordV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsSetVirtualMachineRootPasswordV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsSetVirtualMachineRootPasswordV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsSetVirtualMachineRootPasswordV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsSetVirtualMachineRootPasswordV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsSetVirtualMachineRootPasswordV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ManagedAppsSetupVirtualMachineV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -112978,6 +113416,68 @@ func (r ManagedAppsSetupVirtualMachineV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ManagedAppsSetupVirtualMachineV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsPowerOnVirtualMachineV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsPowerOnVirtualMachineV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsPowerOnVirtualMachineV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsPowerOnVirtualMachineV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsPowerOnVirtualMachineV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsPowerOnVirtualMachineV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsPowerOnVirtualMachineV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsPowerOnVirtualMachineV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsPowerOnVirtualMachineV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -132539,6 +133039,62 @@ func (c *ClientWithResponses) ManagedAppsChangeVirtualMachineApplicationV1WithRe
 	return ParseManagedAppsChangeVirtualMachineApplicationV1Response(rsp)
 }
 
+// ManagedAppsRebootVirtualMachineV1WithResponse Reboot virtual machine
+//
+// Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first,
+// so work they have not saved is lost. A stopped virtual machine is started.
+//
+// Returns the restart action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart (the `ManagedAppsRebootVirtualMachineV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRebootVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsRebootVirtualMachineV1Response, error) {
+	rsp, err := c.ManagedAppsRebootVirtualMachineV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRebootVirtualMachineV1Response(rsp)
+}
+
+// ManagedAppsSetVirtualMachineRootPasswordV1WithBodyWithResponse Set virtual machine root password
+//
+// Set the password of the `root` user on a Managed apps virtual machine. The virtual machine must be running.
+// A password that does not meet the rules, or that appears in known data leaks, is refused before anything
+// changes.
+//
+// Returns the action that sets the password. Follow it with its ID until it reaches `success` or `error`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password (the `ManagedAppsSetVirtualMachineRootPasswordV1` operationId).
+func (c *ClientWithResponses) ManagedAppsSetVirtualMachineRootPasswordV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsSetVirtualMachineRootPasswordV1Response, error) {
+	rsp, err := c.ManagedAppsSetVirtualMachineRootPasswordV1WithBody(ctx, virtualMachineId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsSetVirtualMachineRootPasswordV1Response(rsp)
+}
+
+// ManagedAppsSetVirtualMachineRootPasswordV1WithResponse Set virtual machine root password
+//
+// Set the password of the `root` user on a Managed apps virtual machine. The virtual machine must be running.
+// A password that does not meet the rules, or that appears in known data leaks, is refused before anything
+// changes.
+//
+// Returns the action that sets the password. Follow it with its ID until it reaches `success` or `error`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password (the `ManagedAppsSetVirtualMachineRootPasswordV1` operationId).
+func (c *ClientWithResponses) ManagedAppsSetVirtualMachineRootPasswordV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetVirtualMachineRootPasswordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsSetVirtualMachineRootPasswordV1Response, error) {
+	rsp, err := c.ManagedAppsSetVirtualMachineRootPasswordV1(ctx, virtualMachineId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsSetVirtualMachineRootPasswordV1Response(rsp)
+}
+
 // ManagedAppsSetupVirtualMachineV1WithBodyWithResponse Setup virtual machine
 //
 // Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
@@ -132577,6 +133133,23 @@ func (c *ClientWithResponses) ManagedAppsSetupVirtualMachineV1WithResponse(ctx c
 		return nil, err
 	}
 	return ParseManagedAppsSetupVirtualMachineV1Response(rsp)
+}
+
+// ManagedAppsPowerOnVirtualMachineV1WithResponse Power on virtual machine
+//
+// Start a stopped Managed apps virtual machine. Its apps start with it.
+//
+// Returns the start action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start (the `ManagedAppsPowerOnVirtualMachineV1` operationId).
+func (c *ClientWithResponses) ManagedAppsPowerOnVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsPowerOnVirtualMachineV1Response, error) {
+	rsp, err := c.ManagedAppsPowerOnVirtualMachineV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsPowerOnVirtualMachineV1Response(rsp)
 }
 
 // ReachListContactsV1WithResponse List contacts
@@ -154228,6 +154801,107 @@ func ParseManagedAppsChangeVirtualMachineApplicationV1Response(rsp *http.Respons
 	return response, nil
 }
 
+// ParseManagedAppsRebootVirtualMachineV1Response parses an HTTP response from a ManagedAppsRebootVirtualMachineV1WithResponse call
+func ParseManagedAppsRebootVirtualMachineV1Response(rsp *http.Response) (*ManagedAppsRebootVirtualMachineV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsRebootVirtualMachineV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsSetVirtualMachineRootPasswordV1Response parses an HTTP response from a ManagedAppsSetVirtualMachineRootPasswordV1WithResponse call
+func ParseManagedAppsSetVirtualMachineRootPasswordV1Response(rsp *http.Response) (*ManagedAppsSetVirtualMachineRootPasswordV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsSetVirtualMachineRootPasswordV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseManagedAppsSetupVirtualMachineV1Response parses an HTTP response from a ManagedAppsSetupVirtualMachineV1WithResponse call
 func ParseManagedAppsSetupVirtualMachineV1Response(rsp *http.Response) (*ManagedAppsSetupVirtualMachineV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -154269,6 +154943,53 @@ func ParseManagedAppsSetupVirtualMachineV1Response(rsp *http.Response) (*Managed
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsPowerOnVirtualMachineV1Response parses an HTTP response from a ManagedAppsPowerOnVirtualMachineV1WithResponse call
+func ParseManagedAppsPowerOnVirtualMachineV1Response(rsp *http.Response) (*ManagedAppsPowerOnVirtualMachineV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsPowerOnVirtualMachineV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

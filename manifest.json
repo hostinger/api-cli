@@ -2189,6 +2189,16 @@
     "method": "GET",
     "path": "/api/managed-apps/v1/virtual-machines"
   },
+  "managed-apps_powerOnVirtualMachineV1": {
+    "command": "hostinger managed-apps virtual-machines power-on",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/start"
+  },
+  "managed-apps_rebootVirtualMachineV1": {
+    "command": "hostinger managed-apps virtual-machines reboot",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart"
+  },
   "managed-apps_restartApplicationV1": {
     "command": "hostinger managed-apps applications restart",
     "method": "POST",
@@ -2203,6 +2213,11 @@
     "command": "hostinger managed-apps applications save-settings",
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy"
+  },
+  "managed-apps_setVirtualMachineRootPasswordV1": {
+    "command": "hostinger managed-apps virtual-machines set-root-password",
+    "method": "PUT",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password"
   },
   "managed-apps_setupVirtualMachineV1": {
     "command": "hostinger managed-apps virtual-machines setup",

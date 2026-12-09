@@ -17,5 +17,8 @@ func init() {
 	GroupCmd.AddCommand(GetCmd)
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(MetricsCmd)
+	GroupCmd.AddCommand(PowerOnCmd)
+	GroupCmd.AddCommand(RebootCmd)
+	GroupCmd.AddCommand(SetRootPasswordCmd)
 	GroupCmd.AddCommand(SetupCmd)
 }

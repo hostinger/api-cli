@@ -33,5 +33,8 @@ hostinger managed-apps virtual-machines [flags]
 * [hostinger managed-apps virtual-machines get](hostinger_managed-apps_virtual-machines_get.md)	 - Get virtual machine
 * [hostinger managed-apps virtual-machines list](hostinger_managed-apps_virtual-machines_list.md)	 - List virtual machines
 * [hostinger managed-apps virtual-machines metrics](hostinger_managed-apps_virtual-machines_metrics.md)	 - Get virtual machine metrics
+* [hostinger managed-apps virtual-machines power-on](hostinger_managed-apps_virtual-machines_power-on.md)	 - Power on virtual machine
+* [hostinger managed-apps virtual-machines reboot](hostinger_managed-apps_virtual-machines_reboot.md)	 - Reboot virtual machine
+* [hostinger managed-apps virtual-machines set-root-password](hostinger_managed-apps_virtual-machines_set-root-password.md)	 - Set virtual machine root password
 * [hostinger managed-apps virtual-machines setup](hostinger_managed-apps_virtual-machines_setup.md)	 - Setup virtual machine
 
