@@ -67,7 +67,7 @@ hostinger up [path] [flags]
       --create[=true|false]       Create a new website instead of deploying to an existing one
       --datacenter string         Where the first website on a plan is hosted, a code from hostinger hosting datacenters list (default: asked, or the API's best match)
       --dry-run[=true|false]      Show what would be deployed where, as JSON, without creating, uploading or building anything
-      --entry-file string         Entry file of the server (compiled apps)
+      --entry-file string         File that starts the server, when detection picks the wrong one (a .ts file needs --runtime bun)
       --headless string           Create a headless website for a Node.js frontend: empty, wordpress (installed in /cms), ecommerce or pocketbase. A new website unless the linked website or --domain is already headless
   -h, --help[=true|false]         help for up
   -m, --message string            What this deploy changes, like a commit message, shown in the Node.js deployment history (an upload only; at most 500 characters)

@@ -47,7 +47,7 @@ func AddFlags(f *pflag.FlagSet) {
 	f.StringVar(&flags.node.RootDirectory, "root-directory", "", "Directory holding package.json, relative to the archive root")
 	f.StringVar(&flags.node.OutputDirectory, "output-directory", "", "Build output directory, relative to the root directory")
 	f.StringVar(&flags.node.BuildScript, "build-script", "", "npm script that builds the app")
-	f.StringVar(&flags.node.EntryFile, "entry-file", "", "Entry file of the server (compiled apps)")
+	f.StringVar(&flags.node.EntryFile, "entry-file", "", "File that starts the server, when detection picks the wrong one (a .ts file needs --runtime bun)")
 	f.StringVar(&flags.node.PackageManager, "package-manager", "", "npm, yarn, pnpm or bun")
 	f.StringVar(&flags.node.Runtime, "runtime", "", "Runtime that runs the app: node or bun")
 }
