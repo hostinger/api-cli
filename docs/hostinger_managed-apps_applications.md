@@ -29,9 +29,12 @@ hostinger managed-apps applications [flags]
 ### SEE ALSO
 
 * [hostinger managed-apps](hostinger_managed-apps.md)	 - Managed Apps commands
+* [hostinger managed-apps applications delete](hostinger_managed-apps_applications_delete.md)	 - Delete application
 * [hostinger managed-apps applications list](hostinger_managed-apps_applications_list.md)	 - List applications
 * [hostinger managed-apps applications restart](hostinger_managed-apps_applications_restart.md)	 - Restart application
+* [hostinger managed-apps applications save-settings](hostinger_managed-apps_applications_save-settings.md)	 - Save application settings
 * [hostinger managed-apps applications settings](hostinger_managed-apps_applications_settings.md)	 - Get application settings
 * [hostinger managed-apps applications start](hostinger_managed-apps_applications_start.md)	 - Start application
 * [hostinger managed-apps applications stop](hostinger_managed-apps_applications_stop.md)	 - Stop application
+* [hostinger managed-apps applications update](hostinger_managed-apps_applications_update.md)	 - Update application
 

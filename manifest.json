@@ -2059,6 +2059,11 @@
     "method": "PATCH",
     "path": "/api/mail/v1/webhooks/{webhookId}"
   },
+  "managed-apps_deleteApplicationV1": {
+    "command": "hostinger managed-apps applications delete",
+    "method": "DELETE",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}"
+  },
   "managed-apps_getActionV1": {
     "command": "hostinger managed-apps actions get",
     "method": "GET",
@@ -2114,6 +2119,11 @@
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart"
   },
+  "managed-apps_saveApplicationSettingsV1": {
+    "command": "hostinger managed-apps applications save-settings",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy"
+  },
   "managed-apps_startApplicationV1": {
     "command": "hostinger managed-apps applications start",
     "method": "POST",
@@ -2123,6 +2133,11 @@
     "command": "hostinger managed-apps applications stop",
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop"
+  },
+  "managed-apps_updateApplicationV1": {
+    "command": "hostinger managed-apps applications update",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/update"
   },
   "reach_addFormSubmitterTagsV1": {
     "command": "hostinger reach forms add-submitter-tags",

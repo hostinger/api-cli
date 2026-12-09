@@ -1,0 +1,69 @@
+package applications
+
+import (
+	"context"
+
+	"github.com/google/uuid"
+	"github.com/hostinger/api-cli/api"
+	"github.com/hostinger/api-cli/output"
+	"github.com/hostinger/api-cli/utils"
+	"github.com/spf13/cobra"
+)
+
+var DeleteCmd = &cobra.Command{
+	Use:     "delete <virtual-machine-id> <project-name>",
+	Short:   "Delete application",
+	Long:    "Remove an installed app from its virtual machine with its containers, data volumes and project files,\nthe .env included. The data cannot be restored.\nThe virtual machine must be running.\n\nFollow the returned action ID until it reaches `success` or `error`;\nthe app is then gone from the installed apps.",
+	Example: "  hostinger managed-apps applications delete 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f openclaw-x7k2",
+	ValidArgsFunction: utils.CompleteArgs(
+		&utils.ArgSource{
+			Value: "id",
+			Fetch: func(ctx context.Context, args []string) ([]byte, int, error) {
+				r, err := api.CompletionRequest().ManagedAppsListVirtualMachinesV1WithResponse(ctx)
+				if err != nil {
+					return nil, 0, err
+				}
+				return r.Body, r.StatusCode(), nil
+			},
+		},
+		&utils.ArgSource{
+			Value: "name",
+			Fetch: func(ctx context.Context, args []string) ([]byte, int, error) {
+				a0, err := utils.ParseIntArg(args[0])
+				if err != nil {
+					return nil, 0, err
+				}
+				r, err := api.CompletionRequest().VPSGetProjectListV1WithResponse(ctx, a0)
+				if err != nil {
+					return nil, 0, err
+				}
+				return r.Body, r.StatusCode(), nil
+			},
+		},
+	),
+	RunE: func(cmd *cobra.Command, args []string) error {
+		args = utils.PromptedArgs(cmd, args)
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.Confirm(cmd, "Delete application", args); err != nil {
+			return err
+		}
+		call := func(ctx context.Context) ([]byte, int, error) {
+			r, err := api.Request().ManagedAppsDeleteApplicationV1WithResponse(ctx, uuid.MustParse(args[0]), args[1])
+			if err != nil {
+				return nil, 0, err
+			}
+			return r.Body, r.StatusCode(), nil
+		}
+		respBody, status, err := call(cmd.Context())
+		if err != nil {
+			return err
+		}
+		return output.Format(cmd, respBody, status)
+	},
+}
+
+func init() {
+	utils.RegisterArgs(DeleteCmd, utils.UUIDArg("virtual-machine-id"), utils.StringArg("project-name"))
+	DeleteCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
+}

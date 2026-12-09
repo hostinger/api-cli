@@ -13,9 +13,12 @@ var GroupCmd = &cobra.Command{
 }
 
 func init() {
+	GroupCmd.AddCommand(DeleteCmd)
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(RestartCmd)
+	GroupCmd.AddCommand(SaveSettingsCmd)
 	GroupCmd.AddCommand(SettingsCmd)
 	GroupCmd.AddCommand(StartCmd)
 	GroupCmd.AddCommand(StopCmd)
+	GroupCmd.AddCommand(UpdateCmd)
 }
