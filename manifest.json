@@ -2069,6 +2069,16 @@
     "method": "GET",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions/{actionId}"
   },
+  "managed-apps_getApplicationContainersV1": {
+    "command": "hostinger managed-apps applications containers",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers"
+  },
+  "managed-apps_getApplicationLogsV1": {
+    "command": "hostinger managed-apps applications logs",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs"
+  },
   "managed-apps_getApplicationSettingsV1": {
     "command": "hostinger managed-apps applications settings",
     "method": "GET",

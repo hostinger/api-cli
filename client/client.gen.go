@@ -17292,6 +17292,62 @@ type ManagedAppsV1ApplicationApplicationSettingsResource struct {
 	ProjectName *string `json:"project_name,omitempty"`
 }
 
+// ManagedAppsV1ApplicationContainerCollection Array of [`ManagedApps.V1.Application.ContainerResource`](#model/managedappsv1applicationcontainerresource)
+type ManagedAppsV1ApplicationContainerCollection = []ManagedAppsV1ApplicationContainerResource
+
+// ManagedAppsV1ApplicationContainerResource defines model for ManagedApps.V1.Application.ContainerResource.
+type ManagedAppsV1ApplicationContainerResource struct {
+	// Health Docker health check result, such as `starting`, `healthy` or `unhealthy`; null when the service has no health check
+	//
+	// Example: healthy
+	Health *string `json:"health"`
+
+	// IsMain Whether this is the app's main service, the one that decides whether the app is ready
+	//
+	// Example: false
+	IsMain *bool `json:"is_main,omitempty"`
+
+	// Service Docker Compose service the container runs
+	//
+	// Example: redis
+	Service *string `json:"service,omitempty"`
+
+	// State Docker container state, such as `running`, `restarting`, `exited` or `created`
+	//
+	// Example: restarting
+	State *string `json:"state,omitempty"`
+}
+
+// ManagedAppsV1ApplicationLogCollection Array of [`ManagedApps.V1.Application.LogResource`](#model/managedappsv1applicationlogresource)
+type ManagedAppsV1ApplicationLogCollection = []ManagedAppsV1ApplicationLogResource
+
+// ManagedAppsV1ApplicationLogEntryCollection Array of [`ManagedApps.V1.Application.LogEntryResource`](#model/managedappsv1applicationlogentryresource)
+type ManagedAppsV1ApplicationLogEntryCollection = []ManagedAppsV1ApplicationLogEntryResource
+
+// ManagedAppsV1ApplicationLogEntryResource defines model for ManagedApps.V1.Application.LogEntryResource.
+type ManagedAppsV1ApplicationLogEntryResource struct {
+	// Line Log line without colour codes
+	//
+	// Example: [gateway] listening on ws://0.0.0.0:18789
+	Line *string `json:"line,omitempty"`
+
+	// Timestamp When the container printed the line; empty for notes such as a truncation notice
+	//
+	// Example: 2026-11-23T10:15:42.123456789Z
+	Timestamp *string `json:"timestamp,omitempty"`
+}
+
+// ManagedAppsV1ApplicationLogResource defines model for ManagedApps.V1.Application.LogResource.
+type ManagedAppsV1ApplicationLogResource struct {
+	// Entries Array of [`ManagedApps.V1.Application.LogEntryResource`](#model/managedappsv1applicationlogentryresource)
+	Entries *ManagedAppsV1ApplicationLogEntryCollection `json:"entries,omitempty"`
+
+	// Service Container that printed the lines, as Docker Compose names it (service and replica number), or `[error]` when the logs could not be read
+	//
+	// Example: openclaw-1
+	Service *string `json:"service,omitempty"`
+}
+
 // ManagedAppsV1ApplicationSaveSettingsRequest Send `content`, `environment` or both. A field left out keeps the file that is on the virtual machine.
 type ManagedAppsV1ApplicationSaveSettingsRequest struct {
 	// Content The whole docker-compose.yaml. It must parse as YAML, and the first published port must give its container port as a number (`"8080:3000"`); that service gets public port 80
@@ -32747,6 +32803,17 @@ type ClientInterface interface {
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
 	ManagedAppsGetApplicationSettingsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ManagedAppsGetApplicationContainersV1 Get application containers
+	//
+	// Read the state of every container of an installed app, such as `redis` restarting or the app `unhealthy`.
+	// The main service decides whether the app is ready; other services never fail an app action.
+	// The virtual machine must be running.
+	//
+	// Use this endpoint to find which service keeps an app from working.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers (the `ManagedAppsGetApplicationContainersV1` operationId).
+	ManagedAppsGetApplicationContainersV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ManagedAppsSaveApplicationSettingsV1WithBody Save application settings
 	//
 	// Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
@@ -32776,6 +32843,18 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy (the `ManagedAppsSaveApplicationSettingsV1` operationId).
 	ManagedAppsSaveApplicationSettingsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, body ManagedAppsSaveApplicationSettingsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsGetApplicationLogsV1 Get application logs
+	//
+	// Read the last 300 log lines of every container of an installed app, grouped by container and oldest first.
+	// When the logs are too large, a container keeps only its most recent lines behind a truncation notice;
+	// when Docker could not read them, an `[error]` item says why.
+	// The virtual machine must be running.
+	//
+	// Use this endpoint to find out why an app does not start or misbehaves.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs (the `ManagedAppsGetApplicationLogsV1` operationId).
+	ManagedAppsGetApplicationLogsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ManagedAppsRestartApplicationV1 Restart application
 	//
@@ -47391,6 +47470,27 @@ func (c *Client) ManagedAppsGetApplicationSettingsV1(ctx context.Context, virtua
 	return c.Client.Do(req)
 }
 
+// ManagedAppsGetApplicationContainersV1 Get application containers
+//
+// Read the state of every container of an installed app, such as `redis` restarting or the app `unhealthy`.
+// The main service decides whether the app is ready; other services never fail an app action.
+// The virtual machine must be running.
+//
+// Use this endpoint to find which service keeps an app from working.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers (the `ManagedAppsGetApplicationContainersV1` operationId).
+func (c *Client) ManagedAppsGetApplicationContainersV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsGetApplicationContainersV1Request(c.Server, virtualMachineId, projectName)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ManagedAppsSaveApplicationSettingsV1WithBody Save application settings
 //
 // Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
@@ -47431,6 +47531,28 @@ func (c *Client) ManagedAppsSaveApplicationSettingsV1WithBody(ctx context.Contex
 // Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy (the `ManagedAppsSaveApplicationSettingsV1` operationId).
 func (c *Client) ManagedAppsSaveApplicationSettingsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, body ManagedAppsSaveApplicationSettingsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewManagedAppsSaveApplicationSettingsV1Request(c.Server, virtualMachineId, projectName, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsGetApplicationLogsV1 Get application logs
+//
+// Read the last 300 log lines of every container of an installed app, grouped by container and oldest first.
+// When the logs are too large, a container keeps only its most recent lines behind a truncation notice;
+// when Docker could not read them, an `[error]` item says why.
+// The virtual machine must be running.
+//
+// Use this endpoint to find out why an app does not start or misbehaves.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs (the `ManagedAppsGetApplicationLogsV1` operationId).
+func (c *Client) ManagedAppsGetApplicationLogsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsGetApplicationLogsV1Request(c.Server, virtualMachineId, projectName)
 	if err != nil {
 		return nil, err
 	}
@@ -69490,6 +69612,47 @@ func NewManagedAppsGetApplicationSettingsV1Request(server string, virtualMachine
 	return req, nil
 }
 
+// NewManagedAppsGetApplicationContainersV1Request constructs an http.Request for the ManagedAppsGetApplicationContainersV1 method
+func NewManagedAppsGetApplicationContainersV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "projectName", projectName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/applications/" + pathParam1 + "/containers"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewManagedAppsSaveApplicationSettingsV1Request calls the generic ManagedAppsSaveApplicationSettingsV1 builder with application/json body
 func NewManagedAppsSaveApplicationSettingsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, body ManagedAppsSaveApplicationSettingsV1JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -69540,6 +69703,47 @@ func NewManagedAppsSaveApplicationSettingsV1RequestWithBody(server string, virtu
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewManagedAppsGetApplicationLogsV1Request constructs an http.Request for the ManagedAppsGetApplicationLogsV1 method
+func NewManagedAppsGetApplicationLogsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "projectName", projectName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/applications/" + pathParam1 + "/logs"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -83791,6 +83995,19 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} (the `ManagedAppsGetApplicationSettingsV1` operationId).
 	ManagedAppsGetApplicationSettingsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsGetApplicationSettingsV1Response, error)
 
+	// ManagedAppsGetApplicationContainersV1WithResponse Get application containers
+	//
+	// Read the state of every container of an installed app, such as `redis` restarting or the app `unhealthy`.
+	// The main service decides whether the app is ready; other services never fail an app action.
+	// The virtual machine must be running.
+	//
+	// Use this endpoint to find which service keeps an app from working.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers (the `ManagedAppsGetApplicationContainersV1` operationId).
+	ManagedAppsGetApplicationContainersV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsGetApplicationContainersV1Response, error)
+
 	// ManagedAppsSaveApplicationSettingsV1WithBodyWithResponse Save application settings
 	//
 	// Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
@@ -83820,6 +84037,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy (the `ManagedAppsSaveApplicationSettingsV1` operationId).
 	ManagedAppsSaveApplicationSettingsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, body ManagedAppsSaveApplicationSettingsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsSaveApplicationSettingsV1Response, error)
+
+	// ManagedAppsGetApplicationLogsV1WithResponse Get application logs
+	//
+	// Read the last 300 log lines of every container of an installed app, grouped by container and oldest first.
+	// When the logs are too large, a container keeps only its most recent lines behind a truncation notice;
+	// when Docker could not read them, an `[error]` item says why.
+	// The virtual machine must be running.
+	//
+	// Use this endpoint to find out why an app does not start or misbehaves.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs (the `ManagedAppsGetApplicationLogsV1` operationId).
+	ManagedAppsGetApplicationLogsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsGetApplicationLogsV1Response, error)
 
 	// ManagedAppsRestartApplicationV1WithResponse Restart application
 	//
@@ -108624,6 +108855,68 @@ func (r ManagedAppsGetApplicationSettingsV1Response) ContentType() string {
 	return ""
 }
 
+type ManagedAppsGetApplicationContainersV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1ApplicationContainerCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsGetApplicationContainersV1Response) GetJSON200() *ManagedAppsV1ApplicationContainerCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsGetApplicationContainersV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsGetApplicationContainersV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsGetApplicationContainersV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsGetApplicationContainersV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsGetApplicationContainersV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsGetApplicationContainersV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsGetApplicationContainersV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ManagedAppsSaveApplicationSettingsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -108687,6 +108980,68 @@ func (r ManagedAppsSaveApplicationSettingsV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ManagedAppsSaveApplicationSettingsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsGetApplicationLogsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1ApplicationLogCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsGetApplicationLogsV1Response) GetJSON200() *ManagedAppsV1ApplicationLogCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsGetApplicationLogsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsGetApplicationLogsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsGetApplicationLogsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsGetApplicationLogsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsGetApplicationLogsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsGetApplicationLogsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsGetApplicationLogsV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -128044,6 +128399,25 @@ func (c *ClientWithResponses) ManagedAppsGetApplicationSettingsV1WithResponse(ct
 	return ParseManagedAppsGetApplicationSettingsV1Response(rsp)
 }
 
+// ManagedAppsGetApplicationContainersV1WithResponse Get application containers
+//
+// Read the state of every container of an installed app, such as `redis` restarting or the app `unhealthy`.
+// The main service decides whether the app is ready; other services never fail an app action.
+// The virtual machine must be running.
+//
+// Use this endpoint to find which service keeps an app from working.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers (the `ManagedAppsGetApplicationContainersV1` operationId).
+func (c *ClientWithResponses) ManagedAppsGetApplicationContainersV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsGetApplicationContainersV1Response, error) {
+	rsp, err := c.ManagedAppsGetApplicationContainersV1(ctx, virtualMachineId, projectName, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsGetApplicationContainersV1Response(rsp)
+}
+
 // ManagedAppsSaveApplicationSettingsV1WithBodyWithResponse Save application settings
 //
 // Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
@@ -128084,6 +128458,26 @@ func (c *ClientWithResponses) ManagedAppsSaveApplicationSettingsV1WithResponse(c
 		return nil, err
 	}
 	return ParseManagedAppsSaveApplicationSettingsV1Response(rsp)
+}
+
+// ManagedAppsGetApplicationLogsV1WithResponse Get application logs
+//
+// Read the last 300 log lines of every container of an installed app, grouped by container and oldest first.
+// When the logs are too large, a container keeps only its most recent lines behind a truncation notice;
+// when Docker could not read them, an `[error]` item says why.
+// The virtual machine must be running.
+//
+// Use this endpoint to find out why an app does not start or misbehaves.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs (the `ManagedAppsGetApplicationLogsV1` operationId).
+func (c *ClientWithResponses) ManagedAppsGetApplicationLogsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsGetApplicationLogsV1Response, error) {
+	rsp, err := c.ManagedAppsGetApplicationLogsV1(ctx, virtualMachineId, projectName, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsGetApplicationLogsV1Response(rsp)
 }
 
 // ManagedAppsRestartApplicationV1WithResponse Restart application
@@ -148693,6 +149087,53 @@ func ParseManagedAppsGetApplicationSettingsV1Response(rsp *http.Response) (*Mana
 	return response, nil
 }
 
+// ParseManagedAppsGetApplicationContainersV1Response parses an HTTP response from a ManagedAppsGetApplicationContainersV1WithResponse call
+func ParseManagedAppsGetApplicationContainersV1Response(rsp *http.Response) (*ManagedAppsGetApplicationContainersV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsGetApplicationContainersV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1ApplicationContainerCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseManagedAppsSaveApplicationSettingsV1Response parses an HTTP response from a ManagedAppsSaveApplicationSettingsV1WithResponse call
 func ParseManagedAppsSaveApplicationSettingsV1Response(rsp *http.Response) (*ManagedAppsSaveApplicationSettingsV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -148734,6 +149175,53 @@ func ParseManagedAppsSaveApplicationSettingsV1Response(rsp *http.Response) (*Man
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsGetApplicationLogsV1Response parses an HTTP response from a ManagedAppsGetApplicationLogsV1WithResponse call
+func ParseManagedAppsGetApplicationLogsV1Response(rsp *http.Response) (*ManagedAppsGetApplicationLogsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsGetApplicationLogsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1ApplicationLogCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse
