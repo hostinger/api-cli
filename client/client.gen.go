@@ -23310,6 +23310,8 @@ type HostingDeactivateWordPressPluginV1JSONRequestBody = WordPressV1PluginsDeact
 type HostingUpdateHostingerWordPressPluginV1JSONRequestBody = WordPressV1PluginsUpdateHostingerPluginRequest
 
 // HostingInstallWordPressPluginsV1JSONRequestBody defines body for HostingInstallWordPressPluginsV1 for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type HostingInstallWordPressPluginsV1JSONRequestBody = WordPressV1PluginsInstallPluginsRequest
 
 // HostingUninstallWordPressPluginsV1JSONRequestBody defines body for HostingUninstallWordPressPluginsV1 for application/json ContentType.
@@ -23377,6 +23379,9 @@ type HostingActivateWordPressPluginV2JSONRequestBody = WordPressV1PluginsActivat
 
 // HostingUpdateHostingerWordPressPluginV2JSONRequestBody defines body for HostingUpdateHostingerWordPressPluginV2 for application/json ContentType.
 type HostingUpdateHostingerWordPressPluginV2JSONRequestBody = WordPressV1PluginsUpdateHostingerPluginRequest
+
+// HostingInstallWordPressPluginsV2JSONRequestBody defines body for HostingInstallWordPressPluginsV2 for application/json ContentType.
+type HostingInstallWordPressPluginsV2JSONRequestBody = WordPressV1PluginsInstallPluginsRequest
 
 // HostingUninstallWordPressPluginsV2JSONRequestBody defines body for HostingUninstallWordPressPluginsV2 for application/json ContentType.
 type HostingUninstallWordPressPluginsV2JSONRequestBody = WordPressV1PluginsUninstallPluginsRequest
@@ -30357,6 +30362,8 @@ type ClientInterface interface {
 
 	// HostingInstallWordPressPluginsV1WithBody Install WordPress plugins
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install` instead.
+	//
 	// Install one or more plugins on an existing WordPress installation.
 	//
 	// Provide the WordPress installation (software) identifier in the path. It can
@@ -30370,9 +30377,13 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingInstallWordPressPluginsV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingInstallWordPressPluginsV1 Install WordPress plugins
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install` instead.
 	//
 	// Install one or more plugins on an existing WordPress installation.
 	//
@@ -30387,6 +30398,8 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingInstallWordPressPluginsV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingInstallWordPressPluginsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingUninstallWordPressPluginsV1WithBody Uninstall WordPress plugins
@@ -31577,6 +31590,52 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV2` operationId).
 	HostingUpdateHostingerWordPressPluginV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateHostingerWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingInstallWordPressPluginsV2WithBody Install WordPress plugins
+	//
+	// Install one or more plugins on an existing WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
+	// field). Use GET /api/hosting/v1/wordpress/plugins to discover the plugin
+	// slugs available for installation.
+	//
+	// This operation is asynchronous: the 202 response means the install is queued,
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an install of the same set of plugins on the
+	// same installation is already queued or running. Poll that job until it finishes,
+	// then retry the request.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV2` operationId).
+	HostingInstallWordPressPluginsV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingInstallWordPressPluginsV2 Install WordPress plugins
+	//
+	// Install one or more plugins on an existing WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
+	// field). Use GET /api/hosting/v1/wordpress/plugins to discover the plugin
+	// slugs available for installation.
+	//
+	// This operation is asynchronous: the 202 response means the install is queued,
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an install of the same set of plugins on the
+	// same installation is already queued or running. Poll that job until it finishes,
+	// then retry the request.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV2` operationId).
+	HostingInstallWordPressPluginsV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingInstallWordPressPluginsV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingUninstallWordPressPluginsV2WithBody Uninstall WordPress plugins
 	//
@@ -43567,6 +43626,8 @@ func (c *Client) HostingUpdateHostingerWordPressPluginV1(ctx context.Context, us
 
 // HostingInstallWordPressPluginsV1WithBody Install WordPress plugins
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install` instead.
+//
 // Install one or more plugins on an existing WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -43580,6 +43641,7 @@ func (c *Client) HostingUpdateHostingerWordPressPluginV1(ctx context.Context, us
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingInstallWordPressPluginsV1WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingInstallWordPressPluginsV1RequestWithBody(c.Server, username, software, contentType, body)
 	if err != nil {
@@ -43594,6 +43656,8 @@ func (c *Client) HostingInstallWordPressPluginsV1WithBody(ctx context.Context, u
 
 // HostingInstallWordPressPluginsV1 Install WordPress plugins
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install` instead.
+//
 // Install one or more plugins on an existing WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -43607,6 +43671,7 @@ func (c *Client) HostingInstallWordPressPluginsV1WithBody(ctx context.Context, u
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingInstallWordPressPluginsV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingInstallWordPressPluginsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingInstallWordPressPluginsV1Request(c.Server, username, software, body)
 	if err != nil {
@@ -45386,6 +45451,72 @@ func (c *Client) HostingUpdateHostingerWordPressPluginV2WithBody(ctx context.Con
 // Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV2` operationId).
 func (c *Client) HostingUpdateHostingerWordPressPluginV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateHostingerWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingUpdateHostingerWordPressPluginV2Request(c.Server, username, software, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingInstallWordPressPluginsV2WithBody Install WordPress plugins
+//
+// Install one or more plugins on an existing WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
+// field). Use GET /api/hosting/v1/wordpress/plugins to discover the plugin
+// slugs available for installation.
+//
+// This operation is asynchronous: the 202 response means the install is queued,
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an install of the same set of plugins on the
+// same installation is already queued or running. Poll that job until it finishes,
+// then retry the request.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV2` operationId).
+func (c *Client) HostingInstallWordPressPluginsV2WithBody(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingInstallWordPressPluginsV2RequestWithBody(c.Server, username, software, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingInstallWordPressPluginsV2 Install WordPress plugins
+//
+// Install one or more plugins on an existing WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
+// field). Use GET /api/hosting/v1/wordpress/plugins to discover the plugin
+// slugs available for installation.
+//
+// This operation is asynchronous: the 202 response means the install is queued,
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an install of the same set of plugins on the
+// same installation is already queued or running. Poll that job until it finishes,
+// then retry the request.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV2` operationId).
+func (c *Client) HostingInstallWordPressPluginsV2(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingInstallWordPressPluginsV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingInstallWordPressPluginsV2Request(c.Server, username, software, body)
 	if err != nil {
 		return nil, err
 	}
@@ -65599,6 +65730,60 @@ func NewHostingUpdateHostingerWordPressPluginV2RequestWithBody(server string, us
 	return req, nil
 }
 
+// NewHostingInstallWordPressPluginsV2Request calls the generic HostingInstallWordPressPluginsV2 builder with application/json body
+func NewHostingInstallWordPressPluginsV2Request(server string, username UsernamePath, software SoftwarePath, body HostingInstallWordPressPluginsV2JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingInstallWordPressPluginsV2RequestWithBody(server, username, software, "application/json", bodyReader)
+}
+
+// NewHostingInstallWordPressPluginsV2RequestWithBody constructs an http.Request for the HostingInstallWordPressPluginsV2 method, with any body, and a specified content type
+func NewHostingInstallWordPressPluginsV2RequestWithBody(server string, username UsernamePath, software SoftwarePath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "software", software, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v2/accounts/" + pathParam0 + "/wordpress/" + pathParam1 + "/plugins/install"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewHostingUninstallWordPressPluginsV2Request calls the generic HostingUninstallWordPressPluginsV2 builder with application/json body
 func NewHostingUninstallWordPressPluginsV2Request(server string, username UsernamePath, software SoftwarePath, body HostingUninstallWordPressPluginsV2JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -80522,6 +80707,8 @@ type ClientWithResponsesInterface interface {
 
 	// HostingInstallWordPressPluginsV1WithBodyWithResponse Install WordPress plugins
 	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install` instead.
+	//
 	// Install one or more plugins on an existing WordPress installation.
 	//
 	// Provide the WordPress installation (software) identifier in the path. It can
@@ -80535,9 +80722,13 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingInstallWordPressPluginsV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingInstallWordPressPluginsV1Response, error)
 
 	// HostingInstallWordPressPluginsV1WithResponse Install WordPress plugins
+	//
+	// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install` instead.
 	//
 	// Install one or more plugins on an existing WordPress installation.
 	//
@@ -80552,6 +80743,8 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingInstallWordPressPluginsV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingInstallWordPressPluginsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingInstallWordPressPluginsV1Response, error)
 
 	// HostingUninstallWordPressPluginsV1WithBodyWithResponse Uninstall WordPress plugins
@@ -81780,6 +81973,52 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/hostinger/update (the `HostingUpdateHostingerWordPressPluginV2` operationId).
 	HostingUpdateHostingerWordPressPluginV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateHostingerWordPressPluginV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUpdateHostingerWordPressPluginV2Response, error)
+
+	// HostingInstallWordPressPluginsV2WithBodyWithResponse Install WordPress plugins
+	//
+	// Install one or more plugins on an existing WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
+	// field). Use GET /api/hosting/v1/wordpress/plugins to discover the plugin
+	// slugs available for installation.
+	//
+	// This operation is asynchronous: the 202 response means the install is queued,
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an install of the same set of plugins on the
+	// same installation is already queued or running. Poll that job until it finishes,
+	// then retry the request.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV2` operationId).
+	HostingInstallWordPressPluginsV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingInstallWordPressPluginsV2Response, error)
+
+	// HostingInstallWordPressPluginsV2WithResponse Install WordPress plugins
+	//
+	// Install one or more plugins on an existing WordPress installation.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can
+	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
+	// field). Use GET /api/hosting/v1/wordpress/plugins to discover the plugin
+	// slugs available for installation.
+	//
+	// This operation is asynchronous: the 202 response means the install is queued,
+	// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+	// seconds until `status` is `succeeded`, or `failed` with the reason in
+	// `error.message`.
+	//
+	// Returns 409 with a `job_id` while an install of the same set of plugins on the
+	// same installation is already queued or running. Poll that job until it finishes,
+	// then retry the request.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV2` operationId).
+	HostingInstallWordPressPluginsV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingInstallWordPressPluginsV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingInstallWordPressPluginsV2Response, error)
 
 	// HostingUninstallWordPressPluginsV2WithBodyWithResponse Uninstall WordPress plugins
 	//
@@ -103557,6 +103796,75 @@ func (r HostingUpdateHostingerWordPressPluginV2Response) ContentType() string {
 	return ""
 }
 
+type HostingInstallWordPressPluginsV2Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1JobsAcceptedJobResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *HostingV1ResponseJobConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingInstallWordPressPluginsV2Response) GetJSON202() *HostingV1JobsAcceptedJobResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingInstallWordPressPluginsV2Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingInstallWordPressPluginsV2Response) GetJSON409() *HostingV1ResponseJobConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingInstallWordPressPluginsV2Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingInstallWordPressPluginsV2Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingInstallWordPressPluginsV2Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingInstallWordPressPluginsV2Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingInstallWordPressPluginsV2Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingInstallWordPressPluginsV2Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type HostingUninstallWordPressPluginsV2Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -123369,6 +123677,8 @@ func (c *ClientWithResponses) HostingUpdateHostingerWordPressPluginV1WithRespons
 
 // HostingInstallWordPressPluginsV1WithBodyWithResponse Install WordPress plugins
 //
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install` instead.
+//
 // Install one or more plugins on an existing WordPress installation.
 //
 // Provide the WordPress installation (software) identifier in the path. It can
@@ -123382,6 +123692,8 @@ func (c *ClientWithResponses) HostingUpdateHostingerWordPressPluginV1WithRespons
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingInstallWordPressPluginsV1WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingInstallWordPressPluginsV1Response, error) {
 	rsp, err := c.HostingInstallWordPressPluginsV1WithBody(ctx, username, software, contentType, body, reqEditors...)
 	if err != nil {
@@ -123391,6 +123703,8 @@ func (c *ClientWithResponses) HostingInstallWordPressPluginsV1WithBodyWithRespon
 }
 
 // HostingInstallWordPressPluginsV1WithResponse Install WordPress plugins
+//
+// Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install` instead.
 //
 // Install one or more plugins on an existing WordPress installation.
 //
@@ -123405,6 +123719,7 @@ func (c *ClientWithResponses) HostingInstallWordPressPluginsV1WithBodyWithRespon
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) HostingInstallWordPressPluginsV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingInstallWordPressPluginsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingInstallWordPressPluginsV1Response, error) {
 	rsp, err := c.HostingInstallWordPressPluginsV1(ctx, username, software, body, reqEditors...)
 	if err != nil {
@@ -124993,6 +125308,64 @@ func (c *ClientWithResponses) HostingUpdateHostingerWordPressPluginV2WithRespons
 		return nil, err
 	}
 	return ParseHostingUpdateHostingerWordPressPluginV2Response(rsp)
+}
+
+// HostingInstallWordPressPluginsV2WithBodyWithResponse Install WordPress plugins
+//
+// Install one or more plugins on an existing WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
+// field). Use GET /api/hosting/v1/wordpress/plugins to discover the plugin
+// slugs available for installation.
+//
+// This operation is asynchronous: the 202 response means the install is queued,
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an install of the same set of plugins on the
+// same installation is already queued or running. Poll that job until it finishes,
+// then retry the request.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV2` operationId).
+func (c *ClientWithResponses) HostingInstallWordPressPluginsV2WithBodyWithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingInstallWordPressPluginsV2Response, error) {
+	rsp, err := c.HostingInstallWordPressPluginsV2WithBody(ctx, username, software, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingInstallWordPressPluginsV2Response(rsp)
+}
+
+// HostingInstallWordPressPluginsV2WithResponse Install WordPress plugins
+//
+// Install one or more plugins on an existing WordPress installation.
+//
+// Provide the WordPress installation (software) identifier in the path. It can
+// be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
+// field). Use GET /api/hosting/v1/wordpress/plugins to discover the plugin
+// slugs available for installation.
+//
+// This operation is asynchronous: the 202 response means the install is queued,
+// not finished, and returns a `job_id`. Poll `Get job status` with it every few
+// seconds until `status` is `succeeded`, or `failed` with the reason in
+// `error.message`.
+//
+// Returns 409 with a `job_id` while an install of the same set of plugins on the
+// same installation is already queued or running. Poll that job until it finishes,
+// then retry the request.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install (the `HostingInstallWordPressPluginsV2` operationId).
+func (c *ClientWithResponses) HostingInstallWordPressPluginsV2WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingInstallWordPressPluginsV2JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingInstallWordPressPluginsV2Response, error) {
+	rsp, err := c.HostingInstallWordPressPluginsV2(ctx, username, software, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingInstallWordPressPluginsV2Response(rsp)
 }
 
 // HostingUninstallWordPressPluginsV2WithBodyWithResponse Uninstall WordPress plugins
@@ -143718,6 +144091,60 @@ func ParseHostingUpdateHostingerWordPressPluginV2Response(rsp *http.Response) (*
 	}
 
 	response := &HostingUpdateHostingerWordPressPluginV2Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1JobsAcceptedJobResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest HostingV1ResponseJobConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingInstallWordPressPluginsV2Response parses an HTTP response from a HostingInstallWordPressPluginsV2WithResponse call
+func ParseHostingInstallWordPressPluginsV2Response(rsp *http.Response) (*HostingInstallWordPressPluginsV2Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingInstallWordPressPluginsV2Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

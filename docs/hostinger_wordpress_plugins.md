@@ -36,6 +36,7 @@ hostinger wordpress plugins [flags]
 * [hostinger wordpress plugins deploy](hostinger_wordpress_plugins_deploy.md)	 - Deploy WordPress plugin
 * [hostinger wordpress plugins deploy-deprecated](hostinger_wordpress_plugins_deploy-deprecated.md)	 - Deploy WordPress plugin
 * [hostinger wordpress plugins install](hostinger_wordpress_plugins_install.md)	 - Install WordPress plugins
+* [hostinger wordpress plugins install-deprecated](hostinger_wordpress_plugins_install-deprecated.md)	 - Install WordPress plugins
 * [hostinger wordpress plugins list](hostinger_wordpress_plugins_list.md)	 - List available WordPress plugins
 * [hostinger wordpress plugins list-installed](hostinger_wordpress_plugins_list-installed.md)	 - List installed WordPress plugins
 * [hostinger wordpress plugins list-suggested](hostinger_wordpress_plugins_list-suggested.md)	 - List suggested WordPress plugins

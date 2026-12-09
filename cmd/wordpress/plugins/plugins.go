@@ -20,6 +20,7 @@ func init() {
 	GroupCmd.AddCommand(DeployCmd)
 	GroupCmd.AddCommand(DeployDeprecatedCmd)
 	GroupCmd.AddCommand(InstallCmd)
+	GroupCmd.AddCommand(InstallDeprecatedCmd)
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(ListInstalledCmd)
 	GroupCmd.AddCommand(ListSuggestedCmd)
