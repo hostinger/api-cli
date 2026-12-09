@@ -2105,6 +2105,27 @@ func (e HostingV1FilesFilesResourceItemsType) Valid() bool {
 	}
 }
 
+// Defines values for HostingV1GitGitAutoDeploymentResourceState.
+const (
+	HostingV1GitGitAutoDeploymentResourceStateCompleted HostingV1GitGitAutoDeploymentResourceState = "completed"
+	HostingV1GitGitAutoDeploymentResourceStateDeploying HostingV1GitGitAutoDeploymentResourceState = "deploying"
+	HostingV1GitGitAutoDeploymentResourceStateFailed    HostingV1GitGitAutoDeploymentResourceState = "failed"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1GitGitAutoDeploymentResourceState enum.
+func (e HostingV1GitGitAutoDeploymentResourceState) Valid() bool {
+	switch e {
+	case HostingV1GitGitAutoDeploymentResourceStateCompleted:
+		return true
+	case HostingV1GitGitAutoDeploymentResourceStateDeploying:
+		return true
+	case HostingV1GitGitAutoDeploymentResourceStateFailed:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for HostingV1GitGitInstallationResourceAccountType.
 const (
 	HostingV1GitGitInstallationResourceAccountTypeOrganization HostingV1GitGitInstallationResourceAccountType = "Organization"
@@ -7094,6 +7115,27 @@ func (e HostingListWebsiteFilesAndDirectoriesV1ParamsFileTypes) Valid() bool {
 	case HostingListWebsiteFilesAndDirectoriesV1ParamsFileTypesOther:
 		return true
 	case HostingListWebsiteFilesAndDirectoriesV1ParamsFileTypesSymlink:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingListGitAutoDeploymentsV1ParamsStates.
+const (
+	HostingListGitAutoDeploymentsV1ParamsStatesCompleted HostingListGitAutoDeploymentsV1ParamsStates = "completed"
+	HostingListGitAutoDeploymentsV1ParamsStatesDeploying HostingListGitAutoDeploymentsV1ParamsStates = "deploying"
+	HostingListGitAutoDeploymentsV1ParamsStatesFailed    HostingListGitAutoDeploymentsV1ParamsStates = "failed"
+)
+
+// Valid indicates whether the value is a known member of the HostingListGitAutoDeploymentsV1ParamsStates enum.
+func (e HostingListGitAutoDeploymentsV1ParamsStates) Valid() bool {
+	switch e {
+	case HostingListGitAutoDeploymentsV1ParamsStatesCompleted:
+		return true
+	case HostingListGitAutoDeploymentsV1ParamsStatesDeploying:
+		return true
+	case HostingListGitAutoDeploymentsV1ParamsStatesFailed:
 		return true
 	default:
 		return false
@@ -14702,6 +14744,100 @@ type HostingV1GitDeployWebsiteGitRepositoryRequest struct {
 	// Example: git@github.com:octocat/my-site.git
 	RepositoryUrl string `json:"repository_url"`
 }
+
+// HostingV1GitGitAutoDeploymentCollection Array of [`Hosting.V1.Git.GitAutoDeploymentResource`](#model/hostingv1gitgitautodeploymentresource)
+type HostingV1GitGitAutoDeploymentCollection = []HostingV1GitGitAutoDeploymentResource
+
+// HostingV1GitGitAutoDeploymentDetailsResource defines model for Hosting.V1.Git.GitAutoDeploymentDetailsResource.
+type HostingV1GitGitAutoDeploymentDetailsResource struct {
+	// Branch Deployed branch
+	//
+	// Example: main
+	Branch string `json:"branch"`
+
+	// Commit Pushed commit that triggered the deployment; null when saving the auto-deployment settings started it
+	Commit *HostingV1GitGitAutoDeploymentDetailsResource_Commit `json:"commit"`
+
+	// Directory Directory under the document root the repository was deployed into; empty for the document root itself
+	//
+	// Example: wp-content/themes/my-theme
+	Directory string `json:"directory"`
+
+	// InstallationUuid Git installation the repository was accessed through
+	//
+	// Example: 018f5e2a-1234-7890-abcd-1234567890ab
+	InstallationUuid string `json:"installation_uuid"`
+
+	// Owner Repository owner login
+	//
+	// Example: octocat
+	Owner string `json:"owner"`
+
+	// Repository Repository name
+	//
+	// Example: my-site
+	Repository string `json:"repository"`
+}
+
+// HostingV1GitGitAutoDeploymentDetailsResource_Commit Pushed commit that triggered the deployment; null when saving the auto-deployment settings started it
+type HostingV1GitGitAutoDeploymentDetailsResource_Commit struct {
+	union json.RawMessage
+}
+
+// HostingV1GitGitAutoDeploymentLogsResource defines model for Hosting.V1.Git.GitAutoDeploymentLogsResource.
+type HostingV1GitGitAutoDeploymentLogsResource struct {
+	// Lines Number of lines in `logs`
+	//
+	// Example: 2
+	Lines int `json:"lines"`
+
+	// Logs Deployment log so far; null when no log is available
+	//
+	// Example: [2026-12-09 12:00:01] === Deployment started ===
+	// [2026-12-09 12:00:01] ==> Cloning repository
+	Logs *string `json:"logs"`
+}
+
+// HostingV1GitGitAutoDeploymentResource defines model for Hosting.V1.Git.GitAutoDeploymentResource.
+type HostingV1GitGitAutoDeploymentResource struct {
+	// CreatedAt When the deployment started
+	//
+	// Example: 2026-12-09T12:00:00Z
+	CreatedAt time.Time `json:"created_at"`
+
+	// Details Repository, branch, commit and directory of the deployment
+	Details *HostingV1GitGitAutoDeploymentResource_Details `json:"details"`
+
+	// ErrorMessage Why the deployment failed; null unless `state` is `failed`
+	//
+	// Example: install: Your lock file does not contain a compatible set of packages.
+	ErrorMessage *string `json:"error_message"`
+
+	// State `deploying` while the deployment runs, then `completed` or `failed`
+	//
+	// Example: completed
+	State HostingV1GitGitAutoDeploymentResourceState `json:"state"`
+
+	// UpdatedAt When the deployment state last changed
+	//
+	// Example: 2026-12-09T12:01:30Z
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// Uuid Auto-deployment UUID, used to read its logs
+	//
+	// Example: 019da87a-290a-711e-8c46-522c2c20dd4e
+	Uuid string `json:"uuid"`
+}
+
+// HostingV1GitGitAutoDeploymentResource_Details Repository, branch, commit and directory of the deployment
+type HostingV1GitGitAutoDeploymentResource_Details struct {
+	union json.RawMessage
+}
+
+// HostingV1GitGitAutoDeploymentResourceState `deploying` while the deployment runs, then `completed` or `failed`
+//
+// Example: completed
+type HostingV1GitGitAutoDeploymentResourceState string
 
 // HostingV1GitGitAutoDeploymentSettingsResource Every field is null when the website has no Git auto-deployment configured.
 type HostingV1GitGitAutoDeploymentSettingsResource struct {
@@ -22674,6 +22810,12 @@ type FromDomain = string
 // GenerationIdPath Example: 9d4f8a1e-2b3c-4d5e-8f6a-7b8c9d0e1f2a
 type GenerationIdPath = openapi_types.UUID
 
+// GitAutoDeploymentStates Example: ["deploying","failed"]
+type GitAutoDeploymentStates = []string
+
+// GitAutoDeploymentUuidPath Example: 019da87a-290a-711e-8c46-522c2c20dd4e
+type GitAutoDeploymentUuidPath = openapi_types.UUID
+
 // GitInstallationUuidPath Example: 018f5e2a-1234-7890-abcd-1234567890ab
 type GitInstallationUuidPath = openapi_types.UUID
 
@@ -23364,6 +23506,21 @@ type HostingClearWebsiteCacheV1Params struct {
 	// Defaults to the website root.
 	Directory *string `form:"directory,omitempty" json:"directory,omitempty"`
 }
+
+// HostingListGitAutoDeploymentsV1Params defines parameters for HostingListGitAutoDeploymentsV1.
+type HostingListGitAutoDeploymentsV1Params struct {
+	// Page Page number
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage Number of items per page
+	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
+
+	// States Only deployments in these states. Accepts a comma-separated list.
+	States *GitAutoDeploymentStates `form:"states,omitempty" json:"states,omitempty"`
+}
+
+// HostingListGitAutoDeploymentsV1ParamsStates defines parameters for HostingListGitAutoDeploymentsV1.
+type HostingListGitAutoDeploymentsV1ParamsStates string
 
 // HostingListNodeJSBuildsV1Params defines parameters for HostingListNodeJSBuildsV1.
 type HostingListNodeJSBuildsV1Params struct {
@@ -25407,6 +25564,78 @@ func (t HostingV1ContentGenerationResource_Result) MarshalJSON() ([]byte, error)
 }
 
 func (t *HostingV1ContentGenerationResource_Result) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsHostingV1GitGitCommitResource returns the union data inside the HostingV1GitGitAutoDeploymentDetailsResource_Commit as a HostingV1GitGitCommitResource
+func (t HostingV1GitGitAutoDeploymentDetailsResource_Commit) AsHostingV1GitGitCommitResource() (HostingV1GitGitCommitResource, error) {
+	var body HostingV1GitGitCommitResource
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHostingV1GitGitCommitResource overwrites any union data inside the HostingV1GitGitAutoDeploymentDetailsResource_Commit as the provided HostingV1GitGitCommitResource
+func (t *HostingV1GitGitAutoDeploymentDetailsResource_Commit) FromHostingV1GitGitCommitResource(v HostingV1GitGitCommitResource) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHostingV1GitGitCommitResource performs a merge with any union data inside the HostingV1GitGitAutoDeploymentDetailsResource_Commit, using the provided HostingV1GitGitCommitResource
+func (t *HostingV1GitGitAutoDeploymentDetailsResource_Commit) MergeHostingV1GitGitCommitResource(v HostingV1GitGitCommitResource) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t HostingV1GitGitAutoDeploymentDetailsResource_Commit) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *HostingV1GitGitAutoDeploymentDetailsResource_Commit) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsHostingV1GitGitAutoDeploymentDetailsResource returns the union data inside the HostingV1GitGitAutoDeploymentResource_Details as a HostingV1GitGitAutoDeploymentDetailsResource
+func (t HostingV1GitGitAutoDeploymentResource_Details) AsHostingV1GitGitAutoDeploymentDetailsResource() (HostingV1GitGitAutoDeploymentDetailsResource, error) {
+	var body HostingV1GitGitAutoDeploymentDetailsResource
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHostingV1GitGitAutoDeploymentDetailsResource overwrites any union data inside the HostingV1GitGitAutoDeploymentResource_Details as the provided HostingV1GitGitAutoDeploymentDetailsResource
+func (t *HostingV1GitGitAutoDeploymentResource_Details) FromHostingV1GitGitAutoDeploymentDetailsResource(v HostingV1GitGitAutoDeploymentDetailsResource) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHostingV1GitGitAutoDeploymentDetailsResource performs a merge with any union data inside the HostingV1GitGitAutoDeploymentResource_Details, using the provided HostingV1GitGitAutoDeploymentDetailsResource
+func (t *HostingV1GitGitAutoDeploymentResource_Details) MergeHostingV1GitGitAutoDeploymentDetailsResource(v HostingV1GitGitAutoDeploymentDetailsResource) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t HostingV1GitGitAutoDeploymentResource_Details) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *HostingV1GitGitAutoDeploymentResource_Details) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -30197,6 +30426,22 @@ type ClientInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployStaticSiteArchiveV1(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// HostingListGitAutoDeploymentsV1 List Git auto-deployments
+	//
+	// Lists the Git auto-deployments of the website, newest first. Saving the auto-deployment
+	// settings with `is_enabled` true starts one, and so does every push to the configured branch.
+	// A deployment is listed once it starts, which can take a few minutes.
+	//
+	// `state` is `deploying`, then `completed` or `failed` with `error_message`;
+	// `Get Git auto-deployment logs` returns its log. Match a push by `details.commit.hash`. A
+	// deployment started by saving the settings has no commit: match it by `created_at`.
+	//
+	// Node.js websites, including headless ones with build settings, and Website Builder websites
+	// get no auto-deployments. On Node.js a push starts a build instead: see `List NodeJS builds`.
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments (the `HostingListGitAutoDeploymentsV1` operationId).
+	HostingListGitAutoDeploymentsV1(ctx context.Context, username UsernamePath, domain Domain, params *HostingListGitAutoDeploymentsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// HostingDeleteGitAutoDeploymentSettingsV1 Delete Git auto-deployment settings
 	//
 	// Removes the Git auto-deployment settings of the website. Files already deployed stay on the
@@ -30227,8 +30472,9 @@ type ClientInterface interface {
 	// website.
 	//
 	// For PHP and static websites, saving with `is_enabled` true deploys the branch right away and
-	// every later push to that branch deploys again. For Node.js and Website Builder websites saving
-	// does not clone anything. On a Node.js website start the first deploy with
+	// every later push to that branch deploys again. Follow each deployment with
+	// `List Git auto-deployments`. For Node.js and Website Builder websites saving does not clone
+	// anything. On a Node.js website start the first deploy with
 	// `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 	// settings stored for the website.
 	//
@@ -30246,8 +30492,9 @@ type ClientInterface interface {
 	// website.
 	//
 	// For PHP and static websites, saving with `is_enabled` true deploys the branch right away and
-	// every later push to that branch deploys again. For Node.js and Website Builder websites saving
-	// does not clone anything. On a Node.js website start the first deploy with
+	// every later push to that branch deploys again. Follow each deployment with
+	// `List Git auto-deployments`. For Node.js and Website Builder websites saving does not clone
+	// anything. On a Node.js website start the first deploy with
 	// `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 	// settings stored for the website.
 	//
@@ -30255,6 +30502,19 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings (the `HostingUpdateGitAutoDeploymentSettingsV1` operationId).
 	HostingUpdateGitAutoDeploymentSettingsV1(ctx context.Context, username UsernamePath, domain Domain, body HostingUpdateGitAutoDeploymentSettingsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingGetGitAutoDeploymentLogsV1 Get Git auto-deployment logs
+	//
+	// Returns the log of a Git auto-deployment from `List Git auto-deployments`. Read it when a
+	// deployment failed to see which step broke. `logs` is null when no log is available for the
+	// deployment.
+	//
+	// Returns 404 when the deployment does not belong to the website. Limited to 30 calls per minute
+	// (429 above that). To wait for a deployment, poll
+	// `List Git auto-deployments` and read the log once `state` is `failed`.
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/{uuid}/logs (the `HostingGetGitAutoDeploymentLogsV1` operationId).
+	HostingGetGitAutoDeploymentLogsV1(ctx context.Context, username UsernamePath, domain Domain, uuid GitAutoDeploymentUuidPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingListWebsiteGitRepositoriesV1 List website Git repositories
 	//
@@ -43207,6 +43467,32 @@ func (c *Client) HostingDeployStaticSiteArchiveV1(ctx context.Context, username 
 	return c.Client.Do(req)
 }
 
+// HostingListGitAutoDeploymentsV1 List Git auto-deployments
+//
+// Lists the Git auto-deployments of the website, newest first. Saving the auto-deployment
+// settings with `is_enabled` true starts one, and so does every push to the configured branch.
+// A deployment is listed once it starts, which can take a few minutes.
+//
+// `state` is `deploying`, then `completed` or `failed` with `error_message`;
+// `Get Git auto-deployment logs` returns its log. Match a push by `details.commit.hash`. A
+// deployment started by saving the settings has no commit: match it by `created_at`.
+//
+// Node.js websites, including headless ones with build settings, and Website Builder websites
+// get no auto-deployments. On Node.js a push starts a build instead: see `List NodeJS builds`.
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments (the `HostingListGitAutoDeploymentsV1` operationId).
+func (c *Client) HostingListGitAutoDeploymentsV1(ctx context.Context, username UsernamePath, domain Domain, params *HostingListGitAutoDeploymentsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingListGitAutoDeploymentsV1Request(c.Server, username, domain, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // HostingDeleteGitAutoDeploymentSettingsV1 Delete Git auto-deployment settings
 //
 // Removes the Git auto-deployment settings of the website. Files already deployed stay on the
@@ -43257,8 +43543,9 @@ func (c *Client) HostingGetGitAutoDeploymentSettingsV1(ctx context.Context, user
 // website.
 //
 // For PHP and static websites, saving with `is_enabled` true deploys the branch right away and
-// every later push to that branch deploys again. For Node.js and Website Builder websites saving
-// does not clone anything. On a Node.js website start the first deploy with
+// every later push to that branch deploys again. Follow each deployment with
+// `List Git auto-deployments`. For Node.js and Website Builder websites saving does not clone
+// anything. On a Node.js website start the first deploy with
 // `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 // settings stored for the website.
 //
@@ -43286,8 +43573,9 @@ func (c *Client) HostingUpdateGitAutoDeploymentSettingsV1WithBody(ctx context.Co
 // website.
 //
 // For PHP and static websites, saving with `is_enabled` true deploys the branch right away and
-// every later push to that branch deploys again. For Node.js and Website Builder websites saving
-// does not clone anything. On a Node.js website start the first deploy with
+// every later push to that branch deploys again. Follow each deployment with
+// `List Git auto-deployments`. For Node.js and Website Builder websites saving does not clone
+// anything. On a Node.js website start the first deploy with
 // `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 // settings stored for the website.
 //
@@ -43296,6 +43584,29 @@ func (c *Client) HostingUpdateGitAutoDeploymentSettingsV1WithBody(ctx context.Co
 // Corresponds with PUT /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings (the `HostingUpdateGitAutoDeploymentSettingsV1` operationId).
 func (c *Client) HostingUpdateGitAutoDeploymentSettingsV1(ctx context.Context, username UsernamePath, domain Domain, body HostingUpdateGitAutoDeploymentSettingsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingUpdateGitAutoDeploymentSettingsV1Request(c.Server, username, domain, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingGetGitAutoDeploymentLogsV1 Get Git auto-deployment logs
+//
+// Returns the log of a Git auto-deployment from `List Git auto-deployments`. Read it when a
+// deployment failed to see which step broke. `logs` is null when no log is available for the
+// deployment.
+//
+// Returns 404 when the deployment does not belong to the website. Limited to 30 calls per minute
+// (429 above that). To wait for a deployment, poll
+// `List Git auto-deployments` and read the log once `state` is `failed`.
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/{uuid}/logs (the `HostingGetGitAutoDeploymentLogsV1` operationId).
+func (c *Client) HostingGetGitAutoDeploymentLogsV1(ctx context.Context, username UsernamePath, domain Domain, uuid GitAutoDeploymentUuidPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingGetGitAutoDeploymentLogsV1Request(c.Server, username, domain, uuid)
 	if err != nil {
 		return nil, err
 	}
@@ -63061,6 +63372,98 @@ func NewHostingDeployStaticSiteArchiveV1RequestWithBody(server string, username 
 	return req, nil
 }
 
+// NewHostingListGitAutoDeploymentsV1Request constructs an http.Request for the HostingListGitAutoDeploymentsV1 method
+func NewHostingListGitAutoDeploymentsV1Request(server string, username UsernamePath, domain Domain, params *HostingListGitAutoDeploymentsV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/websites/" + pathParam1 + "/git/auto-deployments"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.States != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "states", *params.States, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewHostingDeleteGitAutoDeploymentSettingsV1Request constructs an http.Request for the HostingDeleteGitAutoDeploymentSettingsV1 method
 func NewHostingDeleteGitAutoDeploymentSettingsV1Request(server string, username UsernamePath, domain Domain) (*http.Request, error) {
 	var err error
@@ -63193,6 +63596,54 @@ func NewHostingUpdateGitAutoDeploymentSettingsV1RequestWithBody(server string, u
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingGetGitAutoDeploymentLogsV1Request constructs an http.Request for the HostingGetGitAutoDeploymentLogsV1 method
+func NewHostingGetGitAutoDeploymentLogsV1Request(server string, username UsernamePath, domain Domain, uuid GitAutoDeploymentUuidPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "uuid", uuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/websites/" + pathParam1 + "/git/auto-deployments/" + pathParam2 + "/logs"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -82984,6 +83435,24 @@ type ClientWithResponsesInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployStaticSiteArchiveV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployStaticSiteArchiveV1Response, error)
 
+	// HostingListGitAutoDeploymentsV1WithResponse List Git auto-deployments
+	//
+	// Lists the Git auto-deployments of the website, newest first. Saving the auto-deployment
+	// settings with `is_enabled` true starts one, and so does every push to the configured branch.
+	// A deployment is listed once it starts, which can take a few minutes.
+	//
+	// `state` is `deploying`, then `completed` or `failed` with `error_message`;
+	// `Get Git auto-deployment logs` returns its log. Match a push by `details.commit.hash`. A
+	// deployment started by saving the settings has no commit: match it by `created_at`.
+	//
+	// Node.js websites, including headless ones with build settings, and Website Builder websites
+	// get no auto-deployments. On Node.js a push starts a build instead: see `List NodeJS builds`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments (the `HostingListGitAutoDeploymentsV1` operationId).
+	HostingListGitAutoDeploymentsV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, params *HostingListGitAutoDeploymentsV1Params, reqEditors ...RequestEditorFn) (*HostingListGitAutoDeploymentsV1Response, error)
+
 	// HostingDeleteGitAutoDeploymentSettingsV1WithResponse Delete Git auto-deployment settings
 	//
 	// Removes the Git auto-deployment settings of the website. Files already deployed stay on the
@@ -83018,8 +83487,9 @@ type ClientWithResponsesInterface interface {
 	// website.
 	//
 	// For PHP and static websites, saving with `is_enabled` true deploys the branch right away and
-	// every later push to that branch deploys again. For Node.js and Website Builder websites saving
-	// does not clone anything. On a Node.js website start the first deploy with
+	// every later push to that branch deploys again. Follow each deployment with
+	// `List Git auto-deployments`. For Node.js and Website Builder websites saving does not clone
+	// anything. On a Node.js website start the first deploy with
 	// `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 	// settings stored for the website.
 	//
@@ -83037,8 +83507,9 @@ type ClientWithResponsesInterface interface {
 	// website.
 	//
 	// For PHP and static websites, saving with `is_enabled` true deploys the branch right away and
-	// every later push to that branch deploys again. For Node.js and Website Builder websites saving
-	// does not clone anything. On a Node.js website start the first deploy with
+	// every later push to that branch deploys again. Follow each deployment with
+	// `List Git auto-deployments`. For Node.js and Website Builder websites saving does not clone
+	// anything. On a Node.js website start the first deploy with
 	// `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 	// settings stored for the website.
 	//
@@ -83046,6 +83517,21 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings (the `HostingUpdateGitAutoDeploymentSettingsV1` operationId).
 	HostingUpdateGitAutoDeploymentSettingsV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingUpdateGitAutoDeploymentSettingsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUpdateGitAutoDeploymentSettingsV1Response, error)
+
+	// HostingGetGitAutoDeploymentLogsV1WithResponse Get Git auto-deployment logs
+	//
+	// Returns the log of a Git auto-deployment from `List Git auto-deployments`. Read it when a
+	// deployment failed to see which step broke. `logs` is null when no log is available for the
+	// deployment.
+	//
+	// Returns 404 when the deployment does not belong to the website. Limited to 30 calls per minute
+	// (429 above that). To wait for a deployment, poll
+	// `List Git auto-deployments` and read the log once `state` is `failed`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/{uuid}/logs (the `HostingGetGitAutoDeploymentLogsV1` operationId).
+	HostingGetGitAutoDeploymentLogsV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, uuid GitAutoDeploymentUuidPath, reqEditors ...RequestEditorFn) (*HostingGetGitAutoDeploymentLogsV1Response, error)
 
 	// HostingListWebsiteGitRepositoriesV1WithResponse List website Git repositories
 	//
@@ -102217,6 +102703,76 @@ func (r HostingDeployStaticSiteArchiveV1Response) ContentType() string {
 	return ""
 }
 
+type HostingListGitAutoDeploymentsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Data Array of [`Hosting.V1.Git.GitAutoDeploymentResource`](#model/hostingv1gitgitautodeploymentresource)
+		Data *HostingV1GitGitAutoDeploymentCollection `json:"data,omitempty"`
+		Meta *CommonSchemaPaginationMetaSchema        `json:"meta,omitempty"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingListGitAutoDeploymentsV1Response) GetJSON200() *struct {
+	// Data Array of [`Hosting.V1.Git.GitAutoDeploymentResource`](#model/hostingv1gitgitautodeploymentresource)
+	Data *HostingV1GitGitAutoDeploymentCollection `json:"data,omitempty"`
+	Meta *CommonSchemaPaginationMetaSchema        `json:"meta,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingListGitAutoDeploymentsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingListGitAutoDeploymentsV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingListGitAutoDeploymentsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingListGitAutoDeploymentsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingListGitAutoDeploymentsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingListGitAutoDeploymentsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingListGitAutoDeploymentsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type HostingDeleteGitAutoDeploymentSettingsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -102383,6 +102939,75 @@ func (r HostingUpdateGitAutoDeploymentSettingsV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HostingUpdateGitAutoDeploymentSettingsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingGetGitAutoDeploymentLogsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostingV1GitGitAutoDeploymentLogsResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingGetGitAutoDeploymentLogsV1Response) GetJSON200() *HostingV1GitGitAutoDeploymentLogsResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingGetGitAutoDeploymentLogsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingGetGitAutoDeploymentLogsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r HostingGetGitAutoDeploymentLogsV1Response) GetJSON429() *CommonResponseErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingGetGitAutoDeploymentLogsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingGetGitAutoDeploymentLogsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingGetGitAutoDeploymentLogsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingGetGitAutoDeploymentLogsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingGetGitAutoDeploymentLogsV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -127731,6 +128356,30 @@ func (c *ClientWithResponses) HostingDeployStaticSiteArchiveV1WithResponse(ctx c
 	return ParseHostingDeployStaticSiteArchiveV1Response(rsp)
 }
 
+// HostingListGitAutoDeploymentsV1WithResponse List Git auto-deployments
+//
+// Lists the Git auto-deployments of the website, newest first. Saving the auto-deployment
+// settings with `is_enabled` true starts one, and so does every push to the configured branch.
+// A deployment is listed once it starts, which can take a few minutes.
+//
+// `state` is `deploying`, then `completed` or `failed` with `error_message`;
+// `Get Git auto-deployment logs` returns its log. Match a push by `details.commit.hash`. A
+// deployment started by saving the settings has no commit: match it by `created_at`.
+//
+// Node.js websites, including headless ones with build settings, and Website Builder websites
+// get no auto-deployments. On Node.js a push starts a build instead: see `List NodeJS builds`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments (the `HostingListGitAutoDeploymentsV1` operationId).
+func (c *ClientWithResponses) HostingListGitAutoDeploymentsV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, params *HostingListGitAutoDeploymentsV1Params, reqEditors ...RequestEditorFn) (*HostingListGitAutoDeploymentsV1Response, error) {
+	rsp, err := c.HostingListGitAutoDeploymentsV1(ctx, username, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingListGitAutoDeploymentsV1Response(rsp)
+}
+
 // HostingDeleteGitAutoDeploymentSettingsV1WithResponse Delete Git auto-deployment settings
 //
 // Removes the Git auto-deployment settings of the website. Files already deployed stay on the
@@ -127777,8 +128426,9 @@ func (c *ClientWithResponses) HostingGetGitAutoDeploymentSettingsV1WithResponse(
 // website.
 //
 // For PHP and static websites, saving with `is_enabled` true deploys the branch right away and
-// every later push to that branch deploys again. For Node.js and Website Builder websites saving
-// does not clone anything. On a Node.js website start the first deploy with
+// every later push to that branch deploys again. Follow each deployment with
+// `List Git auto-deployments`. For Node.js and Website Builder websites saving does not clone
+// anything. On a Node.js website start the first deploy with
 // `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 // settings stored for the website.
 //
@@ -127802,8 +128452,9 @@ func (c *ClientWithResponses) HostingUpdateGitAutoDeploymentSettingsV1WithBodyWi
 // website.
 //
 // For PHP and static websites, saving with `is_enabled` true deploys the branch right away and
-// every later push to that branch deploys again. For Node.js and Website Builder websites saving
-// does not clone anything. On a Node.js website start the first deploy with
+// every later push to that branch deploys again. Follow each deployment with
+// `List Git auto-deployments`. For Node.js and Website Builder websites saving does not clone
+// anything. On a Node.js website start the first deploy with
 // `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 // settings stored for the website.
 //
@@ -127816,6 +128467,27 @@ func (c *ClientWithResponses) HostingUpdateGitAutoDeploymentSettingsV1WithRespon
 		return nil, err
 	}
 	return ParseHostingUpdateGitAutoDeploymentSettingsV1Response(rsp)
+}
+
+// HostingGetGitAutoDeploymentLogsV1WithResponse Get Git auto-deployment logs
+//
+// Returns the log of a Git auto-deployment from `List Git auto-deployments`. Read it when a
+// deployment failed to see which step broke. `logs` is null when no log is available for the
+// deployment.
+//
+// Returns 404 when the deployment does not belong to the website. Limited to 30 calls per minute
+// (429 above that). To wait for a deployment, poll
+// `List Git auto-deployments` and read the log once `state` is `failed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/{uuid}/logs (the `HostingGetGitAutoDeploymentLogsV1` operationId).
+func (c *ClientWithResponses) HostingGetGitAutoDeploymentLogsV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, uuid GitAutoDeploymentUuidPath, reqEditors ...RequestEditorFn) (*HostingGetGitAutoDeploymentLogsV1Response, error) {
+	rsp, err := c.HostingGetGitAutoDeploymentLogsV1(ctx, username, domain, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingGetGitAutoDeploymentLogsV1Response(rsp)
 }
 
 // HostingListWebsiteGitRepositoriesV1WithResponse List website Git repositories
@@ -146417,6 +147089,57 @@ func ParseHostingDeployStaticSiteArchiveV1Response(rsp *http.Response) (*Hosting
 	return response, nil
 }
 
+// ParseHostingListGitAutoDeploymentsV1Response parses an HTTP response from a HostingListGitAutoDeploymentsV1WithResponse call
+func ParseHostingListGitAutoDeploymentsV1Response(rsp *http.Response) (*HostingListGitAutoDeploymentsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingListGitAutoDeploymentsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Data Array of [`Hosting.V1.Git.GitAutoDeploymentResource`](#model/hostingv1gitgitautodeploymentresource)
+			Data *HostingV1GitGitAutoDeploymentCollection `json:"data,omitempty"`
+			Meta *CommonSchemaPaginationMetaSchema        `json:"meta,omitempty"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseHostingDeleteGitAutoDeploymentSettingsV1Response parses an HTTP response from a HostingDeleteGitAutoDeploymentSettingsV1WithResponse call
 func ParseHostingDeleteGitAutoDeploymentSettingsV1Response(rsp *http.Response) (*HostingDeleteGitAutoDeploymentSettingsV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -146531,6 +147254,60 @@ func ParseHostingUpdateGitAutoDeploymentSettingsV1Response(rsp *http.Response) (
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingGetGitAutoDeploymentLogsV1Response parses an HTTP response from a HostingGetGitAutoDeploymentLogsV1WithResponse call
+func ParseHostingGetGitAutoDeploymentLogsV1Response(rsp *http.Response) (*HostingGetGitAutoDeploymentLogsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingGetGitAutoDeploymentLogsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostingV1GitGitAutoDeploymentLogsResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

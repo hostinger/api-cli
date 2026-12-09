@@ -11,8 +11,9 @@ be an installation from `List Git installations` that belongs to the same custom
 website.
 
 For PHP and static websites, saving with `is_enabled` true deploys the branch right away and
-every later push to that branch deploys again. For Node.js and Website Builder websites saving
-does not clone anything. On a Node.js website start the first deploy with
+every later push to that branch deploys again. Follow each deployment with
+`List Git auto-deployments`. For Node.js and Website Builder websites saving does not clone
+anything. On a Node.js website start the first deploy with
 `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 settings stored for the website.
 

@@ -29,10 +29,12 @@ hostinger hosting git [flags]
 ### SEE ALSO
 
 * [hostinger hosting](hostinger_hosting.md)	 - Hosting commands
+* [hostinger hosting git auto-deployment-logs](hostinger_hosting_git_auto-deployment-logs.md)	 - Get Git auto-deployment logs
 * [hostinger hosting git auto-deployment-settings](hostinger_hosting_git_auto-deployment-settings.md)	 - Get Git auto-deployment settings
 * [hostinger hosting git delete-auto-deployment-settings](hostinger_hosting_git_delete-auto-deployment-settings.md)	 - Delete Git auto-deployment settings
 * [hostinger hosting git deploy-website-repository](hostinger_hosting_git_deploy-website-repository.md)	 - Deploy website Git repository
 * [hostinger hosting git generate-ssh-key](hostinger_hosting_git_generate-ssh-key.md)	 - Generate Git SSH key
+* [hostinger hosting git list-auto-deployments](hostinger_hosting_git_list-auto-deployments.md)	 - List Git auto-deployments
 * [hostinger hosting git list-installation-repositories](hostinger_hosting_git_list-installation-repositories.md)	 - List Git installation repositories
 * [hostinger hosting git list-installations](hostinger_hosting_git_list-installations.md)	 - List Git installations
 * [hostinger hosting git list-website-repositories](hostinger_hosting_git_list-website-repositories.md)	 - List website Git repositories

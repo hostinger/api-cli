@@ -1459,6 +1459,11 @@
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/content/generations/{generation_id}"
   },
+  "hosting_getGitAutoDeploymentLogsV1": {
+    "command": "hostinger hosting git auto-deployment-logs",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/{uuid}/logs"
+  },
   "hosting_getGitAutoDeploymentSettingsV1": {
     "command": "hostinger hosting git auto-deployment-settings",
     "method": "GET",
@@ -1618,6 +1623,11 @@
     "command": "hostinger hosting databases list-remote-connections",
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/databases/remote-connections"
+  },
+  "hosting_listGitAutoDeploymentsV1": {
+    "command": "hostinger hosting git list-auto-deployments",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments"
   },
   "hosting_listGitInstallationRepositoriesV1": {
     "command": "hostinger hosting git list-installation-repositories",

@@ -13,10 +13,12 @@ var GroupCmd = &cobra.Command{
 }
 
 func init() {
+	GroupCmd.AddCommand(AutoDeploymentLogsCmd)
 	GroupCmd.AddCommand(AutoDeploymentSettingsCmd)
 	GroupCmd.AddCommand(DeleteAutoDeploymentSettingsCmd)
 	GroupCmd.AddCommand(DeployWebsiteRepositoryCmd)
 	GroupCmd.AddCommand(GenerateSshKeyCmd)
+	GroupCmd.AddCommand(ListAutoDeploymentsCmd)
 	GroupCmd.AddCommand(ListInstallationRepositoriesCmd)
 	GroupCmd.AddCommand(ListInstallationsCmd)
 	GroupCmd.AddCommand(ListWebsiteRepositoriesCmd)
