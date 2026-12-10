@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   tag:
-    runs-on: fireactions-c2-m4
+    runs-on: ubuntu-latest
     outputs:
       new_tag: ${{ steps.bump.outputs.new_tag }}
     steps:
@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [fireactions-c2-m4, macos-latest, windows-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     env:
       BINARY: hostinger
@@ -82,7 +82,7 @@ jobs:
   notify-failure:
     needs: [tag, release, install-check]
     if: failure()
-    runs-on: fireactions-c2-m4
+    runs-on: ubuntu-latest
     steps:
       - name: Notify Slack on release or install check failure
         uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
