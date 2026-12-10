@@ -5,6 +5,7 @@ import (
 	"github.com/hostinger/api-cli/cmd/managed_apps/applications"
 	"github.com/hostinger/api-cli/cmd/managed_apps/catalog"
 	"github.com/hostinger/api-cli/cmd/managed_apps/data_centers"
+	"github.com/hostinger/api-cli/cmd/managed_apps/ssh_keys"
 	"github.com/hostinger/api-cli/cmd/managed_apps/virtual_machines"
 
 	"github.com/hostinger/api-cli/utils"
@@ -23,5 +24,6 @@ func init() {
 	GroupCmd.AddCommand(applications.GroupCmd)
 	GroupCmd.AddCommand(catalog.GroupCmd)
 	GroupCmd.AddCommand(data_centers.GroupCmd)
+	GroupCmd.AddCommand(ssh_keys.GroupCmd)
 	GroupCmd.AddCommand(virtual_machines.GroupCmd)
 }

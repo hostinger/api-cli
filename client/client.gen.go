@@ -18390,6 +18390,38 @@ type ManagedAppsV1MetricsMetricsResourcePeriod string
 // Example: 10m
 type ManagedAppsV1MetricsMetricsResourceResolution string
 
+// ManagedAppsV1SshKeyDestroyRequest defines model for ManagedApps.V1.SshKey.DestroyRequest.
+type ManagedAppsV1SshKeyDestroyRequest struct {
+	// Keys The `key` of each SSH key to remove, as the SSH key list returns it. Every line of that key on the virtual machine is removed, whatever its comment
+	//
+	// Example: ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL+tbPLwHm0eiSb18nY3aOVyGSLgxvhW3bAsnSVsNLKa"]
+	Keys []string `json:"keys"`
+}
+
+// ManagedAppsV1SshKeySshKeyCollection Array of [`ManagedApps.V1.SshKey.SshKeyResource`](#model/managedappsv1sshkeysshkeyresource)
+type ManagedAppsV1SshKeySshKeyCollection = []ManagedAppsV1SshKeySshKeyResource
+
+// ManagedAppsV1SshKeySshKeyResource defines model for ManagedApps.V1.SshKey.SshKeyResource.
+type ManagedAppsV1SshKeySshKeyResource struct {
+	// Comment Comment after the key, usually where the key comes from
+	//
+	// Example: me@laptop
+	Comment *string `json:"comment"`
+
+	// Key Key type and base64 key; send it in `keys` to remove the key
+	//
+	// Example: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL+tbPLwHm0eiSb18nY3aOVyGSLgxvhW3bAsnSVsNLKa
+	Key *string `json:"key,omitempty"`
+}
+
+// ManagedAppsV1SshKeyStoreRequest defines model for ManagedApps.V1.SshKey.StoreRequest.
+type ManagedAppsV1SshKeyStoreRequest struct {
+	// Keys SSH public key lines to add, each as in id_ed25519.pub: the type (ssh-ed25519, ecdsa-sha2-nistp256, ecdsa-sha2-nistp384 or ecdsa-sha2-nistp521), the base64 key and an optional comment. Never a private key
+	//
+	// Example: ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL+tbPLwHm0eiSb18nY3aOVyGSLgxvhW3bAsnSVsNLKa me@laptop"]
+	Keys []string `json:"keys"`
+}
+
 // ManagedAppsV1VirtualMachineDomainCollection Array of [`ManagedApps.V1.VirtualMachine.DomainResource`](#model/managedappsv1virtualmachinedomainresource)
 type ManagedAppsV1VirtualMachineDomainCollection = []ManagedAppsV1VirtualMachineDomainResource
 
@@ -24711,6 +24743,12 @@ type ManagedAppsSetVirtualMachineRootPasswordV1JSONRequestBody = ManagedAppsV1Vi
 
 // ManagedAppsSetupVirtualMachineV1JSONRequestBody defines body for ManagedAppsSetupVirtualMachineV1 for application/json ContentType.
 type ManagedAppsSetupVirtualMachineV1JSONRequestBody = ManagedAppsV1VirtualMachineSetupRequest
+
+// ManagedAppsRemoveSSHKeysFromVirtualMachineV1JSONRequestBody defines body for ManagedAppsRemoveSSHKeysFromVirtualMachineV1 for application/json ContentType.
+type ManagedAppsRemoveSSHKeysFromVirtualMachineV1JSONRequestBody = ManagedAppsV1SshKeyDestroyRequest
+
+// ManagedAppsAddSSHKeysToVirtualMachineV1JSONRequestBody defines body for ManagedAppsAddSSHKeysToVirtualMachineV1 for application/json ContentType.
+type ManagedAppsAddSSHKeysToVirtualMachineV1JSONRequestBody = ManagedAppsV1SshKeyStoreRequest
 
 // ReachCreateANewContactV1JSONRequestBody defines body for ReachCreateANewContactV1 for application/json ContentType.
 //
@@ -34229,6 +34267,69 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
 	ManagedAppsSetupVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithBody Remove SSH keys from virtual machine
+	//
+	// Remove SSH public keys from the `root` user of a Managed apps virtual machine, so they can no longer log in. The
+	// change is immediate and cannot be undone; add the key again to restore access. Removing a key that is not there
+	// changes nothing. The virtual machine must be running.
+	//
+	// Returns every SSH key left on the virtual machine.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsRemoveSSHKeysFromVirtualMachineV1` operationId).
+	ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsRemoveSSHKeysFromVirtualMachineV1 Remove SSH keys from virtual machine
+	//
+	// Remove SSH public keys from the `root` user of a Managed apps virtual machine, so they can no longer log in. The
+	// change is immediate and cannot be undone; add the key again to restore access. Removing a key that is not there
+	// changes nothing. The virtual machine must be running.
+	//
+	// Returns every SSH key left on the virtual machine.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsRemoveSSHKeysFromVirtualMachineV1` operationId).
+	ManagedAppsRemoveSSHKeysFromVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRemoveSSHKeysFromVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsListSSHKeysOnVirtualMachineV1 List SSH keys on virtual machine
+	//
+	// Retrieve the SSH public keys that can log in as `root` on a Managed apps virtual machine, read from the virtual
+	// machine itself. Keys added by hand inside the virtual machine are listed too. The virtual machine must be
+	// running.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsListSSHKeysOnVirtualMachineV1` operationId).
+	ManagedAppsListSSHKeysOnVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsAddSSHKeysToVirtualMachineV1WithBody Add SSH keys to virtual machine
+	//
+	// Add SSH public keys to the `root` user of a Managed apps virtual machine, so their owners can log in with
+	// `ssh root@<IP address>`. Adding a key grants root access, right away. Adding a key that is already there
+	// replaces its comment. If any key is invalid, nothing is added. RSA and DSA keys are refused. The virtual
+	// machine must be running.
+	//
+	// Returns every SSH key on the virtual machine after the change.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsAddSSHKeysToVirtualMachineV1` operationId).
+	ManagedAppsAddSSHKeysToVirtualMachineV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsAddSSHKeysToVirtualMachineV1 Add SSH keys to virtual machine
+	//
+	// Add SSH public keys to the `root` user of a Managed apps virtual machine, so their owners can log in with
+	// `ssh root@<IP address>`. Adding a key grants root access, right away. Adding a key that is already there
+	// replaces its comment. If any key is invalid, nothing is added. RSA and DSA keys are refused. The virtual
+	// machine must be running.
+	//
+	// Returns every SSH key on the virtual machine after the change.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsAddSSHKeysToVirtualMachineV1` operationId).
+	ManagedAppsAddSSHKeysToVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsAddSSHKeysToVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ManagedAppsPowerOnVirtualMachineV1 Power on virtual machine
 	//
@@ -49672,6 +49773,119 @@ func (c *Client) ManagedAppsSetupVirtualMachineV1WithBody(ctx context.Context, v
 // Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
 func (c *Client) ManagedAppsSetupVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewManagedAppsSetupVirtualMachineV1Request(c.Server, virtualMachineId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithBody Remove SSH keys from virtual machine
+//
+// Remove SSH public keys from the `root` user of a Managed apps virtual machine, so they can no longer log in. The
+// change is immediate and cannot be undone; add the key again to restore access. Removing a key that is not there
+// changes nothing. The virtual machine must be running.
+//
+// Returns every SSH key left on the virtual machine.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsRemoveSSHKeysFromVirtualMachineV1` operationId).
+func (c *Client) ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRemoveSSHKeysFromVirtualMachineV1RequestWithBody(c.Server, virtualMachineId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsRemoveSSHKeysFromVirtualMachineV1 Remove SSH keys from virtual machine
+//
+// Remove SSH public keys from the `root` user of a Managed apps virtual machine, so they can no longer log in. The
+// change is immediate and cannot be undone; add the key again to restore access. Removing a key that is not there
+// changes nothing. The virtual machine must be running.
+//
+// Returns every SSH key left on the virtual machine.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsRemoveSSHKeysFromVirtualMachineV1` operationId).
+func (c *Client) ManagedAppsRemoveSSHKeysFromVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRemoveSSHKeysFromVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRemoveSSHKeysFromVirtualMachineV1Request(c.Server, virtualMachineId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsListSSHKeysOnVirtualMachineV1 List SSH keys on virtual machine
+//
+// Retrieve the SSH public keys that can log in as `root` on a Managed apps virtual machine, read from the virtual
+// machine itself. Keys added by hand inside the virtual machine are listed too. The virtual machine must be
+// running.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsListSSHKeysOnVirtualMachineV1` operationId).
+func (c *Client) ManagedAppsListSSHKeysOnVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsListSSHKeysOnVirtualMachineV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsAddSSHKeysToVirtualMachineV1WithBody Add SSH keys to virtual machine
+//
+// Add SSH public keys to the `root` user of a Managed apps virtual machine, so their owners can log in with
+// `ssh root@<IP address>`. Adding a key grants root access, right away. Adding a key that is already there
+// replaces its comment. If any key is invalid, nothing is added. RSA and DSA keys are refused. The virtual
+// machine must be running.
+//
+// Returns every SSH key on the virtual machine after the change.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsAddSSHKeysToVirtualMachineV1` operationId).
+func (c *Client) ManagedAppsAddSSHKeysToVirtualMachineV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsAddSSHKeysToVirtualMachineV1RequestWithBody(c.Server, virtualMachineId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsAddSSHKeysToVirtualMachineV1 Add SSH keys to virtual machine
+//
+// Add SSH public keys to the `root` user of a Managed apps virtual machine, so their owners can log in with
+// `ssh root@<IP address>`. Adding a key grants root access, right away. Adding a key that is already there
+// replaces its comment. If any key is invalid, nothing is added. RSA and DSA keys are refused. The virtual
+// machine must be running.
+//
+// Returns every SSH key on the virtual machine after the change.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsAddSSHKeysToVirtualMachineV1` operationId).
+func (c *Client) ManagedAppsAddSSHKeysToVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsAddSSHKeysToVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsAddSSHKeysToVirtualMachineV1Request(c.Server, virtualMachineId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -72895,6 +73109,134 @@ func NewManagedAppsSetupVirtualMachineV1RequestWithBody(server string, virtualMa
 	return req, nil
 }
 
+// NewManagedAppsRemoveSSHKeysFromVirtualMachineV1Request calls the generic ManagedAppsRemoveSSHKeysFromVirtualMachineV1 builder with application/json body
+func NewManagedAppsRemoveSSHKeysFromVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRemoveSSHKeysFromVirtualMachineV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewManagedAppsRemoveSSHKeysFromVirtualMachineV1RequestWithBody(server, virtualMachineId, "application/json", bodyReader)
+}
+
+// NewManagedAppsRemoveSSHKeysFromVirtualMachineV1RequestWithBody constructs an http.Request for the ManagedAppsRemoveSSHKeysFromVirtualMachineV1 method, with any body, and a specified content type
+func NewManagedAppsRemoveSSHKeysFromVirtualMachineV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/ssh-keys"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewManagedAppsListSSHKeysOnVirtualMachineV1Request constructs an http.Request for the ManagedAppsListSSHKeysOnVirtualMachineV1 method
+func NewManagedAppsListSSHKeysOnVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/ssh-keys"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsAddSSHKeysToVirtualMachineV1Request calls the generic ManagedAppsAddSSHKeysToVirtualMachineV1 builder with application/json body
+func NewManagedAppsAddSSHKeysToVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsAddSSHKeysToVirtualMachineV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewManagedAppsAddSSHKeysToVirtualMachineV1RequestWithBody(server, virtualMachineId, "application/json", bodyReader)
+}
+
+// NewManagedAppsAddSSHKeysToVirtualMachineV1RequestWithBody constructs an http.Request for the ManagedAppsAddSSHKeysToVirtualMachineV1 method, with any body, and a specified content type
+func NewManagedAppsAddSSHKeysToVirtualMachineV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/ssh-keys"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewManagedAppsPowerOnVirtualMachineV1Request constructs an http.Request for the ManagedAppsPowerOnVirtualMachineV1 method
 func NewManagedAppsPowerOnVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
 	var err error
@@ -87452,6 +87794,71 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
 	ManagedAppsSetupVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsSetupVirtualMachineV1Response, error)
+
+	// ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithBodyWithResponse Remove SSH keys from virtual machine
+	//
+	// Remove SSH public keys from the `root` user of a Managed apps virtual machine, so they can no longer log in. The
+	// change is immediate and cannot be undone; add the key again to restore access. Removing a key that is not there
+	// changes nothing. The virtual machine must be running.
+	//
+	// Returns every SSH key left on the virtual machine.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsRemoveSSHKeysFromVirtualMachineV1` operationId).
+	ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response, error)
+
+	// ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithResponse Remove SSH keys from virtual machine
+	//
+	// Remove SSH public keys from the `root` user of a Managed apps virtual machine, so they can no longer log in. The
+	// change is immediate and cannot be undone; add the key again to restore access. Removing a key that is not there
+	// changes nothing. The virtual machine must be running.
+	//
+	// Returns every SSH key left on the virtual machine.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsRemoveSSHKeysFromVirtualMachineV1` operationId).
+	ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRemoveSSHKeysFromVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response, error)
+
+	// ManagedAppsListSSHKeysOnVirtualMachineV1WithResponse List SSH keys on virtual machine
+	//
+	// Retrieve the SSH public keys that can log in as `root` on a Managed apps virtual machine, read from the virtual
+	// machine itself. Keys added by hand inside the virtual machine are listed too. The virtual machine must be
+	// running.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsListSSHKeysOnVirtualMachineV1` operationId).
+	ManagedAppsListSSHKeysOnVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsListSSHKeysOnVirtualMachineV1Response, error)
+
+	// ManagedAppsAddSSHKeysToVirtualMachineV1WithBodyWithResponse Add SSH keys to virtual machine
+	//
+	// Add SSH public keys to the `root` user of a Managed apps virtual machine, so their owners can log in with
+	// `ssh root@<IP address>`. Adding a key grants root access, right away. Adding a key that is already there
+	// replaces its comment. If any key is invalid, nothing is added. RSA and DSA keys are refused. The virtual
+	// machine must be running.
+	//
+	// Returns every SSH key on the virtual machine after the change.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsAddSSHKeysToVirtualMachineV1` operationId).
+	ManagedAppsAddSSHKeysToVirtualMachineV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsAddSSHKeysToVirtualMachineV1Response, error)
+
+	// ManagedAppsAddSSHKeysToVirtualMachineV1WithResponse Add SSH keys to virtual machine
+	//
+	// Add SSH public keys to the `root` user of a Managed apps virtual machine, so their owners can log in with
+	// `ssh root@<IP address>`. Adding a key grants root access, right away. Adding a key that is already there
+	// replaces its comment. If any key is invalid, nothing is added. RSA and DSA keys are refused. The virtual
+	// machine must be running.
+	//
+	// Returns every SSH key on the virtual machine after the change.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsAddSSHKeysToVirtualMachineV1` operationId).
+	ManagedAppsAddSSHKeysToVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsAddSSHKeysToVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsAddSSHKeysToVirtualMachineV1Response, error)
 
 	// ManagedAppsPowerOnVirtualMachineV1WithResponse Power on virtual machine
 	//
@@ -114064,6 +114471,206 @@ func (r ManagedAppsSetupVirtualMachineV1Response) ContentType() string {
 	return ""
 }
 
+type ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1SshKeySshKeyCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response) GetJSON200() *ManagedAppsV1SshKeySshKeyCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsListSSHKeysOnVirtualMachineV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1SshKeySshKeyCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsListSSHKeysOnVirtualMachineV1Response) GetJSON200() *ManagedAppsV1SshKeySshKeyCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsListSSHKeysOnVirtualMachineV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsListSSHKeysOnVirtualMachineV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsListSSHKeysOnVirtualMachineV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsListSSHKeysOnVirtualMachineV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsListSSHKeysOnVirtualMachineV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsListSSHKeysOnVirtualMachineV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsListSSHKeysOnVirtualMachineV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsAddSSHKeysToVirtualMachineV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1SshKeySshKeyCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsAddSSHKeysToVirtualMachineV1Response) GetJSON200() *ManagedAppsV1SshKeySshKeyCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsAddSSHKeysToVirtualMachineV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsAddSSHKeysToVirtualMachineV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsAddSSHKeysToVirtualMachineV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsAddSSHKeysToVirtualMachineV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsAddSSHKeysToVirtualMachineV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsAddSSHKeysToVirtualMachineV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsAddSSHKeysToVirtualMachineV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsAddSSHKeysToVirtualMachineV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ManagedAppsPowerOnVirtualMachineV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -133823,6 +134430,101 @@ func (c *ClientWithResponses) ManagedAppsSetupVirtualMachineV1WithResponse(ctx c
 		return nil, err
 	}
 	return ParseManagedAppsSetupVirtualMachineV1Response(rsp)
+}
+
+// ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithBodyWithResponse Remove SSH keys from virtual machine
+//
+// Remove SSH public keys from the `root` user of a Managed apps virtual machine, so they can no longer log in. The
+// change is immediate and cannot be undone; add the key again to restore access. Removing a key that is not there
+// changes nothing. The virtual machine must be running.
+//
+// Returns every SSH key left on the virtual machine.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsRemoveSSHKeysFromVirtualMachineV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response, error) {
+	rsp, err := c.ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithBody(ctx, virtualMachineId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRemoveSSHKeysFromVirtualMachineV1Response(rsp)
+}
+
+// ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithResponse Remove SSH keys from virtual machine
+//
+// Remove SSH public keys from the `root` user of a Managed apps virtual machine, so they can no longer log in. The
+// change is immediate and cannot be undone; add the key again to restore access. Removing a key that is not there
+// changes nothing. The virtual machine must be running.
+//
+// Returns every SSH key left on the virtual machine.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsRemoveSSHKeysFromVirtualMachineV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRemoveSSHKeysFromVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response, error) {
+	rsp, err := c.ManagedAppsRemoveSSHKeysFromVirtualMachineV1(ctx, virtualMachineId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRemoveSSHKeysFromVirtualMachineV1Response(rsp)
+}
+
+// ManagedAppsListSSHKeysOnVirtualMachineV1WithResponse List SSH keys on virtual machine
+//
+// Retrieve the SSH public keys that can log in as `root` on a Managed apps virtual machine, read from the virtual
+// machine itself. Keys added by hand inside the virtual machine are listed too. The virtual machine must be
+// running.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsListSSHKeysOnVirtualMachineV1` operationId).
+func (c *ClientWithResponses) ManagedAppsListSSHKeysOnVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsListSSHKeysOnVirtualMachineV1Response, error) {
+	rsp, err := c.ManagedAppsListSSHKeysOnVirtualMachineV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsListSSHKeysOnVirtualMachineV1Response(rsp)
+}
+
+// ManagedAppsAddSSHKeysToVirtualMachineV1WithBodyWithResponse Add SSH keys to virtual machine
+//
+// Add SSH public keys to the `root` user of a Managed apps virtual machine, so their owners can log in with
+// `ssh root@<IP address>`. Adding a key grants root access, right away. Adding a key that is already there
+// replaces its comment. If any key is invalid, nothing is added. RSA and DSA keys are refused. The virtual
+// machine must be running.
+//
+// Returns every SSH key on the virtual machine after the change.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsAddSSHKeysToVirtualMachineV1` operationId).
+func (c *ClientWithResponses) ManagedAppsAddSSHKeysToVirtualMachineV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsAddSSHKeysToVirtualMachineV1Response, error) {
+	rsp, err := c.ManagedAppsAddSSHKeysToVirtualMachineV1WithBody(ctx, virtualMachineId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsAddSSHKeysToVirtualMachineV1Response(rsp)
+}
+
+// ManagedAppsAddSSHKeysToVirtualMachineV1WithResponse Add SSH keys to virtual machine
+//
+// Add SSH public keys to the `root` user of a Managed apps virtual machine, so their owners can log in with
+// `ssh root@<IP address>`. Adding a key grants root access, right away. Adding a key that is already there
+// replaces its comment. If any key is invalid, nothing is added. RSA and DSA keys are refused. The virtual
+// machine must be running.
+//
+// Returns every SSH key on the virtual machine after the change.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys (the `ManagedAppsAddSSHKeysToVirtualMachineV1` operationId).
+func (c *ClientWithResponses) ManagedAppsAddSSHKeysToVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsAddSSHKeysToVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsAddSSHKeysToVirtualMachineV1Response, error) {
+	rsp, err := c.ManagedAppsAddSSHKeysToVirtualMachineV1(ctx, virtualMachineId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsAddSSHKeysToVirtualMachineV1Response(rsp)
 }
 
 // ManagedAppsPowerOnVirtualMachineV1WithResponse Power on virtual machine
@@ -155737,6 +156439,161 @@ func ParseManagedAppsSetupVirtualMachineV1Response(rsp *http.Response) (*Managed
 			return nil, err
 		}
 		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsRemoveSSHKeysFromVirtualMachineV1Response parses an HTTP response from a ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithResponse call
+func ParseManagedAppsRemoveSSHKeysFromVirtualMachineV1Response(rsp *http.Response) (*ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1SshKeySshKeyCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsListSSHKeysOnVirtualMachineV1Response parses an HTTP response from a ManagedAppsListSSHKeysOnVirtualMachineV1WithResponse call
+func ParseManagedAppsListSSHKeysOnVirtualMachineV1Response(rsp *http.Response) (*ManagedAppsListSSHKeysOnVirtualMachineV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsListSSHKeysOnVirtualMachineV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1SshKeySshKeyCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsAddSSHKeysToVirtualMachineV1Response parses an HTTP response from a ManagedAppsAddSSHKeysToVirtualMachineV1WithResponse call
+func ParseManagedAppsAddSSHKeysToVirtualMachineV1Response(rsp *http.Response) (*ManagedAppsAddSSHKeysToVirtualMachineV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsAddSSHKeysToVirtualMachineV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1SshKeySshKeyCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest CommonResponseUnauthorizedResponse

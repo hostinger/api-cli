@@ -2124,6 +2124,11 @@
     "method": "PATCH",
     "path": "/api/mail/v1/webhooks/{webhookId}"
   },
+  "managed-apps_addSSHKeysToVirtualMachineV1": {
+    "command": "hostinger managed-apps ssh-keys add-to-virtual-machine",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys"
+  },
   "managed-apps_changeVirtualMachineApplicationV1": {
     "command": "hostinger managed-apps virtual-machines change-application",
     "method": "POST",
@@ -2194,6 +2199,11 @@
     "method": "GET",
     "path": "/api/managed-apps/v1/data-centers"
   },
+  "managed-apps_listSSHKeysOnVirtualMachineV1": {
+    "command": "hostinger managed-apps ssh-keys list-on-virtual-machine",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys"
+  },
   "managed-apps_listVirtualMachinesV1": {
     "command": "hostinger managed-apps virtual-machines list",
     "method": "GET",
@@ -2208,6 +2218,11 @@
     "command": "hostinger managed-apps virtual-machines reboot",
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart"
+  },
+  "managed-apps_removeSSHKeysFromVirtualMachineV1": {
+    "command": "hostinger managed-apps ssh-keys remove-from-virtual-machine",
+    "method": "DELETE",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys"
   },
   "managed-apps_restartApplicationV1": {
     "command": "hostinger managed-apps applications restart",
