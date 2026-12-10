@@ -58,7 +58,7 @@ var CreateWebsiteCmd = &cobra.Command{
 
 func init() {
 	utils.RegisterScopedArgs(CreateWebsiteCmd, 2, utils.StringArg("username"), utils.StringArg("domain"))
-	CreateWebsiteCmd.Flags().StringP("from", "", "", "Source URL on the selected website")
+	CreateWebsiteCmd.Flags().StringP("from", "", "", "Source URL on the selected website. Must be a full http or https URL.")
 	CreateWebsiteCmd.Flags().StringP("to", "", "", "Destination URL or IP address")
 	CreateWebsiteCmd.MarkFlagRequired("from")
 	CreateWebsiteCmd.MarkFlagRequired("to")

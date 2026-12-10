@@ -21,7 +21,7 @@ hostinger hosting redirects create-website [domain] [flags]
 ### Options
 
 ```
-      --from string         Source URL on the selected website
+      --from string         Source URL on the selected website. Must be a full http or https URL.
   -h, --help[=true|false]   help for create-website
       --to string           Destination URL or IP address
 ```

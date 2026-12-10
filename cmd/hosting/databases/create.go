@@ -59,7 +59,7 @@ var CreateCmd = &cobra.Command{
 func init() {
 	utils.RegisterScopedArgs(CreateCmd, 1, utils.StringArg("username"))
 	CreateCmd.Flags().StringP("name", "", "", "Database name. If the account username prefix is omitted, it is added automatically.")
-	CreateCmd.Flags().StringP("password", "", "", "Database user password.")
+	CreateCmd.Flags().StringP("password", "", "", "Database user password: 8 to 50 characters with uppercase and lowercase letters and a number. Must differ from the database user.")
 	CreateCmd.Flags().StringP("user", "", "", "Database user. If the account username prefix is omitted, it is added automatically.")
 	CreateCmd.Flags().StringP("website-domain", "", "", "Website domain assigned to the database.")
 	CreateCmd.MarkFlagRequired("name")

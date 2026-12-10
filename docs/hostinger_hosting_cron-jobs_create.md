@@ -23,7 +23,7 @@ hostinger hosting cron-jobs create [username] [flags]
 ### Options
 
 ```
-      --command string      Command to execute on the schedule.
+      --command string      Command to execute on the schedule. At most 255 characters, where each shell special character (such as & ; | > < * ? $ and brackets) counts as two.
   -h, --help[=true|false]   help for create
       --time string         Cron schedule expression (for example "0 2 * * *" runs daily at 02:00).
 ```

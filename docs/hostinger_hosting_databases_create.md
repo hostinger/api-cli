@@ -25,7 +25,7 @@ hostinger hosting databases create [username] [flags]
 ```
   -h, --help[=true|false]       help for create
       --name string             Database name. If the account username prefix is omitted, it is added automatically.
-      --password string         Database user password.
+      --password string         Database user password: 8 to 50 characters with uppercase and lowercase letters and a number. Must differ from the database user.
       --user string             Database user. If the account username prefix is omitted, it is added automatically.
       --website-domain string   Website domain assigned to the database.
 ```

@@ -14234,7 +14234,7 @@ type HostingV1ContentGenerationResourceType string
 
 // HostingV1CronJobsCreateCronJobRequest defines model for Hosting.V1.CronJobs.CreateCronJobRequest.
 type HostingV1CronJobsCreateCronJobRequest struct {
-	// Command Command to execute on the schedule.
+	// Command Command to execute on the schedule. At most 255 characters, where each shell special character (such as & ; | > < * ? $ and brackets) counts as two.
 	//
 	// Example: php /home/u123456789/cleanup.php
 	Command string `json:"command"`
@@ -14294,7 +14294,7 @@ type HostingV1DatabasesCreateDatabaseRequest struct {
 	// Example: u123456789_test_db
 	Name string `json:"name"`
 
-	// Password Database user password.
+	// Password Database user password: 8 to 50 characters with uppercase and lowercase letters and a number. Must differ from the database user.
 	//
 	// Example: Str0ngP@ssword!
 	Password string `json:"password"`
@@ -16481,7 +16481,7 @@ type HostingV1PocketBaseUpdateSuperuserRequest struct {
 
 // HostingV1RedirectsCreateRedirectRequest defines model for Hosting.V1.Redirects.CreateRedirectRequest.
 type HostingV1RedirectsCreateRedirectRequest struct {
-	// From Source URL on the selected website
+	// From Source URL on the selected website. Must be a full http or https URL.
 	//
 	// Example: https://example.com/old-page
 	From string `json:"from"`

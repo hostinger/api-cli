@@ -58,7 +58,7 @@ var CreateCmd = &cobra.Command{
 
 func init() {
 	utils.RegisterScopedArgs(CreateCmd, 1, utils.StringArg("username"))
-	CreateCmd.Flags().StringP("command", "", "", "Command to execute on the schedule.")
+	CreateCmd.Flags().StringP("command", "", "", "Command to execute on the schedule. At most 255 characters, where each shell special character (such as & ; | > < * ? $ and brackets) counts as two.")
 	CreateCmd.Flags().StringP("time", "", "", "Cron schedule expression (for example \"0 2 * * *\" runs daily at 02:00).")
 	CreateCmd.MarkFlagRequired("command")
 	CreateCmd.MarkFlagRequired("time")
