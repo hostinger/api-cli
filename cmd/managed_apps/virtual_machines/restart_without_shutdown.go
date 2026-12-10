@@ -10,11 +10,11 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var RebootCmd = &cobra.Command{
-	Use:     "reboot <virtual-machine-id>",
-	Short:   "Reboot virtual machine",
+var RestartWithoutShutdownCmd = &cobra.Command{
+	Use:     "restart-without-shutdown <virtual-machine-id>",
+	Short:   "Restart virtual machine without shutdown",
 	Long:    "Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first,\nso work they have not saved is lost. A stopped virtual machine is started.\n\nReturns the restart action. Follow it with its ID until it reaches `success` or `error`.",
-	Example: "  hostinger managed-apps virtual-machines reboot 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f",
+	Example: "  hostinger managed-apps virtual-machines restart-without-shutdown 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f",
 	ValidArgsFunction: utils.CompleteArgs(
 		&utils.ArgSource{
 			Value: "id",
@@ -29,8 +29,13 @@ var RebootCmd = &cobra.Command{
 	),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.Confirm(cmd, "Restart virtual machine without shutdown", args); err != nil {
+			return err
+		}
 		call := func(ctx context.Context) ([]byte, int, error) {
-			r, err := api.Request().ManagedAppsRebootVirtualMachineV1WithResponse(ctx, uuid.MustParse(args[0]))
+			r, err := api.Request().ManagedAppsRestartVirtualMachineWithoutShutdownV1WithResponse(ctx, uuid.MustParse(args[0]))
 			if err != nil {
 				return nil, 0, err
 			}
@@ -45,5 +50,6 @@ var RebootCmd = &cobra.Command{
 }
 
 func init() {
-	utils.RegisterArgs(RebootCmd, utils.UUIDArg("virtual-machine-id"))
+	utils.RegisterArgs(RestartWithoutShutdownCmd, utils.UUIDArg("virtual-machine-id"))
+	RestartWithoutShutdownCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }

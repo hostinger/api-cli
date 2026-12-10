@@ -10,11 +10,11 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var DisableCmd = &cobra.Command{
-	Use:     "disable <virtual-machine-id> <firewall-id>",
-	Short:   "Disable firewall",
-	Long:    "Disable a firewall of a Managed apps virtual machine, keeping its rules. With every firewall disabled, all\ninbound traffic is allowed. The virtual machine must be running or stopped.\n\nReturns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.",
-	Example: "  hostinger managed-apps firewalls disable 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f 3",
+var DeactivateOnVirtualMachineCmd = &cobra.Command{
+	Use:     "deactivate-on-virtual-machine <virtual-machine-id> <firewall-id>",
+	Short:   "Deactivate firewall on virtual machine",
+	Long:    "Deactivate a firewall of a Managed apps virtual machine, keeping its rules. With every firewall deactivated, all\ninbound traffic is allowed. The virtual machine must be running or stopped.\n\nReturns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.",
+	Example: "  hostinger managed-apps firewalls deactivate-on-virtual-machine 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f 3",
 	ValidArgsFunction: utils.CompleteArgs(
 		&utils.ArgSource{
 			Value: "id",
@@ -43,8 +43,13 @@ var DisableCmd = &cobra.Command{
 	),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.Confirm(cmd, "Deactivate firewall on virtual machine", args); err != nil {
+			return err
+		}
 		call := func(ctx context.Context) ([]byte, int, error) {
-			r, err := api.Request().ManagedAppsDisableFirewallV1WithResponse(ctx, uuid.MustParse(args[0]), utils.StringToInt(args[1]))
+			r, err := api.Request().ManagedAppsDeactivateFirewallOnVirtualMachineV1WithResponse(ctx, uuid.MustParse(args[0]), utils.StringToInt(args[1]))
 			if err != nil {
 				return nil, 0, err
 			}
@@ -59,5 +64,6 @@ var DisableCmd = &cobra.Command{
 }
 
 func init() {
-	utils.RegisterArgs(DisableCmd, utils.UUIDArg("virtual-machine-id"), utils.IntArg("firewall-id"))
+	utils.RegisterArgs(DeactivateOnVirtualMachineCmd, utils.UUIDArg("virtual-machine-id"), utils.IntArg("firewall-id"))
+	DeactivateOnVirtualMachineCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }

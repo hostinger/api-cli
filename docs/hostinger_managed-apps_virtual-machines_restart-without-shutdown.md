@@ -1,28 +1,29 @@
-## hostinger managed-apps firewalls disable
+## hostinger managed-apps virtual-machines restart-without-shutdown
 
-Disable firewall
+Restart virtual machine without shutdown
 
 ### Synopsis
 
-Disable a firewall of a Managed apps virtual machine, keeping its rules. With every firewall disabled, all
-inbound traffic is allowed. The virtual machine must be running or stopped.
+Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first,
+so work they have not saved is lost. A stopped virtual machine is started.
 
-Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
+Returns the restart action. Follow it with its ID until it reaches `success` or `error`.
 
 ```
-hostinger managed-apps firewalls disable <virtual-machine-id> <firewall-id> [flags]
+hostinger managed-apps virtual-machines restart-without-shutdown <virtual-machine-id> [flags]
 ```
 
 ### Examples
 
 ```
-  hostinger managed-apps firewalls disable 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f 3
+  hostinger managed-apps virtual-machines restart-without-shutdown 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f
 ```
 
 ### Options
 
 ```
-  -h, --help[=true|false]   help for disable
+  -h, --help[=true|false]   help for restart-without-shutdown
+  -y, --yes[=true|false]    Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands
@@ -41,5 +42,5 @@ hostinger managed-apps firewalls disable <virtual-machine-id> <firewall-id> [fla
 
 ### SEE ALSO
 
-* [hostinger managed-apps firewalls](hostinger_managed-apps_firewalls.md)	 - Firewalls commands
+* [hostinger managed-apps virtual-machines](hostinger_managed-apps_virtual-machines.md)	 - Virtual machines commands
 

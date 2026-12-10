@@ -1,28 +1,29 @@
-## hostinger managed-apps virtual-machines reboot
+## hostinger managed-apps firewalls deactivate-on-virtual-machine
 
-Reboot virtual machine
+Deactivate firewall on virtual machine
 
 ### Synopsis
 
-Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first,
-so work they have not saved is lost. A stopped virtual machine is started.
+Deactivate a firewall of a Managed apps virtual machine, keeping its rules. With every firewall deactivated, all
+inbound traffic is allowed. The virtual machine must be running or stopped.
 
-Returns the restart action. Follow it with its ID until it reaches `success` or `error`.
+Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
 
 ```
-hostinger managed-apps virtual-machines reboot <virtual-machine-id> [flags]
+hostinger managed-apps firewalls deactivate-on-virtual-machine <virtual-machine-id> <firewall-id> [flags]
 ```
 
 ### Examples
 
 ```
-  hostinger managed-apps virtual-machines reboot 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f
+  hostinger managed-apps firewalls deactivate-on-virtual-machine 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f 3
 ```
 
 ### Options
 
 ```
-  -h, --help[=true|false]   help for reboot
+  -h, --help[=true|false]   help for deactivate-on-virtual-machine
+  -y, --yes[=true|false]    Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands
@@ -41,5 +42,5 @@ hostinger managed-apps virtual-machines reboot <virtual-machine-id> [flags]
 
 ### SEE ALSO
 
-* [hostinger managed-apps virtual-machines](hostinger_managed-apps_virtual-machines.md)	 - Virtual machines commands
+* [hostinger managed-apps firewalls](hostinger_managed-apps_firewalls.md)	 - Firewalls commands
 

@@ -25274,8 +25274,8 @@ type ManagedAppsAddFirewallRuleV1JSONRequestBody = ManagedAppsV1FirewallRuleStor
 // ManagedAppsEditFirewallRuleV1JSONRequestBody defines body for ManagedAppsEditFirewallRuleV1 for application/json ContentType.
 type ManagedAppsEditFirewallRuleV1JSONRequestBody = ManagedAppsV1FirewallRuleStoreRequest
 
-// ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody defines body for ManagedAppsChangeVirtualMachineApplicationV1 for application/json ContentType.
-type ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody = ManagedAppsV1VirtualMachineRecreateRequest
+// ManagedAppsRecreateVirtualMachineWithApplicationV1JSONRequestBody defines body for ManagedAppsRecreateVirtualMachineWithApplicationV1 for application/json ContentType.
+type ManagedAppsRecreateVirtualMachineWithApplicationV1JSONRequestBody = ManagedAppsV1VirtualMachineRecreateRequest
 
 // ManagedAppsSetVirtualMachineRootPasswordV1JSONRequestBody defines body for ManagedAppsSetVirtualMachineRootPasswordV1 for application/json ContentType.
 type ManagedAppsSetVirtualMachineRootPasswordV1JSONRequestBody = ManagedAppsV1VirtualMachineRootPasswordUpdateRequest
@@ -34901,26 +34901,26 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRenameFirewallV1` operationId).
 	ManagedAppsRenameFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, body ManagedAppsRenameFirewallV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ManagedAppsDisableFirewallV1 Disable firewall
+	// ManagedAppsDeactivateFirewallOnVirtualMachineV1 Deactivate firewall on virtual machine
 	//
-	// Disable a firewall of a Managed apps virtual machine, keeping its rules. With every firewall disabled, all
+	// Deactivate a firewall of a Managed apps virtual machine, keeping its rules. With every firewall deactivated, all
 	// inbound traffic is allowed. The virtual machine must be running or stopped.
 	//
 	// Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
 	//
-	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable (the `ManagedAppsDisableFirewallV1` operationId).
-	ManagedAppsDisableFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable (the `ManagedAppsDeactivateFirewallOnVirtualMachineV1` operationId).
+	ManagedAppsDeactivateFirewallOnVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ManagedAppsEnableFirewallV1 Enable firewall
+	// ManagedAppsActivateFirewallOnVirtualMachineV1 Activate firewall on virtual machine
 	//
-	// Enable a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
+	// Activate a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
 	// rule allows is dropped; **a firewall without rules blocks all inbound traffic**, including the app's web
 	// address. The virtual machine must be running or stopped.
 	//
 	// Returns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.
 	//
-	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable (the `ManagedAppsEnableFirewallV1` operationId).
-	ManagedAppsEnableFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable (the `ManagedAppsActivateFirewallOnVirtualMachineV1` operationId).
+	ManagedAppsActivateFirewallOnVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ManagedAppsAddFirewallRuleV1WithBody Add firewall rule
 	//
@@ -34990,7 +34990,7 @@ type ClientInterface interface {
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics (the `ManagedAppsGetVirtualMachineMetricsV1` operationId).
 	ManagedAppsGetVirtualMachineMetricsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ManagedAppsChangeVirtualMachineApplicationV1WithBody Change virtual machine application
+	// ManagedAppsRecreateVirtualMachineWithApplicationV1WithBody Recreate virtual machine with application
 	//
 	// Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
 	// catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
@@ -35001,10 +35001,10 @@ type ClientInterface interface {
 	//
 	// Takes any type of body and a specified content type.
 	//
-	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
-	ManagedAppsChangeVirtualMachineApplicationV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsRecreateVirtualMachineWithApplicationV1` operationId).
+	ManagedAppsRecreateVirtualMachineWithApplicationV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ManagedAppsChangeVirtualMachineApplicationV1 Change virtual machine application
+	// ManagedAppsRecreateVirtualMachineWithApplicationV1 Recreate virtual machine with application
 	//
 	// Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
 	// catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
@@ -35015,18 +35015,18 @@ type ClientInterface interface {
 	//
 	// Takes a body of the `application/json` content type.
 	//
-	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
-	ManagedAppsChangeVirtualMachineApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsRecreateVirtualMachineWithApplicationV1` operationId).
+	ManagedAppsRecreateVirtualMachineWithApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRecreateVirtualMachineWithApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ManagedAppsRebootVirtualMachineV1 Reboot virtual machine
+	// ManagedAppsRestartVirtualMachineWithoutShutdownV1 Restart virtual machine without shutdown
 	//
 	// Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first,
 	// so work they have not saved is lost. A stopped virtual machine is started.
 	//
 	// Returns the restart action. Follow it with its ID until it reaches `success` or `error`.
 	//
-	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart (the `ManagedAppsRebootVirtualMachineV1` operationId).
-	ManagedAppsRebootVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart (the `ManagedAppsRestartVirtualMachineWithoutShutdownV1` operationId).
+	ManagedAppsRestartVirtualMachineWithoutShutdownV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ManagedAppsSetVirtualMachineRootPasswordV1WithBody Set virtual machine root password
 	//
@@ -50727,16 +50727,16 @@ func (c *Client) ManagedAppsRenameFirewallV1(ctx context.Context, virtualMachine
 	return c.Client.Do(req)
 }
 
-// ManagedAppsDisableFirewallV1 Disable firewall
+// ManagedAppsDeactivateFirewallOnVirtualMachineV1 Deactivate firewall on virtual machine
 //
-// Disable a firewall of a Managed apps virtual machine, keeping its rules. With every firewall disabled, all
+// Deactivate a firewall of a Managed apps virtual machine, keeping its rules. With every firewall deactivated, all
 // inbound traffic is allowed. The virtual machine must be running or stopped.
 //
 // Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
 //
-// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable (the `ManagedAppsDisableFirewallV1` operationId).
-func (c *Client) ManagedAppsDisableFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewManagedAppsDisableFirewallV1Request(c.Server, virtualMachineId, firewallId)
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable (the `ManagedAppsDeactivateFirewallOnVirtualMachineV1` operationId).
+func (c *Client) ManagedAppsDeactivateFirewallOnVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsDeactivateFirewallOnVirtualMachineV1Request(c.Server, virtualMachineId, firewallId)
 	if err != nil {
 		return nil, err
 	}
@@ -50747,17 +50747,17 @@ func (c *Client) ManagedAppsDisableFirewallV1(ctx context.Context, virtualMachin
 	return c.Client.Do(req)
 }
 
-// ManagedAppsEnableFirewallV1 Enable firewall
+// ManagedAppsActivateFirewallOnVirtualMachineV1 Activate firewall on virtual machine
 //
-// Enable a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
+// Activate a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
 // rule allows is dropped; **a firewall without rules blocks all inbound traffic**, including the app's web
 // address. The virtual machine must be running or stopped.
 //
 // Returns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.
 //
-// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable (the `ManagedAppsEnableFirewallV1` operationId).
-func (c *Client) ManagedAppsEnableFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewManagedAppsEnableFirewallV1Request(c.Server, virtualMachineId, firewallId)
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable (the `ManagedAppsActivateFirewallOnVirtualMachineV1` operationId).
+func (c *Client) ManagedAppsActivateFirewallOnVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsActivateFirewallOnVirtualMachineV1Request(c.Server, virtualMachineId, firewallId)
 	if err != nil {
 		return nil, err
 	}
@@ -50896,7 +50896,7 @@ func (c *Client) ManagedAppsGetVirtualMachineMetricsV1(ctx context.Context, virt
 	return c.Client.Do(req)
 }
 
-// ManagedAppsChangeVirtualMachineApplicationV1WithBody Change virtual machine application
+// ManagedAppsRecreateVirtualMachineWithApplicationV1WithBody Recreate virtual machine with application
 //
 // Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
 // catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
@@ -50907,9 +50907,9 @@ func (c *Client) ManagedAppsGetVirtualMachineMetricsV1(ctx context.Context, virt
 //
 // Takes any type of body and a specified content type.
 //
-// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
-func (c *Client) ManagedAppsChangeVirtualMachineApplicationV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewManagedAppsChangeVirtualMachineApplicationV1RequestWithBody(c.Server, virtualMachineId, contentType, body)
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsRecreateVirtualMachineWithApplicationV1` operationId).
+func (c *Client) ManagedAppsRecreateVirtualMachineWithApplicationV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRecreateVirtualMachineWithApplicationV1RequestWithBody(c.Server, virtualMachineId, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -50920,7 +50920,7 @@ func (c *Client) ManagedAppsChangeVirtualMachineApplicationV1WithBody(ctx contex
 	return c.Client.Do(req)
 }
 
-// ManagedAppsChangeVirtualMachineApplicationV1 Change virtual machine application
+// ManagedAppsRecreateVirtualMachineWithApplicationV1 Recreate virtual machine with application
 //
 // Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
 // catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
@@ -50931,9 +50931,9 @@ func (c *Client) ManagedAppsChangeVirtualMachineApplicationV1WithBody(ctx contex
 //
 // Takes a body of the `application/json` content type.
 //
-// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
-func (c *Client) ManagedAppsChangeVirtualMachineApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewManagedAppsChangeVirtualMachineApplicationV1Request(c.Server, virtualMachineId, body)
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsRecreateVirtualMachineWithApplicationV1` operationId).
+func (c *Client) ManagedAppsRecreateVirtualMachineWithApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRecreateVirtualMachineWithApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRecreateVirtualMachineWithApplicationV1Request(c.Server, virtualMachineId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -50944,16 +50944,16 @@ func (c *Client) ManagedAppsChangeVirtualMachineApplicationV1(ctx context.Contex
 	return c.Client.Do(req)
 }
 
-// ManagedAppsRebootVirtualMachineV1 Reboot virtual machine
+// ManagedAppsRestartVirtualMachineWithoutShutdownV1 Restart virtual machine without shutdown
 //
 // Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first,
 // so work they have not saved is lost. A stopped virtual machine is started.
 //
 // Returns the restart action. Follow it with its ID until it reaches `success` or `error`.
 //
-// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart (the `ManagedAppsRebootVirtualMachineV1` operationId).
-func (c *Client) ManagedAppsRebootVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewManagedAppsRebootVirtualMachineV1Request(c.Server, virtualMachineId)
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart (the `ManagedAppsRestartVirtualMachineWithoutShutdownV1` operationId).
+func (c *Client) ManagedAppsRestartVirtualMachineWithoutShutdownV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRestartVirtualMachineWithoutShutdownV1Request(c.Server, virtualMachineId)
 	if err != nil {
 		return nil, err
 	}
@@ -74559,8 +74559,8 @@ func NewManagedAppsRenameFirewallV1RequestWithBody(server string, virtualMachine
 	return req, nil
 }
 
-// NewManagedAppsDisableFirewallV1Request constructs an http.Request for the ManagedAppsDisableFirewallV1 method
-func NewManagedAppsDisableFirewallV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId) (*http.Request, error) {
+// NewManagedAppsDeactivateFirewallOnVirtualMachineV1Request constructs an http.Request for the ManagedAppsDeactivateFirewallOnVirtualMachineV1 method
+func NewManagedAppsDeactivateFirewallOnVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -74600,8 +74600,8 @@ func NewManagedAppsDisableFirewallV1Request(server string, virtualMachineId Mana
 	return req, nil
 }
 
-// NewManagedAppsEnableFirewallV1Request constructs an http.Request for the ManagedAppsEnableFirewallV1 method
-func NewManagedAppsEnableFirewallV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId) (*http.Request, error) {
+// NewManagedAppsActivateFirewallOnVirtualMachineV1Request constructs an http.Request for the ManagedAppsActivateFirewallOnVirtualMachineV1 method
+func NewManagedAppsActivateFirewallOnVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -74861,19 +74861,19 @@ func NewManagedAppsGetVirtualMachineMetricsV1Request(server string, virtualMachi
 	return req, nil
 }
 
-// NewManagedAppsChangeVirtualMachineApplicationV1Request calls the generic ManagedAppsChangeVirtualMachineApplicationV1 builder with application/json body
-func NewManagedAppsChangeVirtualMachineApplicationV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody) (*http.Request, error) {
+// NewManagedAppsRecreateVirtualMachineWithApplicationV1Request calls the generic ManagedAppsRecreateVirtualMachineWithApplicationV1 builder with application/json body
+func NewManagedAppsRecreateVirtualMachineWithApplicationV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRecreateVirtualMachineWithApplicationV1JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := runtime.JSONMarshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewManagedAppsChangeVirtualMachineApplicationV1RequestWithBody(server, virtualMachineId, "application/json", bodyReader)
+	return NewManagedAppsRecreateVirtualMachineWithApplicationV1RequestWithBody(server, virtualMachineId, "application/json", bodyReader)
 }
 
-// NewManagedAppsChangeVirtualMachineApplicationV1RequestWithBody constructs an http.Request for the ManagedAppsChangeVirtualMachineApplicationV1 method, with any body, and a specified content type
-func NewManagedAppsChangeVirtualMachineApplicationV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader) (*http.Request, error) {
+// NewManagedAppsRecreateVirtualMachineWithApplicationV1RequestWithBody constructs an http.Request for the ManagedAppsRecreateVirtualMachineWithApplicationV1 method, with any body, and a specified content type
+func NewManagedAppsRecreateVirtualMachineWithApplicationV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -74908,8 +74908,8 @@ func NewManagedAppsChangeVirtualMachineApplicationV1RequestWithBody(server strin
 	return req, nil
 }
 
-// NewManagedAppsRebootVirtualMachineV1Request constructs an http.Request for the ManagedAppsRebootVirtualMachineV1 method
-func NewManagedAppsRebootVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+// NewManagedAppsRestartVirtualMachineWithoutShutdownV1Request constructs an http.Request for the ManagedAppsRestartVirtualMachineWithoutShutdownV1 method
+func NewManagedAppsRestartVirtualMachineWithoutShutdownV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -89922,21 +89922,21 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRenameFirewallV1` operationId).
 	ManagedAppsRenameFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, body ManagedAppsRenameFirewallV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsRenameFirewallV1Response, error)
 
-	// ManagedAppsDisableFirewallV1WithResponse Disable firewall
+	// ManagedAppsDeactivateFirewallOnVirtualMachineV1WithResponse Deactivate firewall on virtual machine
 	//
-	// Disable a firewall of a Managed apps virtual machine, keeping its rules. With every firewall disabled, all
+	// Deactivate a firewall of a Managed apps virtual machine, keeping its rules. With every firewall deactivated, all
 	// inbound traffic is allowed. The virtual machine must be running or stopped.
 	//
 	// Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable (the `ManagedAppsDisableFirewallV1` operationId).
-	ManagedAppsDisableFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsDisableFirewallV1Response, error)
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable (the `ManagedAppsDeactivateFirewallOnVirtualMachineV1` operationId).
+	ManagedAppsDeactivateFirewallOnVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsDeactivateFirewallOnVirtualMachineV1Response, error)
 
-	// ManagedAppsEnableFirewallV1WithResponse Enable firewall
+	// ManagedAppsActivateFirewallOnVirtualMachineV1WithResponse Activate firewall on virtual machine
 	//
-	// Enable a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
+	// Activate a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
 	// rule allows is dropped; **a firewall without rules blocks all inbound traffic**, including the app's web
 	// address. The virtual machine must be running or stopped.
 	//
@@ -89944,8 +89944,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable (the `ManagedAppsEnableFirewallV1` operationId).
-	ManagedAppsEnableFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsEnableFirewallV1Response, error)
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable (the `ManagedAppsActivateFirewallOnVirtualMachineV1` operationId).
+	ManagedAppsActivateFirewallOnVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsActivateFirewallOnVirtualMachineV1Response, error)
 
 	// ManagedAppsAddFirewallRuleV1WithBodyWithResponse Add firewall rule
 	//
@@ -90019,7 +90019,7 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics (the `ManagedAppsGetVirtualMachineMetricsV1` operationId).
 	ManagedAppsGetVirtualMachineMetricsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params, reqEditors ...RequestEditorFn) (*ManagedAppsGetVirtualMachineMetricsV1Response, error)
 
-	// ManagedAppsChangeVirtualMachineApplicationV1WithBodyWithResponse Change virtual machine application
+	// ManagedAppsRecreateVirtualMachineWithApplicationV1WithBodyWithResponse Recreate virtual machine with application
 	//
 	// Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
 	// catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
@@ -90030,10 +90030,10 @@ type ClientWithResponsesInterface interface {
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
-	ManagedAppsChangeVirtualMachineApplicationV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsChangeVirtualMachineApplicationV1Response, error)
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsRecreateVirtualMachineWithApplicationV1` operationId).
+	ManagedAppsRecreateVirtualMachineWithApplicationV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsRecreateVirtualMachineWithApplicationV1Response, error)
 
-	// ManagedAppsChangeVirtualMachineApplicationV1WithResponse Change virtual machine application
+	// ManagedAppsRecreateVirtualMachineWithApplicationV1WithResponse Recreate virtual machine with application
 	//
 	// Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
 	// catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
@@ -90044,10 +90044,10 @@ type ClientWithResponsesInterface interface {
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
-	ManagedAppsChangeVirtualMachineApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsChangeVirtualMachineApplicationV1Response, error)
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsRecreateVirtualMachineWithApplicationV1` operationId).
+	ManagedAppsRecreateVirtualMachineWithApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRecreateVirtualMachineWithApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsRecreateVirtualMachineWithApplicationV1Response, error)
 
-	// ManagedAppsRebootVirtualMachineV1WithResponse Reboot virtual machine
+	// ManagedAppsRestartVirtualMachineWithoutShutdownV1WithResponse Restart virtual machine without shutdown
 	//
 	// Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first,
 	// so work they have not saved is lost. A stopped virtual machine is started.
@@ -90056,8 +90056,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart (the `ManagedAppsRebootVirtualMachineV1` operationId).
-	ManagedAppsRebootVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsRebootVirtualMachineV1Response, error)
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart (the `ManagedAppsRestartVirtualMachineWithoutShutdownV1` operationId).
+	ManagedAppsRestartVirtualMachineWithoutShutdownV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsRestartVirtualMachineWithoutShutdownV1Response, error)
 
 	// ManagedAppsSetVirtualMachineRootPasswordV1WithBodyWithResponse Set virtual machine root password
 	//
@@ -117095,7 +117095,7 @@ func (r ManagedAppsRenameFirewallV1Response) ContentType() string {
 	return ""
 }
 
-type ManagedAppsDisableFirewallV1Response struct {
+type ManagedAppsDeactivateFirewallOnVirtualMachineV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON202 the response for an HTTP 202 `application/json` response
@@ -117109,32 +117109,32 @@ type ManagedAppsDisableFirewallV1Response struct {
 }
 
 // GetJSON202 returns the response for an HTTP 202 `application/json` response
-func (r ManagedAppsDisableFirewallV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+func (r ManagedAppsDeactivateFirewallOnVirtualMachineV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
 	return r.JSON202
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ManagedAppsDisableFirewallV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+func (r ManagedAppsDeactivateFirewallOnVirtualMachineV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r ManagedAppsDisableFirewallV1Response) GetJSON404() *CommonResponseErrorResponse {
+func (r ManagedAppsDeactivateFirewallOnVirtualMachineV1Response) GetJSON404() *CommonResponseErrorResponse {
 	return r.JSON404
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ManagedAppsDisableFirewallV1Response) GetJSON500() *CommonResponseErrorResponse {
+func (r ManagedAppsDeactivateFirewallOnVirtualMachineV1Response) GetJSON500() *CommonResponseErrorResponse {
 	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
-func (r ManagedAppsDisableFirewallV1Response) GetBody() []byte {
+func (r ManagedAppsDeactivateFirewallOnVirtualMachineV1Response) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ManagedAppsDisableFirewallV1Response) Status() string {
+func (r ManagedAppsDeactivateFirewallOnVirtualMachineV1Response) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -117142,7 +117142,7 @@ func (r ManagedAppsDisableFirewallV1Response) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ManagedAppsDisableFirewallV1Response) StatusCode() int {
+func (r ManagedAppsDeactivateFirewallOnVirtualMachineV1Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -117150,14 +117150,14 @@ func (r ManagedAppsDisableFirewallV1Response) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ManagedAppsDisableFirewallV1Response) ContentType() string {
+func (r ManagedAppsDeactivateFirewallOnVirtualMachineV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type ManagedAppsEnableFirewallV1Response struct {
+type ManagedAppsActivateFirewallOnVirtualMachineV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON202 the response for an HTTP 202 `application/json` response
@@ -117171,32 +117171,32 @@ type ManagedAppsEnableFirewallV1Response struct {
 }
 
 // GetJSON202 returns the response for an HTTP 202 `application/json` response
-func (r ManagedAppsEnableFirewallV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+func (r ManagedAppsActivateFirewallOnVirtualMachineV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
 	return r.JSON202
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ManagedAppsEnableFirewallV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+func (r ManagedAppsActivateFirewallOnVirtualMachineV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r ManagedAppsEnableFirewallV1Response) GetJSON404() *CommonResponseErrorResponse {
+func (r ManagedAppsActivateFirewallOnVirtualMachineV1Response) GetJSON404() *CommonResponseErrorResponse {
 	return r.JSON404
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ManagedAppsEnableFirewallV1Response) GetJSON500() *CommonResponseErrorResponse {
+func (r ManagedAppsActivateFirewallOnVirtualMachineV1Response) GetJSON500() *CommonResponseErrorResponse {
 	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
-func (r ManagedAppsEnableFirewallV1Response) GetBody() []byte {
+func (r ManagedAppsActivateFirewallOnVirtualMachineV1Response) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ManagedAppsEnableFirewallV1Response) Status() string {
+func (r ManagedAppsActivateFirewallOnVirtualMachineV1Response) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -117204,7 +117204,7 @@ func (r ManagedAppsEnableFirewallV1Response) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ManagedAppsEnableFirewallV1Response) StatusCode() int {
+func (r ManagedAppsActivateFirewallOnVirtualMachineV1Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -117212,7 +117212,7 @@ func (r ManagedAppsEnableFirewallV1Response) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ManagedAppsEnableFirewallV1Response) ContentType() string {
+func (r ManagedAppsActivateFirewallOnVirtualMachineV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -117488,7 +117488,7 @@ func (r ManagedAppsGetVirtualMachineMetricsV1Response) ContentType() string {
 	return ""
 }
 
-type ManagedAppsChangeVirtualMachineApplicationV1Response struct {
+type ManagedAppsRecreateVirtualMachineWithApplicationV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON202 the response for an HTTP 202 `application/json` response
@@ -117504,37 +117504,37 @@ type ManagedAppsChangeVirtualMachineApplicationV1Response struct {
 }
 
 // GetJSON202 returns the response for an HTTP 202 `application/json` response
-func (r ManagedAppsChangeVirtualMachineApplicationV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+func (r ManagedAppsRecreateVirtualMachineWithApplicationV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
 	return r.JSON202
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ManagedAppsChangeVirtualMachineApplicationV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+func (r ManagedAppsRecreateVirtualMachineWithApplicationV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r ManagedAppsChangeVirtualMachineApplicationV1Response) GetJSON404() *CommonResponseErrorResponse {
+func (r ManagedAppsRecreateVirtualMachineWithApplicationV1Response) GetJSON404() *CommonResponseErrorResponse {
 	return r.JSON404
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ManagedAppsChangeVirtualMachineApplicationV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+func (r ManagedAppsRecreateVirtualMachineWithApplicationV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
 	return r.JSON422
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ManagedAppsChangeVirtualMachineApplicationV1Response) GetJSON500() *CommonResponseErrorResponse {
+func (r ManagedAppsRecreateVirtualMachineWithApplicationV1Response) GetJSON500() *CommonResponseErrorResponse {
 	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
-func (r ManagedAppsChangeVirtualMachineApplicationV1Response) GetBody() []byte {
+func (r ManagedAppsRecreateVirtualMachineWithApplicationV1Response) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ManagedAppsChangeVirtualMachineApplicationV1Response) Status() string {
+func (r ManagedAppsRecreateVirtualMachineWithApplicationV1Response) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -117542,7 +117542,7 @@ func (r ManagedAppsChangeVirtualMachineApplicationV1Response) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ManagedAppsChangeVirtualMachineApplicationV1Response) StatusCode() int {
+func (r ManagedAppsRecreateVirtualMachineWithApplicationV1Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -117550,14 +117550,14 @@ func (r ManagedAppsChangeVirtualMachineApplicationV1Response) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ManagedAppsChangeVirtualMachineApplicationV1Response) ContentType() string {
+func (r ManagedAppsRecreateVirtualMachineWithApplicationV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type ManagedAppsRebootVirtualMachineV1Response struct {
+type ManagedAppsRestartVirtualMachineWithoutShutdownV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON202 the response for an HTTP 202 `application/json` response
@@ -117571,32 +117571,32 @@ type ManagedAppsRebootVirtualMachineV1Response struct {
 }
 
 // GetJSON202 returns the response for an HTTP 202 `application/json` response
-func (r ManagedAppsRebootVirtualMachineV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+func (r ManagedAppsRestartVirtualMachineWithoutShutdownV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
 	return r.JSON202
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ManagedAppsRebootVirtualMachineV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+func (r ManagedAppsRestartVirtualMachineWithoutShutdownV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r ManagedAppsRebootVirtualMachineV1Response) GetJSON404() *CommonResponseErrorResponse {
+func (r ManagedAppsRestartVirtualMachineWithoutShutdownV1Response) GetJSON404() *CommonResponseErrorResponse {
 	return r.JSON404
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ManagedAppsRebootVirtualMachineV1Response) GetJSON500() *CommonResponseErrorResponse {
+func (r ManagedAppsRestartVirtualMachineWithoutShutdownV1Response) GetJSON500() *CommonResponseErrorResponse {
 	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
-func (r ManagedAppsRebootVirtualMachineV1Response) GetBody() []byte {
+func (r ManagedAppsRestartVirtualMachineWithoutShutdownV1Response) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ManagedAppsRebootVirtualMachineV1Response) Status() string {
+func (r ManagedAppsRestartVirtualMachineWithoutShutdownV1Response) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -117604,7 +117604,7 @@ func (r ManagedAppsRebootVirtualMachineV1Response) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ManagedAppsRebootVirtualMachineV1Response) StatusCode() int {
+func (r ManagedAppsRestartVirtualMachineWithoutShutdownV1Response) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -117612,7 +117612,7 @@ func (r ManagedAppsRebootVirtualMachineV1Response) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ManagedAppsRebootVirtualMachineV1Response) ContentType() string {
+func (r ManagedAppsRestartVirtualMachineWithoutShutdownV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -138048,27 +138048,27 @@ func (c *ClientWithResponses) ManagedAppsRenameFirewallV1WithResponse(ctx contex
 	return ParseManagedAppsRenameFirewallV1Response(rsp)
 }
 
-// ManagedAppsDisableFirewallV1WithResponse Disable firewall
+// ManagedAppsDeactivateFirewallOnVirtualMachineV1WithResponse Deactivate firewall on virtual machine
 //
-// Disable a firewall of a Managed apps virtual machine, keeping its rules. With every firewall disabled, all
+// Deactivate a firewall of a Managed apps virtual machine, keeping its rules. With every firewall deactivated, all
 // inbound traffic is allowed. The virtual machine must be running or stopped.
 //
 // Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable (the `ManagedAppsDisableFirewallV1` operationId).
-func (c *ClientWithResponses) ManagedAppsDisableFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsDisableFirewallV1Response, error) {
-	rsp, err := c.ManagedAppsDisableFirewallV1(ctx, virtualMachineId, firewallId, reqEditors...)
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable (the `ManagedAppsDeactivateFirewallOnVirtualMachineV1` operationId).
+func (c *ClientWithResponses) ManagedAppsDeactivateFirewallOnVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsDeactivateFirewallOnVirtualMachineV1Response, error) {
+	rsp, err := c.ManagedAppsDeactivateFirewallOnVirtualMachineV1(ctx, virtualMachineId, firewallId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseManagedAppsDisableFirewallV1Response(rsp)
+	return ParseManagedAppsDeactivateFirewallOnVirtualMachineV1Response(rsp)
 }
 
-// ManagedAppsEnableFirewallV1WithResponse Enable firewall
+// ManagedAppsActivateFirewallOnVirtualMachineV1WithResponse Activate firewall on virtual machine
 //
-// Enable a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
+// Activate a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
 // rule allows is dropped; **a firewall without rules blocks all inbound traffic**, including the app's web
 // address. The virtual machine must be running or stopped.
 //
@@ -138076,13 +138076,13 @@ func (c *ClientWithResponses) ManagedAppsDisableFirewallV1WithResponse(ctx conte
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable (the `ManagedAppsEnableFirewallV1` operationId).
-func (c *ClientWithResponses) ManagedAppsEnableFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsEnableFirewallV1Response, error) {
-	rsp, err := c.ManagedAppsEnableFirewallV1(ctx, virtualMachineId, firewallId, reqEditors...)
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable (the `ManagedAppsActivateFirewallOnVirtualMachineV1` operationId).
+func (c *ClientWithResponses) ManagedAppsActivateFirewallOnVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsActivateFirewallOnVirtualMachineV1Response, error) {
+	rsp, err := c.ManagedAppsActivateFirewallOnVirtualMachineV1(ctx, virtualMachineId, firewallId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseManagedAppsEnableFirewallV1Response(rsp)
+	return ParseManagedAppsActivateFirewallOnVirtualMachineV1Response(rsp)
 }
 
 // ManagedAppsAddFirewallRuleV1WithBodyWithResponse Add firewall rule
@@ -138193,7 +138193,7 @@ func (c *ClientWithResponses) ManagedAppsGetVirtualMachineMetricsV1WithResponse(
 	return ParseManagedAppsGetVirtualMachineMetricsV1Response(rsp)
 }
 
-// ManagedAppsChangeVirtualMachineApplicationV1WithBodyWithResponse Change virtual machine application
+// ManagedAppsRecreateVirtualMachineWithApplicationV1WithBodyWithResponse Recreate virtual machine with application
 //
 // Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
 // catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
@@ -138204,16 +138204,16 @@ func (c *ClientWithResponses) ManagedAppsGetVirtualMachineMetricsV1WithResponse(
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
-func (c *ClientWithResponses) ManagedAppsChangeVirtualMachineApplicationV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsChangeVirtualMachineApplicationV1Response, error) {
-	rsp, err := c.ManagedAppsChangeVirtualMachineApplicationV1WithBody(ctx, virtualMachineId, contentType, body, reqEditors...)
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsRecreateVirtualMachineWithApplicationV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRecreateVirtualMachineWithApplicationV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsRecreateVirtualMachineWithApplicationV1Response, error) {
+	rsp, err := c.ManagedAppsRecreateVirtualMachineWithApplicationV1WithBody(ctx, virtualMachineId, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseManagedAppsChangeVirtualMachineApplicationV1Response(rsp)
+	return ParseManagedAppsRecreateVirtualMachineWithApplicationV1Response(rsp)
 }
 
-// ManagedAppsChangeVirtualMachineApplicationV1WithResponse Change virtual machine application
+// ManagedAppsRecreateVirtualMachineWithApplicationV1WithResponse Recreate virtual machine with application
 //
 // Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
 // catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
@@ -138224,16 +138224,16 @@ func (c *ClientWithResponses) ManagedAppsChangeVirtualMachineApplicationV1WithBo
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsChangeVirtualMachineApplicationV1` operationId).
-func (c *ClientWithResponses) ManagedAppsChangeVirtualMachineApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsChangeVirtualMachineApplicationV1Response, error) {
-	rsp, err := c.ManagedAppsChangeVirtualMachineApplicationV1(ctx, virtualMachineId, body, reqEditors...)
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate (the `ManagedAppsRecreateVirtualMachineWithApplicationV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRecreateVirtualMachineWithApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRecreateVirtualMachineWithApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsRecreateVirtualMachineWithApplicationV1Response, error) {
+	rsp, err := c.ManagedAppsRecreateVirtualMachineWithApplicationV1(ctx, virtualMachineId, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseManagedAppsChangeVirtualMachineApplicationV1Response(rsp)
+	return ParseManagedAppsRecreateVirtualMachineWithApplicationV1Response(rsp)
 }
 
-// ManagedAppsRebootVirtualMachineV1WithResponse Reboot virtual machine
+// ManagedAppsRestartVirtualMachineWithoutShutdownV1WithResponse Restart virtual machine without shutdown
 //
 // Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first,
 // so work they have not saved is lost. A stopped virtual machine is started.
@@ -138242,13 +138242,13 @@ func (c *ClientWithResponses) ManagedAppsChangeVirtualMachineApplicationV1WithRe
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart (the `ManagedAppsRebootVirtualMachineV1` operationId).
-func (c *ClientWithResponses) ManagedAppsRebootVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsRebootVirtualMachineV1Response, error) {
-	rsp, err := c.ManagedAppsRebootVirtualMachineV1(ctx, virtualMachineId, reqEditors...)
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart (the `ManagedAppsRestartVirtualMachineWithoutShutdownV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRestartVirtualMachineWithoutShutdownV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsRestartVirtualMachineWithoutShutdownV1Response, error) {
+	rsp, err := c.ManagedAppsRestartVirtualMachineWithoutShutdownV1(ctx, virtualMachineId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseManagedAppsRebootVirtualMachineV1Response(rsp)
+	return ParseManagedAppsRestartVirtualMachineWithoutShutdownV1Response(rsp)
 }
 
 // ManagedAppsSetVirtualMachineRootPasswordV1WithBodyWithResponse Set virtual machine root password
@@ -160667,15 +160667,15 @@ func ParseManagedAppsRenameFirewallV1Response(rsp *http.Response) (*ManagedAppsR
 	return response, nil
 }
 
-// ParseManagedAppsDisableFirewallV1Response parses an HTTP response from a ManagedAppsDisableFirewallV1WithResponse call
-func ParseManagedAppsDisableFirewallV1Response(rsp *http.Response) (*ManagedAppsDisableFirewallV1Response, error) {
+// ParseManagedAppsDeactivateFirewallOnVirtualMachineV1Response parses an HTTP response from a ManagedAppsDeactivateFirewallOnVirtualMachineV1WithResponse call
+func ParseManagedAppsDeactivateFirewallOnVirtualMachineV1Response(rsp *http.Response) (*ManagedAppsDeactivateFirewallOnVirtualMachineV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ManagedAppsDisableFirewallV1Response{
+	response := &ManagedAppsDeactivateFirewallOnVirtualMachineV1Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -160714,15 +160714,15 @@ func ParseManagedAppsDisableFirewallV1Response(rsp *http.Response) (*ManagedApps
 	return response, nil
 }
 
-// ParseManagedAppsEnableFirewallV1Response parses an HTTP response from a ManagedAppsEnableFirewallV1WithResponse call
-func ParseManagedAppsEnableFirewallV1Response(rsp *http.Response) (*ManagedAppsEnableFirewallV1Response, error) {
+// ParseManagedAppsActivateFirewallOnVirtualMachineV1Response parses an HTTP response from a ManagedAppsActivateFirewallOnVirtualMachineV1WithResponse call
+func ParseManagedAppsActivateFirewallOnVirtualMachineV1Response(rsp *http.Response) (*ManagedAppsActivateFirewallOnVirtualMachineV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ManagedAppsEnableFirewallV1Response{
+	response := &ManagedAppsActivateFirewallOnVirtualMachineV1Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -160970,15 +160970,15 @@ func ParseManagedAppsGetVirtualMachineMetricsV1Response(rsp *http.Response) (*Ma
 	return response, nil
 }
 
-// ParseManagedAppsChangeVirtualMachineApplicationV1Response parses an HTTP response from a ManagedAppsChangeVirtualMachineApplicationV1WithResponse call
-func ParseManagedAppsChangeVirtualMachineApplicationV1Response(rsp *http.Response) (*ManagedAppsChangeVirtualMachineApplicationV1Response, error) {
+// ParseManagedAppsRecreateVirtualMachineWithApplicationV1Response parses an HTTP response from a ManagedAppsRecreateVirtualMachineWithApplicationV1WithResponse call
+func ParseManagedAppsRecreateVirtualMachineWithApplicationV1Response(rsp *http.Response) (*ManagedAppsRecreateVirtualMachineWithApplicationV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ManagedAppsChangeVirtualMachineApplicationV1Response{
+	response := &ManagedAppsRecreateVirtualMachineWithApplicationV1Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -161024,15 +161024,15 @@ func ParseManagedAppsChangeVirtualMachineApplicationV1Response(rsp *http.Respons
 	return response, nil
 }
 
-// ParseManagedAppsRebootVirtualMachineV1Response parses an HTTP response from a ManagedAppsRebootVirtualMachineV1WithResponse call
-func ParseManagedAppsRebootVirtualMachineV1Response(rsp *http.Response) (*ManagedAppsRebootVirtualMachineV1Response, error) {
+// ParseManagedAppsRestartVirtualMachineWithoutShutdownV1Response parses an HTTP response from a ManagedAppsRestartVirtualMachineWithoutShutdownV1WithResponse call
+func ParseManagedAppsRestartVirtualMachineWithoutShutdownV1Response(rsp *http.Response) (*ManagedAppsRestartVirtualMachineWithoutShutdownV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ManagedAppsRebootVirtualMachineV1Response{
+	response := &ManagedAppsRestartVirtualMachineWithoutShutdownV1Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

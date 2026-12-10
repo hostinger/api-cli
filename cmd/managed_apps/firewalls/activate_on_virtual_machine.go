@@ -10,11 +10,11 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var EnableCmd = &cobra.Command{
-	Use:     "enable <virtual-machine-id> <firewall-id>",
-	Short:   "Enable firewall",
-	Long:    "Enable a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no\nrule allows is dropped; a firewall without rules blocks all inbound traffic, including the app's web\naddress. The virtual machine must be running or stopped.\n\nReturns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.",
-	Example: "  hostinger managed-apps firewalls enable 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f 3",
+var ActivateOnVirtualMachineCmd = &cobra.Command{
+	Use:     "activate-on-virtual-machine <virtual-machine-id> <firewall-id>",
+	Short:   "Activate firewall on virtual machine",
+	Long:    "Activate a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no\nrule allows is dropped; a firewall without rules blocks all inbound traffic, including the app's web\naddress. The virtual machine must be running or stopped.\n\nReturns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.",
+	Example: "  hostinger managed-apps firewalls activate-on-virtual-machine 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f 3",
 	ValidArgsFunction: utils.CompleteArgs(
 		&utils.ArgSource{
 			Value: "id",
@@ -44,7 +44,7 @@ var EnableCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
 		call := func(ctx context.Context) ([]byte, int, error) {
-			r, err := api.Request().ManagedAppsEnableFirewallV1WithResponse(ctx, uuid.MustParse(args[0]), utils.StringToInt(args[1]))
+			r, err := api.Request().ManagedAppsActivateFirewallOnVirtualMachineV1WithResponse(ctx, uuid.MustParse(args[0]), utils.StringToInt(args[1]))
 			if err != nil {
 				return nil, 0, err
 			}
@@ -59,5 +59,5 @@ var EnableCmd = &cobra.Command{
 }
 
 func init() {
-	utils.RegisterArgs(EnableCmd, utils.UUIDArg("virtual-machine-id"), utils.IntArg("firewall-id"))
+	utils.RegisterArgs(ActivateOnVirtualMachineCmd, utils.UUIDArg("virtual-machine-id"), utils.IntArg("firewall-id"))
 }

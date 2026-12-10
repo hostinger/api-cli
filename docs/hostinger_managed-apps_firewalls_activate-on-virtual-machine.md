@@ -1,29 +1,29 @@
-## hostinger managed-apps firewalls enable
+## hostinger managed-apps firewalls activate-on-virtual-machine
 
-Enable firewall
+Activate firewall on virtual machine
 
 ### Synopsis
 
-Enable a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
+Activate a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
 rule allows is dropped; a firewall without rules blocks all inbound traffic, including the app's web
 address. The virtual machine must be running or stopped.
 
 Returns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.
 
 ```
-hostinger managed-apps firewalls enable <virtual-machine-id> <firewall-id> [flags]
+hostinger managed-apps firewalls activate-on-virtual-machine <virtual-machine-id> <firewall-id> [flags]
 ```
 
 ### Examples
 
 ```
-  hostinger managed-apps firewalls enable 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f 3
+  hostinger managed-apps firewalls activate-on-virtual-machine 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f 3
 ```
 
 ### Options
 
 ```
-  -h, --help[=true|false]   help for enable
+  -h, --help[=true|false]   help for activate-on-virtual-machine
 ```
 
 ### Options inherited from parent commands

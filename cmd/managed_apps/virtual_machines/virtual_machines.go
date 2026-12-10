@@ -13,12 +13,12 @@ var GroupCmd = &cobra.Command{
 }
 
 func init() {
-	GroupCmd.AddCommand(ChangeApplicationCmd)
 	GroupCmd.AddCommand(GetCmd)
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(MetricsCmd)
 	GroupCmd.AddCommand(PowerOnCmd)
-	GroupCmd.AddCommand(RebootCmd)
+	GroupCmd.AddCommand(RecreateWithApplicationCmd)
+	GroupCmd.AddCommand(RestartWithoutShutdownCmd)
 	GroupCmd.AddCommand(SetRootPasswordCmd)
 	GroupCmd.AddCommand(SetupCmd)
 }

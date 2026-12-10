@@ -29,11 +29,11 @@ hostinger managed-apps firewalls [flags]
 ### SEE ALSO
 
 * [hostinger managed-apps](hostinger_managed-apps.md)	 - Managed Apps commands
+* [hostinger managed-apps firewalls activate-on-virtual-machine](hostinger_managed-apps_firewalls_activate-on-virtual-machine.md)	 - Activate firewall on virtual machine
 * [hostinger managed-apps firewalls add-rule](hostinger_managed-apps_firewalls_add-rule.md)	 - Add firewall rule
 * [hostinger managed-apps firewalls create](hostinger_managed-apps_firewalls_create.md)	 - Create firewall
-* [hostinger managed-apps firewalls disable](hostinger_managed-apps_firewalls_disable.md)	 - Disable firewall
+* [hostinger managed-apps firewalls deactivate-on-virtual-machine](hostinger_managed-apps_firewalls_deactivate-on-virtual-machine.md)	 - Deactivate firewall on virtual machine
 * [hostinger managed-apps firewalls edit-rule](hostinger_managed-apps_firewalls_edit-rule.md)	 - Edit firewall rule
-* [hostinger managed-apps firewalls enable](hostinger_managed-apps_firewalls_enable.md)	 - Enable firewall
 * [hostinger managed-apps firewalls list](hostinger_managed-apps_firewalls_list.md)	 - List firewalls
 * [hostinger managed-apps firewalls remove](hostinger_managed-apps_firewalls_remove.md)	 - Remove firewall
 * [hostinger managed-apps firewalls remove-rule](hostinger_managed-apps_firewalls_remove-rule.md)	 - Remove firewall rule

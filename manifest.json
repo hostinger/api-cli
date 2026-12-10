@@ -2139,6 +2139,11 @@
     "method": "PATCH",
     "path": "/api/mail/v1/webhooks/{webhookId}"
   },
+  "managed-apps_activateFirewallOnVirtualMachineV1": {
+    "command": "hostinger managed-apps firewalls activate-on-virtual-machine",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable"
+  },
   "managed-apps_addFirewallRuleV1": {
     "command": "hostinger managed-apps firewalls add-rule",
     "method": "POST",
@@ -2149,15 +2154,15 @@
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys"
   },
-  "managed-apps_changeVirtualMachineApplicationV1": {
-    "command": "hostinger managed-apps virtual-machines change-application",
-    "method": "POST",
-    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate"
-  },
   "managed-apps_createFirewallV1": {
     "command": "hostinger managed-apps firewalls create",
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls"
+  },
+  "managed-apps_deactivateFirewallOnVirtualMachineV1": {
+    "command": "hostinger managed-apps firewalls deactivate-on-virtual-machine",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable"
   },
   "managed-apps_deleteApplicationV1": {
     "command": "hostinger managed-apps applications delete",
@@ -2174,20 +2179,10 @@
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy"
   },
-  "managed-apps_disableFirewallV1": {
-    "command": "hostinger managed-apps firewalls disable",
-    "method": "POST",
-    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable"
-  },
   "managed-apps_editFirewallRuleV1": {
     "command": "hostinger managed-apps firewalls edit-rule",
     "method": "PUT",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId}"
-  },
-  "managed-apps_enableFirewallV1": {
-    "command": "hostinger managed-apps firewalls enable",
-    "method": "POST",
-    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable"
   },
   "managed-apps_getActionV1": {
     "command": "hostinger managed-apps actions get",
@@ -2269,10 +2264,10 @@
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/start"
   },
-  "managed-apps_rebootVirtualMachineV1": {
-    "command": "hostinger managed-apps virtual-machines reboot",
+  "managed-apps_recreateVirtualMachineWithApplicationV1": {
+    "command": "hostinger managed-apps virtual-machines recreate-with-application",
     "method": "POST",
-    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart"
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate"
   },
   "managed-apps_removeFirewallRuleV1": {
     "command": "hostinger managed-apps firewalls remove-rule",
@@ -2298,6 +2293,11 @@
     "command": "hostinger managed-apps applications restart",
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart"
+  },
+  "managed-apps_restartVirtualMachineWithoutShutdownV1": {
+    "command": "hostinger managed-apps virtual-machines restart-without-shutdown",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart"
   },
   "managed-apps_restoreVirtualMachineSnapshotV1": {
     "command": "hostinger managed-apps snapshots restore-virtual-machine",

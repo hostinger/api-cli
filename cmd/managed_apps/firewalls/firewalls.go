@@ -13,11 +13,11 @@ var GroupCmd = &cobra.Command{
 }
 
 func init() {
+	GroupCmd.AddCommand(ActivateOnVirtualMachineCmd)
 	GroupCmd.AddCommand(AddRuleCmd)
 	GroupCmd.AddCommand(CreateCmd)
-	GroupCmd.AddCommand(DisableCmd)
+	GroupCmd.AddCommand(DeactivateOnVirtualMachineCmd)
 	GroupCmd.AddCommand(EditRuleCmd)
-	GroupCmd.AddCommand(EnableCmd)
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(RemoveCmd)
 	GroupCmd.AddCommand(RemoveRuleCmd)

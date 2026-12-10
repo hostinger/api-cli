@@ -1,6 +1,6 @@
-## hostinger managed-apps virtual-machines change-application
+## hostinger managed-apps virtual-machines recreate-with-application
 
-Change virtual machine application
+Recreate virtual machine with application
 
 ### Synopsis
 
@@ -12,13 +12,13 @@ Returns the recreate action. Follow it with its ID until it reaches `success` or
 runs as a second action after it, listed in the virtual machine's actions.
 
 ```
-hostinger managed-apps virtual-machines change-application <virtual-machine-id> [flags]
+hostinger managed-apps virtual-machines recreate-with-application <virtual-machine-id> [flags]
 ```
 
 ### Examples
 
 ```
-  hostinger managed-apps virtual-machines change-application 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f --catalog-application-id 6
+  hostinger managed-apps virtual-machines recreate-with-application 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f --catalog-application-id 6
 ```
 
 ### Options
@@ -26,7 +26,8 @@ hostinger managed-apps virtual-machines change-application <virtual-machine-id> 
 ```
       --catalog-application-id int   Catalog app to deploy on the recreated virtual machine; may be the app it already runs
       --environment string           .env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a hidden secret copied from Get application settings, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs
-  -h, --help[=true|false]            help for change-application
+  -h, --help[=true|false]            help for recreate-with-application
+  -y, --yes[=true|false]             Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands
