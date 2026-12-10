@@ -9,8 +9,9 @@ or redeploy the installed app with a new .env.
 A virtual machine runs one app, so do not deploy a different app next to the installed one:
 to switch apps, change the virtual machine's app instead.
 A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
-get a new value when left out, so send the full current .env on a redeploy. A `REDACTED` value
-keeps the current one on a redeploy and is refused on a new install.
+get a new value when left out, so send the full current .env on a redeploy. A hidden secret line sent
+back exactly as Get application settings returned it keeps its current value on a redeploy and is
+refused on a new install.
 
 Follow the returned action ID until it reaches `success` or `error`.
 

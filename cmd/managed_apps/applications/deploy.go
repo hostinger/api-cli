@@ -15,7 +15,7 @@ import (
 var DeployCmd = &cobra.Command{
 	Use:     "deploy <virtual-machine-id> <catalog-application-id>",
 	Short:   "Deploy application",
-	Long:    "Deploy a catalog app on a Managed apps virtual machine that has no app,\nor redeploy the installed app with a new .env.\nA virtual machine runs one app, so do not deploy a different app next to the installed one:\nto switch apps, change the virtual machine's app instead.\nA redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates\nget a new value when left out, so send the full current .env on a redeploy. A `REDACTED` value\nkeeps the current one on a redeploy and is refused on a new install.\n\nFollow the returned action ID until it reaches `success` or `error`.",
+	Long:    "Deploy a catalog app on a Managed apps virtual machine that has no app,\nor redeploy the installed app with a new .env.\nA virtual machine runs one app, so do not deploy a different app next to the installed one:\nto switch apps, change the virtual machine's app instead.\nA redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates\nget a new value when left out, so send the full current .env on a redeploy. A hidden secret line sent\nback exactly as Get application settings returned it keeps its current value on a redeploy and is\nrefused on a new install.\n\nFollow the returned action ID until it reaches `success` or `error`.",
 	Example: "  hostinger managed-apps applications deploy 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f 6",
 	ValidArgsFunction: utils.CompleteArgs(
 		&utils.ArgSource{

@@ -15,7 +15,7 @@ import (
 var SaveSettingsCmd = &cobra.Command{
 	Use:     "save-settings <virtual-machine-id> <project-name>",
 	Short:   "Save application settings",
-	Long:    "Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.\nRead both with Get application settings first and send each file whole, `REDACTED` values unchanged.\nThe virtual machine must be running.\n\nAll containers are recreated, so the app is down for a few seconds; data volumes keep their data.\nFollow the returned action ID until it reaches `success` or `error`: on `error` the files are\nsaved but the deploy failed, and the app's logs say why.",
+	Long:    "Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.\nRead both with Get application settings first and send each file whole, with hidden secret lines\nexactly as returned.\nThe virtual machine must be running.\n\nAll containers are recreated, so the app is down for a few seconds; data volumes keep their data.\nFollow the returned action ID until it reaches `success` or `error`: on `error` the files are\nsaved but the deploy failed, and the app's logs say why.",
 	Example: "  hostinger managed-apps applications save-settings 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f openclaw-x7k2",
 	ValidArgsFunction: utils.CompleteArgs(
 		&utils.ArgSource{
@@ -71,7 +71,7 @@ var SaveSettingsCmd = &cobra.Command{
 func init() {
 	utils.RegisterArgs(SaveSettingsCmd, utils.UUIDArg("virtual-machine-id"), utils.StringArg("project-name"))
 	SaveSettingsCmd.Flags().StringP("content", "", "", "The whole docker-compose.yaml. It must parse as YAML, and the first published port must give its container port as a number (`\"8080:3000\"`); that service gets public port 80")
-	SaveSettingsCmd.Flags().StringP("environment", "", "", "The whole .env, one KEY=value per line, written as sent: keys left out are removed. A value of exactly `REDACTED` keeps the current value of that key")
+	SaveSettingsCmd.Flags().StringP("environment", "", "", "The whole .env, one KEY=value per line, written as sent: keys left out are removed. A hidden secret line sent back exactly as Get application settings returned it keeps its current value")
 	SaveSettingsCmd.RegisterFlagCompletionFunc("content", cobra.NoFileCompletions)
 	SaveSettingsCmd.RegisterFlagCompletionFunc("environment", cobra.NoFileCompletions)
 }

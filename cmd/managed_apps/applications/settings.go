@@ -13,7 +13,7 @@ import (
 var SettingsCmd = &cobra.Command{
 	Use:     "settings <virtual-machine-id> <project-name>",
 	Short:   "Get application settings",
-	Long:    "Read an installed app's docker-compose.yaml and current .env from its virtual machine.\nOnly non-empty .env values whose key name contains TOKEN, KEY, SECRET or PASSWORD (in any letter case)\ncome back as `REDACTED`. All other .env values and the whole docker-compose.yaml are returned as stored.\nThe virtual machine must be running.\n\nUse this endpoint to review an app's configuration before changing it.",
+	Long:    "Read an installed app's docker-compose.yaml and current .env from its virtual machine.\nOnly non-empty .env values whose key name contains TOKEN, KEY, SECRET or PASSWORD (in any letter case)\ncome back hidden. All other .env values and the whole docker-compose.yaml are returned as stored.\nThe virtual machine must be running.\n\nUse this endpoint to review an app's configuration before changing it.",
 	Example: "  hostinger managed-apps applications settings 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f openclaw-x7k2",
 	ValidArgsFunction: utils.CompleteArgs(
 		&utils.ArgSource{

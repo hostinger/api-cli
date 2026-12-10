@@ -5,7 +5,8 @@ Save application settings
 ### Synopsis
 
 Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
-Read both with Get application settings first and send each file whole, `REDACTED` values unchanged.
+Read both with Get application settings first and send each file whole, with hidden secret lines
+exactly as returned.
 The virtual machine must be running.
 
 All containers are recreated, so the app is down for a few seconds; data volumes keep their data.
@@ -25,9 +26,9 @@ hostinger managed-apps applications save-settings <virtual-machine-id> <project-
 ### Options
 
 ```
-      --content "8080:3000"    The whole docker-compose.yaml. It must parse as YAML, and the first published port must give its container port as a number ("8080:3000"); that service gets public port 80
-      --environment REDACTED   The whole .env, one KEY=value per line, written as sent: keys left out are removed. A value of exactly REDACTED keeps the current value of that key
-  -h, --help[=true|false]      help for save-settings
+      --content "8080:3000"   The whole docker-compose.yaml. It must parse as YAML, and the first published port must give its container port as a number ("8080:3000"); that service gets public port 80
+      --environment string    The whole .env, one KEY=value per line, written as sent: keys left out are removed. A hidden secret line sent back exactly as Get application settings returned it keeps its current value
+  -h, --help[=true|false]     help for save-settings
 ```
 
 ### Options inherited from parent commands

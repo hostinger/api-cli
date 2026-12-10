@@ -58,7 +58,7 @@ func init() {
 	utils.RegisterArgs(SetupCmd, utils.UUIDArg("virtual-machine-id"))
 	SetupCmd.Flags().IntP("catalog-application-id", "", 0, "Catalog app to deploy once the virtual machine is running")
 	SetupCmd.Flags().IntP("data-center-id", "", 0, "Data center to create the virtual machine in")
-	SetupCmd.Flags().StringP("environment", "", "", ".env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a `REDACTED` value, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs")
+	SetupCmd.Flags().StringP("environment", "", "", ".env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a hidden secret copied from Get application settings, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs")
 	SetupCmd.MarkFlagRequired("catalog-application-id")
 	SetupCmd.MarkFlagRequired("data-center-id")
 	SetupCmd.RegisterFlagCompletionFunc("catalog-application-id", cobra.NoFileCompletions)

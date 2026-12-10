@@ -6,7 +6,7 @@ Get application settings
 
 Read an installed app's docker-compose.yaml and current .env from its virtual machine.
 Only non-empty .env values whose key name contains TOKEN, KEY, SECRET or PASSWORD (in any letter case)
-come back as `REDACTED`. All other .env values and the whole docker-compose.yaml are returned as stored.
+come back hidden. All other .env values and the whole docker-compose.yaml are returned as stored.
 The virtual machine must be running.
 
 Use this endpoint to review an app's configuration before changing it.

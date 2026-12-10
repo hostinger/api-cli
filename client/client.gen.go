@@ -17966,7 +17966,7 @@ type ManagedAppsV1ApplicationApplicationSettingsResource struct {
 	//     image: ghcr.io/hostinger/hvps-openclaw-microvm:latest
 	Content *string `json:"content,omitempty"`
 
-	// Environment Current .env of the app; secret values come back as `__REDACTED__`
+	// Environment Current .env of the app; secret values come back hidden
 	//
 	// Example: PORT=8080
 	// OPENCLAW_GATEWAY_TOKEN=__REDACTED__
@@ -18063,7 +18063,7 @@ type ManagedAppsV1ApplicationSaveSettingsRequest struct {
 	//       - .env
 	Content *string `json:"content,omitempty"`
 
-	// Environment The whole .env, one KEY=value per line, written as sent: keys left out are removed. A value of exactly `__REDACTED__` keeps the current value of that key
+	// Environment The whole .env, one KEY=value per line, written as sent: keys left out are removed. A hidden secret line sent back exactly as Get application settings returned it keeps its current value
 	//
 	// Example: TZ=UTC
 	// OPENCLAW_GATEWAY_TOKEN=__REDACTED__
@@ -18469,7 +18469,7 @@ type ManagedAppsV1VirtualMachineRecreateRequest struct {
 	// Example: 6
 	CatalogApplicationId int `json:"catalog_application_id"`
 
-	// Environment .env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a `__REDACTED__` value, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs
+	// Environment .env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a hidden secret copied from Get application settings, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs
 	//
 	// Example: OPENCLAW_GATEWAY_TOKEN=4f9c2e
 	Environment *string `json:"environment"`
@@ -18497,7 +18497,7 @@ type ManagedAppsV1VirtualMachineSetupRequest struct {
 	// Example: 11
 	DataCenterId int `json:"data_center_id"`
 
-	// Environment .env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a `__REDACTED__` value, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs
+	// Environment .env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a hidden secret copied from Get application settings, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs
 	//
 	// Example: OPENCLAW_GATEWAY_TOKEN=4f9c2e
 	Environment *string `json:"environment"`
@@ -33978,7 +33978,7 @@ type ClientInterface interface {
 	//
 	// Read an installed app's docker-compose.yaml and current .env from its virtual machine.
 	// Only non-empty .env values whose key name contains TOKEN, KEY, SECRET or PASSWORD (in any letter case)
-	// come back as `__REDACTED__`. All other .env values and the whole docker-compose.yaml are returned as stored.
+	// come back hidden. All other .env values and the whole docker-compose.yaml are returned as stored.
 	// The virtual machine must be running.
 	//
 	// Use this endpoint to review an app's configuration before changing it.
@@ -34046,7 +34046,8 @@ type ClientInterface interface {
 	// ManagedAppsSaveApplicationSettingsV1WithBody Save application settings
 	//
 	// Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
-	// Read both with Get application settings first and send each file whole, `__REDACTED__` values unchanged.
+	// Read both with Get application settings first and send each file whole, with hidden secret lines
+	// exactly as returned.
 	// The virtual machine must be running.
 	//
 	// All containers are recreated, so the app is down for a few seconds; data volumes keep their data.
@@ -34061,7 +34062,8 @@ type ClientInterface interface {
 	// ManagedAppsSaveApplicationSettingsV1 Save application settings
 	//
 	// Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
-	// Read both with Get application settings first and send each file whole, `__REDACTED__` values unchanged.
+	// Read both with Get application settings first and send each file whole, with hidden secret lines
+	// exactly as returned.
 	// The virtual machine must be running.
 	//
 	// All containers are recreated, so the app is down for a few seconds; data volumes keep their data.
@@ -34157,8 +34159,9 @@ type ClientInterface interface {
 	// A virtual machine runs one app, so do not deploy a different app next to the installed one:
 	// to switch apps, change the virtual machine's app instead.
 	// A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
-	// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
-	// keeps the current one on a redeploy and is refused on a new install.
+	// get a new value when left out, so send the full current .env on a redeploy. A hidden secret line sent
+	// back exactly as Get application settings returned it keeps its current value on a redeploy and is
+	// refused on a new install.
 	//
 	// Follow the returned action ID until it reaches `success` or `error`.
 	//
@@ -34174,8 +34177,9 @@ type ClientInterface interface {
 	// A virtual machine runs one app, so do not deploy a different app next to the installed one:
 	// to switch apps, change the virtual machine's app instead.
 	// A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
-	// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
-	// keeps the current one on a redeploy and is refused on a new install.
+	// get a new value when left out, so send the full current .env on a redeploy. A hidden secret line sent
+	// back exactly as Get application settings returned it keeps its current value on a redeploy and is
+	// refused on a new install.
 	//
 	// Follow the returned action ID until it reaches `success` or `error`.
 	//
@@ -49309,7 +49313,7 @@ func (c *Client) ManagedAppsDeleteApplicationV1(ctx context.Context, virtualMach
 //
 // Read an installed app's docker-compose.yaml and current .env from its virtual machine.
 // Only non-empty .env values whose key name contains TOKEN, KEY, SECRET or PASSWORD (in any letter case)
-// come back as `__REDACTED__`. All other .env values and the whole docker-compose.yaml are returned as stored.
+// come back hidden. All other .env values and the whole docker-compose.yaml are returned as stored.
 // The virtual machine must be running.
 //
 // Use this endpoint to review an app's configuration before changing it.
@@ -49417,7 +49421,8 @@ func (c *Client) ManagedAppsGetApplicationContainersV1(ctx context.Context, virt
 // ManagedAppsSaveApplicationSettingsV1WithBody Save application settings
 //
 // Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
-// Read both with Get application settings first and send each file whole, `__REDACTED__` values unchanged.
+// Read both with Get application settings first and send each file whole, with hidden secret lines
+// exactly as returned.
 // The virtual machine must be running.
 //
 // All containers are recreated, so the app is down for a few seconds; data volumes keep their data.
@@ -49442,7 +49447,8 @@ func (c *Client) ManagedAppsSaveApplicationSettingsV1WithBody(ctx context.Contex
 // ManagedAppsSaveApplicationSettingsV1 Save application settings
 //
 // Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
-// Read both with Get application settings first and send each file whole, `__REDACTED__` values unchanged.
+// Read both with Get application settings first and send each file whole, with hidden secret lines
+// exactly as returned.
 // The virtual machine must be running.
 //
 // All containers are recreated, so the app is down for a few seconds; data volumes keep their data.
@@ -49618,8 +49624,9 @@ func (c *Client) ManagedAppsGetCatalogAppV1(ctx context.Context, virtualMachineI
 // A virtual machine runs one app, so do not deploy a different app next to the installed one:
 // to switch apps, change the virtual machine's app instead.
 // A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
-// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
-// keeps the current one on a redeploy and is refused on a new install.
+// get a new value when left out, so send the full current .env on a redeploy. A hidden secret line sent
+// back exactly as Get application settings returned it keeps its current value on a redeploy and is
+// refused on a new install.
 //
 // Follow the returned action ID until it reaches `success` or `error`.
 //
@@ -49645,8 +49652,9 @@ func (c *Client) ManagedAppsDeployApplicationV1WithBody(ctx context.Context, vir
 // A virtual machine runs one app, so do not deploy a different app next to the installed one:
 // to switch apps, change the virtual machine's app instead.
 // A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
-// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
-// keeps the current one on a redeploy and is refused on a new install.
+// get a new value when left out, so send the full current .env on a redeploy. A hidden secret line sent
+// back exactly as Get application settings returned it keeps its current value on a redeploy and is
+// refused on a new install.
 //
 // Follow the returned action ID until it reaches `success` or `error`.
 //
@@ -87751,7 +87759,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Read an installed app's docker-compose.yaml and current .env from its virtual machine.
 	// Only non-empty .env values whose key name contains TOKEN, KEY, SECRET or PASSWORD (in any letter case)
-	// come back as `__REDACTED__`. All other .env values and the whole docker-compose.yaml are returned as stored.
+	// come back hidden. All other .env values and the whole docker-compose.yaml are returned as stored.
 	// The virtual machine must be running.
 	//
 	// Use this endpoint to review an app's configuration before changing it.
@@ -87823,7 +87831,8 @@ type ClientWithResponsesInterface interface {
 	// ManagedAppsSaveApplicationSettingsV1WithBodyWithResponse Save application settings
 	//
 	// Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
-	// Read both with Get application settings first and send each file whole, `__REDACTED__` values unchanged.
+	// Read both with Get application settings first and send each file whole, with hidden secret lines
+	// exactly as returned.
 	// The virtual machine must be running.
 	//
 	// All containers are recreated, so the app is down for a few seconds; data volumes keep their data.
@@ -87838,7 +87847,8 @@ type ClientWithResponsesInterface interface {
 	// ManagedAppsSaveApplicationSettingsV1WithResponse Save application settings
 	//
 	// Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
-	// Read both with Get application settings first and send each file whole, `__REDACTED__` values unchanged.
+	// Read both with Get application settings first and send each file whole, with hidden secret lines
+	// exactly as returned.
 	// The virtual machine must be running.
 	//
 	// All containers are recreated, so the app is down for a few seconds; data volumes keep their data.
@@ -87948,8 +87958,9 @@ type ClientWithResponsesInterface interface {
 	// A virtual machine runs one app, so do not deploy a different app next to the installed one:
 	// to switch apps, change the virtual machine's app instead.
 	// A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
-	// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
-	// keeps the current one on a redeploy and is refused on a new install.
+	// get a new value when left out, so send the full current .env on a redeploy. A hidden secret line sent
+	// back exactly as Get application settings returned it keeps its current value on a redeploy and is
+	// refused on a new install.
 	//
 	// Follow the returned action ID until it reaches `success` or `error`.
 	//
@@ -87965,8 +87976,9 @@ type ClientWithResponsesInterface interface {
 	// A virtual machine runs one app, so do not deploy a different app next to the installed one:
 	// to switch apps, change the virtual machine's app instead.
 	// A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
-	// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
-	// keeps the current one on a redeploy and is refused on a new install.
+	// get a new value when left out, so send the full current .env on a redeploy. A hidden secret line sent
+	// back exactly as Get application settings returned it keeps its current value on a redeploy and is
+	// refused on a new install.
 	//
 	// Follow the returned action ID until it reaches `success` or `error`.
 	//
@@ -134552,7 +134564,7 @@ func (c *ClientWithResponses) ManagedAppsDeleteApplicationV1WithResponse(ctx con
 //
 // Read an installed app's docker-compose.yaml and current .env from its virtual machine.
 // Only non-empty .env values whose key name contains TOKEN, KEY, SECRET or PASSWORD (in any letter case)
-// come back as `__REDACTED__`. All other .env values and the whole docker-compose.yaml are returned as stored.
+// come back hidden. All other .env values and the whole docker-compose.yaml are returned as stored.
 // The virtual machine must be running.
 //
 // Use this endpoint to review an app's configuration before changing it.
@@ -134648,7 +134660,8 @@ func (c *ClientWithResponses) ManagedAppsGetApplicationContainersV1WithResponse(
 // ManagedAppsSaveApplicationSettingsV1WithBodyWithResponse Save application settings
 //
 // Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
-// Read both with Get application settings first and send each file whole, `__REDACTED__` values unchanged.
+// Read both with Get application settings first and send each file whole, with hidden secret lines
+// exactly as returned.
 // The virtual machine must be running.
 //
 // All containers are recreated, so the app is down for a few seconds; data volumes keep their data.
@@ -134669,7 +134682,8 @@ func (c *ClientWithResponses) ManagedAppsSaveApplicationSettingsV1WithBodyWithRe
 // ManagedAppsSaveApplicationSettingsV1WithResponse Save application settings
 //
 // Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
-// Read both with Get application settings first and send each file whole, `__REDACTED__` values unchanged.
+// Read both with Get application settings first and send each file whole, with hidden secret lines
+// exactly as returned.
 // The virtual machine must be running.
 //
 // All containers are recreated, so the app is down for a few seconds; data volumes keep their data.
@@ -134827,8 +134841,9 @@ func (c *ClientWithResponses) ManagedAppsGetCatalogAppV1WithResponse(ctx context
 // A virtual machine runs one app, so do not deploy a different app next to the installed one:
 // to switch apps, change the virtual machine's app instead.
 // A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
-// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
-// keeps the current one on a redeploy and is refused on a new install.
+// get a new value when left out, so send the full current .env on a redeploy. A hidden secret line sent
+// back exactly as Get application settings returned it keeps its current value on a redeploy and is
+// refused on a new install.
 //
 // Follow the returned action ID until it reaches `success` or `error`.
 //
@@ -134850,8 +134865,9 @@ func (c *ClientWithResponses) ManagedAppsDeployApplicationV1WithBodyWithResponse
 // A virtual machine runs one app, so do not deploy a different app next to the installed one:
 // to switch apps, change the virtual machine's app instead.
 // A redeploy keeps the docker-compose.yaml on the virtual machine. Settings the catalog generates
-// get a new value when left out, so send the full current .env on a redeploy. A `__REDACTED__` value
-// keeps the current one on a redeploy and is refused on a new install.
+// get a new value when left out, so send the full current .env on a redeploy. A hidden secret line sent
+// back exactly as Get application settings returned it keeps its current value on a redeploy and is
+// refused on a new install.
 //
 // Follow the returned action ID until it reaches `success` or `error`.
 //
