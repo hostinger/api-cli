@@ -18390,6 +18390,20 @@ type ManagedAppsV1MetricsMetricsResourcePeriod string
 // Example: 10m
 type ManagedAppsV1MetricsMetricsResourceResolution string
 
+// ManagedAppsV1SnapshotSnapshotResource defines model for ManagedApps.V1.Snapshot.SnapshotResource.
+type ManagedAppsV1SnapshotSnapshotResource struct {
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// ExpiresAt When the snapshot is deleted, one day after it was taken
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// Id Snapshot ID
+	//
+	// Example: 7
+	Id        *int       `json:"id,omitempty"`
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
 // ManagedAppsV1SshKeyDestroyRequest defines model for ManagedApps.V1.SshKey.DestroyRequest.
 type ManagedAppsV1SshKeyDestroyRequest struct {
 	// Keys The `key` of each SSH key to remove, as the SSH key list returns it. Every line of that key on the virtual machine is removed, whatever its comment
@@ -34268,6 +34282,48 @@ type ClientInterface interface {
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
 	ManagedAppsSetupVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ManagedAppsDeleteVirtualMachineSnapshotV1 Delete virtual machine snapshot
+	//
+	// Delete the snapshot of a Managed apps virtual machine. A deleted snapshot cannot be restored.
+	//
+	// Returns the delete action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot (the `ManagedAppsDeleteVirtualMachineSnapshotV1` operationId).
+	ManagedAppsDeleteVirtualMachineSnapshotV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsGetVirtualMachineSnapshotV1 Get virtual machine snapshot
+	//
+	// Retrieve the snapshot of a Managed apps virtual machine. A virtual machine keeps one snapshot at most, for one
+	// day after it is taken.
+	//
+	// Returns 404 when the virtual machine has no snapshot.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot (the `ManagedAppsGetVirtualMachineSnapshotV1` operationId).
+	ManagedAppsGetVirtualMachineSnapshotV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsTakeVirtualMachineSnapshotV1 Take virtual machine snapshot
+	//
+	// Take a snapshot of the disk of a Managed apps virtual machine, to restore it to this point later. The
+	// snapshot is kept for one day.
+	//
+	// **Taking a snapshot replaces the existing one**, which cannot be restored afterwards.
+	//
+	// Returns the snapshot action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot (the `ManagedAppsTakeVirtualMachineSnapshotV1` operationId).
+	ManagedAppsTakeVirtualMachineSnapshotV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsRestoreVirtualMachineSnapshotV1 Restore virtual machine snapshot
+	//
+	// Restore the disk of a Managed apps virtual machine to its snapshot. **Every change made on the virtual
+	// machine since the snapshot was taken is lost** and cannot be recovered. The virtual machine restarts; the
+	// snapshot is kept.
+	//
+	// Returns the restore action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot/restore (the `ManagedAppsRestoreVirtualMachineSnapshotV1` operationId).
+	ManagedAppsRestoreVirtualMachineSnapshotV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithBody Remove SSH keys from virtual machine
 	//
 	// Remove SSH public keys from the `root` user of a Managed apps virtual machine, so they can no longer log in. The
@@ -49773,6 +49829,88 @@ func (c *Client) ManagedAppsSetupVirtualMachineV1WithBody(ctx context.Context, v
 // Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
 func (c *Client) ManagedAppsSetupVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewManagedAppsSetupVirtualMachineV1Request(c.Server, virtualMachineId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsDeleteVirtualMachineSnapshotV1 Delete virtual machine snapshot
+//
+// Delete the snapshot of a Managed apps virtual machine. A deleted snapshot cannot be restored.
+//
+// Returns the delete action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot (the `ManagedAppsDeleteVirtualMachineSnapshotV1` operationId).
+func (c *Client) ManagedAppsDeleteVirtualMachineSnapshotV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsDeleteVirtualMachineSnapshotV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsGetVirtualMachineSnapshotV1 Get virtual machine snapshot
+//
+// Retrieve the snapshot of a Managed apps virtual machine. A virtual machine keeps one snapshot at most, for one
+// day after it is taken.
+//
+// Returns 404 when the virtual machine has no snapshot.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot (the `ManagedAppsGetVirtualMachineSnapshotV1` operationId).
+func (c *Client) ManagedAppsGetVirtualMachineSnapshotV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsGetVirtualMachineSnapshotV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsTakeVirtualMachineSnapshotV1 Take virtual machine snapshot
+//
+// Take a snapshot of the disk of a Managed apps virtual machine, to restore it to this point later. The
+// snapshot is kept for one day.
+//
+// **Taking a snapshot replaces the existing one**, which cannot be restored afterwards.
+//
+// Returns the snapshot action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot (the `ManagedAppsTakeVirtualMachineSnapshotV1` operationId).
+func (c *Client) ManagedAppsTakeVirtualMachineSnapshotV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsTakeVirtualMachineSnapshotV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsRestoreVirtualMachineSnapshotV1 Restore virtual machine snapshot
+//
+// Restore the disk of a Managed apps virtual machine to its snapshot. **Every change made on the virtual
+// machine since the snapshot was taken is lost** and cannot be recovered. The virtual machine restarts; the
+// snapshot is kept.
+//
+// Returns the restore action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot/restore (the `ManagedAppsRestoreVirtualMachineSnapshotV1` operationId).
+func (c *Client) ManagedAppsRestoreVirtualMachineSnapshotV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRestoreVirtualMachineSnapshotV1Request(c.Server, virtualMachineId)
 	if err != nil {
 		return nil, err
 	}
@@ -73109,6 +73247,142 @@ func NewManagedAppsSetupVirtualMachineV1RequestWithBody(server string, virtualMa
 	return req, nil
 }
 
+// NewManagedAppsDeleteVirtualMachineSnapshotV1Request constructs an http.Request for the ManagedAppsDeleteVirtualMachineSnapshotV1 method
+func NewManagedAppsDeleteVirtualMachineSnapshotV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/snapshot"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsGetVirtualMachineSnapshotV1Request constructs an http.Request for the ManagedAppsGetVirtualMachineSnapshotV1 method
+func NewManagedAppsGetVirtualMachineSnapshotV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/snapshot"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsTakeVirtualMachineSnapshotV1Request constructs an http.Request for the ManagedAppsTakeVirtualMachineSnapshotV1 method
+func NewManagedAppsTakeVirtualMachineSnapshotV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/snapshot"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsRestoreVirtualMachineSnapshotV1Request constructs an http.Request for the ManagedAppsRestoreVirtualMachineSnapshotV1 method
+func NewManagedAppsRestoreVirtualMachineSnapshotV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/snapshot/restore"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewManagedAppsRemoveSSHKeysFromVirtualMachineV1Request calls the generic ManagedAppsRemoveSSHKeysFromVirtualMachineV1 builder with application/json body
 func NewManagedAppsRemoveSSHKeysFromVirtualMachineV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRemoveSSHKeysFromVirtualMachineV1JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -87794,6 +88068,56 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup (the `ManagedAppsSetupVirtualMachineV1` operationId).
 	ManagedAppsSetupVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsSetupVirtualMachineV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsSetupVirtualMachineV1Response, error)
+
+	// ManagedAppsDeleteVirtualMachineSnapshotV1WithResponse Delete virtual machine snapshot
+	//
+	// Delete the snapshot of a Managed apps virtual machine. A deleted snapshot cannot be restored.
+	//
+	// Returns the delete action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot (the `ManagedAppsDeleteVirtualMachineSnapshotV1` operationId).
+	ManagedAppsDeleteVirtualMachineSnapshotV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsDeleteVirtualMachineSnapshotV1Response, error)
+
+	// ManagedAppsGetVirtualMachineSnapshotV1WithResponse Get virtual machine snapshot
+	//
+	// Retrieve the snapshot of a Managed apps virtual machine. A virtual machine keeps one snapshot at most, for one
+	// day after it is taken.
+	//
+	// Returns 404 when the virtual machine has no snapshot.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot (the `ManagedAppsGetVirtualMachineSnapshotV1` operationId).
+	ManagedAppsGetVirtualMachineSnapshotV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsGetVirtualMachineSnapshotV1Response, error)
+
+	// ManagedAppsTakeVirtualMachineSnapshotV1WithResponse Take virtual machine snapshot
+	//
+	// Take a snapshot of the disk of a Managed apps virtual machine, to restore it to this point later. The
+	// snapshot is kept for one day.
+	//
+	// **Taking a snapshot replaces the existing one**, which cannot be restored afterwards.
+	//
+	// Returns the snapshot action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot (the `ManagedAppsTakeVirtualMachineSnapshotV1` operationId).
+	ManagedAppsTakeVirtualMachineSnapshotV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsTakeVirtualMachineSnapshotV1Response, error)
+
+	// ManagedAppsRestoreVirtualMachineSnapshotV1WithResponse Restore virtual machine snapshot
+	//
+	// Restore the disk of a Managed apps virtual machine to its snapshot. **Every change made on the virtual
+	// machine since the snapshot was taken is lost** and cannot be recovered. The virtual machine restarts; the
+	// snapshot is kept.
+	//
+	// Returns the restore action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot/restore (the `ManagedAppsRestoreVirtualMachineSnapshotV1` operationId).
+	ManagedAppsRestoreVirtualMachineSnapshotV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsRestoreVirtualMachineSnapshotV1Response, error)
 
 	// ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithBodyWithResponse Remove SSH keys from virtual machine
 	//
@@ -114471,6 +114795,254 @@ func (r ManagedAppsSetupVirtualMachineV1Response) ContentType() string {
 	return ""
 }
 
+type ManagedAppsDeleteVirtualMachineSnapshotV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsDeleteVirtualMachineSnapshotV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsDeleteVirtualMachineSnapshotV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsDeleteVirtualMachineSnapshotV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsDeleteVirtualMachineSnapshotV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsDeleteVirtualMachineSnapshotV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsDeleteVirtualMachineSnapshotV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsDeleteVirtualMachineSnapshotV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsDeleteVirtualMachineSnapshotV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsGetVirtualMachineSnapshotV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1SnapshotSnapshotResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsGetVirtualMachineSnapshotV1Response) GetJSON200() *ManagedAppsV1SnapshotSnapshotResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsGetVirtualMachineSnapshotV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsGetVirtualMachineSnapshotV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsGetVirtualMachineSnapshotV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsGetVirtualMachineSnapshotV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsGetVirtualMachineSnapshotV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsGetVirtualMachineSnapshotV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsGetVirtualMachineSnapshotV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsTakeVirtualMachineSnapshotV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsTakeVirtualMachineSnapshotV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsTakeVirtualMachineSnapshotV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsTakeVirtualMachineSnapshotV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsTakeVirtualMachineSnapshotV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsTakeVirtualMachineSnapshotV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsTakeVirtualMachineSnapshotV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsTakeVirtualMachineSnapshotV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsTakeVirtualMachineSnapshotV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsRestoreVirtualMachineSnapshotV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsRestoreVirtualMachineSnapshotV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsRestoreVirtualMachineSnapshotV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsRestoreVirtualMachineSnapshotV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsRestoreVirtualMachineSnapshotV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsRestoreVirtualMachineSnapshotV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsRestoreVirtualMachineSnapshotV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsRestoreVirtualMachineSnapshotV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsRestoreVirtualMachineSnapshotV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ManagedAppsRemoveSSHKeysFromVirtualMachineV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -134430,6 +135002,80 @@ func (c *ClientWithResponses) ManagedAppsSetupVirtualMachineV1WithResponse(ctx c
 		return nil, err
 	}
 	return ParseManagedAppsSetupVirtualMachineV1Response(rsp)
+}
+
+// ManagedAppsDeleteVirtualMachineSnapshotV1WithResponse Delete virtual machine snapshot
+//
+// Delete the snapshot of a Managed apps virtual machine. A deleted snapshot cannot be restored.
+//
+// Returns the delete action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot (the `ManagedAppsDeleteVirtualMachineSnapshotV1` operationId).
+func (c *ClientWithResponses) ManagedAppsDeleteVirtualMachineSnapshotV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsDeleteVirtualMachineSnapshotV1Response, error) {
+	rsp, err := c.ManagedAppsDeleteVirtualMachineSnapshotV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsDeleteVirtualMachineSnapshotV1Response(rsp)
+}
+
+// ManagedAppsGetVirtualMachineSnapshotV1WithResponse Get virtual machine snapshot
+//
+// Retrieve the snapshot of a Managed apps virtual machine. A virtual machine keeps one snapshot at most, for one
+// day after it is taken.
+//
+// Returns 404 when the virtual machine has no snapshot.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot (the `ManagedAppsGetVirtualMachineSnapshotV1` operationId).
+func (c *ClientWithResponses) ManagedAppsGetVirtualMachineSnapshotV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsGetVirtualMachineSnapshotV1Response, error) {
+	rsp, err := c.ManagedAppsGetVirtualMachineSnapshotV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsGetVirtualMachineSnapshotV1Response(rsp)
+}
+
+// ManagedAppsTakeVirtualMachineSnapshotV1WithResponse Take virtual machine snapshot
+//
+// Take a snapshot of the disk of a Managed apps virtual machine, to restore it to this point later. The
+// snapshot is kept for one day.
+//
+// **Taking a snapshot replaces the existing one**, which cannot be restored afterwards.
+//
+// Returns the snapshot action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot (the `ManagedAppsTakeVirtualMachineSnapshotV1` operationId).
+func (c *ClientWithResponses) ManagedAppsTakeVirtualMachineSnapshotV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsTakeVirtualMachineSnapshotV1Response, error) {
+	rsp, err := c.ManagedAppsTakeVirtualMachineSnapshotV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsTakeVirtualMachineSnapshotV1Response(rsp)
+}
+
+// ManagedAppsRestoreVirtualMachineSnapshotV1WithResponse Restore virtual machine snapshot
+//
+// Restore the disk of a Managed apps virtual machine to its snapshot. **Every change made on the virtual
+// machine since the snapshot was taken is lost** and cannot be recovered. The virtual machine restarts; the
+// snapshot is kept.
+//
+// Returns the restore action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/snapshot/restore (the `ManagedAppsRestoreVirtualMachineSnapshotV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRestoreVirtualMachineSnapshotV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsRestoreVirtualMachineSnapshotV1Response, error) {
+	rsp, err := c.ManagedAppsRestoreVirtualMachineSnapshotV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRestoreVirtualMachineSnapshotV1Response(rsp)
 }
 
 // ManagedAppsRemoveSSHKeysFromVirtualMachineV1WithBodyWithResponse Remove SSH keys from virtual machine
@@ -156460,6 +157106,194 @@ func ParseManagedAppsSetupVirtualMachineV1Response(rsp *http.Response) (*Managed
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsDeleteVirtualMachineSnapshotV1Response parses an HTTP response from a ManagedAppsDeleteVirtualMachineSnapshotV1WithResponse call
+func ParseManagedAppsDeleteVirtualMachineSnapshotV1Response(rsp *http.Response) (*ManagedAppsDeleteVirtualMachineSnapshotV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsDeleteVirtualMachineSnapshotV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsGetVirtualMachineSnapshotV1Response parses an HTTP response from a ManagedAppsGetVirtualMachineSnapshotV1WithResponse call
+func ParseManagedAppsGetVirtualMachineSnapshotV1Response(rsp *http.Response) (*ManagedAppsGetVirtualMachineSnapshotV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsGetVirtualMachineSnapshotV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1SnapshotSnapshotResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsTakeVirtualMachineSnapshotV1Response parses an HTTP response from a ManagedAppsTakeVirtualMachineSnapshotV1WithResponse call
+func ParseManagedAppsTakeVirtualMachineSnapshotV1Response(rsp *http.Response) (*ManagedAppsTakeVirtualMachineSnapshotV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsTakeVirtualMachineSnapshotV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsRestoreVirtualMachineSnapshotV1Response parses an HTTP response from a ManagedAppsRestoreVirtualMachineSnapshotV1WithResponse call
+func ParseManagedAppsRestoreVirtualMachineSnapshotV1Response(rsp *http.Response) (*ManagedAppsRestoreVirtualMachineSnapshotV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsRestoreVirtualMachineSnapshotV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse
