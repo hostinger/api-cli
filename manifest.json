@@ -1189,6 +1189,11 @@
     "method": "GET",
     "path": "/api/horizons/v1/websites/{websiteId}/tasks/{taskId}"
   },
+  "horizons_getWebsiteDownloadV1": {
+    "command": "hostinger horizons websites download",
+    "method": "GET",
+    "path": "/api/horizons/v1/websites/{websiteId}/downloads/current"
+  },
   "horizons_getWebsiteListV1": {
     "command": "hostinger horizons websites list",
     "method": "GET",
@@ -1199,10 +1204,20 @@
     "method": "GET",
     "path": "/api/horizons/v1/websites/{websiteId}"
   },
+  "horizons_listWebsiteBackupsV1": {
+    "command": "hostinger horizons websites list-backups",
+    "method": "GET",
+    "path": "/api/horizons/v1/websites/{websiteId}/backups"
+  },
   "horizons_publishWebsiteV1": {
     "command": "hostinger horizons websites publish",
     "method": "POST",
     "path": "/api/horizons/v1/websites/{websiteId}/publish"
+  },
+  "horizons_startWebsiteDownloadV1": {
+    "command": "hostinger horizons websites start-download",
+    "method": "POST",
+    "path": "/api/horizons/v1/websites/{websiteId}/downloads"
   },
   "hosting_activateWordPressPluginV1": {
     "command": "hostinger wordpress plugins activate-deprecated",

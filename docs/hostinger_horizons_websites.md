@@ -32,8 +32,11 @@ hostinger horizons websites [flags]
 * [hostinger horizons websites build-task](hostinger_horizons_websites_build-task.md)	 - Get website build task
 * [hostinger horizons websites clone](hostinger_horizons_websites_clone.md)	 - Clone website
 * [hostinger horizons websites create](hostinger_horizons_websites_create.md)	 - Create website
+* [hostinger horizons websites download](hostinger_horizons_websites_download.md)	 - Get website download
 * [hostinger horizons websites edit](hostinger_horizons_websites_edit.md)	 - Edit website
 * [hostinger horizons websites get](hostinger_horizons_websites_get.md)	 - Get website
 * [hostinger horizons websites list](hostinger_horizons_websites_list.md)	 - Get website list
+* [hostinger horizons websites list-backups](hostinger_horizons_websites_list-backups.md)	 - List website backups
 * [hostinger horizons websites publish](hostinger_horizons_websites_publish.md)	 - Publish website
+* [hostinger horizons websites start-download](hostinger_horizons_websites_start-download.md)	 - Start website download
 

@@ -16,8 +16,11 @@ func init() {
 	GroupCmd.AddCommand(BuildTaskCmd)
 	GroupCmd.AddCommand(CloneCmd)
 	GroupCmd.AddCommand(CreateCmd)
+	GroupCmd.AddCommand(DownloadCmd)
 	GroupCmd.AddCommand(EditCmd)
 	GroupCmd.AddCommand(GetCmd)
 	GroupCmd.AddCommand(ListCmd)
+	GroupCmd.AddCommand(ListBackupsCmd)
 	GroupCmd.AddCommand(PublishCmd)
+	GroupCmd.AddCommand(StartDownloadCmd)
 }

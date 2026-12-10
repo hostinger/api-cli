@@ -1844,6 +1844,99 @@ func (e HorizonsV1WebsitesPublishedWebsiteResourceStatus) Valid() bool {
 	}
 }
 
+// Defines values for HorizonsV1WebsitesStartWebsiteDownloadRequestVersion.
+const (
+	HorizonsV1WebsitesStartWebsiteDownloadRequestVersionLive HorizonsV1WebsitesStartWebsiteDownloadRequestVersion = "live"
+	HorizonsV1WebsitesStartWebsiteDownloadRequestVersionTest HorizonsV1WebsitesStartWebsiteDownloadRequestVersion = "test"
+)
+
+// Valid indicates whether the value is a known member of the HorizonsV1WebsitesStartWebsiteDownloadRequestVersion enum.
+func (e HorizonsV1WebsitesStartWebsiteDownloadRequestVersion) Valid() bool {
+	switch e {
+	case HorizonsV1WebsitesStartWebsiteDownloadRequestVersionLive:
+		return true
+	case HorizonsV1WebsitesStartWebsiteDownloadRequestVersionTest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HorizonsV1WebsitesWebsiteDownloadResourceErrorCode.
+const (
+	BackupBusy            HorizonsV1WebsitesWebsiteDownloadResourceErrorCode = "backup_busy"
+	ProjectDownloadFailed HorizonsV1WebsitesWebsiteDownloadResourceErrorCode = "project_download_failed"
+)
+
+// Valid indicates whether the value is a known member of the HorizonsV1WebsitesWebsiteDownloadResourceErrorCode enum.
+func (e HorizonsV1WebsitesWebsiteDownloadResourceErrorCode) Valid() bool {
+	switch e {
+	case BackupBusy:
+		return true
+	case ProjectDownloadFailed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HorizonsV1WebsitesWebsiteDownloadResourceStatus.
+const (
+	HorizonsV1WebsitesWebsiteDownloadResourceStatusFailed    HorizonsV1WebsitesWebsiteDownloadResourceStatus = "failed"
+	HorizonsV1WebsitesWebsiteDownloadResourceStatusPreparing HorizonsV1WebsitesWebsiteDownloadResourceStatus = "preparing"
+	HorizonsV1WebsitesWebsiteDownloadResourceStatusReady     HorizonsV1WebsitesWebsiteDownloadResourceStatus = "ready"
+)
+
+// Valid indicates whether the value is a known member of the HorizonsV1WebsitesWebsiteDownloadResourceStatus enum.
+func (e HorizonsV1WebsitesWebsiteDownloadResourceStatus) Valid() bool {
+	switch e {
+	case HorizonsV1WebsitesWebsiteDownloadResourceStatusFailed:
+		return true
+	case HorizonsV1WebsitesWebsiteDownloadResourceStatusPreparing:
+		return true
+	case HorizonsV1WebsitesWebsiteDownloadResourceStatusReady:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HorizonsV1WebsitesWebsiteDownloadResourceStep.
+const (
+	BackingUp        HorizonsV1WebsitesWebsiteDownloadResourceStep = "backing_up"
+	PreparingArchive HorizonsV1WebsitesWebsiteDownloadResourceStep = "preparing_archive"
+)
+
+// Valid indicates whether the value is a known member of the HorizonsV1WebsitesWebsiteDownloadResourceStep enum.
+func (e HorizonsV1WebsitesWebsiteDownloadResourceStep) Valid() bool {
+	switch e {
+	case BackingUp:
+		return true
+	case PreparingArchive:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HorizonsV1WebsitesWebsiteDownloadResourceVersion.
+const (
+	HorizonsV1WebsitesWebsiteDownloadResourceVersionLive HorizonsV1WebsitesWebsiteDownloadResourceVersion = "live"
+	HorizonsV1WebsitesWebsiteDownloadResourceVersionTest HorizonsV1WebsitesWebsiteDownloadResourceVersion = "test"
+)
+
+// Valid indicates whether the value is a known member of the HorizonsV1WebsitesWebsiteDownloadResourceVersion enum.
+func (e HorizonsV1WebsitesWebsiteDownloadResourceVersion) Valid() bool {
+	switch e {
+	case HorizonsV1WebsitesWebsiteDownloadResourceVersionLive:
+		return true
+	case HorizonsV1WebsitesWebsiteDownloadResourceVersionTest:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for HorizonsV1WebsitesWebsiteResourceStatus.
 const (
 	HorizonsV1WebsitesWebsiteResourceStatusActive    HorizonsV1WebsitesWebsiteResourceStatus = "active"
@@ -13894,6 +13987,23 @@ type HorizonsV1WebsitesCreatedWebsiteResource_Task struct {
 	union json.RawMessage
 }
 
+// HorizonsV1WebsitesCurrentWebsiteDownloadResource defines model for Horizons.V1.Websites.CurrentWebsiteDownloadResource.
+type HorizonsV1WebsitesCurrentWebsiteDownloadResource struct {
+	// Download The latest download started in the last 7 days, or null when there is none
+	Download *HorizonsV1WebsitesCurrentWebsiteDownloadResource_Download `json:"download"`
+
+	// NextLiveDownloadAt When a new Live download of the website as it is now can be started, or null when it can be started
+	// now. Downloads of a daily backup are not limited.
+	//
+	// Example: 2026-12-10T11:00:00Z
+	NextLiveDownloadAt *time.Time `json:"next_live_download_at"`
+}
+
+// HorizonsV1WebsitesCurrentWebsiteDownloadResource_Download The latest download started in the last 7 days, or null when there is none
+type HorizonsV1WebsitesCurrentWebsiteDownloadResource_Download struct {
+	union json.RawMessage
+}
+
 // HorizonsV1WebsitesEditWebsiteRequest defines model for Horizons.V1.Websites.EditWebsiteRequest.
 type HorizonsV1WebsitesEditWebsiteRequest struct {
 	Message []struct {
@@ -13950,8 +14060,128 @@ type HorizonsV1WebsitesPublishedWebsiteResource struct {
 // Example: publishing
 type HorizonsV1WebsitesPublishedWebsiteResourceStatus string
 
+// HorizonsV1WebsitesStartWebsiteDownloadRequest defines model for Horizons.V1.Websites.StartWebsiteDownloadRequest.
+type HorizonsV1WebsitesStartWebsiteDownloadRequest struct {
+	// BackupId Download this Live daily backup instead of the website as it is now: an `id` from the
+	// `List website backups` tool. Only with `version` `live`.
+	//
+	// Example: 4f8e1b2c3d4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c
+	BackupId *string `json:"backup_id,omitempty"`
+
+	// Version Which version of the website to download: `live` for the published website, `test` for the
+	// preview in Hostinger AI Builder. Downloading `test` stops the preview while it is backed up.
+	//
+	// Example: live
+	Version HorizonsV1WebsitesStartWebsiteDownloadRequestVersion `json:"version"`
+}
+
+// HorizonsV1WebsitesStartWebsiteDownloadRequestVersion Which version of the website to download: `live` for the published website, `test` for the
+// preview in Hostinger AI Builder. Downloading `test` stops the preview while it is backed up.
+//
+// Example: live
+type HorizonsV1WebsitesStartWebsiteDownloadRequestVersion string
+
+// HorizonsV1WebsitesWebsiteBackupCollection Array of [`Horizons.V1.Websites.WebsiteBackupResource`](#model/horizonsv1websiteswebsitebackupresource)
+type HorizonsV1WebsitesWebsiteBackupCollection = []HorizonsV1WebsitesWebsiteBackupResource
+
+// HorizonsV1WebsitesWebsiteBackupResource defines model for Horizons.V1.Websites.WebsiteBackupResource.
+type HorizonsV1WebsitesWebsiteBackupResource struct {
+	// CreatedAt When the backup was taken
+	//
+	// Example: 2026-12-09T03:00:00Z
+	CreatedAt time.Time `json:"created_at"`
+
+	// Id The backup ID, a 64-character hex string, to pass as `backup_id` to the `Start website download` tool
+	//
+	// Example: 4f8e1b2c3d4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c
+	Id string `json:"id"`
+
+	// SizeBytes Size of the backed up files in bytes, not of the downloaded archive, or null when unknown
+	//
+	// Example: 52428800
+	SizeBytes *int `json:"size_bytes"`
+}
+
 // HorizonsV1WebsitesWebsiteCollection Array of [`Horizons.V1.Websites.WebsiteResource`](#model/horizonsv1websiteswebsiteresource)
 type HorizonsV1WebsitesWebsiteCollection = []HorizonsV1WebsitesWebsiteResource
+
+// HorizonsV1WebsitesWebsiteDownloadResource defines model for Horizons.V1.Websites.WebsiteDownloadResource.
+type HorizonsV1WebsitesWebsiteDownloadResource struct {
+	// BackupCreatedAt When the backup being downloaded was taken, or null
+	//
+	// Example: 2026-12-09T03:00:00Z
+	BackupCreatedAt *time.Time `json:"backup_created_at"`
+
+	// BackupId The daily backup being downloaded, or null when the download took its own backup
+	//
+	// Example: 4f8e1b2c3d4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c
+	BackupId *string `json:"backup_id"`
+
+	// ErrorCode Why the download `failed`, or null. `backup_busy`: the website was busy being backed up, and
+	// starting the download again in a few minutes may work. `project_download_failed`: anything else.
+	//
+	// Example: backup_busy
+	ErrorCode *HorizonsV1WebsitesWebsiteDownloadResourceErrorCode `json:"error_code"`
+
+	// ExpiresAt When the `url` stops working, set once `ready`
+	//
+	// Example: 2026-12-17T10:05:00Z
+	ExpiresAt *time.Time `json:"expires_at"`
+
+	// SizeBytes Size of the archive in bytes, set once `ready`
+	//
+	// Example: 52428800
+	SizeBytes *int `json:"size_bytes"`
+
+	// StartedAt When the download was started
+	//
+	// Example: 2026-12-10T10:00:00Z
+	StartedAt time.Time `json:"started_at"`
+
+	// Status `preparing` while the archive is being made, then `ready` with a `url`, or `failed` with an
+	// `error_code`
+	//
+	// Example: ready
+	Status HorizonsV1WebsitesWebsiteDownloadResourceStatus `json:"status"`
+
+	// Step While `preparing`: `backing_up` the website, then `preparing_archive`. Null otherwise.
+	//
+	// Example: backing_up
+	Step *HorizonsV1WebsitesWebsiteDownloadResourceStep `json:"step"`
+
+	// Url Link to the `.tar.gz` archive of the project, set once `ready`. It needs no login: anyone who has
+	// it can download the website's code, its `.env` secrets and its database data until `expires_at`.
+	//
+	// Example: https://example.com/downloads/123e4567-e89b-12d3-a456-426614174000.tar.gz
+	Url *string `json:"url"`
+
+	// Version `live` for the published website, `test` for the preview
+	//
+	// Example: live
+	Version HorizonsV1WebsitesWebsiteDownloadResourceVersion `json:"version"`
+}
+
+// HorizonsV1WebsitesWebsiteDownloadResourceErrorCode Why the download `failed`, or null. `backup_busy`: the website was busy being backed up, and
+// starting the download again in a few minutes may work. `project_download_failed`: anything else.
+//
+// Example: backup_busy
+type HorizonsV1WebsitesWebsiteDownloadResourceErrorCode string
+
+// HorizonsV1WebsitesWebsiteDownloadResourceStatus `preparing` while the archive is being made, then `ready` with a `url`, or `failed` with an
+// `error_code`
+//
+// Example: ready
+type HorizonsV1WebsitesWebsiteDownloadResourceStatus string
+
+// HorizonsV1WebsitesWebsiteDownloadResourceStep While `preparing`: `backing_up` the website, then `preparing_archive`. Null otherwise.
+//
+// Example: backing_up
+type HorizonsV1WebsitesWebsiteDownloadResourceStep string
+
+// HorizonsV1WebsitesWebsiteDownloadResourceVersion `live` for the published website, `test` for the preview
+//
+// Example: live
+type HorizonsV1WebsitesWebsiteDownloadResourceVersion string
 
 // HorizonsV1WebsitesWebsiteResource defines model for Horizons.V1.Websites.WebsiteResource.
 type HorizonsV1WebsitesWebsiteResource struct {
@@ -24777,6 +25007,9 @@ type GPUCreateExposedServiceV1JSONRequestBody = GPUV1ExposedServiceStoreRequest
 // HorizonsCreateWebsiteV1JSONRequestBody defines body for HorizonsCreateWebsiteV1 for application/json ContentType.
 type HorizonsCreateWebsiteV1JSONRequestBody = HorizonsV1WebsitesCreateWebsiteRequest
 
+// HorizonsStartWebsiteDownloadV1JSONRequestBody defines body for HorizonsStartWebsiteDownloadV1 for application/json ContentType.
+type HorizonsStartWebsiteDownloadV1JSONRequestBody = HorizonsV1WebsitesStartWebsiteDownloadRequest
+
 // HorizonsEditWebsiteV1JSONRequestBody defines body for HorizonsEditWebsiteV1 for application/json ContentType.
 type HorizonsEditWebsiteV1JSONRequestBody = HorizonsV1WebsitesEditWebsiteRequest
 
@@ -25872,6 +26105,42 @@ func (t HorizonsV1WebsitesCreatedWebsiteResource_Task) MarshalJSON() ([]byte, er
 }
 
 func (t *HorizonsV1WebsitesCreatedWebsiteResource_Task) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsHorizonsV1WebsitesWebsiteDownloadResource returns the union data inside the HorizonsV1WebsitesCurrentWebsiteDownloadResource_Download as a HorizonsV1WebsitesWebsiteDownloadResource
+func (t HorizonsV1WebsitesCurrentWebsiteDownloadResource_Download) AsHorizonsV1WebsitesWebsiteDownloadResource() (HorizonsV1WebsitesWebsiteDownloadResource, error) {
+	var body HorizonsV1WebsitesWebsiteDownloadResource
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromHorizonsV1WebsitesWebsiteDownloadResource overwrites any union data inside the HorizonsV1WebsitesCurrentWebsiteDownloadResource_Download as the provided HorizonsV1WebsitesWebsiteDownloadResource
+func (t *HorizonsV1WebsitesCurrentWebsiteDownloadResource_Download) FromHorizonsV1WebsitesWebsiteDownloadResource(v HorizonsV1WebsitesWebsiteDownloadResource) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeHorizonsV1WebsitesWebsiteDownloadResource performs a merge with any union data inside the HorizonsV1WebsitesCurrentWebsiteDownloadResource_Download, using the provided HorizonsV1WebsitesWebsiteDownloadResource
+func (t *HorizonsV1WebsitesCurrentWebsiteDownloadResource_Download) MergeHorizonsV1WebsitesWebsiteDownloadResource(v HorizonsV1WebsitesWebsiteDownloadResource) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t HorizonsV1WebsitesCurrentWebsiteDownloadResource_Download) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *HorizonsV1WebsitesCurrentWebsiteDownloadResource_Download) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -30020,6 +30289,19 @@ type ClientInterface interface {
 	// Corresponds with GET /api/horizons/v1/websites/{websiteId} (the `HorizonsGetWebsiteV1` operationId).
 	HorizonsGetWebsiteV1(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// HorizonsListWebsiteBackupsV1 List website backups
+	//
+	// List the daily backups of a published Hostinger AI Builder website, newest first.\n
+	// Use this tool when the user asks to download an earlier version of their website's project, such as
+	// yesterday's. Pass the chosen backup's `id` as `backup_id`, with `version` `live`, to the
+	// `Start website download` tool.\n
+	// Only the website owner can list them. An error message carries a code, as in `[Horizons:backup_busy] ...`:
+	// `live_download_unavailable` means the website was never published or uses Supabase, so it has no backups to
+	// download; `backup_busy` means retry in a few minutes.
+	//
+	// Corresponds with GET /api/horizons/v1/websites/{websiteId}/backups (the `HorizonsListWebsiteBackupsV1` operationId).
+	HorizonsListWebsiteBackupsV1(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// HorizonsCloneWebsiteV1 Clone website
 	//
 	// Clone a Hostinger AI Builder website into a new website.\n
@@ -30032,6 +30314,76 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/horizons/v1/websites/{websiteId}/clone (the `HorizonsCloneWebsiteV1` operationId).
 	HorizonsCloneWebsiteV1(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HorizonsStartWebsiteDownloadV1WithBody Start website download
+	//
+	// Start preparing a download of a Hostinger AI Builder website's project: its source code, its `.env` secrets
+	// and its database data, in one `.tar.gz` archive.\n
+	// Use this tool when the user asks to download or export their website's code or project, or to run it locally.\n
+	// Set `version` to `live` for the published website, or to `test` for the preview in Hostinger AI Builder.
+	// Downloading `test` stops the preview for a few minutes while it is backed up: tell the user.
+	// To download one of the website's daily backups instead, set `version` to `live` and `backup_id` to an `id`
+	// from the `List website backups` tool.\n
+	// Before starting one, check the `Get website download` tool: a `ready` download of the same version and backup
+	// whose `expires_at` has not passed can be given to the user instead.\n
+	// This tool returns right away with `status` `preparing`. Poll the `Get website download` tool every 30 seconds
+	// or so until `status` is `ready` or `failed`.\n
+	// Only the website owner can download it. When the download cannot start, the error message carries a code, as
+	// in `[Horizons:backup_busy] ...`: `action_in_progress` means another download, build or publish of the website
+	// is running, so retry once it ends; `backup_busy` means retry in a few minutes; `live_download_unavailable`
+	// means the website was never published or uses Supabase, so it has no Live download;
+	// `project_download_snapshot_not_found` means the backup no longer exists, so list the backups again;
+	// `project_download_rate_limited` means a Live download of the website became ready in the last hour:
+	// `next_live_download_at` from the `Get website download` tool says when the next one can start, and daily
+	// backups can still be downloaded.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/horizons/v1/websites/{websiteId}/downloads (the `HorizonsStartWebsiteDownloadV1` operationId).
+	HorizonsStartWebsiteDownloadV1WithBody(ctx context.Context, websiteId WebsiteIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HorizonsStartWebsiteDownloadV1 Start website download
+	//
+	// Start preparing a download of a Hostinger AI Builder website's project: its source code, its `.env` secrets
+	// and its database data, in one `.tar.gz` archive.\n
+	// Use this tool when the user asks to download or export their website's code or project, or to run it locally.\n
+	// Set `version` to `live` for the published website, or to `test` for the preview in Hostinger AI Builder.
+	// Downloading `test` stops the preview for a few minutes while it is backed up: tell the user.
+	// To download one of the website's daily backups instead, set `version` to `live` and `backup_id` to an `id`
+	// from the `List website backups` tool.\n
+	// Before starting one, check the `Get website download` tool: a `ready` download of the same version and backup
+	// whose `expires_at` has not passed can be given to the user instead.\n
+	// This tool returns right away with `status` `preparing`. Poll the `Get website download` tool every 30 seconds
+	// or so until `status` is `ready` or `failed`.\n
+	// Only the website owner can download it. When the download cannot start, the error message carries a code, as
+	// in `[Horizons:backup_busy] ...`: `action_in_progress` means another download, build or publish of the website
+	// is running, so retry once it ends; `backup_busy` means retry in a few minutes; `live_download_unavailable`
+	// means the website was never published or uses Supabase, so it has no Live download;
+	// `project_download_snapshot_not_found` means the backup no longer exists, so list the backups again;
+	// `project_download_rate_limited` means a Live download of the website became ready in the last hour:
+	// `next_live_download_at` from the `Get website download` tool says when the next one can start, and daily
+	// backups can still be downloaded.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/horizons/v1/websites/{websiteId}/downloads (the `HorizonsStartWebsiteDownloadV1` operationId).
+	HorizonsStartWebsiteDownloadV1(ctx context.Context, websiteId WebsiteIdPath, body HorizonsStartWebsiteDownloadV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HorizonsGetWebsiteDownloadV1 Get website download
+	//
+	// Get the latest project download of a Hostinger AI Builder website started in the last 7 days, whether with the
+	// `Start website download` tool or from the Hostinger AI Builder editor. `download` is null when there is none.
+	// Check its `version` and `backup_id` before giving its link to the user.\n
+	// Poll it every 30 seconds or so while `status` is `preparing`.
+	// When `status` is `ready`, give the user the `url` and tell them it needs no login, holds the website's code,
+	// secrets and data, and stops working at `expires_at`. Never post the link anywhere public or share it with
+	// anyone but the user. A coding agent may also download the archive itself to run the project locally.
+	// When `status` is `failed`, tell the user; with `error_code` `backup_busy`, starting the download again in a
+	// few minutes may work.\n
+	// `next_live_download_at` says when a new Live download can be started, or is null when it can start now.
+	//
+	// Corresponds with GET /api/horizons/v1/websites/{websiteId}/downloads/current (the `HorizonsGetWebsiteDownloadV1` operationId).
+	HorizonsGetWebsiteDownloadV1(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HorizonsEditWebsiteV1WithBody Edit website
 	//
@@ -42844,6 +43196,29 @@ func (c *Client) HorizonsGetWebsiteV1(ctx context.Context, websiteId WebsiteIdPa
 	return c.Client.Do(req)
 }
 
+// HorizonsListWebsiteBackupsV1 List website backups
+//
+// List the daily backups of a published Hostinger AI Builder website, newest first.\n
+// Use this tool when the user asks to download an earlier version of their website's project, such as
+// yesterday's. Pass the chosen backup's `id` as `backup_id`, with `version` `live`, to the
+// `Start website download` tool.\n
+// Only the website owner can list them. An error message carries a code, as in `[Horizons:backup_busy] ...`:
+// `live_download_unavailable` means the website was never published or uses Supabase, so it has no backups to
+// download; `backup_busy` means retry in a few minutes.
+//
+// Corresponds with GET /api/horizons/v1/websites/{websiteId}/backups (the `HorizonsListWebsiteBackupsV1` operationId).
+func (c *Client) HorizonsListWebsiteBackupsV1(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHorizonsListWebsiteBackupsV1Request(c.Server, websiteId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // HorizonsCloneWebsiteV1 Clone website
 //
 // Clone a Hostinger AI Builder website into a new website.\n
@@ -42857,6 +43232,106 @@ func (c *Client) HorizonsGetWebsiteV1(ctx context.Context, websiteId WebsiteIdPa
 // Corresponds with POST /api/horizons/v1/websites/{websiteId}/clone (the `HorizonsCloneWebsiteV1` operationId).
 func (c *Client) HorizonsCloneWebsiteV1(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHorizonsCloneWebsiteV1Request(c.Server, websiteId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HorizonsStartWebsiteDownloadV1WithBody Start website download
+//
+// Start preparing a download of a Hostinger AI Builder website's project: its source code, its `.env` secrets
+// and its database data, in one `.tar.gz` archive.\n
+// Use this tool when the user asks to download or export their website's code or project, or to run it locally.\n
+// Set `version` to `live` for the published website, or to `test` for the preview in Hostinger AI Builder.
+// Downloading `test` stops the preview for a few minutes while it is backed up: tell the user.
+// To download one of the website's daily backups instead, set `version` to `live` and `backup_id` to an `id`
+// from the `List website backups` tool.\n
+// Before starting one, check the `Get website download` tool: a `ready` download of the same version and backup
+// whose `expires_at` has not passed can be given to the user instead.\n
+// This tool returns right away with `status` `preparing`. Poll the `Get website download` tool every 30 seconds
+// or so until `status` is `ready` or `failed`.\n
+// Only the website owner can download it. When the download cannot start, the error message carries a code, as
+// in `[Horizons:backup_busy] ...`: `action_in_progress` means another download, build or publish of the website
+// is running, so retry once it ends; `backup_busy` means retry in a few minutes; `live_download_unavailable`
+// means the website was never published or uses Supabase, so it has no Live download;
+// `project_download_snapshot_not_found` means the backup no longer exists, so list the backups again;
+// `project_download_rate_limited` means a Live download of the website became ready in the last hour:
+// `next_live_download_at` from the `Get website download` tool says when the next one can start, and daily
+// backups can still be downloaded.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/horizons/v1/websites/{websiteId}/downloads (the `HorizonsStartWebsiteDownloadV1` operationId).
+func (c *Client) HorizonsStartWebsiteDownloadV1WithBody(ctx context.Context, websiteId WebsiteIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHorizonsStartWebsiteDownloadV1RequestWithBody(c.Server, websiteId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HorizonsStartWebsiteDownloadV1 Start website download
+//
+// Start preparing a download of a Hostinger AI Builder website's project: its source code, its `.env` secrets
+// and its database data, in one `.tar.gz` archive.\n
+// Use this tool when the user asks to download or export their website's code or project, or to run it locally.\n
+// Set `version` to `live` for the published website, or to `test` for the preview in Hostinger AI Builder.
+// Downloading `test` stops the preview for a few minutes while it is backed up: tell the user.
+// To download one of the website's daily backups instead, set `version` to `live` and `backup_id` to an `id`
+// from the `List website backups` tool.\n
+// Before starting one, check the `Get website download` tool: a `ready` download of the same version and backup
+// whose `expires_at` has not passed can be given to the user instead.\n
+// This tool returns right away with `status` `preparing`. Poll the `Get website download` tool every 30 seconds
+// or so until `status` is `ready` or `failed`.\n
+// Only the website owner can download it. When the download cannot start, the error message carries a code, as
+// in `[Horizons:backup_busy] ...`: `action_in_progress` means another download, build or publish of the website
+// is running, so retry once it ends; `backup_busy` means retry in a few minutes; `live_download_unavailable`
+// means the website was never published or uses Supabase, so it has no Live download;
+// `project_download_snapshot_not_found` means the backup no longer exists, so list the backups again;
+// `project_download_rate_limited` means a Live download of the website became ready in the last hour:
+// `next_live_download_at` from the `Get website download` tool says when the next one can start, and daily
+// backups can still be downloaded.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/horizons/v1/websites/{websiteId}/downloads (the `HorizonsStartWebsiteDownloadV1` operationId).
+func (c *Client) HorizonsStartWebsiteDownloadV1(ctx context.Context, websiteId WebsiteIdPath, body HorizonsStartWebsiteDownloadV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHorizonsStartWebsiteDownloadV1Request(c.Server, websiteId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HorizonsGetWebsiteDownloadV1 Get website download
+//
+// Get the latest project download of a Hostinger AI Builder website started in the last 7 days, whether with the
+// `Start website download` tool or from the Hostinger AI Builder editor. `download` is null when there is none.
+// Check its `version` and `backup_id` before giving its link to the user.\n
+// Poll it every 30 seconds or so while `status` is `preparing`.
+// When `status` is `ready`, give the user the `url` and tell them it needs no login, holds the website's code,
+// secrets and data, and stops working at `expires_at`. Never post the link anywhere public or share it with
+// anyone but the user. A coding agent may also download the archive itself to run the project locally.
+// When `status` is `failed`, tell the user; with `error_code` `backup_busy`, starting the download again in a
+// few minutes may work.\n
+// `next_live_download_at` says when a new Live download can be started, or is null when it can start now.
+//
+// Corresponds with GET /api/horizons/v1/websites/{websiteId}/downloads/current (the `HorizonsGetWebsiteDownloadV1` operationId).
+func (c *Client) HorizonsGetWebsiteDownloadV1(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHorizonsGetWebsiteDownloadV1Request(c.Server, websiteId)
 	if err != nil {
 		return nil, err
 	}
@@ -62598,6 +63073,40 @@ func NewHorizonsGetWebsiteV1Request(server string, websiteId WebsiteIdPath) (*ht
 	return req, nil
 }
 
+// NewHorizonsListWebsiteBackupsV1Request constructs an http.Request for the HorizonsListWebsiteBackupsV1 method
+func NewHorizonsListWebsiteBackupsV1Request(server string, websiteId WebsiteIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "websiteId", websiteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/horizons/v1/websites/" + pathParam0 + "/backups"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewHorizonsCloneWebsiteV1Request constructs an http.Request for the HorizonsCloneWebsiteV1 method
 func NewHorizonsCloneWebsiteV1Request(server string, websiteId WebsiteIdPath) (*http.Request, error) {
 	var err error
@@ -62625,6 +63134,87 @@ func NewHorizonsCloneWebsiteV1Request(server string, websiteId WebsiteIdPath) (*
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHorizonsStartWebsiteDownloadV1Request calls the generic HorizonsStartWebsiteDownloadV1 builder with application/json body
+func NewHorizonsStartWebsiteDownloadV1Request(server string, websiteId WebsiteIdPath, body HorizonsStartWebsiteDownloadV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHorizonsStartWebsiteDownloadV1RequestWithBody(server, websiteId, "application/json", bodyReader)
+}
+
+// NewHorizonsStartWebsiteDownloadV1RequestWithBody constructs an http.Request for the HorizonsStartWebsiteDownloadV1 method, with any body, and a specified content type
+func NewHorizonsStartWebsiteDownloadV1RequestWithBody(server string, websiteId WebsiteIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "websiteId", websiteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/horizons/v1/websites/" + pathParam0 + "/downloads"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHorizonsGetWebsiteDownloadV1Request constructs an http.Request for the HorizonsGetWebsiteDownloadV1 method
+func NewHorizonsGetWebsiteDownloadV1Request(server string, websiteId WebsiteIdPath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "websiteId", websiteId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/horizons/v1/websites/" + pathParam0 + "/downloads/current"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -84448,6 +85038,21 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/horizons/v1/websites/{websiteId} (the `HorizonsGetWebsiteV1` operationId).
 	HorizonsGetWebsiteV1WithResponse(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*HorizonsGetWebsiteV1Response, error)
 
+	// HorizonsListWebsiteBackupsV1WithResponse List website backups
+	//
+	// List the daily backups of a published Hostinger AI Builder website, newest first.\n
+	// Use this tool when the user asks to download an earlier version of their website's project, such as
+	// yesterday's. Pass the chosen backup's `id` as `backup_id`, with `version` `live`, to the
+	// `Start website download` tool.\n
+	// Only the website owner can list them. An error message carries a code, as in `[Horizons:backup_busy] ...`:
+	// `live_download_unavailable` means the website was never published or uses Supabase, so it has no backups to
+	// download; `backup_busy` means retry in a few minutes.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/horizons/v1/websites/{websiteId}/backups (the `HorizonsListWebsiteBackupsV1` operationId).
+	HorizonsListWebsiteBackupsV1WithResponse(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*HorizonsListWebsiteBackupsV1Response, error)
+
 	// HorizonsCloneWebsiteV1WithResponse Clone website
 	//
 	// Clone a Hostinger AI Builder website into a new website.\n
@@ -84462,6 +85067,78 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/horizons/v1/websites/{websiteId}/clone (the `HorizonsCloneWebsiteV1` operationId).
 	HorizonsCloneWebsiteV1WithResponse(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*HorizonsCloneWebsiteV1Response, error)
+
+	// HorizonsStartWebsiteDownloadV1WithBodyWithResponse Start website download
+	//
+	// Start preparing a download of a Hostinger AI Builder website's project: its source code, its `.env` secrets
+	// and its database data, in one `.tar.gz` archive.\n
+	// Use this tool when the user asks to download or export their website's code or project, or to run it locally.\n
+	// Set `version` to `live` for the published website, or to `test` for the preview in Hostinger AI Builder.
+	// Downloading `test` stops the preview for a few minutes while it is backed up: tell the user.
+	// To download one of the website's daily backups instead, set `version` to `live` and `backup_id` to an `id`
+	// from the `List website backups` tool.\n
+	// Before starting one, check the `Get website download` tool: a `ready` download of the same version and backup
+	// whose `expires_at` has not passed can be given to the user instead.\n
+	// This tool returns right away with `status` `preparing`. Poll the `Get website download` tool every 30 seconds
+	// or so until `status` is `ready` or `failed`.\n
+	// Only the website owner can download it. When the download cannot start, the error message carries a code, as
+	// in `[Horizons:backup_busy] ...`: `action_in_progress` means another download, build or publish of the website
+	// is running, so retry once it ends; `backup_busy` means retry in a few minutes; `live_download_unavailable`
+	// means the website was never published or uses Supabase, so it has no Live download;
+	// `project_download_snapshot_not_found` means the backup no longer exists, so list the backups again;
+	// `project_download_rate_limited` means a Live download of the website became ready in the last hour:
+	// `next_live_download_at` from the `Get website download` tool says when the next one can start, and daily
+	// backups can still be downloaded.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/horizons/v1/websites/{websiteId}/downloads (the `HorizonsStartWebsiteDownloadV1` operationId).
+	HorizonsStartWebsiteDownloadV1WithBodyWithResponse(ctx context.Context, websiteId WebsiteIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HorizonsStartWebsiteDownloadV1Response, error)
+
+	// HorizonsStartWebsiteDownloadV1WithResponse Start website download
+	//
+	// Start preparing a download of a Hostinger AI Builder website's project: its source code, its `.env` secrets
+	// and its database data, in one `.tar.gz` archive.\n
+	// Use this tool when the user asks to download or export their website's code or project, or to run it locally.\n
+	// Set `version` to `live` for the published website, or to `test` for the preview in Hostinger AI Builder.
+	// Downloading `test` stops the preview for a few minutes while it is backed up: tell the user.
+	// To download one of the website's daily backups instead, set `version` to `live` and `backup_id` to an `id`
+	// from the `List website backups` tool.\n
+	// Before starting one, check the `Get website download` tool: a `ready` download of the same version and backup
+	// whose `expires_at` has not passed can be given to the user instead.\n
+	// This tool returns right away with `status` `preparing`. Poll the `Get website download` tool every 30 seconds
+	// or so until `status` is `ready` or `failed`.\n
+	// Only the website owner can download it. When the download cannot start, the error message carries a code, as
+	// in `[Horizons:backup_busy] ...`: `action_in_progress` means another download, build or publish of the website
+	// is running, so retry once it ends; `backup_busy` means retry in a few minutes; `live_download_unavailable`
+	// means the website was never published or uses Supabase, so it has no Live download;
+	// `project_download_snapshot_not_found` means the backup no longer exists, so list the backups again;
+	// `project_download_rate_limited` means a Live download of the website became ready in the last hour:
+	// `next_live_download_at` from the `Get website download` tool says when the next one can start, and daily
+	// backups can still be downloaded.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/horizons/v1/websites/{websiteId}/downloads (the `HorizonsStartWebsiteDownloadV1` operationId).
+	HorizonsStartWebsiteDownloadV1WithResponse(ctx context.Context, websiteId WebsiteIdPath, body HorizonsStartWebsiteDownloadV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HorizonsStartWebsiteDownloadV1Response, error)
+
+	// HorizonsGetWebsiteDownloadV1WithResponse Get website download
+	//
+	// Get the latest project download of a Hostinger AI Builder website started in the last 7 days, whether with the
+	// `Start website download` tool or from the Hostinger AI Builder editor. `download` is null when there is none.
+	// Check its `version` and `backup_id` before giving its link to the user.\n
+	// Poll it every 30 seconds or so while `status` is `preparing`.
+	// When `status` is `ready`, give the user the `url` and tell them it needs no login, holds the website's code,
+	// secrets and data, and stops working at `expires_at`. Never post the link anywhere public or share it with
+	// anyone but the user. A coding agent may also download the archive itself to run the project locally.
+	// When `status` is `failed`, tell the user; with `error_code` `backup_busy`, starting the download again in a
+	// few minutes may work.\n
+	// `next_live_download_at` says when a new Live download can be started, or is null when it can start now.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/horizons/v1/websites/{websiteId}/downloads/current (the `HorizonsGetWebsiteDownloadV1` operationId).
+	HorizonsGetWebsiteDownloadV1WithResponse(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*HorizonsGetWebsiteDownloadV1Response, error)
 
 	// HorizonsEditWebsiteV1WithBodyWithResponse Edit website
 	//
@@ -102555,6 +103232,103 @@ func (r HorizonsGetWebsiteV1Response) ContentType() string {
 	return ""
 }
 
+// HorizonsListWebsiteBackupsV1Response409Headers the declared response headers of an HTTP 409 response for HorizonsListWebsiteBackupsV1
+type HorizonsListWebsiteBackupsV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type HorizonsListWebsiteBackupsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HorizonsV1WebsitesWebsiteBackupCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *HorizonsListWebsiteBackupsV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HorizonsListWebsiteBackupsV1Response) GetJSON200() *HorizonsV1WebsitesWebsiteBackupCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HorizonsListWebsiteBackupsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r HorizonsListWebsiteBackupsV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HorizonsListWebsiteBackupsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HorizonsListWebsiteBackupsV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HorizonsListWebsiteBackupsV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r HorizonsListWebsiteBackupsV1Response) GetJSON429() *CommonResponseErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HorizonsListWebsiteBackupsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HorizonsListWebsiteBackupsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HorizonsListWebsiteBackupsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HorizonsListWebsiteBackupsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HorizonsListWebsiteBackupsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type HorizonsCloneWebsiteV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -102604,6 +103378,179 @@ func (r HorizonsCloneWebsiteV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HorizonsCloneWebsiteV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// HorizonsStartWebsiteDownloadV1Response409Headers the declared response headers of an HTTP 409 response for HorizonsStartWebsiteDownloadV1
+type HorizonsStartWebsiteDownloadV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type HorizonsStartWebsiteDownloadV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HorizonsV1WebsitesWebsiteDownloadResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *HorizonsStartWebsiteDownloadV1Response409Headers
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HorizonsStartWebsiteDownloadV1Response) GetJSON202() *HorizonsV1WebsitesWebsiteDownloadResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HorizonsStartWebsiteDownloadV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r HorizonsStartWebsiteDownloadV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HorizonsStartWebsiteDownloadV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HorizonsStartWebsiteDownloadV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HorizonsStartWebsiteDownloadV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r HorizonsStartWebsiteDownloadV1Response) GetJSON429() *CommonResponseErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HorizonsStartWebsiteDownloadV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HorizonsStartWebsiteDownloadV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HorizonsStartWebsiteDownloadV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HorizonsStartWebsiteDownloadV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HorizonsStartWebsiteDownloadV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HorizonsGetWebsiteDownloadV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HorizonsV1WebsitesCurrentWebsiteDownloadResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HorizonsGetWebsiteDownloadV1Response) GetJSON200() *HorizonsV1WebsitesCurrentWebsiteDownloadResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HorizonsGetWebsiteDownloadV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r HorizonsGetWebsiteDownloadV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HorizonsGetWebsiteDownloadV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HorizonsGetWebsiteDownloadV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HorizonsGetWebsiteDownloadV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HorizonsGetWebsiteDownloadV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HorizonsGetWebsiteDownloadV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HorizonsGetWebsiteDownloadV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HorizonsGetWebsiteDownloadV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -130461,6 +131408,27 @@ func (c *ClientWithResponses) HorizonsGetWebsiteV1WithResponse(ctx context.Conte
 	return ParseHorizonsGetWebsiteV1Response(rsp)
 }
 
+// HorizonsListWebsiteBackupsV1WithResponse List website backups
+//
+// List the daily backups of a published Hostinger AI Builder website, newest first.\n
+// Use this tool when the user asks to download an earlier version of their website's project, such as
+// yesterday's. Pass the chosen backup's `id` as `backup_id`, with `version` `live`, to the
+// `Start website download` tool.\n
+// Only the website owner can list them. An error message carries a code, as in `[Horizons:backup_busy] ...`:
+// `live_download_unavailable` means the website was never published or uses Supabase, so it has no backups to
+// download; `backup_busy` means retry in a few minutes.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/horizons/v1/websites/{websiteId}/backups (the `HorizonsListWebsiteBackupsV1` operationId).
+func (c *ClientWithResponses) HorizonsListWebsiteBackupsV1WithResponse(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*HorizonsListWebsiteBackupsV1Response, error) {
+	rsp, err := c.HorizonsListWebsiteBackupsV1(ctx, websiteId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHorizonsListWebsiteBackupsV1Response(rsp)
+}
+
 // HorizonsCloneWebsiteV1WithResponse Clone website
 //
 // Clone a Hostinger AI Builder website into a new website.\n
@@ -130480,6 +131448,96 @@ func (c *ClientWithResponses) HorizonsCloneWebsiteV1WithResponse(ctx context.Con
 		return nil, err
 	}
 	return ParseHorizonsCloneWebsiteV1Response(rsp)
+}
+
+// HorizonsStartWebsiteDownloadV1WithBodyWithResponse Start website download
+//
+// Start preparing a download of a Hostinger AI Builder website's project: its source code, its `.env` secrets
+// and its database data, in one `.tar.gz` archive.\n
+// Use this tool when the user asks to download or export their website's code or project, or to run it locally.\n
+// Set `version` to `live` for the published website, or to `test` for the preview in Hostinger AI Builder.
+// Downloading `test` stops the preview for a few minutes while it is backed up: tell the user.
+// To download one of the website's daily backups instead, set `version` to `live` and `backup_id` to an `id`
+// from the `List website backups` tool.\n
+// Before starting one, check the `Get website download` tool: a `ready` download of the same version and backup
+// whose `expires_at` has not passed can be given to the user instead.\n
+// This tool returns right away with `status` `preparing`. Poll the `Get website download` tool every 30 seconds
+// or so until `status` is `ready` or `failed`.\n
+// Only the website owner can download it. When the download cannot start, the error message carries a code, as
+// in `[Horizons:backup_busy] ...`: `action_in_progress` means another download, build or publish of the website
+// is running, so retry once it ends; `backup_busy` means retry in a few minutes; `live_download_unavailable`
+// means the website was never published or uses Supabase, so it has no Live download;
+// `project_download_snapshot_not_found` means the backup no longer exists, so list the backups again;
+// `project_download_rate_limited` means a Live download of the website became ready in the last hour:
+// `next_live_download_at` from the `Get website download` tool says when the next one can start, and daily
+// backups can still be downloaded.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/horizons/v1/websites/{websiteId}/downloads (the `HorizonsStartWebsiteDownloadV1` operationId).
+func (c *ClientWithResponses) HorizonsStartWebsiteDownloadV1WithBodyWithResponse(ctx context.Context, websiteId WebsiteIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HorizonsStartWebsiteDownloadV1Response, error) {
+	rsp, err := c.HorizonsStartWebsiteDownloadV1WithBody(ctx, websiteId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHorizonsStartWebsiteDownloadV1Response(rsp)
+}
+
+// HorizonsStartWebsiteDownloadV1WithResponse Start website download
+//
+// Start preparing a download of a Hostinger AI Builder website's project: its source code, its `.env` secrets
+// and its database data, in one `.tar.gz` archive.\n
+// Use this tool when the user asks to download or export their website's code or project, or to run it locally.\n
+// Set `version` to `live` for the published website, or to `test` for the preview in Hostinger AI Builder.
+// Downloading `test` stops the preview for a few minutes while it is backed up: tell the user.
+// To download one of the website's daily backups instead, set `version` to `live` and `backup_id` to an `id`
+// from the `List website backups` tool.\n
+// Before starting one, check the `Get website download` tool: a `ready` download of the same version and backup
+// whose `expires_at` has not passed can be given to the user instead.\n
+// This tool returns right away with `status` `preparing`. Poll the `Get website download` tool every 30 seconds
+// or so until `status` is `ready` or `failed`.\n
+// Only the website owner can download it. When the download cannot start, the error message carries a code, as
+// in `[Horizons:backup_busy] ...`: `action_in_progress` means another download, build or publish of the website
+// is running, so retry once it ends; `backup_busy` means retry in a few minutes; `live_download_unavailable`
+// means the website was never published or uses Supabase, so it has no Live download;
+// `project_download_snapshot_not_found` means the backup no longer exists, so list the backups again;
+// `project_download_rate_limited` means a Live download of the website became ready in the last hour:
+// `next_live_download_at` from the `Get website download` tool says when the next one can start, and daily
+// backups can still be downloaded.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/horizons/v1/websites/{websiteId}/downloads (the `HorizonsStartWebsiteDownloadV1` operationId).
+func (c *ClientWithResponses) HorizonsStartWebsiteDownloadV1WithResponse(ctx context.Context, websiteId WebsiteIdPath, body HorizonsStartWebsiteDownloadV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HorizonsStartWebsiteDownloadV1Response, error) {
+	rsp, err := c.HorizonsStartWebsiteDownloadV1(ctx, websiteId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHorizonsStartWebsiteDownloadV1Response(rsp)
+}
+
+// HorizonsGetWebsiteDownloadV1WithResponse Get website download
+//
+// Get the latest project download of a Hostinger AI Builder website started in the last 7 days, whether with the
+// `Start website download` tool or from the Hostinger AI Builder editor. `download` is null when there is none.
+// Check its `version` and `backup_id` before giving its link to the user.\n
+// Poll it every 30 seconds or so while `status` is `preparing`.
+// When `status` is `ready`, give the user the `url` and tell them it needs no login, holds the website's code,
+// secrets and data, and stops working at `expires_at`. Never post the link anywhere public or share it with
+// anyone but the user. A coding agent may also download the archive itself to run the project locally.
+// When `status` is `failed`, tell the user; with `error_code` `backup_busy`, starting the download again in a
+// few minutes may work.\n
+// `next_live_download_at` says when a new Live download can be started, or is null when it can start now.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/horizons/v1/websites/{websiteId}/downloads/current (the `HorizonsGetWebsiteDownloadV1` operationId).
+func (c *ClientWithResponses) HorizonsGetWebsiteDownloadV1WithResponse(ctx context.Context, websiteId WebsiteIdPath, reqEditors ...RequestEditorFn) (*HorizonsGetWebsiteDownloadV1Response, error) {
+	rsp, err := c.HorizonsGetWebsiteDownloadV1(ctx, websiteId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHorizonsGetWebsiteDownloadV1Response(rsp)
 }
 
 // HorizonsEditWebsiteV1WithBodyWithResponse Edit website
@@ -149011,6 +150069,94 @@ func ParseHorizonsGetWebsiteV1Response(rsp *http.Response) (*HorizonsGetWebsiteV
 	return response, nil
 }
 
+// ParseHorizonsListWebsiteBackupsV1Response parses an HTTP response from a HorizonsListWebsiteBackupsV1WithResponse call
+func ParseHorizonsListWebsiteBackupsV1Response(rsp *http.Response) (*HorizonsListWebsiteBackupsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HorizonsListWebsiteBackupsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HorizonsV1WebsitesWebsiteBackupCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers HorizonsListWebsiteBackupsV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseHorizonsCloneWebsiteV1Response parses an HTTP response from a HorizonsCloneWebsiteV1WithResponse call
 func ParseHorizonsCloneWebsiteV1Response(rsp *http.Response) (*HorizonsCloneWebsiteV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -149038,6 +150184,155 @@ func ParseHorizonsCloneWebsiteV1Response(rsp *http.Response) (*HorizonsCloneWebs
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHorizonsStartWebsiteDownloadV1Response parses an HTTP response from a HorizonsStartWebsiteDownloadV1WithResponse call
+func ParseHorizonsStartWebsiteDownloadV1Response(rsp *http.Response) (*HorizonsStartWebsiteDownloadV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HorizonsStartWebsiteDownloadV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HorizonsV1WebsitesWebsiteDownloadResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers HorizonsStartWebsiteDownloadV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseHorizonsGetWebsiteDownloadV1Response parses an HTTP response from a HorizonsGetWebsiteDownloadV1WithResponse call
+func ParseHorizonsGetWebsiteDownloadV1Response(rsp *http.Response) (*HorizonsGetWebsiteDownloadV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HorizonsGetWebsiteDownloadV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HorizonsV1WebsitesCurrentWebsiteDownloadResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse
