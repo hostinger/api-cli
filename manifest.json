@@ -2124,6 +2124,11 @@
     "method": "PATCH",
     "path": "/api/mail/v1/webhooks/{webhookId}"
   },
+  "managed-apps_addFirewallRuleV1": {
+    "command": "hostinger managed-apps firewalls add-rule",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules"
+  },
   "managed-apps_addSSHKeysToVirtualMachineV1": {
     "command": "hostinger managed-apps ssh-keys add-to-virtual-machine",
     "method": "POST",
@@ -2133,6 +2138,11 @@
     "command": "hostinger managed-apps virtual-machines change-application",
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate"
+  },
+  "managed-apps_createFirewallV1": {
+    "command": "hostinger managed-apps firewalls create",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls"
   },
   "managed-apps_deleteApplicationV1": {
     "command": "hostinger managed-apps applications delete",
@@ -2148,6 +2158,21 @@
     "command": "hostinger managed-apps applications deploy",
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy"
+  },
+  "managed-apps_disableFirewallV1": {
+    "command": "hostinger managed-apps firewalls disable",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable"
+  },
+  "managed-apps_editFirewallRuleV1": {
+    "command": "hostinger managed-apps firewalls edit-rule",
+    "method": "PUT",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId}"
+  },
+  "managed-apps_enableFirewallV1": {
+    "command": "hostinger managed-apps firewalls enable",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable"
   },
   "managed-apps_getActionV1": {
     "command": "hostinger managed-apps actions get",
@@ -2209,6 +2234,11 @@
     "method": "GET",
     "path": "/api/managed-apps/v1/data-centers"
   },
+  "managed-apps_listFirewallsV1": {
+    "command": "hostinger managed-apps firewalls list",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls"
+  },
   "managed-apps_listSSHKeysOnVirtualMachineV1": {
     "command": "hostinger managed-apps ssh-keys list-on-virtual-machine",
     "method": "GET",
@@ -2229,10 +2259,25 @@
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart"
   },
+  "managed-apps_removeFirewallRuleV1": {
+    "command": "hostinger managed-apps firewalls remove-rule",
+    "method": "DELETE",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId}"
+  },
+  "managed-apps_removeFirewallV1": {
+    "command": "hostinger managed-apps firewalls remove",
+    "method": "DELETE",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}"
+  },
   "managed-apps_removeSSHKeysFromVirtualMachineV1": {
     "command": "hostinger managed-apps ssh-keys remove-from-virtual-machine",
     "method": "DELETE",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys"
+  },
+  "managed-apps_renameFirewallV1": {
+    "command": "hostinger managed-apps firewalls rename",
+    "method": "PUT",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}"
   },
   "managed-apps_restartApplicationV1": {
     "command": "hostinger managed-apps applications restart",
@@ -2273,6 +2318,11 @@
     "command": "hostinger managed-apps applications stop",
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop"
+  },
+  "managed-apps_syncFirewallsV1": {
+    "command": "hostinger managed-apps firewalls sync",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/sync"
   },
   "managed-apps_takeVirtualMachineSnapshotV1": {
     "command": "hostinger managed-apps snapshots take-virtual-machine",

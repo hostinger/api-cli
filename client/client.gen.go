@@ -3794,6 +3794,159 @@ func (e ManagedAppsV1CatalogVariableResourceType) Valid() bool {
 	}
 }
 
+// Defines values for ManagedAppsV1FirewallFirewallRuleResourceAction.
+const (
+	ManagedAppsV1FirewallFirewallRuleResourceActionAccept ManagedAppsV1FirewallFirewallRuleResourceAction = "accept"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1FirewallFirewallRuleResourceAction enum.
+func (e ManagedAppsV1FirewallFirewallRuleResourceAction) Valid() bool {
+	switch e {
+	case ManagedAppsV1FirewallFirewallRuleResourceActionAccept:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsV1FirewallFirewallRuleResourceProtocol.
+const (
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolAH         ManagedAppsV1FirewallFirewallRuleResourceProtocol = "AH"
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolAny        ManagedAppsV1FirewallFirewallRuleResourceProtocol = "any"
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolESP        ManagedAppsV1FirewallFirewallRuleResourceProtocol = "ESP"
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolGRE        ManagedAppsV1FirewallFirewallRuleResourceProtocol = "GRE"
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolHTTP       ManagedAppsV1FirewallFirewallRuleResourceProtocol = "HTTP"
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolHTTPS      ManagedAppsV1FirewallFirewallRuleResourceProtocol = "HTTPS"
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolICMP       ManagedAppsV1FirewallFirewallRuleResourceProtocol = "ICMP"
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolICMPv6     ManagedAppsV1FirewallFirewallRuleResourceProtocol = "ICMPv6"
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolMySQL      ManagedAppsV1FirewallFirewallRuleResourceProtocol = "MySQL"
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolPostgreSQL ManagedAppsV1FirewallFirewallRuleResourceProtocol = "PostgreSQL"
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolSSH        ManagedAppsV1FirewallFirewallRuleResourceProtocol = "SSH"
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolTCP        ManagedAppsV1FirewallFirewallRuleResourceProtocol = "TCP"
+	ManagedAppsV1FirewallFirewallRuleResourceProtocolUDP        ManagedAppsV1FirewallFirewallRuleResourceProtocol = "UDP"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1FirewallFirewallRuleResourceProtocol enum.
+func (e ManagedAppsV1FirewallFirewallRuleResourceProtocol) Valid() bool {
+	switch e {
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolAH:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolAny:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolESP:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolGRE:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolHTTP:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolHTTPS:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolICMP:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolICMPv6:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolMySQL:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolPostgreSQL:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolSSH:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolTCP:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceProtocolUDP:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsV1FirewallFirewallRuleResourceSource.
+const (
+	ManagedAppsV1FirewallFirewallRuleResourceSourceAny    ManagedAppsV1FirewallFirewallRuleResourceSource = "any"
+	ManagedAppsV1FirewallFirewallRuleResourceSourceCustom ManagedAppsV1FirewallFirewallRuleResourceSource = "custom"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1FirewallFirewallRuleResourceSource enum.
+func (e ManagedAppsV1FirewallFirewallRuleResourceSource) Valid() bool {
+	switch e {
+	case ManagedAppsV1FirewallFirewallRuleResourceSourceAny:
+		return true
+	case ManagedAppsV1FirewallFirewallRuleResourceSourceCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsV1FirewallRuleStoreRequestProtocol.
+const (
+	ManagedAppsV1FirewallRuleStoreRequestProtocolAH         ManagedAppsV1FirewallRuleStoreRequestProtocol = "AH"
+	ManagedAppsV1FirewallRuleStoreRequestProtocolAny        ManagedAppsV1FirewallRuleStoreRequestProtocol = "any"
+	ManagedAppsV1FirewallRuleStoreRequestProtocolESP        ManagedAppsV1FirewallRuleStoreRequestProtocol = "ESP"
+	ManagedAppsV1FirewallRuleStoreRequestProtocolGRE        ManagedAppsV1FirewallRuleStoreRequestProtocol = "GRE"
+	ManagedAppsV1FirewallRuleStoreRequestProtocolHTTP       ManagedAppsV1FirewallRuleStoreRequestProtocol = "HTTP"
+	ManagedAppsV1FirewallRuleStoreRequestProtocolHTTPS      ManagedAppsV1FirewallRuleStoreRequestProtocol = "HTTPS"
+	ManagedAppsV1FirewallRuleStoreRequestProtocolICMP       ManagedAppsV1FirewallRuleStoreRequestProtocol = "ICMP"
+	ManagedAppsV1FirewallRuleStoreRequestProtocolICMPv6     ManagedAppsV1FirewallRuleStoreRequestProtocol = "ICMPv6"
+	ManagedAppsV1FirewallRuleStoreRequestProtocolMySQL      ManagedAppsV1FirewallRuleStoreRequestProtocol = "MySQL"
+	ManagedAppsV1FirewallRuleStoreRequestProtocolPostgreSQL ManagedAppsV1FirewallRuleStoreRequestProtocol = "PostgreSQL"
+	ManagedAppsV1FirewallRuleStoreRequestProtocolSSH        ManagedAppsV1FirewallRuleStoreRequestProtocol = "SSH"
+	ManagedAppsV1FirewallRuleStoreRequestProtocolTCP        ManagedAppsV1FirewallRuleStoreRequestProtocol = "TCP"
+	ManagedAppsV1FirewallRuleStoreRequestProtocolUDP        ManagedAppsV1FirewallRuleStoreRequestProtocol = "UDP"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1FirewallRuleStoreRequestProtocol enum.
+func (e ManagedAppsV1FirewallRuleStoreRequestProtocol) Valid() bool {
+	switch e {
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolAH:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolAny:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolESP:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolGRE:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolHTTP:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolHTTPS:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolICMP:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolICMPv6:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolMySQL:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolPostgreSQL:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolSSH:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolTCP:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestProtocolUDP:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsV1FirewallRuleStoreRequestSource.
+const (
+	ManagedAppsV1FirewallRuleStoreRequestSourceAny    ManagedAppsV1FirewallRuleStoreRequestSource = "any"
+	ManagedAppsV1FirewallRuleStoreRequestSourceCustom ManagedAppsV1FirewallRuleStoreRequestSource = "custom"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1FirewallRuleStoreRequestSource enum.
+func (e ManagedAppsV1FirewallRuleStoreRequestSource) Valid() bool {
+	switch e {
+	case ManagedAppsV1FirewallRuleStoreRequestSourceAny:
+		return true
+	case ManagedAppsV1FirewallRuleStoreRequestSourceCustom:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ManagedAppsV1MetricsMetricsResourcePeriod.
 const (
 	ManagedAppsV1MetricsMetricsResourcePeriodDaily    ManagedAppsV1MetricsMetricsResourcePeriod = "daily"
@@ -5719,16 +5872,16 @@ func (e VPSV1DockerManagerProjectResourceState) Valid() bool {
 
 // Defines values for VPSV1FirewallFirewallRuleResourceAction.
 const (
-	Accept VPSV1FirewallFirewallRuleResourceAction = "accept"
-	Drop   VPSV1FirewallFirewallRuleResourceAction = "drop"
+	VPSV1FirewallFirewallRuleResourceActionAccept VPSV1FirewallFirewallRuleResourceAction = "accept"
+	VPSV1FirewallFirewallRuleResourceActionDrop   VPSV1FirewallFirewallRuleResourceAction = "drop"
 )
 
 // Valid indicates whether the value is a known member of the VPSV1FirewallFirewallRuleResourceAction enum.
 func (e VPSV1FirewallFirewallRuleResourceAction) Valid() bool {
 	switch e {
-	case Accept:
+	case VPSV1FirewallFirewallRuleResourceActionAccept:
 		return true
-	case Drop:
+	case VPSV1FirewallFirewallRuleResourceActionDrop:
 		return true
 	default:
 		return false
@@ -18302,6 +18455,127 @@ type ManagedAppsV1DataCenterDataCenterResource struct {
 	Name *string `json:"name,omitempty"`
 }
 
+// ManagedAppsV1FirewallFirewallCollection Array of [`ManagedApps.V1.Firewall.FirewallResource`](#model/managedappsv1firewallfirewallresource)
+type ManagedAppsV1FirewallFirewallCollection = []ManagedAppsV1FirewallFirewallResource
+
+// ManagedAppsV1FirewallFirewallResource defines model for ManagedApps.V1.Firewall.FirewallResource.
+type ManagedAppsV1FirewallFirewallResource struct {
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// Id Firewall ID
+	//
+	// Example: 3
+	Id *int `json:"id,omitempty"`
+
+	// IsEnabled While any firewall of the virtual machine is enabled, inbound traffic its rules do not allow is dropped
+	//
+	// Example: true
+	IsEnabled *bool `json:"is_enabled,omitempty"`
+
+	// IsSynced `false` while rule changes of an enabled firewall are not applied yet; sync the firewalls to apply them
+	//
+	// Example: true
+	IsSynced *bool `json:"is_synced,omitempty"`
+
+	// Name Firewall name
+	//
+	// Example: Office only
+	Name *string `json:"name,omitempty"`
+
+	// Rules Array of [`ManagedApps.V1.Firewall.FirewallRuleResource`](#model/managedappsv1firewallfirewallruleresource)
+	Rules *ManagedAppsV1FirewallFirewallRuleCollection `json:"rules,omitempty"`
+
+	// RulesCount Example: 1
+	RulesCount *int       `json:"rules_count,omitempty"`
+	UpdatedAt  *time.Time `json:"updated_at,omitempty"`
+}
+
+// ManagedAppsV1FirewallFirewallRuleCollection Array of [`ManagedApps.V1.Firewall.FirewallRuleResource`](#model/managedappsv1firewallfirewallruleresource)
+type ManagedAppsV1FirewallFirewallRuleCollection = []ManagedAppsV1FirewallFirewallRuleResource
+
+// ManagedAppsV1FirewallFirewallRuleResource defines model for ManagedApps.V1.Firewall.FirewallRuleResource.
+type ManagedAppsV1FirewallFirewallRuleResource struct {
+	// Action Only allow rules exist
+	//
+	// Example: accept
+	Action    *ManagedAppsV1FirewallFirewallRuleResourceAction `json:"action,omitempty"`
+	CreatedAt *time.Time                                       `json:"created_at,omitempty"`
+
+	// Id Firewall rule ID
+	//
+	// Example: 12
+	Id *int `json:"id,omitempty"`
+
+	// Port `any`, a port or a port range
+	//
+	// Example: 22
+	Port *string `json:"port,omitempty"`
+
+	// Protocol Protocol as sent; SSH, HTTP, HTTPS, MySQL and PostgreSQL come back by name with their port
+	//
+	// Example: SSH
+	Protocol *ManagedAppsV1FirewallFirewallRuleResourceProtocol `json:"protocol,omitempty"`
+
+	// Source Example: custom
+	Source *ManagedAppsV1FirewallFirewallRuleResourceSource `json:"source,omitempty"`
+
+	// SourceDetail `any`, or the IP address or CIDR
+	//
+	// Example: 203.0.113.10
+	SourceDetail *string    `json:"source_detail,omitempty"`
+	UpdatedAt    *time.Time `json:"updated_at,omitempty"`
+}
+
+// ManagedAppsV1FirewallFirewallRuleResourceAction Only allow rules exist
+//
+// Example: accept
+type ManagedAppsV1FirewallFirewallRuleResourceAction string
+
+// ManagedAppsV1FirewallFirewallRuleResourceProtocol Protocol as sent; SSH, HTTP, HTTPS, MySQL and PostgreSQL come back by name with their port
+//
+// Example: SSH
+type ManagedAppsV1FirewallFirewallRuleResourceProtocol string
+
+// ManagedAppsV1FirewallFirewallRuleResourceSource Example: custom
+type ManagedAppsV1FirewallFirewallRuleResourceSource string
+
+// ManagedAppsV1FirewallRuleStoreRequest defines model for ManagedApps.V1.Firewall.Rule.StoreRequest.
+type ManagedAppsV1FirewallRuleStoreRequest struct {
+	// Port `any`, a port (`22`) or a range (`1000:2000`). Required for TCP and UDP; for SSH, HTTP, HTTPS, MySQL and PostgreSQL leave it out or send their port; for other protocols leave it out or send `any`
+	//
+	// Example: 22
+	Port *string `json:"port"`
+
+	// Protocol SSH, HTTP, HTTPS, MySQL and PostgreSQL are stored by name with their port and applied as TCP
+	//
+	// Example: TCP
+	Protocol ManagedAppsV1FirewallRuleStoreRequestProtocol `json:"protocol"`
+
+	// Source Example: custom
+	Source ManagedAppsV1FirewallRuleStoreRequestSource `json:"source"`
+
+	// SourceDetail IPv4 or IPv6 address or CIDR, required when `source` is `custom`; ICMP takes IPv4 only, ICMPv6 IPv6 only
+	//
+	// Example: 203.0.113.10
+	SourceDetail *string `json:"source_detail"`
+}
+
+// ManagedAppsV1FirewallRuleStoreRequestProtocol SSH, HTTP, HTTPS, MySQL and PostgreSQL are stored by name with their port and applied as TCP
+//
+// Example: TCP
+type ManagedAppsV1FirewallRuleStoreRequestProtocol string
+
+// ManagedAppsV1FirewallRuleStoreRequestSource Example: custom
+type ManagedAppsV1FirewallRuleStoreRequestSource string
+
+// ManagedAppsV1FirewallStoreRequest defines model for ManagedApps.V1.Firewall.StoreRequest.
+type ManagedAppsV1FirewallStoreRequest struct {
+	// Name Name to recognise the firewall by: letters, digits, spaces and _ . @ -
+	//
+	// Example: Office only
+	Name string `json:"name"`
+}
+
 // ManagedAppsV1MetricsMetricsPointCollection Array of [`ManagedApps.V1.Metrics.MetricsPointResource`](#model/managedappsv1metricsmetricspointresource)
 type ManagedAppsV1MetricsMetricsPointCollection = []ManagedAppsV1MetricsMetricsPointResource
 
@@ -22988,6 +23262,12 @@ type ManagedAppsApplicationAction = string
 // ManagedAppsCatalogApplicationId Example: 6
 type ManagedAppsCatalogApplicationId = int
 
+// ManagedAppsFirewallId Example: 3
+type ManagedAppsFirewallId = int
+
+// ManagedAppsFirewallRuleId Example: 12
+type ManagedAppsFirewallRuleId = int
+
 // ManagedAppsMetricsPeriod Example: daily
 type ManagedAppsMetricsPeriod string
 
@@ -24748,6 +25028,18 @@ type ManagedAppsSaveApplicationSettingsV1JSONRequestBody = ManagedAppsV1Applicat
 
 // ManagedAppsDeployApplicationV1JSONRequestBody defines body for ManagedAppsDeployApplicationV1 for application/json ContentType.
 type ManagedAppsDeployApplicationV1JSONRequestBody = ManagedAppsV1ApplicationDeployRequest
+
+// ManagedAppsCreateFirewallV1JSONRequestBody defines body for ManagedAppsCreateFirewallV1 for application/json ContentType.
+type ManagedAppsCreateFirewallV1JSONRequestBody = ManagedAppsV1FirewallStoreRequest
+
+// ManagedAppsRenameFirewallV1JSONRequestBody defines body for ManagedAppsRenameFirewallV1 for application/json ContentType.
+type ManagedAppsRenameFirewallV1JSONRequestBody = ManagedAppsV1FirewallStoreRequest
+
+// ManagedAppsAddFirewallRuleV1JSONRequestBody defines body for ManagedAppsAddFirewallRuleV1 for application/json ContentType.
+type ManagedAppsAddFirewallRuleV1JSONRequestBody = ManagedAppsV1FirewallRuleStoreRequest
+
+// ManagedAppsEditFirewallRuleV1JSONRequestBody defines body for ManagedAppsEditFirewallRuleV1 for application/json ContentType.
+type ManagedAppsEditFirewallRuleV1JSONRequestBody = ManagedAppsV1FirewallRuleStoreRequest
 
 // ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody defines body for ManagedAppsChangeVirtualMachineApplicationV1 for application/json ContentType.
 type ManagedAppsChangeVirtualMachineApplicationV1JSONRequestBody = ManagedAppsV1VirtualMachineRecreateRequest
@@ -34187,6 +34479,154 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy (the `ManagedAppsDeployApplicationV1` operationId).
 	ManagedAppsDeployApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, body ManagedAppsDeployApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsListFirewallsV1 List firewalls
+	//
+	// Retrieve the firewalls of a Managed apps virtual machine with their rules.
+	//
+	// While any firewall is enabled, inbound traffic that no rule of an enabled firewall allows is dropped: both
+	// direct connections to the virtual machine and its web address.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls (the `ManagedAppsListFirewallsV1` operationId).
+	ManagedAppsListFirewallsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsCreateFirewallV1WithBody Create firewall
+	//
+	// Create a firewall on a Managed apps virtual machine. The firewall starts disabled and without rules. A virtual
+	// machine can have one firewall.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls (the `ManagedAppsCreateFirewallV1` operationId).
+	ManagedAppsCreateFirewallV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsCreateFirewallV1 Create firewall
+	//
+	// Create a firewall on a Managed apps virtual machine. The firewall starts disabled and without rules. A virtual
+	// machine can have one firewall.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls (the `ManagedAppsCreateFirewallV1` operationId).
+	ManagedAppsCreateFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsCreateFirewallV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsSyncFirewallsV1 Sync firewalls
+	//
+	// Apply the current rules of every enabled firewall of a Managed apps virtual machine, after rule changes left a
+	// firewall not synced. The virtual machine must be running or stopped.
+	//
+	// Returns the sync action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/sync (the `ManagedAppsSyncFirewallsV1` operationId).
+	ManagedAppsSyncFirewallsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsRemoveFirewallV1 Remove firewall
+	//
+	// Delete a firewall of a Managed apps virtual machine with all its rules, and apply the rules of the firewalls
+	// left. **The firewall and its rules cannot be restored.** With no enabled firewall left, all inbound traffic is
+	// allowed. The virtual machine must be running or stopped.
+	//
+	// Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRemoveFirewallV1` operationId).
+	ManagedAppsRemoveFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsRenameFirewallV1WithBody Rename firewall
+	//
+	// Rename a firewall of a Managed apps virtual machine.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRenameFirewallV1` operationId).
+	ManagedAppsRenameFirewallV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsRenameFirewallV1 Rename firewall
+	//
+	// Rename a firewall of a Managed apps virtual machine.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRenameFirewallV1` operationId).
+	ManagedAppsRenameFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, body ManagedAppsRenameFirewallV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsDisableFirewallV1 Disable firewall
+	//
+	// Disable a firewall of a Managed apps virtual machine, keeping its rules. With every firewall disabled, all
+	// inbound traffic is allowed. The virtual machine must be running or stopped.
+	//
+	// Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable (the `ManagedAppsDisableFirewallV1` operationId).
+	ManagedAppsDisableFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsEnableFirewallV1 Enable firewall
+	//
+	// Enable a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
+	// rule allows is dropped; **a firewall without rules blocks all inbound traffic**, including the app's web
+	// address. The virtual machine must be running or stopped.
+	//
+	// Returns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable (the `ManagedAppsEnableFirewallV1` operationId).
+	ManagedAppsEnableFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsAddFirewallRuleV1WithBody Add firewall rule
+	//
+	// Add an allow rule to a firewall of a Managed apps virtual machine, up to 100 rules. On an enabled firewall the
+	// rule is not applied until you sync the firewalls.
+	//
+	// Returns the firewall with its rules.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules (the `ManagedAppsAddFirewallRuleV1` operationId).
+	ManagedAppsAddFirewallRuleV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsAddFirewallRuleV1 Add firewall rule
+	//
+	// Add an allow rule to a firewall of a Managed apps virtual machine, up to 100 rules. On an enabled firewall the
+	// rule is not applied until you sync the firewalls.
+	//
+	// Returns the firewall with its rules.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules (the `ManagedAppsAddFirewallRuleV1` operationId).
+	ManagedAppsAddFirewallRuleV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, body ManagedAppsAddFirewallRuleV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsRemoveFirewallRuleV1 Remove firewall rule
+	//
+	// Delete a rule of a firewall of a Managed apps virtual machine. **The rule cannot be restored.** On an enabled
+	// firewall the change is not applied until you sync the firewalls.
+	//
+	// Returns the firewall with its rules.
+	//
+	// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} (the `ManagedAppsRemoveFirewallRuleV1` operationId).
+	ManagedAppsRemoveFirewallRuleV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsEditFirewallRuleV1WithBody Edit firewall rule
+	//
+	// Replace a rule of a firewall of a Managed apps virtual machine. On an enabled firewall the change is not
+	// applied until you sync the firewalls.
+	//
+	// Returns the firewall with its rules.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} (the `ManagedAppsEditFirewallRuleV1` operationId).
+	ManagedAppsEditFirewallRuleV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsEditFirewallRuleV1 Edit firewall rule
+	//
+	// Replace a rule of a firewall of a Managed apps virtual machine. On an enabled firewall the change is not
+	// applied until you sync the firewalls.
+	//
+	// Returns the firewall with its rules.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} (the `ManagedAppsEditFirewallRuleV1` operationId).
+	ManagedAppsEditFirewallRuleV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, body ManagedAppsEditFirewallRuleV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ManagedAppsGetVirtualMachineMetricsV1 Get virtual machine metrics
 	//
@@ -49663,6 +50103,294 @@ func (c *Client) ManagedAppsDeployApplicationV1WithBody(ctx context.Context, vir
 // Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy (the `ManagedAppsDeployApplicationV1` operationId).
 func (c *Client) ManagedAppsDeployApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, body ManagedAppsDeployApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewManagedAppsDeployApplicationV1Request(c.Server, virtualMachineId, catalogApplicationId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsListFirewallsV1 List firewalls
+//
+// Retrieve the firewalls of a Managed apps virtual machine with their rules.
+//
+// While any firewall is enabled, inbound traffic that no rule of an enabled firewall allows is dropped: both
+// direct connections to the virtual machine and its web address.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls (the `ManagedAppsListFirewallsV1` operationId).
+func (c *Client) ManagedAppsListFirewallsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsListFirewallsV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsCreateFirewallV1WithBody Create firewall
+//
+// Create a firewall on a Managed apps virtual machine. The firewall starts disabled and without rules. A virtual
+// machine can have one firewall.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls (the `ManagedAppsCreateFirewallV1` operationId).
+func (c *Client) ManagedAppsCreateFirewallV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsCreateFirewallV1RequestWithBody(c.Server, virtualMachineId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsCreateFirewallV1 Create firewall
+//
+// Create a firewall on a Managed apps virtual machine. The firewall starts disabled and without rules. A virtual
+// machine can have one firewall.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls (the `ManagedAppsCreateFirewallV1` operationId).
+func (c *Client) ManagedAppsCreateFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsCreateFirewallV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsCreateFirewallV1Request(c.Server, virtualMachineId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsSyncFirewallsV1 Sync firewalls
+//
+// Apply the current rules of every enabled firewall of a Managed apps virtual machine, after rule changes left a
+// firewall not synced. The virtual machine must be running or stopped.
+//
+// Returns the sync action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/sync (the `ManagedAppsSyncFirewallsV1` operationId).
+func (c *Client) ManagedAppsSyncFirewallsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsSyncFirewallsV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsRemoveFirewallV1 Remove firewall
+//
+// Delete a firewall of a Managed apps virtual machine with all its rules, and apply the rules of the firewalls
+// left. **The firewall and its rules cannot be restored.** With no enabled firewall left, all inbound traffic is
+// allowed. The virtual machine must be running or stopped.
+//
+// Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
+//
+// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRemoveFirewallV1` operationId).
+func (c *Client) ManagedAppsRemoveFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRemoveFirewallV1Request(c.Server, virtualMachineId, firewallId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsRenameFirewallV1WithBody Rename firewall
+//
+// Rename a firewall of a Managed apps virtual machine.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRenameFirewallV1` operationId).
+func (c *Client) ManagedAppsRenameFirewallV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRenameFirewallV1RequestWithBody(c.Server, virtualMachineId, firewallId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsRenameFirewallV1 Rename firewall
+//
+// Rename a firewall of a Managed apps virtual machine.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRenameFirewallV1` operationId).
+func (c *Client) ManagedAppsRenameFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, body ManagedAppsRenameFirewallV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRenameFirewallV1Request(c.Server, virtualMachineId, firewallId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsDisableFirewallV1 Disable firewall
+//
+// Disable a firewall of a Managed apps virtual machine, keeping its rules. With every firewall disabled, all
+// inbound traffic is allowed. The virtual machine must be running or stopped.
+//
+// Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable (the `ManagedAppsDisableFirewallV1` operationId).
+func (c *Client) ManagedAppsDisableFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsDisableFirewallV1Request(c.Server, virtualMachineId, firewallId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsEnableFirewallV1 Enable firewall
+//
+// Enable a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
+// rule allows is dropped; **a firewall without rules blocks all inbound traffic**, including the app's web
+// address. The virtual machine must be running or stopped.
+//
+// Returns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable (the `ManagedAppsEnableFirewallV1` operationId).
+func (c *Client) ManagedAppsEnableFirewallV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsEnableFirewallV1Request(c.Server, virtualMachineId, firewallId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsAddFirewallRuleV1WithBody Add firewall rule
+//
+// Add an allow rule to a firewall of a Managed apps virtual machine, up to 100 rules. On an enabled firewall the
+// rule is not applied until you sync the firewalls.
+//
+// Returns the firewall with its rules.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules (the `ManagedAppsAddFirewallRuleV1` operationId).
+func (c *Client) ManagedAppsAddFirewallRuleV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsAddFirewallRuleV1RequestWithBody(c.Server, virtualMachineId, firewallId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsAddFirewallRuleV1 Add firewall rule
+//
+// Add an allow rule to a firewall of a Managed apps virtual machine, up to 100 rules. On an enabled firewall the
+// rule is not applied until you sync the firewalls.
+//
+// Returns the firewall with its rules.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules (the `ManagedAppsAddFirewallRuleV1` operationId).
+func (c *Client) ManagedAppsAddFirewallRuleV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, body ManagedAppsAddFirewallRuleV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsAddFirewallRuleV1Request(c.Server, virtualMachineId, firewallId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsRemoveFirewallRuleV1 Remove firewall rule
+//
+// Delete a rule of a firewall of a Managed apps virtual machine. **The rule cannot be restored.** On an enabled
+// firewall the change is not applied until you sync the firewalls.
+//
+// Returns the firewall with its rules.
+//
+// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} (the `ManagedAppsRemoveFirewallRuleV1` operationId).
+func (c *Client) ManagedAppsRemoveFirewallRuleV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRemoveFirewallRuleV1Request(c.Server, virtualMachineId, firewallId, ruleId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsEditFirewallRuleV1WithBody Edit firewall rule
+//
+// Replace a rule of a firewall of a Managed apps virtual machine. On an enabled firewall the change is not
+// applied until you sync the firewalls.
+//
+// Returns the firewall with its rules.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} (the `ManagedAppsEditFirewallRuleV1` operationId).
+func (c *Client) ManagedAppsEditFirewallRuleV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsEditFirewallRuleV1RequestWithBody(c.Server, virtualMachineId, firewallId, ruleId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsEditFirewallRuleV1 Edit firewall rule
+//
+// Replace a rule of a firewall of a Managed apps virtual machine. On an enabled firewall the change is not
+// applied until you sync the firewalls.
+//
+// Returns the firewall with its rules.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} (the `ManagedAppsEditFirewallRuleV1` operationId).
+func (c *Client) ManagedAppsEditFirewallRuleV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, body ManagedAppsEditFirewallRuleV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsEditFirewallRuleV1Request(c.Server, virtualMachineId, firewallId, ruleId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -73031,6 +73759,461 @@ func NewManagedAppsDeployApplicationV1RequestWithBody(server string, virtualMach
 	return req, nil
 }
 
+// NewManagedAppsListFirewallsV1Request constructs an http.Request for the ManagedAppsListFirewallsV1 method
+func NewManagedAppsListFirewallsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/firewalls"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsCreateFirewallV1Request calls the generic ManagedAppsCreateFirewallV1 builder with application/json body
+func NewManagedAppsCreateFirewallV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsCreateFirewallV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewManagedAppsCreateFirewallV1RequestWithBody(server, virtualMachineId, "application/json", bodyReader)
+}
+
+// NewManagedAppsCreateFirewallV1RequestWithBody constructs an http.Request for the ManagedAppsCreateFirewallV1 method, with any body, and a specified content type
+func NewManagedAppsCreateFirewallV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/firewalls"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewManagedAppsSyncFirewallsV1Request constructs an http.Request for the ManagedAppsSyncFirewallsV1 method
+func NewManagedAppsSyncFirewallsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/firewalls/sync"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsRemoveFirewallV1Request constructs an http.Request for the ManagedAppsRemoveFirewallV1 method
+func NewManagedAppsRemoveFirewallV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "firewallId", firewallId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/firewalls/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsRenameFirewallV1Request calls the generic ManagedAppsRenameFirewallV1 builder with application/json body
+func NewManagedAppsRenameFirewallV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, body ManagedAppsRenameFirewallV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewManagedAppsRenameFirewallV1RequestWithBody(server, virtualMachineId, firewallId, "application/json", bodyReader)
+}
+
+// NewManagedAppsRenameFirewallV1RequestWithBody constructs an http.Request for the ManagedAppsRenameFirewallV1 method, with any body, and a specified content type
+func NewManagedAppsRenameFirewallV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "firewallId", firewallId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/firewalls/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewManagedAppsDisableFirewallV1Request constructs an http.Request for the ManagedAppsDisableFirewallV1 method
+func NewManagedAppsDisableFirewallV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "firewallId", firewallId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/firewalls/" + pathParam1 + "/disable"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsEnableFirewallV1Request constructs an http.Request for the ManagedAppsEnableFirewallV1 method
+func NewManagedAppsEnableFirewallV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "firewallId", firewallId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/firewalls/" + pathParam1 + "/enable"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsAddFirewallRuleV1Request calls the generic ManagedAppsAddFirewallRuleV1 builder with application/json body
+func NewManagedAppsAddFirewallRuleV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, body ManagedAppsAddFirewallRuleV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewManagedAppsAddFirewallRuleV1RequestWithBody(server, virtualMachineId, firewallId, "application/json", bodyReader)
+}
+
+// NewManagedAppsAddFirewallRuleV1RequestWithBody constructs an http.Request for the ManagedAppsAddFirewallRuleV1 method, with any body, and a specified content type
+func NewManagedAppsAddFirewallRuleV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "firewallId", firewallId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/firewalls/" + pathParam1 + "/rules"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewManagedAppsRemoveFirewallRuleV1Request constructs an http.Request for the ManagedAppsRemoveFirewallRuleV1 method
+func NewManagedAppsRemoveFirewallRuleV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "firewallId", firewallId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "ruleId", ruleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/firewalls/" + pathParam1 + "/rules/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsEditFirewallRuleV1Request calls the generic ManagedAppsEditFirewallRuleV1 builder with application/json body
+func NewManagedAppsEditFirewallRuleV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, body ManagedAppsEditFirewallRuleV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewManagedAppsEditFirewallRuleV1RequestWithBody(server, virtualMachineId, firewallId, ruleId, "application/json", bodyReader)
+}
+
+// NewManagedAppsEditFirewallRuleV1RequestWithBody constructs an http.Request for the ManagedAppsEditFirewallRuleV1 method, with any body, and a specified content type
+func NewManagedAppsEditFirewallRuleV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "firewallId", firewallId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "ruleId", ruleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/firewalls/" + pathParam1 + "/rules/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewManagedAppsGetVirtualMachineMetricsV1Request constructs an http.Request for the ManagedAppsGetVirtualMachineMetricsV1 method
 func NewManagedAppsGetVirtualMachineMetricsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params) (*http.Request, error) {
 	var err error
@@ -87986,6 +89169,166 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy (the `ManagedAppsDeployApplicationV1` operationId).
 	ManagedAppsDeployApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, catalogApplicationId ManagedAppsCatalogApplicationId, body ManagedAppsDeployApplicationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsDeployApplicationV1Response, error)
+
+	// ManagedAppsListFirewallsV1WithResponse List firewalls
+	//
+	// Retrieve the firewalls of a Managed apps virtual machine with their rules.
+	//
+	// While any firewall is enabled, inbound traffic that no rule of an enabled firewall allows is dropped: both
+	// direct connections to the virtual machine and its web address.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls (the `ManagedAppsListFirewallsV1` operationId).
+	ManagedAppsListFirewallsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsListFirewallsV1Response, error)
+
+	// ManagedAppsCreateFirewallV1WithBodyWithResponse Create firewall
+	//
+	// Create a firewall on a Managed apps virtual machine. The firewall starts disabled and without rules. A virtual
+	// machine can have one firewall.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls (the `ManagedAppsCreateFirewallV1` operationId).
+	ManagedAppsCreateFirewallV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsCreateFirewallV1Response, error)
+
+	// ManagedAppsCreateFirewallV1WithResponse Create firewall
+	//
+	// Create a firewall on a Managed apps virtual machine. The firewall starts disabled and without rules. A virtual
+	// machine can have one firewall.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls (the `ManagedAppsCreateFirewallV1` operationId).
+	ManagedAppsCreateFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsCreateFirewallV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsCreateFirewallV1Response, error)
+
+	// ManagedAppsSyncFirewallsV1WithResponse Sync firewalls
+	//
+	// Apply the current rules of every enabled firewall of a Managed apps virtual machine, after rule changes left a
+	// firewall not synced. The virtual machine must be running or stopped.
+	//
+	// Returns the sync action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/sync (the `ManagedAppsSyncFirewallsV1` operationId).
+	ManagedAppsSyncFirewallsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsSyncFirewallsV1Response, error)
+
+	// ManagedAppsRemoveFirewallV1WithResponse Remove firewall
+	//
+	// Delete a firewall of a Managed apps virtual machine with all its rules, and apply the rules of the firewalls
+	// left. **The firewall and its rules cannot be restored.** With no enabled firewall left, all inbound traffic is
+	// allowed. The virtual machine must be running or stopped.
+	//
+	// Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRemoveFirewallV1` operationId).
+	ManagedAppsRemoveFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsRemoveFirewallV1Response, error)
+
+	// ManagedAppsRenameFirewallV1WithBodyWithResponse Rename firewall
+	//
+	// Rename a firewall of a Managed apps virtual machine.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRenameFirewallV1` operationId).
+	ManagedAppsRenameFirewallV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsRenameFirewallV1Response, error)
+
+	// ManagedAppsRenameFirewallV1WithResponse Rename firewall
+	//
+	// Rename a firewall of a Managed apps virtual machine.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRenameFirewallV1` operationId).
+	ManagedAppsRenameFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, body ManagedAppsRenameFirewallV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsRenameFirewallV1Response, error)
+
+	// ManagedAppsDisableFirewallV1WithResponse Disable firewall
+	//
+	// Disable a firewall of a Managed apps virtual machine, keeping its rules. With every firewall disabled, all
+	// inbound traffic is allowed. The virtual machine must be running or stopped.
+	//
+	// Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable (the `ManagedAppsDisableFirewallV1` operationId).
+	ManagedAppsDisableFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsDisableFirewallV1Response, error)
+
+	// ManagedAppsEnableFirewallV1WithResponse Enable firewall
+	//
+	// Enable a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
+	// rule allows is dropped; **a firewall without rules blocks all inbound traffic**, including the app's web
+	// address. The virtual machine must be running or stopped.
+	//
+	// Returns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable (the `ManagedAppsEnableFirewallV1` operationId).
+	ManagedAppsEnableFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsEnableFirewallV1Response, error)
+
+	// ManagedAppsAddFirewallRuleV1WithBodyWithResponse Add firewall rule
+	//
+	// Add an allow rule to a firewall of a Managed apps virtual machine, up to 100 rules. On an enabled firewall the
+	// rule is not applied until you sync the firewalls.
+	//
+	// Returns the firewall with its rules.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules (the `ManagedAppsAddFirewallRuleV1` operationId).
+	ManagedAppsAddFirewallRuleV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsAddFirewallRuleV1Response, error)
+
+	// ManagedAppsAddFirewallRuleV1WithResponse Add firewall rule
+	//
+	// Add an allow rule to a firewall of a Managed apps virtual machine, up to 100 rules. On an enabled firewall the
+	// rule is not applied until you sync the firewalls.
+	//
+	// Returns the firewall with its rules.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules (the `ManagedAppsAddFirewallRuleV1` operationId).
+	ManagedAppsAddFirewallRuleV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, body ManagedAppsAddFirewallRuleV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsAddFirewallRuleV1Response, error)
+
+	// ManagedAppsRemoveFirewallRuleV1WithResponse Remove firewall rule
+	//
+	// Delete a rule of a firewall of a Managed apps virtual machine. **The rule cannot be restored.** On an enabled
+	// firewall the change is not applied until you sync the firewalls.
+	//
+	// Returns the firewall with its rules.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} (the `ManagedAppsRemoveFirewallRuleV1` operationId).
+	ManagedAppsRemoveFirewallRuleV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, reqEditors ...RequestEditorFn) (*ManagedAppsRemoveFirewallRuleV1Response, error)
+
+	// ManagedAppsEditFirewallRuleV1WithBodyWithResponse Edit firewall rule
+	//
+	// Replace a rule of a firewall of a Managed apps virtual machine. On an enabled firewall the change is not
+	// applied until you sync the firewalls.
+	//
+	// Returns the firewall with its rules.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} (the `ManagedAppsEditFirewallRuleV1` operationId).
+	ManagedAppsEditFirewallRuleV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsEditFirewallRuleV1Response, error)
+
+	// ManagedAppsEditFirewallRuleV1WithResponse Edit firewall rule
+	//
+	// Replace a rule of a firewall of a Managed apps virtual machine. On an enabled firewall the change is not
+	// applied until you sync the firewalls.
+	//
+	// Returns the firewall with its rules.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} (the `ManagedAppsEditFirewallRuleV1` operationId).
+	ManagedAppsEditFirewallRuleV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, body ManagedAppsEditFirewallRuleV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsEditFirewallRuleV1Response, error)
 
 	// ManagedAppsGetVirtualMachineMetricsV1WithResponse Get virtual machine metrics
 	//
@@ -114481,6 +115824,654 @@ func (r ManagedAppsDeployApplicationV1Response) ContentType() string {
 	return ""
 }
 
+type ManagedAppsListFirewallsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1FirewallFirewallCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsListFirewallsV1Response) GetJSON200() *ManagedAppsV1FirewallFirewallCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsListFirewallsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsListFirewallsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsListFirewallsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsListFirewallsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsListFirewallsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsListFirewallsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsListFirewallsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsCreateFirewallV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ManagedAppsV1FirewallFirewallResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ManagedAppsCreateFirewallV1Response) GetJSON201() *ManagedAppsV1FirewallFirewallResource {
+	return r.JSON201
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsCreateFirewallV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsCreateFirewallV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsCreateFirewallV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsCreateFirewallV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsCreateFirewallV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsCreateFirewallV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsCreateFirewallV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsCreateFirewallV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsSyncFirewallsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsSyncFirewallsV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsSyncFirewallsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsSyncFirewallsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsSyncFirewallsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsSyncFirewallsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsSyncFirewallsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsSyncFirewallsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsSyncFirewallsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsRemoveFirewallV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsRemoveFirewallV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsRemoveFirewallV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsRemoveFirewallV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsRemoveFirewallV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsRemoveFirewallV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsRemoveFirewallV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsRemoveFirewallV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsRemoveFirewallV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsRenameFirewallV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1FirewallFirewallResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsRenameFirewallV1Response) GetJSON200() *ManagedAppsV1FirewallFirewallResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsRenameFirewallV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsRenameFirewallV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsRenameFirewallV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsRenameFirewallV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsRenameFirewallV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsRenameFirewallV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsRenameFirewallV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsRenameFirewallV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsDisableFirewallV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsDisableFirewallV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsDisableFirewallV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsDisableFirewallV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsDisableFirewallV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsDisableFirewallV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsDisableFirewallV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsDisableFirewallV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsDisableFirewallV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsEnableFirewallV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsEnableFirewallV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsEnableFirewallV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsEnableFirewallV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsEnableFirewallV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsEnableFirewallV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsEnableFirewallV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsEnableFirewallV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsEnableFirewallV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsAddFirewallRuleV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1FirewallFirewallResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsAddFirewallRuleV1Response) GetJSON200() *ManagedAppsV1FirewallFirewallResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsAddFirewallRuleV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsAddFirewallRuleV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsAddFirewallRuleV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsAddFirewallRuleV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsAddFirewallRuleV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsAddFirewallRuleV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsAddFirewallRuleV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsAddFirewallRuleV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsRemoveFirewallRuleV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1FirewallFirewallResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsRemoveFirewallRuleV1Response) GetJSON200() *ManagedAppsV1FirewallFirewallResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsRemoveFirewallRuleV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsRemoveFirewallRuleV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsRemoveFirewallRuleV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsRemoveFirewallRuleV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsRemoveFirewallRuleV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsRemoveFirewallRuleV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsRemoveFirewallRuleV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsEditFirewallRuleV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1FirewallFirewallResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsEditFirewallRuleV1Response) GetJSON200() *ManagedAppsV1FirewallFirewallResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsEditFirewallRuleV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsEditFirewallRuleV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsEditFirewallRuleV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsEditFirewallRuleV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsEditFirewallRuleV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsEditFirewallRuleV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsEditFirewallRuleV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsEditFirewallRuleV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ManagedAppsGetVirtualMachineMetricsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -134880,6 +136871,250 @@ func (c *ClientWithResponses) ManagedAppsDeployApplicationV1WithResponse(ctx con
 		return nil, err
 	}
 	return ParseManagedAppsDeployApplicationV1Response(rsp)
+}
+
+// ManagedAppsListFirewallsV1WithResponse List firewalls
+//
+// Retrieve the firewalls of a Managed apps virtual machine with their rules.
+//
+// While any firewall is enabled, inbound traffic that no rule of an enabled firewall allows is dropped: both
+// direct connections to the virtual machine and its web address.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls (the `ManagedAppsListFirewallsV1` operationId).
+func (c *ClientWithResponses) ManagedAppsListFirewallsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsListFirewallsV1Response, error) {
+	rsp, err := c.ManagedAppsListFirewallsV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsListFirewallsV1Response(rsp)
+}
+
+// ManagedAppsCreateFirewallV1WithBodyWithResponse Create firewall
+//
+// Create a firewall on a Managed apps virtual machine. The firewall starts disabled and without rules. A virtual
+// machine can have one firewall.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls (the `ManagedAppsCreateFirewallV1` operationId).
+func (c *ClientWithResponses) ManagedAppsCreateFirewallV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsCreateFirewallV1Response, error) {
+	rsp, err := c.ManagedAppsCreateFirewallV1WithBody(ctx, virtualMachineId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsCreateFirewallV1Response(rsp)
+}
+
+// ManagedAppsCreateFirewallV1WithResponse Create firewall
+//
+// Create a firewall on a Managed apps virtual machine. The firewall starts disabled and without rules. A virtual
+// machine can have one firewall.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls (the `ManagedAppsCreateFirewallV1` operationId).
+func (c *ClientWithResponses) ManagedAppsCreateFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsCreateFirewallV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsCreateFirewallV1Response, error) {
+	rsp, err := c.ManagedAppsCreateFirewallV1(ctx, virtualMachineId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsCreateFirewallV1Response(rsp)
+}
+
+// ManagedAppsSyncFirewallsV1WithResponse Sync firewalls
+//
+// Apply the current rules of every enabled firewall of a Managed apps virtual machine, after rule changes left a
+// firewall not synced. The virtual machine must be running or stopped.
+//
+// Returns the sync action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/sync (the `ManagedAppsSyncFirewallsV1` operationId).
+func (c *ClientWithResponses) ManagedAppsSyncFirewallsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsSyncFirewallsV1Response, error) {
+	rsp, err := c.ManagedAppsSyncFirewallsV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsSyncFirewallsV1Response(rsp)
+}
+
+// ManagedAppsRemoveFirewallV1WithResponse Remove firewall
+//
+// Delete a firewall of a Managed apps virtual machine with all its rules, and apply the rules of the firewalls
+// left. **The firewall and its rules cannot be restored.** With no enabled firewall left, all inbound traffic is
+// allowed. The virtual machine must be running or stopped.
+//
+// Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRemoveFirewallV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRemoveFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsRemoveFirewallV1Response, error) {
+	rsp, err := c.ManagedAppsRemoveFirewallV1(ctx, virtualMachineId, firewallId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRemoveFirewallV1Response(rsp)
+}
+
+// ManagedAppsRenameFirewallV1WithBodyWithResponse Rename firewall
+//
+// Rename a firewall of a Managed apps virtual machine.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRenameFirewallV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRenameFirewallV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsRenameFirewallV1Response, error) {
+	rsp, err := c.ManagedAppsRenameFirewallV1WithBody(ctx, virtualMachineId, firewallId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRenameFirewallV1Response(rsp)
+}
+
+// ManagedAppsRenameFirewallV1WithResponse Rename firewall
+//
+// Rename a firewall of a Managed apps virtual machine.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} (the `ManagedAppsRenameFirewallV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRenameFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, body ManagedAppsRenameFirewallV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsRenameFirewallV1Response, error) {
+	rsp, err := c.ManagedAppsRenameFirewallV1(ctx, virtualMachineId, firewallId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRenameFirewallV1Response(rsp)
+}
+
+// ManagedAppsDisableFirewallV1WithResponse Disable firewall
+//
+// Disable a firewall of a Managed apps virtual machine, keeping its rules. With every firewall disabled, all
+// inbound traffic is allowed. The virtual machine must be running or stopped.
+//
+// Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable (the `ManagedAppsDisableFirewallV1` operationId).
+func (c *ClientWithResponses) ManagedAppsDisableFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsDisableFirewallV1Response, error) {
+	rsp, err := c.ManagedAppsDisableFirewallV1(ctx, virtualMachineId, firewallId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsDisableFirewallV1Response(rsp)
+}
+
+// ManagedAppsEnableFirewallV1WithResponse Enable firewall
+//
+// Enable a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
+// rule allows is dropped; **a firewall without rules blocks all inbound traffic**, including the app's web
+// address. The virtual machine must be running or stopped.
+//
+// Returns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable (the `ManagedAppsEnableFirewallV1` operationId).
+func (c *ClientWithResponses) ManagedAppsEnableFirewallV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, reqEditors ...RequestEditorFn) (*ManagedAppsEnableFirewallV1Response, error) {
+	rsp, err := c.ManagedAppsEnableFirewallV1(ctx, virtualMachineId, firewallId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsEnableFirewallV1Response(rsp)
+}
+
+// ManagedAppsAddFirewallRuleV1WithBodyWithResponse Add firewall rule
+//
+// Add an allow rule to a firewall of a Managed apps virtual machine, up to 100 rules. On an enabled firewall the
+// rule is not applied until you sync the firewalls.
+//
+// Returns the firewall with its rules.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules (the `ManagedAppsAddFirewallRuleV1` operationId).
+func (c *ClientWithResponses) ManagedAppsAddFirewallRuleV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsAddFirewallRuleV1Response, error) {
+	rsp, err := c.ManagedAppsAddFirewallRuleV1WithBody(ctx, virtualMachineId, firewallId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsAddFirewallRuleV1Response(rsp)
+}
+
+// ManagedAppsAddFirewallRuleV1WithResponse Add firewall rule
+//
+// Add an allow rule to a firewall of a Managed apps virtual machine, up to 100 rules. On an enabled firewall the
+// rule is not applied until you sync the firewalls.
+//
+// Returns the firewall with its rules.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules (the `ManagedAppsAddFirewallRuleV1` operationId).
+func (c *ClientWithResponses) ManagedAppsAddFirewallRuleV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, body ManagedAppsAddFirewallRuleV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsAddFirewallRuleV1Response, error) {
+	rsp, err := c.ManagedAppsAddFirewallRuleV1(ctx, virtualMachineId, firewallId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsAddFirewallRuleV1Response(rsp)
+}
+
+// ManagedAppsRemoveFirewallRuleV1WithResponse Remove firewall rule
+//
+// Delete a rule of a firewall of a Managed apps virtual machine. **The rule cannot be restored.** On an enabled
+// firewall the change is not applied until you sync the firewalls.
+//
+// Returns the firewall with its rules.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} (the `ManagedAppsRemoveFirewallRuleV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRemoveFirewallRuleV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, reqEditors ...RequestEditorFn) (*ManagedAppsRemoveFirewallRuleV1Response, error) {
+	rsp, err := c.ManagedAppsRemoveFirewallRuleV1(ctx, virtualMachineId, firewallId, ruleId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRemoveFirewallRuleV1Response(rsp)
+}
+
+// ManagedAppsEditFirewallRuleV1WithBodyWithResponse Edit firewall rule
+//
+// Replace a rule of a firewall of a Managed apps virtual machine. On an enabled firewall the change is not
+// applied until you sync the firewalls.
+//
+// Returns the firewall with its rules.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} (the `ManagedAppsEditFirewallRuleV1` operationId).
+func (c *ClientWithResponses) ManagedAppsEditFirewallRuleV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsEditFirewallRuleV1Response, error) {
+	rsp, err := c.ManagedAppsEditFirewallRuleV1WithBody(ctx, virtualMachineId, firewallId, ruleId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsEditFirewallRuleV1Response(rsp)
+}
+
+// ManagedAppsEditFirewallRuleV1WithResponse Edit firewall rule
+//
+// Replace a rule of a firewall of a Managed apps virtual machine. On an enabled firewall the change is not
+// applied until you sync the firewalls.
+//
+// Returns the firewall with its rules.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} (the `ManagedAppsEditFirewallRuleV1` operationId).
+func (c *ClientWithResponses) ManagedAppsEditFirewallRuleV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, firewallId ManagedAppsFirewallId, ruleId ManagedAppsFirewallRuleId, body ManagedAppsEditFirewallRuleV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsEditFirewallRuleV1Response, error) {
+	rsp, err := c.ManagedAppsEditFirewallRuleV1(ctx, virtualMachineId, firewallId, ruleId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsEditFirewallRuleV1Response(rsp)
 }
 
 // ManagedAppsGetVirtualMachineMetricsV1WithResponse Get virtual machine metrics
@@ -156854,6 +159089,504 @@ func ParseManagedAppsDeployApplicationV1Response(rsp *http.Response) (*ManagedAp
 			return nil, err
 		}
 		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsListFirewallsV1Response parses an HTTP response from a ManagedAppsListFirewallsV1WithResponse call
+func ParseManagedAppsListFirewallsV1Response(rsp *http.Response) (*ManagedAppsListFirewallsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsListFirewallsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1FirewallFirewallCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsCreateFirewallV1Response parses an HTTP response from a ManagedAppsCreateFirewallV1WithResponse call
+func ParseManagedAppsCreateFirewallV1Response(rsp *http.Response) (*ManagedAppsCreateFirewallV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsCreateFirewallV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ManagedAppsV1FirewallFirewallResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsSyncFirewallsV1Response parses an HTTP response from a ManagedAppsSyncFirewallsV1WithResponse call
+func ParseManagedAppsSyncFirewallsV1Response(rsp *http.Response) (*ManagedAppsSyncFirewallsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsSyncFirewallsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsRemoveFirewallV1Response parses an HTTP response from a ManagedAppsRemoveFirewallV1WithResponse call
+func ParseManagedAppsRemoveFirewallV1Response(rsp *http.Response) (*ManagedAppsRemoveFirewallV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsRemoveFirewallV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsRenameFirewallV1Response parses an HTTP response from a ManagedAppsRenameFirewallV1WithResponse call
+func ParseManagedAppsRenameFirewallV1Response(rsp *http.Response) (*ManagedAppsRenameFirewallV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsRenameFirewallV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1FirewallFirewallResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsDisableFirewallV1Response parses an HTTP response from a ManagedAppsDisableFirewallV1WithResponse call
+func ParseManagedAppsDisableFirewallV1Response(rsp *http.Response) (*ManagedAppsDisableFirewallV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsDisableFirewallV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsEnableFirewallV1Response parses an HTTP response from a ManagedAppsEnableFirewallV1WithResponse call
+func ParseManagedAppsEnableFirewallV1Response(rsp *http.Response) (*ManagedAppsEnableFirewallV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsEnableFirewallV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsAddFirewallRuleV1Response parses an HTTP response from a ManagedAppsAddFirewallRuleV1WithResponse call
+func ParseManagedAppsAddFirewallRuleV1Response(rsp *http.Response) (*ManagedAppsAddFirewallRuleV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsAddFirewallRuleV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1FirewallFirewallResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsRemoveFirewallRuleV1Response parses an HTTP response from a ManagedAppsRemoveFirewallRuleV1WithResponse call
+func ParseManagedAppsRemoveFirewallRuleV1Response(rsp *http.Response) (*ManagedAppsRemoveFirewallRuleV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsRemoveFirewallRuleV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1FirewallFirewallResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsEditFirewallRuleV1Response parses an HTTP response from a ManagedAppsEditFirewallRuleV1WithResponse call
+func ParseManagedAppsEditFirewallRuleV1Response(rsp *http.Response) (*ManagedAppsEditFirewallRuleV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsEditFirewallRuleV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1FirewallFirewallResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest CommonResponseUnauthorizedResponse
