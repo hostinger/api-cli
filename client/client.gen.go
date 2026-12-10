@@ -21637,94 +21637,6 @@ type VPSV1MalwareMetricsResource struct {
 	ScannedFiles *int `json:"scanned_files,omitempty"`
 }
 
-// VPSV1MetricsMetricsCollection defines model for VPS.V1.Metrics.MetricsCollection.
-type VPSV1MetricsMetricsCollection struct {
-	// CpuUsage CPU usage in percentage, 0 - 100%
-	//
-	// Example: {"unit":"%","usage":{"1742269632":1.45}}
-	CpuUsage *VPSV1MetricsMetricsCollection_CpuUsage `json:"cpu_usage"`
-
-	// DiskSpace Disk space usage in bytes
-	//
-	// Example: {"unit":"bytes","usage":{"1742269632":2620018688}}
-	DiskSpace *VPSV1MetricsMetricsCollection_DiskSpace `json:"disk_space"`
-
-	// IncomingTraffic Incoming traffic in bytes
-	//
-	// Example: {"unit":"bytes","usage":{"1742269632":8978400}}
-	IncomingTraffic *VPSV1MetricsMetricsCollection_IncomingTraffic `json:"incoming_traffic"`
-
-	// OutgoingTraffic Outgoing traffic in bytes
-	//
-	// Example: {"unit":"bytes","usage":{"1742269632":784800}}
-	OutgoingTraffic *VPSV1MetricsMetricsCollection_OutgoingTraffic `json:"outgoing_traffic"`
-
-	// RamUsage RAM usage in bytes
-	//
-	// Example: {"unit":"bytes","usage":{"1742269632":554176512}}
-	RamUsage *VPSV1MetricsMetricsCollection_RamUsage `json:"ram_usage"`
-
-	// Uptime Uptime in milliseconds
-	//
-	// Example: {"unit":"milliseconds","usage":{"1742269632":455248}}
-	Uptime *VPSV1MetricsMetricsCollection_Uptime `json:"uptime"`
-}
-
-// VPSV1MetricsMetricsCollection_CpuUsage CPU usage in percentage, 0 - 100%
-//
-// Example: {"unit":"%","usage":{"1742269632":1.45}}
-type VPSV1MetricsMetricsCollection_CpuUsage struct {
-	union json.RawMessage
-}
-
-// VPSV1MetricsMetricsCollection_DiskSpace Disk space usage in bytes
-//
-// Example: {"unit":"bytes","usage":{"1742269632":2620018688}}
-type VPSV1MetricsMetricsCollection_DiskSpace struct {
-	union json.RawMessage
-}
-
-// VPSV1MetricsMetricsCollection_IncomingTraffic Incoming traffic in bytes
-//
-// Example: {"unit":"bytes","usage":{"1742269632":8978400}}
-type VPSV1MetricsMetricsCollection_IncomingTraffic struct {
-	union json.RawMessage
-}
-
-// VPSV1MetricsMetricsCollection_OutgoingTraffic Outgoing traffic in bytes
-//
-// Example: {"unit":"bytes","usage":{"1742269632":784800}}
-type VPSV1MetricsMetricsCollection_OutgoingTraffic struct {
-	union json.RawMessage
-}
-
-// VPSV1MetricsMetricsCollection_RamUsage RAM usage in bytes
-//
-// Example: {"unit":"bytes","usage":{"1742269632":554176512}}
-type VPSV1MetricsMetricsCollection_RamUsage struct {
-	union json.RawMessage
-}
-
-// VPSV1MetricsMetricsCollection_Uptime Uptime in milliseconds
-//
-// Example: {"unit":"milliseconds","usage":{"1742269632":455248}}
-type VPSV1MetricsMetricsCollection_Uptime struct {
-	union json.RawMessage
-}
-
-// VPSV1MetricsMetricsResource defines model for VPS.V1.Metrics.MetricsResource.
-type VPSV1MetricsMetricsResource struct {
-	// Unit Measurement unit
-	//
-	// Example: measurement-unit
-	Unit *string `json:"unit,omitempty"`
-
-	// Usage Object, containing UNIX timestamps as a key and measurement as a value.
-	//
-	// Example: {"timestamp":123}
-	Usage *map[string]any `json:"usage,omitempty"`
-}
-
 // VPSV1PostInstallScriptPostInstallScriptCollection Array of [`VPS.V1.PostInstallScript.PostInstallScriptResource`](#model/vpsv1postinstallscriptpostinstallscriptresource)
 type VPSV1PostInstallScriptPostInstallScriptCollection = []VPSV1PostInstallScriptPostInstallScriptResource
 
@@ -24812,12 +24724,6 @@ type VPSGetBackupsV1Params struct {
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 }
 
-// VPSGetMetricsV1Params defines parameters for VPSGetMetricsV1.
-type VPSGetMetricsV1Params struct {
-	DateFrom time.Time `form:"date_from" json:"date_from"`
-	DateTo   time.Time `form:"date_to" json:"date_to"`
-}
-
 // VPSGetMetricsV2Params defines parameters for VPSGetMetricsV2.
 type VPSGetMetricsV2Params struct {
 	// Period Trailing time range: daily (5m resolution), weekly/monthly (1h), 6months (1d)
@@ -26681,222 +26587,6 @@ func (t VPSV1DockerManagerContainerResource_Stats) MarshalJSON() ([]byte, error)
 }
 
 func (t *VPSV1DockerManagerContainerResource_Stats) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsVPSV1MetricsMetricsResource returns the union data inside the VPSV1MetricsMetricsCollection_CpuUsage as a VPSV1MetricsMetricsResource
-func (t VPSV1MetricsMetricsCollection_CpuUsage) AsVPSV1MetricsMetricsResource() (VPSV1MetricsMetricsResource, error) {
-	var body VPSV1MetricsMetricsResource
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromVPSV1MetricsMetricsResource overwrites any union data inside the VPSV1MetricsMetricsCollection_CpuUsage as the provided VPSV1MetricsMetricsResource
-func (t *VPSV1MetricsMetricsCollection_CpuUsage) FromVPSV1MetricsMetricsResource(v VPSV1MetricsMetricsResource) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeVPSV1MetricsMetricsResource performs a merge with any union data inside the VPSV1MetricsMetricsCollection_CpuUsage, using the provided VPSV1MetricsMetricsResource
-func (t *VPSV1MetricsMetricsCollection_CpuUsage) MergeVPSV1MetricsMetricsResource(v VPSV1MetricsMetricsResource) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t VPSV1MetricsMetricsCollection_CpuUsage) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *VPSV1MetricsMetricsCollection_CpuUsage) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsVPSV1MetricsMetricsResource returns the union data inside the VPSV1MetricsMetricsCollection_DiskSpace as a VPSV1MetricsMetricsResource
-func (t VPSV1MetricsMetricsCollection_DiskSpace) AsVPSV1MetricsMetricsResource() (VPSV1MetricsMetricsResource, error) {
-	var body VPSV1MetricsMetricsResource
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromVPSV1MetricsMetricsResource overwrites any union data inside the VPSV1MetricsMetricsCollection_DiskSpace as the provided VPSV1MetricsMetricsResource
-func (t *VPSV1MetricsMetricsCollection_DiskSpace) FromVPSV1MetricsMetricsResource(v VPSV1MetricsMetricsResource) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeVPSV1MetricsMetricsResource performs a merge with any union data inside the VPSV1MetricsMetricsCollection_DiskSpace, using the provided VPSV1MetricsMetricsResource
-func (t *VPSV1MetricsMetricsCollection_DiskSpace) MergeVPSV1MetricsMetricsResource(v VPSV1MetricsMetricsResource) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t VPSV1MetricsMetricsCollection_DiskSpace) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *VPSV1MetricsMetricsCollection_DiskSpace) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsVPSV1MetricsMetricsResource returns the union data inside the VPSV1MetricsMetricsCollection_IncomingTraffic as a VPSV1MetricsMetricsResource
-func (t VPSV1MetricsMetricsCollection_IncomingTraffic) AsVPSV1MetricsMetricsResource() (VPSV1MetricsMetricsResource, error) {
-	var body VPSV1MetricsMetricsResource
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromVPSV1MetricsMetricsResource overwrites any union data inside the VPSV1MetricsMetricsCollection_IncomingTraffic as the provided VPSV1MetricsMetricsResource
-func (t *VPSV1MetricsMetricsCollection_IncomingTraffic) FromVPSV1MetricsMetricsResource(v VPSV1MetricsMetricsResource) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeVPSV1MetricsMetricsResource performs a merge with any union data inside the VPSV1MetricsMetricsCollection_IncomingTraffic, using the provided VPSV1MetricsMetricsResource
-func (t *VPSV1MetricsMetricsCollection_IncomingTraffic) MergeVPSV1MetricsMetricsResource(v VPSV1MetricsMetricsResource) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t VPSV1MetricsMetricsCollection_IncomingTraffic) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *VPSV1MetricsMetricsCollection_IncomingTraffic) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsVPSV1MetricsMetricsResource returns the union data inside the VPSV1MetricsMetricsCollection_OutgoingTraffic as a VPSV1MetricsMetricsResource
-func (t VPSV1MetricsMetricsCollection_OutgoingTraffic) AsVPSV1MetricsMetricsResource() (VPSV1MetricsMetricsResource, error) {
-	var body VPSV1MetricsMetricsResource
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromVPSV1MetricsMetricsResource overwrites any union data inside the VPSV1MetricsMetricsCollection_OutgoingTraffic as the provided VPSV1MetricsMetricsResource
-func (t *VPSV1MetricsMetricsCollection_OutgoingTraffic) FromVPSV1MetricsMetricsResource(v VPSV1MetricsMetricsResource) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeVPSV1MetricsMetricsResource performs a merge with any union data inside the VPSV1MetricsMetricsCollection_OutgoingTraffic, using the provided VPSV1MetricsMetricsResource
-func (t *VPSV1MetricsMetricsCollection_OutgoingTraffic) MergeVPSV1MetricsMetricsResource(v VPSV1MetricsMetricsResource) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t VPSV1MetricsMetricsCollection_OutgoingTraffic) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *VPSV1MetricsMetricsCollection_OutgoingTraffic) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsVPSV1MetricsMetricsResource returns the union data inside the VPSV1MetricsMetricsCollection_RamUsage as a VPSV1MetricsMetricsResource
-func (t VPSV1MetricsMetricsCollection_RamUsage) AsVPSV1MetricsMetricsResource() (VPSV1MetricsMetricsResource, error) {
-	var body VPSV1MetricsMetricsResource
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromVPSV1MetricsMetricsResource overwrites any union data inside the VPSV1MetricsMetricsCollection_RamUsage as the provided VPSV1MetricsMetricsResource
-func (t *VPSV1MetricsMetricsCollection_RamUsage) FromVPSV1MetricsMetricsResource(v VPSV1MetricsMetricsResource) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeVPSV1MetricsMetricsResource performs a merge with any union data inside the VPSV1MetricsMetricsCollection_RamUsage, using the provided VPSV1MetricsMetricsResource
-func (t *VPSV1MetricsMetricsCollection_RamUsage) MergeVPSV1MetricsMetricsResource(v VPSV1MetricsMetricsResource) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t VPSV1MetricsMetricsCollection_RamUsage) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *VPSV1MetricsMetricsCollection_RamUsage) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsVPSV1MetricsMetricsResource returns the union data inside the VPSV1MetricsMetricsCollection_Uptime as a VPSV1MetricsMetricsResource
-func (t VPSV1MetricsMetricsCollection_Uptime) AsVPSV1MetricsMetricsResource() (VPSV1MetricsMetricsResource, error) {
-	var body VPSV1MetricsMetricsResource
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromVPSV1MetricsMetricsResource overwrites any union data inside the VPSV1MetricsMetricsCollection_Uptime as the provided VPSV1MetricsMetricsResource
-func (t *VPSV1MetricsMetricsCollection_Uptime) FromVPSV1MetricsMetricsResource(v VPSV1MetricsMetricsResource) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeVPSV1MetricsMetricsResource performs a merge with any union data inside the VPSV1MetricsMetricsCollection_Uptime, using the provided VPSV1MetricsMetricsResource
-func (t *VPSV1MetricsMetricsCollection_Uptime) MergeVPSV1MetricsMetricsResource(v VPSV1MetricsMetricsResource) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t VPSV1MetricsMetricsCollection_Uptime) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *VPSV1MetricsMetricsCollection_Uptime) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -37297,26 +36987,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/vps/v1/virtual-machines/{virtualMachineId}/hostname (the `VPSSetHostnameV1` operationId).
 	VPSSetHostnameV1(ctx context.Context, virtualMachineId VirtualMachineId, body VPSSetHostnameV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// VPSGetMetricsV1 Get metrics
-	//
-	// Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.
-	//
-	// Retrieve historical metrics for a specified virtual machine.
-	//
-	// It includes the following metrics:
-	// - CPU usage
-	// - Memory usage
-	// - Disk usage
-	// - Network usage
-	// - Uptime
-	//
-	// Use this endpoint to monitor VPS performance and resource utilization over time.
-	//
-	// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/metrics (the `VPSGetMetricsV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	VPSGetMetricsV1(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetMetricsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// VPSUninstallMonarxV1 Uninstall Monarx
 	//
@@ -54929,35 +54599,6 @@ func (c *Client) VPSSetHostnameV1WithBody(ctx context.Context, virtualMachineId 
 // Corresponds with PUT /api/vps/v1/virtual-machines/{virtualMachineId}/hostname (the `VPSSetHostnameV1` operationId).
 func (c *Client) VPSSetHostnameV1(ctx context.Context, virtualMachineId VirtualMachineId, body VPSSetHostnameV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewVPSSetHostnameV1Request(c.Server, virtualMachineId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// VPSGetMetricsV1 Get metrics
-//
-// Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.
-//
-// Retrieve historical metrics for a specified virtual machine.
-//
-// It includes the following metrics:
-// - CPU usage
-// - Memory usage
-// - Disk usage
-// - Network usage
-// - Uptime
-//
-// Use this endpoint to monitor VPS performance and resource utilization over time.
-//
-// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/metrics (the `VPSGetMetricsV1` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) VPSGetMetricsV1(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetMetricsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewVPSGetMetricsV1Request(c.Server, virtualMachineId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -80653,71 +80294,6 @@ func NewVPSSetHostnameV1RequestWithBody(server string, virtualMachineId VirtualM
 	return req, nil
 }
 
-// NewVPSGetMetricsV1Request constructs an http.Request for the VPSGetMetricsV1 method
-func NewVPSGetMetricsV1Request(server string, virtualMachineId VirtualMachineId, params *VPSGetMetricsV1Params) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/vps/v1/virtual-machines/" + pathParam0 + "/metrics"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "date_from", params.DateFrom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "date_to", params.DateTo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewVPSUninstallMonarxV1Request constructs an http.Request for the VPSUninstallMonarxV1 method
 func NewVPSUninstallMonarxV1Request(server string, virtualMachineId VirtualMachineId) (*http.Request, error) {
 	var err error
@@ -92492,28 +92068,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/vps/v1/virtual-machines/{virtualMachineId}/hostname (the `VPSSetHostnameV1` operationId).
 	VPSSetHostnameV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, body VPSSetHostnameV1JSONRequestBody, reqEditors ...RequestEditorFn) (*VPSSetHostnameV1Response, error)
-
-	// VPSGetMetricsV1WithResponse Get metrics
-	//
-	// Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.
-	//
-	// Retrieve historical metrics for a specified virtual machine.
-	//
-	// It includes the following metrics:
-	// - CPU usage
-	// - Memory usage
-	// - Disk usage
-	// - Network usage
-	// - Uptime
-	//
-	// Use this endpoint to monitor VPS performance and resource utilization over time.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/metrics (the `VPSGetMetricsV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	VPSGetMetricsV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetMetricsV1Params, reqEditors ...RequestEditorFn) (*VPSGetMetricsV1Response, error)
 
 	// VPSUninstallMonarxV1WithResponse Uninstall Monarx
 	//
@@ -125255,68 +124809,6 @@ func (r VPSSetHostnameV1Response) ContentType() string {
 	return ""
 }
 
-type VPSGetMetricsV1Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *VPSV1MetricsMetricsCollection
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *CommonResponseUnauthorizedResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *CommonResponseUnprocessableContentResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *CommonResponseErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r VPSGetMetricsV1Response) GetJSON200() *VPSV1MetricsMetricsCollection {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r VPSGetMetricsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
-	return r.JSON401
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r VPSGetMetricsV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
-	return r.JSON422
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r VPSGetMetricsV1Response) GetJSON500() *CommonResponseErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r VPSGetMetricsV1Response) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r VPSGetMetricsV1Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r VPSGetMetricsV1Response) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r VPSGetMetricsV1Response) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type VPSUninstallMonarxV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -141712,34 +141204,6 @@ func (c *ClientWithResponses) VPSSetHostnameV1WithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseVPSSetHostnameV1Response(rsp)
-}
-
-// VPSGetMetricsV1WithResponse Get metrics
-//
-// Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.
-//
-// Retrieve historical metrics for a specified virtual machine.
-//
-// It includes the following metrics:
-// - CPU usage
-// - Memory usage
-// - Disk usage
-// - Network usage
-// - Uptime
-//
-// Use this endpoint to monitor VPS performance and resource utilization over time.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/metrics (the `VPSGetMetricsV1` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) VPSGetMetricsV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetMetricsV1Params, reqEditors ...RequestEditorFn) (*VPSGetMetricsV1Response, error) {
-	rsp, err := c.VPSGetMetricsV1(ctx, virtualMachineId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseVPSGetMetricsV1Response(rsp)
 }
 
 // VPSUninstallMonarxV1WithResponse Uninstall Monarx
@@ -166733,53 +166197,6 @@ func ParseVPSSetHostnameV1Response(rsp *http.Response) (*VPSSetHostnameV1Respons
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest VPSV1ActionActionResource
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest CommonResponseUnauthorizedResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest CommonResponseUnprocessableContentResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest CommonResponseErrorResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseVPSGetMetricsV1Response parses an HTTP response from a VPSGetMetricsV1WithResponse call
-func ParseVPSGetMetricsV1Response(rsp *http.Response) (*VPSGetMetricsV1Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &VPSGetMetricsV1Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest VPSV1MetricsMetricsCollection
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

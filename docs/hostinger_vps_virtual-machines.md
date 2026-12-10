@@ -32,7 +32,6 @@ hostinger vps virtual-machines [flags]
 * [hostinger vps virtual-machines get](hostinger_vps_virtual-machines_get.md)	 - Get virtual machine details
 * [hostinger vps virtual-machines list](hostinger_vps_virtual-machines_list.md)	 - Get virtual machines
 * [hostinger vps virtual-machines metrics](hostinger_vps_virtual-machines_metrics.md)	 - Get metrics
-* [hostinger vps virtual-machines metrics-deprecated](hostinger_vps_virtual-machines_metrics-deprecated.md)	 - Get metrics
 * [hostinger vps virtual-machines purchase](hostinger_vps_virtual-machines_purchase.md)	 - Purchase new virtual machine
 * [hostinger vps virtual-machines recreate](hostinger_vps_virtual-machines_recreate.md)	 - Recreate virtual machine
 * [hostinger vps virtual-machines reset-hostname](hostinger_vps_virtual-machines_reset-hostname.md)	 - Reset hostname
