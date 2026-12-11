@@ -17589,12 +17589,12 @@ type HostingV1WebsitesWebsiteResource struct {
 
 	// RootDirectory Root directory path. Only present for CloudLinux websites.
 	//
-	// Example: /home/u123456798/domains/example.com/public_html
+	// Example: /home/u123456789/domains/example.com/public_html
 	RootDirectory *string `json:"root_directory"`
 
-	// Username Username. Not applicable for U4S websites.
+	// Username Hosting account username. Null for a website that is not on a hosting account.
 	//
-	// Example: cl_user123
+	// Example: u123456789
 	Username *string `json:"username"`
 
 	// VhostType Virtual host type. Only present for CloudLinux websites.
@@ -24050,7 +24050,7 @@ type TemplateUuid = string
 // Tld Example: com
 type Tld = string
 
-// Username Example: cl_user123
+// Username Example: u123456789
 type Username = string
 
 // UsernamePath Example: u123456789
@@ -24736,7 +24736,7 @@ type HostingListWebsitesV1Params struct {
 	// PerPage Number of items per page
 	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
 
-	// Username Filter by specific username
+	// Username Filter by hosting account username
 	Username *Username `form:"username,omitempty" json:"username,omitempty"`
 
 	// OrderId Order ID
@@ -24757,7 +24757,7 @@ type HostingListWebsitesV1ParamsWebsiteTypes string
 
 // HostingListWordPressInstallationsV1Params defines parameters for HostingListWordPressInstallationsV1.
 type HostingListWordPressInstallationsV1Params struct {
-	// Username Filter by specific username
+	// Username Filter by hosting account username
 	Username *Username `form:"username,omitempty" json:"username,omitempty"`
 
 	// Domain Filter by domain name (case-insensitive substring match)
@@ -33061,6 +33061,9 @@ type ClientInterface interface {
 	// Provide the WordPress installation (software) identifier in the path. It can
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
+	// To list the plugins already installed, use
+	// GET /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins.
+	//
 	// Corresponds with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/available (the `HostingListAvailableWordPressPluginsV1` operationId).
 	HostingListAvailableWordPressPluginsV1(ctx context.Context, username UsernamePath, software SoftwarePath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -33878,8 +33881,9 @@ type ClientInterface interface {
 	// Each website includes a `website_type` field describing the type of
 	// website detected on the underlying platform (`wordpress`, `builder`,
 	// `horizons`, `nodejs`, or `other`). Some fields, such as
-	// `vhost_type`, `username`, and `root_directory`, only apply to
-	// CloudLinux websites and are null for other platforms.
+	// `vhost_type` and `root_directory`, only apply to
+	// CloudLinux websites and are null for other platforms. `username` is null
+	// only for a website that is not on a hosting account.
 	//
 	// Use `website_types` to list only websites of a given detected type, e.g. only
 	// WordPress websites (`website_types=wordpress`) or only Node.js websites
@@ -34015,7 +34019,7 @@ type ClientInterface interface {
 	// Search the WordPress.org plugin directory for plugins available to install.
 	//
 	// Use the returned `slug` values with
-	// POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+	// POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 	//
 	// Corresponds with GET /api/hosting/v1/wordpress/plugins (the `HostingSearchWordPressPluginsV1` operationId).
 	HostingSearchWordPressPluginsV1(ctx context.Context, params *HostingSearchWordPressPluginsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -34033,7 +34037,7 @@ type ClientInterface interface {
 	// List curated plugin suggestions grouped by website type.
 	//
 	// Use the returned `slug` values with
-	// POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+	// POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 	//
 	// Corresponds with GET /api/hosting/v1/wordpress/plugins/suggested (the `HostingListSuggestedWordPressPluginsV1` operationId).
 	HostingListSuggestedWordPressPluginsV1(ctx context.Context, params *HostingListSuggestedWordPressPluginsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -34044,6 +34048,9 @@ type ClientInterface interface {
 	//
 	// Use the returned `slug` values with
 	// POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/install.
+	//
+	// To list the themes already installed on a WordPress installation, use
+	// GET /api/hosting/v1/accounts/{username}/wordpress/{software}/themes.
 	//
 	// Corresponds with GET /api/hosting/v1/wordpress/themes (the `HostingListWordPressThemesV1` operationId).
 	HostingListWordPressThemesV1(ctx context.Context, params *HostingListWordPressThemesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -47695,6 +47702,9 @@ func (c *Client) HostingActivateWordPressPluginV1(ctx context.Context, username 
 // Provide the WordPress installation (software) identifier in the path. It can
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
+// To list the plugins already installed, use
+// GET /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins.
+//
 // Corresponds with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/available (the `HostingListAvailableWordPressPluginsV1` operationId).
 func (c *Client) HostingListAvailableWordPressPluginsV1(ctx context.Context, username UsernamePath, software SoftwarePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingListAvailableWordPressPluginsV1Request(c.Server, username, software)
@@ -48928,8 +48938,9 @@ func (c *Client) HostingListServiceNoticesV1(ctx context.Context, params *Hostin
 // Each website includes a `website_type` field describing the type of
 // website detected on the underlying platform (`wordpress`, `builder`,
 // `horizons`, `nodejs`, or `other`). Some fields, such as
-// `vhost_type`, `username`, and `root_directory`, only apply to
-// CloudLinux websites and are null for other platforms.
+// `vhost_type` and `root_directory`, only apply to
+// CloudLinux websites and are null for other platforms. `username` is null
+// only for a website that is not on a hosting account.
 //
 // Use `website_types` to list only websites of a given detected type, e.g. only
 // WordPress websites (`website_types=wordpress`) or only Node.js websites
@@ -49113,7 +49124,7 @@ func (c *Client) HostingListWordPressInstallationsV1(ctx context.Context, params
 // Search the WordPress.org plugin directory for plugins available to install.
 //
 // Use the returned `slug` values with
-// POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+// POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 //
 // Corresponds with GET /api/hosting/v1/wordpress/plugins (the `HostingSearchWordPressPluginsV1` operationId).
 func (c *Client) HostingSearchWordPressPluginsV1(ctx context.Context, params *HostingSearchWordPressPluginsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49151,7 +49162,7 @@ func (c *Client) HostingCheckIfWooCommerceIsInstalledV1(ctx context.Context, par
 // List curated plugin suggestions grouped by website type.
 //
 // Use the returned `slug` values with
-// POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+// POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 //
 // Corresponds with GET /api/hosting/v1/wordpress/plugins/suggested (the `HostingListSuggestedWordPressPluginsV1` operationId).
 func (c *Client) HostingListSuggestedWordPressPluginsV1(ctx context.Context, params *HostingListSuggestedWordPressPluginsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49172,6 +49183,9 @@ func (c *Client) HostingListSuggestedWordPressPluginsV1(ctx context.Context, par
 //
 // Use the returned `slug` values with
 // POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/install.
+//
+// To list the themes already installed on a WordPress installation, use
+// GET /api/hosting/v1/accounts/{username}/wordpress/{software}/themes.
 //
 // Corresponds with GET /api/hosting/v1/wordpress/themes (the `HostingListWordPressThemesV1` operationId).
 func (c *Client) HostingListWordPressThemesV1(ctx context.Context, params *HostingListWordPressThemesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -88868,6 +88882,9 @@ type ClientWithResponsesInterface interface {
 	// Provide the WordPress installation (software) identifier in the path. It can
 	// be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 	//
+	// To list the plugins already installed, use
+	// GET /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/available (the `HostingListAvailableWordPressPluginsV1` operationId).
@@ -89713,8 +89730,9 @@ type ClientWithResponsesInterface interface {
 	// Each website includes a `website_type` field describing the type of
 	// website detected on the underlying platform (`wordpress`, `builder`,
 	// `horizons`, `nodejs`, or `other`). Some fields, such as
-	// `vhost_type`, `username`, and `root_directory`, only apply to
-	// CloudLinux websites and are null for other platforms.
+	// `vhost_type` and `root_directory`, only apply to
+	// CloudLinux websites and are null for other platforms. `username` is null
+	// only for a website that is not on a hosting account.
 	//
 	// Use `website_types` to list only websites of a given detected type, e.g. only
 	// WordPress websites (`website_types=wordpress`) or only Node.js websites
@@ -89856,7 +89874,7 @@ type ClientWithResponsesInterface interface {
 	// Search the WordPress.org plugin directory for plugins available to install.
 	//
 	// Use the returned `slug` values with
-	// POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+	// POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -89878,7 +89896,7 @@ type ClientWithResponsesInterface interface {
 	// List curated plugin suggestions grouped by website type.
 	//
 	// Use the returned `slug` values with
-	// POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+	// POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -89891,6 +89909,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// Use the returned `slug` values with
 	// POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/install.
+	//
+	// To list the themes already installed on a WordPress installation, use
+	// GET /api/hosting/v1/accounts/{username}/wordpress/{software}/themes.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -136842,6 +136863,9 @@ func (c *ClientWithResponses) HostingActivateWordPressPluginV1WithResponse(ctx c
 // Provide the WordPress installation (software) identifier in the path. It can
 // be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 //
+// To list the plugins already installed, use
+// GET /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/available (the `HostingListAvailableWordPressPluginsV1` operationId).
@@ -137939,8 +137963,9 @@ func (c *ClientWithResponses) HostingListServiceNoticesV1WithResponse(ctx contex
 // Each website includes a `website_type` field describing the type of
 // website detected on the underlying platform (`wordpress`, `builder`,
 // `horizons`, `nodejs`, or `other`). Some fields, such as
-// `vhost_type`, `username`, and `root_directory`, only apply to
-// CloudLinux websites and are null for other platforms.
+// `vhost_type` and `root_directory`, only apply to
+// CloudLinux websites and are null for other platforms. `username` is null
+// only for a website that is not on a hosting account.
 //
 // Use `website_types` to list only websites of a given detected type, e.g. only
 // WordPress websites (`website_types=wordpress`) or only Node.js websites
@@ -138111,7 +138136,7 @@ func (c *ClientWithResponses) HostingListWordPressInstallationsV1WithResponse(ct
 // Search the WordPress.org plugin directory for plugins available to install.
 //
 // Use the returned `slug` values with
-// POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+// POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -138145,7 +138170,7 @@ func (c *ClientWithResponses) HostingCheckIfWooCommerceIsInstalledV1WithResponse
 // List curated plugin suggestions grouped by website type.
 //
 // Use the returned `slug` values with
-// POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+// POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -138164,6 +138189,9 @@ func (c *ClientWithResponses) HostingListSuggestedWordPressPluginsV1WithResponse
 //
 // Use the returned `slug` values with
 // POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/install.
+//
+// To list the themes already installed on a WordPress installation, use
+// GET /api/hosting/v1/accounts/{username}/wordpress/{software}/themes.
 //
 // Returns a wrapper object for the known response body format(s).
 //

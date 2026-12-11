@@ -13,7 +13,7 @@ import (
 var SearchCmd = &cobra.Command{
 	Use:               "search",
 	Short:             "Search WordPress plugins",
-	Long:              "Search the WordPress.org plugin directory for plugins available to install.\n\nUse the returned `slug` values with\nPOST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.",
+	Long:              "Search the WordPress.org plugin directory for plugins available to install.\n\nUse the returned `slug` values with\nPOST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.",
 	Example:           "  hostinger wordpress plugins search --search seo",
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {

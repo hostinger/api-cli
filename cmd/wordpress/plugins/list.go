@@ -13,7 +13,7 @@ import (
 var ListCmd = &cobra.Command{
 	Use:     "list [username] <software>",
 	Short:   "List available WordPress plugins",
-	Long:    "List plugins recommended for installation on a WordPress installation that are\nnot yet installed.\n\nProvide the WordPress installation (software) identifier in the path. It can\nbe obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
+	Long:    "List plugins recommended for installation on a WordPress installation that are\nnot yet installed.\n\nProvide the WordPress installation (software) identifier in the path. It can\nbe obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).\n\nTo list the plugins already installed, use\nGET /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins.\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
 	Example: "  hostinger wordpress plugins list u123456789 1232456789",
 	ValidArgsFunction: utils.CompleteArgs(&utils.ArgSource{
 		Value: "username",

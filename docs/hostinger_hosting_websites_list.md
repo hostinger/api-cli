@@ -14,8 +14,9 @@ with you.
 Each website includes a `website_type` field describing the type of
 website detected on the underlying platform (`wordpress`, `builder`,
 `horizons`, `nodejs`, or `other`). Some fields, such as
-`vhost_type`, `username`, and `root_directory`, only apply to
-CloudLinux websites and are null for other platforms.
+`vhost_type` and `root_directory`, only apply to
+CloudLinux websites and are null for other platforms. `username` is null
+only for a website that is not on a hosting account.
 
 Use `website_types` to list only websites of a given detected type, e.g. only
 WordPress websites (`website_types=wordpress`) or only Node.js websites
@@ -48,7 +49,7 @@ hostinger hosting websites list [flags]
       --order-id int              Order ID
       --page int                  Page number
       --per-page int              Number of items per page (default 25)
-      --username string           Filter by specific username
+      --username string           Filter by hosting account username
       --website-types strings     Filter by detected website type, e.g. wordpress,nodejs. Accepts a comma-separated list. (one of: wordpress, builder, horizons, nodejs, other)
 ```
 

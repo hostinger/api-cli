@@ -9,6 +9,9 @@ List WordPress themes available to install.
 Use the returned `slug` values with
 POST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/install.
 
+To list the themes already installed on a WordPress installation, use
+GET /api/hosting/v1/accounts/{username}/wordpress/{software}/themes.
+
 ```
 hostinger wordpress themes list [flags]
 ```

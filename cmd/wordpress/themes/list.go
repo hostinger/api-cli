@@ -13,7 +13,7 @@ import (
 var ListCmd = &cobra.Command{
 	Use:               "list",
 	Short:             "List WordPress themes",
-	Long:              "List WordPress themes available to install.\n\nUse the returned `slug` values with\nPOST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/install.",
+	Long:              "List WordPress themes available to install.\n\nUse the returned `slug` values with\nPOST /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/install.\n\nTo list the themes already installed on a WordPress installation, use\nGET /api/hosting/v1/accounts/{username}/wordpress/{software}/themes.",
 	Example:           "  hostinger wordpress themes list",
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {

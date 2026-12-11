@@ -13,7 +13,7 @@ import (
 var ListSuggestedCmd = &cobra.Command{
 	Use:               "list-suggested",
 	Short:             "List suggested WordPress plugins",
-	Long:              "List curated plugin suggestions grouped by website type.\n\nUse the returned `slug` values with\nPOST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.",
+	Long:              "List curated plugin suggestions grouped by website type.\n\nUse the returned `slug` values with\nPOST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.",
 	Example:           "  hostinger wordpress plugins list-suggested",
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {

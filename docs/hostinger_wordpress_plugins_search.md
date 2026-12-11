@@ -7,7 +7,7 @@ Search WordPress plugins
 Search the WordPress.org plugin directory for plugins available to install.
 
 Use the returned `slug` values with
-POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 
 ```
 hostinger wordpress plugins search [flags]
