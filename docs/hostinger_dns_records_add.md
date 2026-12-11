@@ -17,7 +17,8 @@ Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real ma
 the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 and DMARC), because they would block the new mail setup.
 
-To replace existing values, use the update DNS records endpoint.
+To change one existing value, use the update one DNS record endpoint. To remove one, use the
+delete DNS records endpoint with `content`.
 
 Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
 

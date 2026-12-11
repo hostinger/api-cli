@@ -34,5 +34,6 @@ hostinger dns records [flags]
 * [hostinger dns records list](hostinger_dns_records_list.md)	 - Get DNS records
 * [hostinger dns records reset](hostinger_dns_records_reset.md)	 - Reset DNS records
 * [hostinger dns records update](hostinger_dns_records_update.md)	 - Update DNS records
+* [hostinger dns records update-one](hostinger_dns_records_update-one.md)	 - Update one DNS record
 * [hostinger dns records validate](hostinger_dns_records_validate.md)	 - Validate DNS records
 

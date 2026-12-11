@@ -569,6 +569,48 @@ func (e DNSV1ZoneRecordStoreRequestType) Valid() bool {
 	}
 }
 
+// Defines values for DNSV1ZoneRecordUpdateRequestType.
+const (
+	DNSV1ZoneRecordUpdateRequestTypeA     DNSV1ZoneRecordUpdateRequestType = "A"
+	DNSV1ZoneRecordUpdateRequestTypeAAAA  DNSV1ZoneRecordUpdateRequestType = "AAAA"
+	DNSV1ZoneRecordUpdateRequestTypeALIAS DNSV1ZoneRecordUpdateRequestType = "ALIAS"
+	DNSV1ZoneRecordUpdateRequestTypeCAA   DNSV1ZoneRecordUpdateRequestType = "CAA"
+	DNSV1ZoneRecordUpdateRequestTypeCNAME DNSV1ZoneRecordUpdateRequestType = "CNAME"
+	DNSV1ZoneRecordUpdateRequestTypeMX    DNSV1ZoneRecordUpdateRequestType = "MX"
+	DNSV1ZoneRecordUpdateRequestTypeNS    DNSV1ZoneRecordUpdateRequestType = "NS"
+	DNSV1ZoneRecordUpdateRequestTypeSOA   DNSV1ZoneRecordUpdateRequestType = "SOA"
+	DNSV1ZoneRecordUpdateRequestTypeSRV   DNSV1ZoneRecordUpdateRequestType = "SRV"
+	DNSV1ZoneRecordUpdateRequestTypeTXT   DNSV1ZoneRecordUpdateRequestType = "TXT"
+)
+
+// Valid indicates whether the value is a known member of the DNSV1ZoneRecordUpdateRequestType enum.
+func (e DNSV1ZoneRecordUpdateRequestType) Valid() bool {
+	switch e {
+	case DNSV1ZoneRecordUpdateRequestTypeA:
+		return true
+	case DNSV1ZoneRecordUpdateRequestTypeAAAA:
+		return true
+	case DNSV1ZoneRecordUpdateRequestTypeALIAS:
+		return true
+	case DNSV1ZoneRecordUpdateRequestTypeCAA:
+		return true
+	case DNSV1ZoneRecordUpdateRequestTypeCNAME:
+		return true
+	case DNSV1ZoneRecordUpdateRequestTypeMX:
+		return true
+	case DNSV1ZoneRecordUpdateRequestTypeNS:
+		return true
+	case DNSV1ZoneRecordUpdateRequestTypeSOA:
+		return true
+	case DNSV1ZoneRecordUpdateRequestTypeSRV:
+		return true
+	case DNSV1ZoneRecordUpdateRequestTypeTXT:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DNSV1ZoneRecordResourceType.
 const (
 	DNSV1ZoneRecordResourceTypeA     DNSV1ZoneRecordResourceType = "A"
@@ -10723,6 +10765,15 @@ type DNSV1SnapshotSnapshotWithContentResource struct {
 type DNSV1ZoneDestroyRequest struct {
 	// Filters Filter records for deletion
 	Filters []struct {
+		// Content Value of the one record to delete, as returned by the zone records list.
+		// When omitted, every record with this name and type is deleted.
+		// When no record has this value, nothing is deleted and the response is `404`.
+		// When another value of this name and type is disabled, nothing is deleted
+		// and the response is `409`.
+		//
+		// Example: 192.0.2.1
+		Content *string `json:"content,omitempty"`
+
 		// Name Name of the record
 		//
 		// Example: @
@@ -10783,6 +10834,39 @@ type DNSV1ZoneRecordStoreRequest struct {
 //
 // Example: TXT
 type DNSV1ZoneRecordStoreRequestType string
+
+// DNSV1ZoneRecordUpdateRequest defines model for DNS.V1.Zone.Record.UpdateRequest.
+type DNSV1ZoneRecordUpdateRequest struct {
+	// Content Current value of the one record to change, as returned by the zone records list
+	//
+	// Example: google-site-verification=abc123
+	Content string `json:"content"`
+
+	// Name Name of the record: `@` for the domain itself, or a subdomain such as `www`
+	//
+	// Example: @
+	Name string `json:"name"`
+
+	// NewContent Value that replaces `content`
+	//
+	// Example: google-site-verification=def456
+	NewContent string `json:"new_content"`
+
+	// Ttl TTL (Time-To-Live) in seconds for every value of this name and type. Kept when omitted
+	//
+	// Example: 3600
+	Ttl *int `json:"ttl,omitempty"`
+
+	// Type Type of the record
+	//
+	// Example: TXT
+	Type DNSV1ZoneRecordUpdateRequestType `json:"type"`
+}
+
+// DNSV1ZoneRecordUpdateRequestType Type of the record
+//
+// Example: TXT
+type DNSV1ZoneRecordUpdateRequestType string
 
 // DNSV1ZoneRecordCollection Array of [`DNS.V1.Zone.RecordResource`](#model/dnsv1zonerecordresource)
 type DNSV1ZoneRecordCollection = []DNSV1ZoneRecordResource
@@ -25252,7 +25336,12 @@ type BillingRenewSubscriptionV1JSONRequestBody = BillingV1SubscriptionRenewalRen
 type DNSDeleteDNSRecordsV1JSONRequestBody = DNSV1ZoneDestroyRequest
 
 // DNSUpdateDNSRecordsV1JSONRequestBody defines body for DNSUpdateDNSRecordsV1 for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type DNSUpdateDNSRecordsV1JSONRequestBody = DNSV1ZoneUpdateRequest
+
+// DNSUpdateOneDNSRecordV1JSONRequestBody defines body for DNSUpdateOneDNSRecordV1 for application/json ContentType.
+type DNSUpdateOneDNSRecordV1JSONRequestBody = DNSV1ZoneRecordUpdateRequest
 
 // DNSAddDNSRecordV1JSONRequestBody defines body for DNSAddDNSRecordV1 for application/json ContentType.
 type DNSAddDNSRecordV1JSONRequestBody = DNSV1ZoneRecordStoreRequest
@@ -28408,11 +28497,16 @@ type ClientInterface interface {
 	//
 	// Delete DNS records for the selected domain.
 	//
-	// To filter which records to delete, add the `name` of the record and `type` to the filter.
+	// Each filter selects records by `name` and `type`. Add `content` to delete only the one record with
+	// that value and keep the others; it is matched like in the update one DNS record endpoint, and if no
+	// record matches a filter's `content`, nothing is deleted and the response is `404`. If a disabled value
+	// would stay in a set that loses a value this way, nothing is deleted and the response is `409`, because
+	// deleting would enable it; change it in hPanel first. Without `content`,
+	// every record with that name and type is deleted, for example all `TXT` records at `@`, including SPF
+	// and verification records.
 	// Multiple filters can be provided with single request.
 	//
-	// If you have multiple records with the same name and type, and you want to delete only part of them,
-	// refer to the `Update zone records` endpoint.
+	// To change one value instead of deleting it, use the update one DNS record endpoint.
 	//
 	// Use this endpoint to remove specific DNS records from domains.
 	//
@@ -28425,11 +28519,16 @@ type ClientInterface interface {
 	//
 	// Delete DNS records for the selected domain.
 	//
-	// To filter which records to delete, add the `name` of the record and `type` to the filter.
+	// Each filter selects records by `name` and `type`. Add `content` to delete only the one record with
+	// that value and keep the others; it is matched like in the update one DNS record endpoint, and if no
+	// record matches a filter's `content`, nothing is deleted and the response is `404`. If a disabled value
+	// would stay in a set that loses a value this way, nothing is deleted and the response is `409`, because
+	// deleting would enable it; change it in hPanel first. Without `content`,
+	// every record with that name and type is deleted, for example all `TXT` records at `@`, including SPF
+	// and verification records.
 	// Multiple filters can be provided with single request.
 	//
-	// If you have multiple records with the same name and type, and you want to delete only part of them,
-	// refer to the `Update zone records` endpoint.
+	// To change one value instead of deleting it, use the update one DNS record endpoint.
 	//
 	// Use this endpoint to remove specific DNS records from domains.
 	//
@@ -28449,6 +28548,9 @@ type ClientInterface interface {
 
 	// DNSUpdateDNSRecordsV1WithBody Update DNS records
 	//
+	// Deprecated: to add a record use the add DNS record endpoint, to change one value use the update one
+	// DNS record endpoint, to remove one value use the delete DNS records endpoint with `content`.
+	//
 	// Update DNS records for the selected domain.
 	//
 	// Using `overwrite = true` will replace existing records with the provided ones.
@@ -28459,9 +28561,14 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/dns/v1/zones/{domain} (the `DNSUpdateDNSRecordsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DNSUpdateDNSRecordsV1WithBody(ctx context.Context, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DNSUpdateDNSRecordsV1 Update DNS records
+	//
+	// Deprecated: to add a record use the add DNS record endpoint, to change one value use the update one
+	// DNS record endpoint, to remove one value use the delete DNS records endpoint with `content`.
 	//
 	// Update DNS records for the selected domain.
 	//
@@ -28473,7 +28580,61 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/dns/v1/zones/{domain} (the `DNSUpdateDNSRecordsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DNSUpdateDNSRecordsV1(ctx context.Context, domain Domain, body DNSUpdateDNSRecordsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DNSUpdateOneDNSRecordV1WithBody Update one DNS record
+	//
+	// Replace the value of exactly one DNS record of the selected domain.
+	//
+	// The record is found by `name`, `type` and its current value in `content`, and its value is replaced
+	// with `new_content`. Every other value with the same name and type is kept. If no record matches,
+	// nothing changes and the response is `404`. `content` is matched the way the zone records list shows
+	// it; a trailing dot on `CNAME`, `MX`, `NS` and `SRV` targets and quotes around `TXT` values are optional,
+	// and names and targets are compared in any letter case (`TXT` text is compared exactly).
+	//
+	// If any value with this name and type is disabled, the response is `409` and nothing changes, because
+	// writing the set back would enable it. Change such records with the update DNS records endpoint.
+	//
+	// The record set is read and then written back, which is not atomic: a change made to the same
+	// name and type in between is overwritten. Do not change the same name and type in parallel.
+	//
+	// To add a value, use the add DNS record endpoint. To remove one, use the delete DNS records endpoint
+	// with `content`.
+	//
+	// Use this endpoint to change one record, such as an `A` record's IP address or one `TXT` value.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/dns/v1/zones/{domain}/records (the `DNSUpdateOneDNSRecordV1` operationId).
+	DNSUpdateOneDNSRecordV1WithBody(ctx context.Context, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DNSUpdateOneDNSRecordV1 Update one DNS record
+	//
+	// Replace the value of exactly one DNS record of the selected domain.
+	//
+	// The record is found by `name`, `type` and its current value in `content`, and its value is replaced
+	// with `new_content`. Every other value with the same name and type is kept. If no record matches,
+	// nothing changes and the response is `404`. `content` is matched the way the zone records list shows
+	// it; a trailing dot on `CNAME`, `MX`, `NS` and `SRV` targets and quotes around `TXT` values are optional,
+	// and names and targets are compared in any letter case (`TXT` text is compared exactly).
+	//
+	// If any value with this name and type is disabled, the response is `409` and nothing changes, because
+	// writing the set back would enable it. Change such records with the update DNS records endpoint.
+	//
+	// The record set is read and then written back, which is not atomic: a change made to the same
+	// name and type in between is overwritten. Do not change the same name and type in parallel.
+	//
+	// To add a value, use the add DNS record endpoint. To remove one, use the delete DNS records endpoint
+	// with `content`.
+	//
+	// Use this endpoint to change one record, such as an `A` record's IP address or one `TXT` value.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/dns/v1/zones/{domain}/records (the `DNSUpdateOneDNSRecordV1` operationId).
+	DNSUpdateOneDNSRecordV1(ctx context.Context, domain Domain, body DNSUpdateOneDNSRecordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DNSAddDNSRecordV1WithBody Add DNS record
 	//
@@ -28490,7 +28651,8 @@ type ClientInterface interface {
 	// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 	// and DMARC), because they would block the new mail setup.
 	//
-	// To replace existing values, use the update DNS records endpoint.
+	// To change one existing value, use the update one DNS record endpoint. To remove one, use the
+	// delete DNS records endpoint with `content`.
 	//
 	// Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
 	//
@@ -28514,7 +28676,8 @@ type ClientInterface interface {
 	// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 	// and DMARC), because they would block the new mail setup.
 	//
-	// To replace existing values, use the update DNS records endpoint.
+	// To change one existing value, use the update one DNS record endpoint. To remove one, use the
+	// delete DNS records endpoint with `content`.
 	//
 	// Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
 	//
@@ -40015,11 +40178,16 @@ func (c *Client) DNSRestoreDNSSnapshotV1(ctx context.Context, domain Domain, sna
 //
 // Delete DNS records for the selected domain.
 //
-// To filter which records to delete, add the `name` of the record and `type` to the filter.
+// Each filter selects records by `name` and `type`. Add `content` to delete only the one record with
+// that value and keep the others; it is matched like in the update one DNS record endpoint, and if no
+// record matches a filter's `content`, nothing is deleted and the response is `404`. If a disabled value
+// would stay in a set that loses a value this way, nothing is deleted and the response is `409`, because
+// deleting would enable it; change it in hPanel first. Without `content`,
+// every record with that name and type is deleted, for example all `TXT` records at `@`, including SPF
+// and verification records.
 // Multiple filters can be provided with single request.
 //
-// If you have multiple records with the same name and type, and you want to delete only part of them,
-// refer to the `Update zone records` endpoint.
+// To change one value instead of deleting it, use the update one DNS record endpoint.
 //
 // Use this endpoint to remove specific DNS records from domains.
 //
@@ -40042,11 +40210,16 @@ func (c *Client) DNSDeleteDNSRecordsV1WithBody(ctx context.Context, domain Domai
 //
 // Delete DNS records for the selected domain.
 //
-// To filter which records to delete, add the `name` of the record and `type` to the filter.
+// Each filter selects records by `name` and `type`. Add `content` to delete only the one record with
+// that value and keep the others; it is matched like in the update one DNS record endpoint, and if no
+// record matches a filter's `content`, nothing is deleted and the response is `404`. If a disabled value
+// would stay in a set that loses a value this way, nothing is deleted and the response is `409`, because
+// deleting would enable it; change it in hPanel first. Without `content`,
+// every record with that name and type is deleted, for example all `TXT` records at `@`, including SPF
+// and verification records.
 // Multiple filters can be provided with single request.
 //
-// If you have multiple records with the same name and type, and you want to delete only part of them,
-// refer to the `Update zone records` endpoint.
+// To change one value instead of deleting it, use the update one DNS record endpoint.
 //
 // Use this endpoint to remove specific DNS records from domains.
 //
@@ -40086,6 +40259,9 @@ func (c *Client) DNSGetDNSRecordsV1(ctx context.Context, domain Domain, reqEdito
 
 // DNSUpdateDNSRecordsV1WithBody Update DNS records
 //
+// Deprecated: to add a record use the add DNS record endpoint, to change one value use the update one
+// DNS record endpoint, to remove one value use the delete DNS records endpoint with `content`.
+//
 // Update DNS records for the selected domain.
 //
 // Using `overwrite = true` will replace existing records with the provided ones.
@@ -40096,6 +40272,7 @@ func (c *Client) DNSGetDNSRecordsV1(ctx context.Context, domain Domain, reqEdito
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/dns/v1/zones/{domain} (the `DNSUpdateDNSRecordsV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) DNSUpdateDNSRecordsV1WithBody(ctx context.Context, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDNSUpdateDNSRecordsV1RequestWithBody(c.Server, domain, contentType, body)
 	if err != nil {
@@ -40110,6 +40287,9 @@ func (c *Client) DNSUpdateDNSRecordsV1WithBody(ctx context.Context, domain Domai
 
 // DNSUpdateDNSRecordsV1 Update DNS records
 //
+// Deprecated: to add a record use the add DNS record endpoint, to change one value use the update one
+// DNS record endpoint, to remove one value use the delete DNS records endpoint with `content`.
+//
 // Update DNS records for the selected domain.
 //
 // Using `overwrite = true` will replace existing records with the provided ones.
@@ -40120,8 +40300,81 @@ func (c *Client) DNSUpdateDNSRecordsV1WithBody(ctx context.Context, domain Domai
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/dns/v1/zones/{domain} (the `DNSUpdateDNSRecordsV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) DNSUpdateDNSRecordsV1(ctx context.Context, domain Domain, body DNSUpdateDNSRecordsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDNSUpdateDNSRecordsV1Request(c.Server, domain, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DNSUpdateOneDNSRecordV1WithBody Update one DNS record
+//
+// Replace the value of exactly one DNS record of the selected domain.
+//
+// The record is found by `name`, `type` and its current value in `content`, and its value is replaced
+// with `new_content`. Every other value with the same name and type is kept. If no record matches,
+// nothing changes and the response is `404`. `content` is matched the way the zone records list shows
+// it; a trailing dot on `CNAME`, `MX`, `NS` and `SRV` targets and quotes around `TXT` values are optional,
+// and names and targets are compared in any letter case (`TXT` text is compared exactly).
+//
+// If any value with this name and type is disabled, the response is `409` and nothing changes, because
+// writing the set back would enable it. Change such records with the update DNS records endpoint.
+//
+// The record set is read and then written back, which is not atomic: a change made to the same
+// name and type in between is overwritten. Do not change the same name and type in parallel.
+//
+// To add a value, use the add DNS record endpoint. To remove one, use the delete DNS records endpoint
+// with `content`.
+//
+// Use this endpoint to change one record, such as an `A` record's IP address or one `TXT` value.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/dns/v1/zones/{domain}/records (the `DNSUpdateOneDNSRecordV1` operationId).
+func (c *Client) DNSUpdateOneDNSRecordV1WithBody(ctx context.Context, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDNSUpdateOneDNSRecordV1RequestWithBody(c.Server, domain, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DNSUpdateOneDNSRecordV1 Update one DNS record
+//
+// Replace the value of exactly one DNS record of the selected domain.
+//
+// The record is found by `name`, `type` and its current value in `content`, and its value is replaced
+// with `new_content`. Every other value with the same name and type is kept. If no record matches,
+// nothing changes and the response is `404`. `content` is matched the way the zone records list shows
+// it; a trailing dot on `CNAME`, `MX`, `NS` and `SRV` targets and quotes around `TXT` values are optional,
+// and names and targets are compared in any letter case (`TXT` text is compared exactly).
+//
+// If any value with this name and type is disabled, the response is `409` and nothing changes, because
+// writing the set back would enable it. Change such records with the update DNS records endpoint.
+//
+// The record set is read and then written back, which is not atomic: a change made to the same
+// name and type in between is overwritten. Do not change the same name and type in parallel.
+//
+// To add a value, use the add DNS record endpoint. To remove one, use the delete DNS records endpoint
+// with `content`.
+//
+// Use this endpoint to change one record, such as an `A` record's IP address or one `TXT` value.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/dns/v1/zones/{domain}/records (the `DNSUpdateOneDNSRecordV1` operationId).
+func (c *Client) DNSUpdateOneDNSRecordV1(ctx context.Context, domain Domain, body DNSUpdateOneDNSRecordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDNSUpdateOneDNSRecordV1Request(c.Server, domain, body)
 	if err != nil {
 		return nil, err
 	}
@@ -40147,7 +40400,8 @@ func (c *Client) DNSUpdateDNSRecordsV1(ctx context.Context, domain Domain, body 
 // the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 // and DMARC), because they would block the new mail setup.
 //
-// To replace existing values, use the update DNS records endpoint.
+// To change one existing value, use the update one DNS record endpoint. To remove one, use the
+// delete DNS records endpoint with `content`.
 //
 // Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
 //
@@ -40181,7 +40435,8 @@ func (c *Client) DNSAddDNSRecordV1WithBody(ctx context.Context, domain Domain, c
 // the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 // and DMARC), because they would block the new mail setup.
 //
-// To replace existing values, use the update DNS records endpoint.
+// To change one existing value, use the update one DNS record endpoint. To remove one, use the
+// delete DNS records endpoint with `content`.
 //
 // Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
 //
@@ -59334,6 +59589,53 @@ func NewDNSUpdateDNSRecordsV1RequestWithBody(server string, domain Domain, conte
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDNSUpdateOneDNSRecordV1Request calls the generic DNSUpdateOneDNSRecordV1 builder with application/json body
+func NewDNSUpdateOneDNSRecordV1Request(server string, domain Domain, body DNSUpdateOneDNSRecordV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDNSUpdateOneDNSRecordV1RequestWithBody(server, domain, "application/json", bodyReader)
+}
+
+// NewDNSUpdateOneDNSRecordV1RequestWithBody constructs an http.Request for the DNSUpdateOneDNSRecordV1 method, with any body, and a specified content type
+func NewDNSUpdateOneDNSRecordV1RequestWithBody(server string, domain Domain, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/dns/v1/zones/" + pathParam0 + "/records"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -83736,11 +84038,16 @@ type ClientWithResponsesInterface interface {
 	//
 	// Delete DNS records for the selected domain.
 	//
-	// To filter which records to delete, add the `name` of the record and `type` to the filter.
+	// Each filter selects records by `name` and `type`. Add `content` to delete only the one record with
+	// that value and keep the others; it is matched like in the update one DNS record endpoint, and if no
+	// record matches a filter's `content`, nothing is deleted and the response is `404`. If a disabled value
+	// would stay in a set that loses a value this way, nothing is deleted and the response is `409`, because
+	// deleting would enable it; change it in hPanel first. Without `content`,
+	// every record with that name and type is deleted, for example all `TXT` records at `@`, including SPF
+	// and verification records.
 	// Multiple filters can be provided with single request.
 	//
-	// If you have multiple records with the same name and type, and you want to delete only part of them,
-	// refer to the `Update zone records` endpoint.
+	// To change one value instead of deleting it, use the update one DNS record endpoint.
 	//
 	// Use this endpoint to remove specific DNS records from domains.
 	//
@@ -83753,11 +84060,16 @@ type ClientWithResponsesInterface interface {
 	//
 	// Delete DNS records for the selected domain.
 	//
-	// To filter which records to delete, add the `name` of the record and `type` to the filter.
+	// Each filter selects records by `name` and `type`. Add `content` to delete only the one record with
+	// that value and keep the others; it is matched like in the update one DNS record endpoint, and if no
+	// record matches a filter's `content`, nothing is deleted and the response is `404`. If a disabled value
+	// would stay in a set that loses a value this way, nothing is deleted and the response is `409`, because
+	// deleting would enable it; change it in hPanel first. Without `content`,
+	// every record with that name and type is deleted, for example all `TXT` records at `@`, including SPF
+	// and verification records.
 	// Multiple filters can be provided with single request.
 	//
-	// If you have multiple records with the same name and type, and you want to delete only part of them,
-	// refer to the `Update zone records` endpoint.
+	// To change one value instead of deleting it, use the update one DNS record endpoint.
 	//
 	// Use this endpoint to remove specific DNS records from domains.
 	//
@@ -83779,6 +84091,9 @@ type ClientWithResponsesInterface interface {
 
 	// DNSUpdateDNSRecordsV1WithBodyWithResponse Update DNS records
 	//
+	// Deprecated: to add a record use the add DNS record endpoint, to change one value use the update one
+	// DNS record endpoint, to remove one value use the delete DNS records endpoint with `content`.
+	//
 	// Update DNS records for the selected domain.
 	//
 	// Using `overwrite = true` will replace existing records with the provided ones.
@@ -83789,9 +84104,14 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/dns/v1/zones/{domain} (the `DNSUpdateDNSRecordsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DNSUpdateDNSRecordsV1WithBodyWithResponse(ctx context.Context, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DNSUpdateDNSRecordsV1Response, error)
 
 	// DNSUpdateDNSRecordsV1WithResponse Update DNS records
+	//
+	// Deprecated: to add a record use the add DNS record endpoint, to change one value use the update one
+	// DNS record endpoint, to remove one value use the delete DNS records endpoint with `content`.
 	//
 	// Update DNS records for the selected domain.
 	//
@@ -83803,7 +84123,61 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/dns/v1/zones/{domain} (the `DNSUpdateDNSRecordsV1` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DNSUpdateDNSRecordsV1WithResponse(ctx context.Context, domain Domain, body DNSUpdateDNSRecordsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DNSUpdateDNSRecordsV1Response, error)
+
+	// DNSUpdateOneDNSRecordV1WithBodyWithResponse Update one DNS record
+	//
+	// Replace the value of exactly one DNS record of the selected domain.
+	//
+	// The record is found by `name`, `type` and its current value in `content`, and its value is replaced
+	// with `new_content`. Every other value with the same name and type is kept. If no record matches,
+	// nothing changes and the response is `404`. `content` is matched the way the zone records list shows
+	// it; a trailing dot on `CNAME`, `MX`, `NS` and `SRV` targets and quotes around `TXT` values are optional,
+	// and names and targets are compared in any letter case (`TXT` text is compared exactly).
+	//
+	// If any value with this name and type is disabled, the response is `409` and nothing changes, because
+	// writing the set back would enable it. Change such records with the update DNS records endpoint.
+	//
+	// The record set is read and then written back, which is not atomic: a change made to the same
+	// name and type in between is overwritten. Do not change the same name and type in parallel.
+	//
+	// To add a value, use the add DNS record endpoint. To remove one, use the delete DNS records endpoint
+	// with `content`.
+	//
+	// Use this endpoint to change one record, such as an `A` record's IP address or one `TXT` value.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/dns/v1/zones/{domain}/records (the `DNSUpdateOneDNSRecordV1` operationId).
+	DNSUpdateOneDNSRecordV1WithBodyWithResponse(ctx context.Context, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DNSUpdateOneDNSRecordV1Response, error)
+
+	// DNSUpdateOneDNSRecordV1WithResponse Update one DNS record
+	//
+	// Replace the value of exactly one DNS record of the selected domain.
+	//
+	// The record is found by `name`, `type` and its current value in `content`, and its value is replaced
+	// with `new_content`. Every other value with the same name and type is kept. If no record matches,
+	// nothing changes and the response is `404`. `content` is matched the way the zone records list shows
+	// it; a trailing dot on `CNAME`, `MX`, `NS` and `SRV` targets and quotes around `TXT` values are optional,
+	// and names and targets are compared in any letter case (`TXT` text is compared exactly).
+	//
+	// If any value with this name and type is disabled, the response is `409` and nothing changes, because
+	// writing the set back would enable it. Change such records with the update DNS records endpoint.
+	//
+	// The record set is read and then written back, which is not atomic: a change made to the same
+	// name and type in between is overwritten. Do not change the same name and type in parallel.
+	//
+	// To add a value, use the add DNS record endpoint. To remove one, use the delete DNS records endpoint
+	// with `content`.
+	//
+	// Use this endpoint to change one record, such as an `A` record's IP address or one `TXT` value.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/dns/v1/zones/{domain}/records (the `DNSUpdateOneDNSRecordV1` operationId).
+	DNSUpdateOneDNSRecordV1WithResponse(ctx context.Context, domain Domain, body DNSUpdateOneDNSRecordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DNSUpdateOneDNSRecordV1Response, error)
 
 	// DNSAddDNSRecordV1WithBodyWithResponse Add DNS record
 	//
@@ -83820,7 +84194,8 @@ type ClientWithResponsesInterface interface {
 	// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 	// and DMARC), because they would block the new mail setup.
 	//
-	// To replace existing values, use the update DNS records endpoint.
+	// To change one existing value, use the update one DNS record endpoint. To remove one, use the
+	// delete DNS records endpoint with `content`.
 	//
 	// Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
 	//
@@ -83844,7 +84219,8 @@ type ClientWithResponsesInterface interface {
 	// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 	// and DMARC), because they would block the new mail setup.
 	//
-	// To replace existing values, use the update DNS records endpoint.
+	// To change one existing value, use the update one DNS record endpoint. To remove one, use the
+	// delete DNS records endpoint with `content`.
 	//
 	// Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
 	//
@@ -98088,6 +98464,11 @@ func (r DNSRestoreDNSSnapshotV1Response) ContentType() string {
 	return ""
 }
 
+// DNSDeleteDNSRecordsV1Response409Headers the declared response headers of an HTTP 409 response for DNSDeleteDNSRecordsV1
+type DNSDeleteDNSRecordsV1Response409Headers struct {
+	RetryAfter *int
+}
+
 type DNSDeleteDNSRecordsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -98095,10 +98476,16 @@ type DNSDeleteDNSRecordsV1Response struct {
 	JSON200 *CommonSuccessEmptyResource
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *CommonResponseUnprocessableContentResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *DNSDeleteDNSRecordsV1Response409Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -98109,6 +98496,16 @@ func (r DNSDeleteDNSRecordsV1Response) GetJSON200() *CommonSuccessEmptyResource 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DNSDeleteDNSRecordsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DNSDeleteDNSRecordsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DNSDeleteDNSRecordsV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -98261,6 +98658,89 @@ func (r DNSUpdateDNSRecordsV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r DNSUpdateDNSRecordsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// DNSUpdateOneDNSRecordV1Response409Headers the declared response headers of an HTTP 409 response for DNSUpdateOneDNSRecordV1
+type DNSUpdateOneDNSRecordV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type DNSUpdateOneDNSRecordV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *DNSUpdateOneDNSRecordV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DNSUpdateOneDNSRecordV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DNSUpdateOneDNSRecordV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DNSUpdateOneDNSRecordV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DNSUpdateOneDNSRecordV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DNSUpdateOneDNSRecordV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DNSUpdateOneDNSRecordV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DNSUpdateOneDNSRecordV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DNSUpdateOneDNSRecordV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DNSUpdateOneDNSRecordV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DNSUpdateOneDNSRecordV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -129758,11 +130238,16 @@ func (c *ClientWithResponses) DNSRestoreDNSSnapshotV1WithResponse(ctx context.Co
 //
 // Delete DNS records for the selected domain.
 //
-// To filter which records to delete, add the `name` of the record and `type` to the filter.
+// Each filter selects records by `name` and `type`. Add `content` to delete only the one record with
+// that value and keep the others; it is matched like in the update one DNS record endpoint, and if no
+// record matches a filter's `content`, nothing is deleted and the response is `404`. If a disabled value
+// would stay in a set that loses a value this way, nothing is deleted and the response is `409`, because
+// deleting would enable it; change it in hPanel first. Without `content`,
+// every record with that name and type is deleted, for example all `TXT` records at `@`, including SPF
+// and verification records.
 // Multiple filters can be provided with single request.
 //
-// If you have multiple records with the same name and type, and you want to delete only part of them,
-// refer to the `Update zone records` endpoint.
+// To change one value instead of deleting it, use the update one DNS record endpoint.
 //
 // Use this endpoint to remove specific DNS records from domains.
 //
@@ -129781,11 +130266,16 @@ func (c *ClientWithResponses) DNSDeleteDNSRecordsV1WithBodyWithResponse(ctx cont
 //
 // Delete DNS records for the selected domain.
 //
-// To filter which records to delete, add the `name` of the record and `type` to the filter.
+// Each filter selects records by `name` and `type`. Add `content` to delete only the one record with
+// that value and keep the others; it is matched like in the update one DNS record endpoint, and if no
+// record matches a filter's `content`, nothing is deleted and the response is `404`. If a disabled value
+// would stay in a set that loses a value this way, nothing is deleted and the response is `409`, because
+// deleting would enable it; change it in hPanel first. Without `content`,
+// every record with that name and type is deleted, for example all `TXT` records at `@`, including SPF
+// and verification records.
 // Multiple filters can be provided with single request.
 //
-// If you have multiple records with the same name and type, and you want to delete only part of them,
-// refer to the `Update zone records` endpoint.
+// To change one value instead of deleting it, use the update one DNS record endpoint.
 //
 // Use this endpoint to remove specific DNS records from domains.
 //
@@ -129819,6 +130309,9 @@ func (c *ClientWithResponses) DNSGetDNSRecordsV1WithResponse(ctx context.Context
 
 // DNSUpdateDNSRecordsV1WithBodyWithResponse Update DNS records
 //
+// Deprecated: to add a record use the add DNS record endpoint, to change one value use the update one
+// DNS record endpoint, to remove one value use the delete DNS records endpoint with `content`.
+//
 // Update DNS records for the selected domain.
 //
 // Using `overwrite = true` will replace existing records with the provided ones.
@@ -129829,6 +130322,8 @@ func (c *ClientWithResponses) DNSGetDNSRecordsV1WithResponse(ctx context.Context
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/dns/v1/zones/{domain} (the `DNSUpdateDNSRecordsV1` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) DNSUpdateDNSRecordsV1WithBodyWithResponse(ctx context.Context, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DNSUpdateDNSRecordsV1Response, error) {
 	rsp, err := c.DNSUpdateDNSRecordsV1WithBody(ctx, domain, contentType, body, reqEditors...)
 	if err != nil {
@@ -129838,6 +130333,9 @@ func (c *ClientWithResponses) DNSUpdateDNSRecordsV1WithBodyWithResponse(ctx cont
 }
 
 // DNSUpdateDNSRecordsV1WithResponse Update DNS records
+//
+// Deprecated: to add a record use the add DNS record endpoint, to change one value use the update one
+// DNS record endpoint, to remove one value use the delete DNS records endpoint with `content`.
 //
 // Update DNS records for the selected domain.
 //
@@ -129849,12 +130347,77 @@ func (c *ClientWithResponses) DNSUpdateDNSRecordsV1WithBodyWithResponse(ctx cont
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/dns/v1/zones/{domain} (the `DNSUpdateDNSRecordsV1` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) DNSUpdateDNSRecordsV1WithResponse(ctx context.Context, domain Domain, body DNSUpdateDNSRecordsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DNSUpdateDNSRecordsV1Response, error) {
 	rsp, err := c.DNSUpdateDNSRecordsV1(ctx, domain, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseDNSUpdateDNSRecordsV1Response(rsp)
+}
+
+// DNSUpdateOneDNSRecordV1WithBodyWithResponse Update one DNS record
+//
+// Replace the value of exactly one DNS record of the selected domain.
+//
+// The record is found by `name`, `type` and its current value in `content`, and its value is replaced
+// with `new_content`. Every other value with the same name and type is kept. If no record matches,
+// nothing changes and the response is `404`. `content` is matched the way the zone records list shows
+// it; a trailing dot on `CNAME`, `MX`, `NS` and `SRV` targets and quotes around `TXT` values are optional,
+// and names and targets are compared in any letter case (`TXT` text is compared exactly).
+//
+// If any value with this name and type is disabled, the response is `409` and nothing changes, because
+// writing the set back would enable it. Change such records with the update DNS records endpoint.
+//
+// The record set is read and then written back, which is not atomic: a change made to the same
+// name and type in between is overwritten. Do not change the same name and type in parallel.
+//
+// To add a value, use the add DNS record endpoint. To remove one, use the delete DNS records endpoint
+// with `content`.
+//
+// Use this endpoint to change one record, such as an `A` record's IP address or one `TXT` value.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/dns/v1/zones/{domain}/records (the `DNSUpdateOneDNSRecordV1` operationId).
+func (c *ClientWithResponses) DNSUpdateOneDNSRecordV1WithBodyWithResponse(ctx context.Context, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DNSUpdateOneDNSRecordV1Response, error) {
+	rsp, err := c.DNSUpdateOneDNSRecordV1WithBody(ctx, domain, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDNSUpdateOneDNSRecordV1Response(rsp)
+}
+
+// DNSUpdateOneDNSRecordV1WithResponse Update one DNS record
+//
+// Replace the value of exactly one DNS record of the selected domain.
+//
+// The record is found by `name`, `type` and its current value in `content`, and its value is replaced
+// with `new_content`. Every other value with the same name and type is kept. If no record matches,
+// nothing changes and the response is `404`. `content` is matched the way the zone records list shows
+// it; a trailing dot on `CNAME`, `MX`, `NS` and `SRV` targets and quotes around `TXT` values are optional,
+// and names and targets are compared in any letter case (`TXT` text is compared exactly).
+//
+// If any value with this name and type is disabled, the response is `409` and nothing changes, because
+// writing the set back would enable it. Change such records with the update DNS records endpoint.
+//
+// The record set is read and then written back, which is not atomic: a change made to the same
+// name and type in between is overwritten. Do not change the same name and type in parallel.
+//
+// To add a value, use the add DNS record endpoint. To remove one, use the delete DNS records endpoint
+// with `content`.
+//
+// Use this endpoint to change one record, such as an `A` record's IP address or one `TXT` value.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/dns/v1/zones/{domain}/records (the `DNSUpdateOneDNSRecordV1` operationId).
+func (c *ClientWithResponses) DNSUpdateOneDNSRecordV1WithResponse(ctx context.Context, domain Domain, body DNSUpdateOneDNSRecordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DNSUpdateOneDNSRecordV1Response, error) {
+	rsp, err := c.DNSUpdateOneDNSRecordV1(ctx, domain, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDNSUpdateOneDNSRecordV1Response(rsp)
 }
 
 // DNSAddDNSRecordV1WithBodyWithResponse Add DNS record
@@ -129872,7 +130435,8 @@ func (c *ClientWithResponses) DNSUpdateDNSRecordsV1WithResponse(ctx context.Cont
 // the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 // and DMARC), because they would block the new mail setup.
 //
-// To replace existing values, use the update DNS records endpoint.
+// To change one existing value, use the update one DNS record endpoint. To remove one, use the
+// delete DNS records endpoint with `content`.
 //
 // Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
 //
@@ -129902,7 +130466,8 @@ func (c *ClientWithResponses) DNSAddDNSRecordV1WithBodyWithResponse(ctx context.
 // the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 // and DMARC), because they would block the new mail setup.
 //
-// To replace existing values, use the update DNS records endpoint.
+// To change one existing value, use the update one DNS record endpoint. To remove one, use the
+// delete DNS records endpoint with `content`.
 //
 // Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
 //
@@ -147037,6 +147602,20 @@ func ParseDNSDeleteDNSRecordsV1Response(rsp *http.Response) (*DNSDeleteDNSRecord
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest CommonResponseUnprocessableContentResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -147051,6 +147630,19 @@ func ParseDNSDeleteDNSRecordsV1Response(rsp *http.Response) (*DNSDeleteDNSRecord
 		}
 		response.JSON500 = &dest
 
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers DNSDeleteDNSRecordsV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil
@@ -147138,6 +147730,80 @@ func ParseDNSUpdateDNSRecordsV1Response(rsp *http.Response) (*DNSUpdateDNSRecord
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseDNSUpdateOneDNSRecordV1Response parses an HTTP response from a DNSUpdateOneDNSRecordV1WithResponse call
+func ParseDNSUpdateOneDNSRecordV1Response(rsp *http.Response) (*DNSUpdateOneDNSRecordV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DNSUpdateOneDNSRecordV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers DNSUpdateOneDNSRecordV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil

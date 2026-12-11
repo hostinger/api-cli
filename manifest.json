@@ -44,6 +44,11 @@
     "method": "PUT",
     "path": "/api/dns/v1/zones/{domain}"
   },
+  "DNS_updateOneDNSRecordV1": {
+    "command": "hostinger dns records update-one",
+    "method": "PATCH",
+    "path": "/api/dns/v1/zones/{domain}/records"
+  },
   "DNS_validateDNSRecordsV1": {
     "command": "hostinger dns records validate",
     "method": "POST",

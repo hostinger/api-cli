@@ -4,6 +4,9 @@ Update DNS records
 
 ### Synopsis
 
+Deprecated: to add a record use the add DNS record endpoint, to change one value use the update one
+DNS record endpoint, to remove one value use the delete DNS records endpoint with `content`.
+
 Update DNS records for the selected domain.
 
 Using `overwrite = true` will replace existing records with the provided ones.

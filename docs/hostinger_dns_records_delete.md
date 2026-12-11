@@ -6,11 +6,16 @@ Delete DNS records
 
 Delete DNS records for the selected domain.
 
-To filter which records to delete, add the `name` of the record and `type` to the filter.
+Each filter selects records by `name` and `type`. Add `content` to delete only the one record with
+that value and keep the others; it is matched like in the update one DNS record endpoint, and if no
+record matches a filter's `content`, nothing is deleted and the response is `404`. If a disabled value
+would stay in a set that loses a value this way, nothing is deleted and the response is `409`, because
+deleting would enable it; change it in hPanel first. Without `content`,
+every record with that name and type is deleted, for example all `TXT` records at `@`, including SPF
+and verification records.
 Multiple filters can be provided with single request.
 
-If you have multiple records with the same name and type, and you want to delete only part of them,
-refer to the `Update zone records` endpoint.
+To change one value instead of deleting it, use the update one DNS record endpoint.
 
 Use this endpoint to remove specific DNS records from domains.
 
@@ -21,6 +26,7 @@ JSON flags take inline JSON, @file.json, or - to read stdin. Example values:
   --filters
     [
       {
+        "content": "192.0.2.1",
         "name": "@",
         "type": "A"
       }
@@ -33,7 +39,7 @@ hostinger dns records delete [domain] [flags]
 ### Examples
 
 ```
-  hostinger dns records delete mydomain.tld --filters '[{"name":"@","type":"A"}]'
+  hostinger dns records delete mydomain.tld --filters '[{"content":"192.0.2.1","name":"@","type":"A"}]'
 ```
 
 ### Options
