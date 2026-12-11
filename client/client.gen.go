@@ -2132,6 +2132,42 @@ func (e HostingV1BackupsBackupRestoreStepResourceType) Valid() bool {
 	}
 }
 
+// Defines values for HostingV1BackupsBackupSnapshotResourceOrigin.
+const (
+	HostingV1BackupsBackupSnapshotResourceOriginManual    HostingV1BackupsBackupSnapshotResourceOrigin = "manual"
+	HostingV1BackupsBackupSnapshotResourceOriginScheduled HostingV1BackupsBackupSnapshotResourceOrigin = "scheduled"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1BackupsBackupSnapshotResourceOrigin enum.
+func (e HostingV1BackupsBackupSnapshotResourceOrigin) Valid() bool {
+	switch e {
+	case HostingV1BackupsBackupSnapshotResourceOriginManual:
+		return true
+	case HostingV1BackupsBackupSnapshotResourceOriginScheduled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1BackupsBackupSnapshotResourceType.
+const (
+	HostingV1BackupsBackupSnapshotResourceTypeDatabases HostingV1BackupsBackupSnapshotResourceType = "databases"
+	HostingV1BackupsBackupSnapshotResourceTypeFiles     HostingV1BackupsBackupSnapshotResourceType = "files"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1BackupsBackupSnapshotResourceType enum.
+func (e HostingV1BackupsBackupSnapshotResourceType) Valid() bool {
+	switch e {
+	case HostingV1BackupsBackupSnapshotResourceTypeDatabases:
+		return true
+	case HostingV1BackupsBackupSnapshotResourceTypeFiles:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for HostingV1ContentGenerateImagesRequestImageType.
 const (
 	HostingV1ContentGenerateImagesRequestImageTypeBackground HostingV1ContentGenerateImagesRequestImageType = "background"
@@ -2402,6 +2438,24 @@ func (e HostingV1JobsJobResourceStatus) Valid() bool {
 	case HostingV1JobsJobResourceStatusRunning:
 		return true
 	case HostingV1JobsJobResourceStatusSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingV1MalwareMalwareFileResourceResourceType.
+const (
+	HostingV1MalwareMalwareFileResourceResourceTypeDb   HostingV1MalwareMalwareFileResourceResourceType = "db"
+	HostingV1MalwareMalwareFileResourceResourceTypeFile HostingV1MalwareMalwareFileResourceResourceType = "file"
+)
+
+// Valid indicates whether the value is a known member of the HostingV1MalwareMalwareFileResourceResourceType enum.
+func (e HostingV1MalwareMalwareFileResourceResourceType) Valid() bool {
+	switch e {
+	case HostingV1MalwareMalwareFileResourceResourceTypeDb:
+		return true
+	case HostingV1MalwareMalwareFileResourceResourceTypeFile:
 		return true
 	default:
 		return false
@@ -6647,6 +6701,30 @@ func (e CountType) Valid() bool {
 	}
 }
 
+// Defines values for HostingMalwareFileStatus.
+const (
+	HostingMalwareFileStatusAlreadyRemoved HostingMalwareFileStatus = "already_removed"
+	HostingMalwareFileStatusCleaned        HostingMalwareFileStatus = "cleaned"
+	HostingMalwareFileStatusDetected       HostingMalwareFileStatus = "detected"
+	HostingMalwareFileStatusQuarantined    HostingMalwareFileStatus = "quarantined"
+)
+
+// Valid indicates whether the value is a known member of the HostingMalwareFileStatus enum.
+func (e HostingMalwareFileStatus) Valid() bool {
+	switch e {
+	case HostingMalwareFileStatusAlreadyRemoved:
+		return true
+	case HostingMalwareFileStatusCleaned:
+		return true
+	case HostingMalwareFileStatusDetected:
+		return true
+	case HostingMalwareFileStatusQuarantined:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MailAccessLogProtocol.
 const (
 	MailAccessLogProtocolImap MailAccessLogProtocol = "imap"
@@ -7385,6 +7463,24 @@ func (e HostingListAccountBackupRestoresV1ParamsTypes) Valid() bool {
 	}
 }
 
+// Defines values for HostingListBackupSnapshotsV1ParamsTypes.
+const (
+	HostingListBackupSnapshotsV1ParamsTypesDatabases HostingListBackupSnapshotsV1ParamsTypes = "databases"
+	HostingListBackupSnapshotsV1ParamsTypesFiles     HostingListBackupSnapshotsV1ParamsTypes = "files"
+)
+
+// Valid indicates whether the value is a known member of the HostingListBackupSnapshotsV1ParamsTypes enum.
+func (e HostingListBackupSnapshotsV1ParamsTypes) Valid() bool {
+	switch e {
+	case HostingListBackupSnapshotsV1ParamsTypesDatabases:
+		return true
+	case HostingListBackupSnapshotsV1ParamsTypesFiles:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for HostingListWebsiteFilesAndDirectoriesV1ParamsFileTypes.
 const (
 	HostingListWebsiteFilesAndDirectoriesV1ParamsFileTypesDirectory HostingListWebsiteFilesAndDirectoriesV1ParamsFileTypes = "directory"
@@ -7403,6 +7499,30 @@ func (e HostingListWebsiteFilesAndDirectoriesV1ParamsFileTypes) Valid() bool {
 	case HostingListWebsiteFilesAndDirectoriesV1ParamsFileTypesOther:
 		return true
 	case HostingListWebsiteFilesAndDirectoriesV1ParamsFileTypesSymlink:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HostingListMalwareFilesV1ParamsStatus.
+const (
+	HostingListMalwareFilesV1ParamsStatusAlreadyRemoved HostingListMalwareFilesV1ParamsStatus = "already_removed"
+	HostingListMalwareFilesV1ParamsStatusCleaned        HostingListMalwareFilesV1ParamsStatus = "cleaned"
+	HostingListMalwareFilesV1ParamsStatusDetected       HostingListMalwareFilesV1ParamsStatus = "detected"
+	HostingListMalwareFilesV1ParamsStatusQuarantined    HostingListMalwareFilesV1ParamsStatus = "quarantined"
+)
+
+// Valid indicates whether the value is a known member of the HostingListMalwareFilesV1ParamsStatus enum.
+func (e HostingListMalwareFilesV1ParamsStatus) Valid() bool {
+	switch e {
+	case HostingListMalwareFilesV1ParamsStatusAlreadyRemoved:
+		return true
+	case HostingListMalwareFilesV1ParamsStatusCleaned:
+		return true
+	case HostingListMalwareFilesV1ParamsStatusDetected:
+		return true
+	case HostingListMalwareFilesV1ParamsStatusQuarantined:
 		return true
 	default:
 		return false
@@ -14532,6 +14652,47 @@ type HostingV1BackupsBackupRestoreStepResourceStatus string
 // Example: files
 type HostingV1BackupsBackupRestoreStepResourceType string
 
+// HostingV1BackupsBackupSnapshotCollection Array of [`Hosting.V1.Backups.BackupSnapshotResource`](#model/hostingv1backupsbackupsnapshotresource)
+type HostingV1BackupsBackupSnapshotCollection = []HostingV1BackupsBackupSnapshotResource
+
+// HostingV1BackupsBackupSnapshotResource One snapshot of an account backup: the files of the account or one database.
+type HostingV1BackupsBackupSnapshotResource struct {
+	// CreatedAt When the snapshot was taken
+	//
+	// Example: 2026-11-04T19:45:06Z
+	CreatedAt time.Time `json:"created_at"`
+
+	// Name Snapshot file name. For a `databases` snapshot it starts with the database name.
+	//
+	// Example: u123456789_wp.20261104194506.sql.gz
+	Name string `json:"name"`
+
+	// Origin Whether the backup of the snapshot was made on schedule or requested manually
+	//
+	// Example: scheduled
+	Origin HostingV1BackupsBackupSnapshotResourceOrigin `json:"origin"`
+
+	// SizeBytes Size of the data the snapshot was taken from, in bytes; `null` when it is zero or not known
+	//
+	// Example: 52428800
+	SizeBytes *int64 `json:"size_bytes"`
+
+	// Type What the snapshot holds: `files` (the files of the account) or `databases` (one database)
+	//
+	// Example: databases
+	Type HostingV1BackupsBackupSnapshotResourceType `json:"type"`
+}
+
+// HostingV1BackupsBackupSnapshotResourceOrigin Whether the backup of the snapshot was made on schedule or requested manually
+//
+// Example: scheduled
+type HostingV1BackupsBackupSnapshotResourceOrigin string
+
+// HostingV1BackupsBackupSnapshotResourceType What the snapshot holds: `files` (the files of the account) or `databases` (one database)
+//
+// Example: databases
+type HostingV1BackupsBackupSnapshotResourceType string
+
 // HostingV1CacheCacheStatusResource defines model for Hosting.V1.Cache.CacheStatusResource.
 type HostingV1CacheCacheStatusResource struct {
 	// IsCachelessModeEnabled Whether development (cacheless) mode is on. While it is on, caching is bypassed even when
@@ -15728,6 +15889,149 @@ type HostingV1JobsJobResource struct {
 //
 // Example: succeeded
 type HostingV1JobsJobResourceStatus string
+
+// HostingV1MalwareMalwareFileCollection Array of [`Hosting.V1.Malware.MalwareFileResource`](#model/hostingv1malwaremalwarefileresource)
+type HostingV1MalwareMalwareFileCollection = []HostingV1MalwareMalwareFileResource
+
+// HostingV1MalwareMalwareFileResource A file or database content the malware scanner detected.
+type HostingV1MalwareMalwareFileResource struct {
+	// Classification Kind of detection, as the scanner reports it. Known values: `malicious` (the whole file is
+	// malware), `compromised` (a legitimate file with injected malicious code). Empty when it is
+	// not known yet.
+	//
+	// Example: malicious
+	Classification string `json:"classification"`
+
+	// CleanedAt When the malicious code was removed from the file, `null` when it was not
+	CleanedAt *time.Time `json:"cleaned_at"`
+
+	// DatabaseName Database the malware was found in, `null` for a file
+	DatabaseName *string `json:"database_name"`
+
+	// DeletedAt When the file was deleted, `null` when it was not
+	DeletedAt *time.Time `json:"deleted_at"`
+
+	// DetectedAt When the detection was made
+	//
+	// Example: 2026-11-24T05:59:18Z
+	DetectedAt time.Time `json:"detected_at"`
+
+	// FileName Name of the file. For a database detection, the name of the website directory.
+	//
+	// Example: wp-cache.php
+	FileName string `json:"file_name"`
+
+	// FilePath Absolute path of the file on the server. For a database detection, the directory of the
+	// website that uses the database.
+	//
+	// Example: /home/u123456789/domains/example.com/public_html/wp-content/wp-cache.php
+	FilePath string `json:"file_path"`
+
+	// QuarantinedAt When the file was quarantined, `null` when it was not
+	//
+	// Example: 2026-11-24T06:00:02Z
+	QuarantinedAt *time.Time `json:"quarantined_at"`
+
+	// ResourceType Where the malware was found: `file` (a file on disk) or `db` (content of a website database,
+	// named in `database_name`)
+	//
+	// Example: file
+	ResourceType HostingV1MalwareMalwareFileResourceResourceType `json:"resource_type"`
+
+	// SizeBytes Size of the file in bytes, 0 when it is not known
+	//
+	// Example: 1024
+	SizeBytes int64 `json:"size_bytes"`
+
+	// Status What happened to the detection, as the scanner reports it. Known values: `detected` (still
+	// in place, not removed or cleaned yet), `quarantined` (the scanner removed the file from the
+	// website), `cleaned` (the scanner removed the malicious code and kept the file), `deleted`
+	// (the file was deleted), `logging` (the detection was only recorded and the file left in
+	// place), `already_removed` (the file was gone before the scanner could act on it).
+	//
+	// Example: quarantined
+	Status *string `json:"status"`
+}
+
+// HostingV1MalwareMalwareFileResourceResourceType Where the malware was found: `file` (a file on disk) or `db` (content of a website database,
+// named in `database_name`)
+//
+// Example: file
+type HostingV1MalwareMalwareFileResourceResourceType string
+
+// HostingV1MalwareMalwareOverviewResource Malware scan overview of a hosting account.
+type HostingV1MalwareMalwareOverviewResource struct {
+	// ActiveProtection Whether the scanner protects the account in real time, as the scanner reports it. Known
+	// value: `enabled`. `null` when the scanner reports nothing for the server.
+	//
+	// Example: enabled
+	ActiveProtection *string `json:"active_protection"`
+
+	// Compromised Number of detections classified as compromised: a legitimate file with injected malicious
+	// code. When `malware_service` is `imunify`, only the last 30 days are counted.
+	//
+	// Example: 3
+	Compromised int `json:"compromised"`
+
+	// CompromisedNonRemediated Number of compromised detections the scanner has not cleaned yet. Always 0 when
+	// `malware_service` is `imunify`.
+	//
+	// Example: 0
+	CompromisedNonRemediated int `json:"compromised_non_remediated"`
+
+	// FirstDetectedAt When the oldest detection on the account was made, `null` when there is none. When
+	// `malware_service` is `imunify`, only the last 30 days are covered.
+	//
+	// Example: 2026-10-15T21:50:47Z
+	FirstDetectedAt *time.Time `json:"first_detected_at"`
+
+	// LastReportedStatus State the scanner last reported about itself. Known values: `good` (monarx), `enabled`
+	// (imunify). `null` when the scanner reports nothing for the server.
+	//
+	// Example: good
+	LastReportedStatus *string `json:"last_reported_status"`
+
+	// LastScanEnd When the last scan ended. `null` when not known. When `malware_service` is `imunify` it is
+	// an approximate recent time, not the end of one scan.
+	//
+	// Example: 2026-11-24T05:56:16Z
+	LastScanEnd *time.Time `json:"last_scan_end"`
+
+	// LastScanStart When the last scan started. `null` when not known or when `malware_service` is `imunify`.
+	//
+	// Example: 2026-11-24T03:11:47Z
+	LastScanStart *time.Time `json:"last_scan_start"`
+
+	// LatestDiscovery When the newest detection was made, in the format the scanner reports it in, which can
+	// differ from the other times. `null` when there is none or when `malware_service` is
+	// `imunify`.
+	//
+	// Example: 2026-11-24T05:59:18.132Z
+	LatestDiscovery *string `json:"latest_discovery"`
+
+	// Malicious Number of detections classified as malicious: the whole file is malware. When
+	// `malware_service` is `imunify`, only the last 30 days are counted.
+	//
+	// Example: 12
+	Malicious int `json:"malicious"`
+
+	// MaliciousNonRemediated Number of malicious detections the scanner has not removed or cleaned yet
+	//
+	// Example: 2
+	MaliciousNonRemediated int `json:"malicious_non_remediated"`
+
+	// MalwareService Malware scanner of the server the account is on. Known values: `monarx`, `imunify`. `null`
+	// when it is not known.
+	//
+	// Example: monarx
+	MalwareService *string `json:"malware_service"`
+
+	// ScanStatus What the scanner is doing now. Known value: `idle`. `null` when the scanner reports nothing
+	// for the server.
+	//
+	// Example: idle
+	ScanStatus *string `json:"scan_status"`
+}
 
 // HostingV1NodeJsBuildAnalysisResource defines model for Hosting.V1.NodeJs.BuildAnalysisResource.
 type HostingV1NodeJsBuildAnalysisResource struct {
@@ -17148,6 +17452,15 @@ type HostingV1WebsitesDeployArchiveRequest struct {
 	//
 	// Example: uploads/archive.zip
 	ArchivePath string `json:"archive_path"`
+}
+
+// HostingV1WebsitesErrorLogsResource defines model for Hosting.V1.Websites.ErrorLogsResource.
+type HostingV1WebsitesErrorLogsResource struct {
+	// Logs Lines of the website error log as the web server wrote them, most recent last. Empty when
+	// nothing is logged.
+	//
+	// Example: ["2026-12-01 10:15:02.123456 [NOTICE] [1234] [T0] [203.0.113.7:51234:HTTP2-1#example.com] [STDERR] PHP Fatal error:  Uncaught Error: Call to undefined function get_header() in /home/u123456789/domains/example.com/public_html/index.php:3"]
+	Logs []string `json:"logs"`
 }
 
 // HostingV1WebsitesWebsiteCollection Array of [`Hosting.V1.Websites.WebsiteResource`](#model/hostingv1websiteswebsiteresource)
@@ -22614,6 +22927,21 @@ type WordPressV1InstallationsJwtTokenResource struct {
 	Token *string `json:"token,omitempty"`
 }
 
+// WordPressV1InstallationsSiteUrlResource Addresses a WordPress installation is set to use.
+type WordPressV1InstallationsSiteUrlResource struct {
+	// Home Address visitors open the site at (the `home` option). `null` when the option holds no valid
+	// URL.
+	//
+	// Example: https://example.com
+	Home *string `json:"home"`
+
+	// SiteUrl Address the WordPress core files are served from (the `siteurl` option). `null` when the
+	// option holds no valid URL.
+	//
+	// Example: https://example.com
+	SiteUrl *string `json:"site_url"`
+}
+
 // WordPressV1InstallationsUpdateCollection Array of [`WordPress.V1.Installations.UpdateResource`](#model/wordpressv1installationsupdateresource)
 type WordPressV1InstallationsUpdateCollection = []WordPressV1InstallationsUpdateResource
 
@@ -23357,6 +23685,24 @@ type GroupUuid = string
 // HostingBackupRestoreTypes Example: ["files","databases"]
 type HostingBackupRestoreTypes = []string
 
+// HostingBackupSnapshotTypes Example: ["files","databases"]
+type HostingBackupSnapshotTypes = []string
+
+// HostingErrorLogsLimit Example: 100
+type HostingErrorLogsLimit = int
+
+// HostingMalwareFileDomain Example: example.com
+type HostingMalwareFileDomain = string
+
+// HostingMalwareFileFrom Example: 2026-12-01T00:00:00Z
+type HostingMalwareFileFrom = string
+
+// HostingMalwareFileStatus Example: detected
+type HostingMalwareFileStatus string
+
+// HostingMalwareFileTo Example: 2026-12-05T23:59:59Z
+type HostingMalwareFileTo = string
+
 // HostingOrderIdPath Example: 12345
 type HostingOrderIdPath = int
 
@@ -23973,6 +24319,15 @@ type HostingListAccountBackupRestoresV1Params struct {
 // HostingListAccountBackupRestoresV1ParamsTypes defines parameters for HostingListAccountBackupRestoresV1.
 type HostingListAccountBackupRestoresV1ParamsTypes string
 
+// HostingListBackupSnapshotsV1Params defines parameters for HostingListBackupSnapshotsV1.
+type HostingListBackupSnapshotsV1Params struct {
+	// Types Filter by snapshot type, e.g. files,databases. Accepts a comma-separated list. When omitted, snapshots of every type are listed.
+	Types *HostingBackupSnapshotTypes `form:"types,omitempty" json:"types,omitempty"`
+}
+
+// HostingListBackupSnapshotsV1ParamsTypes defines parameters for HostingListBackupSnapshotsV1.
+type HostingListBackupSnapshotsV1ParamsTypes string
+
 // HostingListAccountDatabasesV1Params defines parameters for HostingListAccountDatabasesV1.
 type HostingListAccountDatabasesV1Params struct {
 	// Page Page number
@@ -24038,11 +24393,45 @@ type HostingGetWebsiteFileContentV1Params struct {
 	MaxLines *int `form:"max_lines,omitempty" json:"max_lines,omitempty"`
 }
 
+// HostingListMalwareFilesV1Params defines parameters for HostingListMalwareFilesV1.
+type HostingListMalwareFilesV1Params struct {
+	// Page Page number
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage Number of items per page
+	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
+
+	// Domain List only detections in the directory of this website of the account
+	Domain *HostingMalwareFileDomain `form:"domain,omitempty" json:"domain,omitempty"`
+
+	// Status List only detections in this status: `detected` (still in place, not removed or cleaned yet),
+	// `quarantined` (the scanner removed the file from the website), `cleaned` (the scanner removed the
+	// malicious code and kept the file) or `already_removed` (the file was gone before the scanner could
+	// act on it).
+	Status *HostingListMalwareFilesV1ParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// From List detections made at or after this time: ISO 8601 with whole seconds and `Z` or a UTC offset,
+	// e.g. 2026-12-01T00:00:00Z or 2026-12-01T02:00:00+02:00
+	From *HostingMalwareFileFrom `form:"from,omitempty" json:"from,omitempty"`
+
+	// To List detections made at or before this time, in the format of `from` and not before it
+	To *HostingMalwareFileTo `form:"to,omitempty" json:"to,omitempty"`
+}
+
+// HostingListMalwareFilesV1ParamsStatus defines parameters for HostingListMalwareFilesV1.
+type HostingListMalwareFilesV1ParamsStatus string
+
 // HostingClearWebsiteCacheV1Params defines parameters for HostingClearWebsiteCacheV1.
 type HostingClearWebsiteCacheV1Params struct {
 	// Directory Directory of the website installation to clear, relative to the website root.
 	// Defaults to the website root.
 	Directory *string `form:"directory,omitempty" json:"directory,omitempty"`
+}
+
+// HostingGetWebsiteErrorLogsV1Params defines parameters for HostingGetWebsiteErrorLogsV1.
+type HostingGetWebsiteErrorLogsV1Params struct {
+	// Limit How many of the most recent lines to return.
+	Limit *HostingErrorLogsLimit `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
 // HostingListGitAutoDeploymentsV1Params defines parameters for HostingListGitAutoDeploymentsV1.
@@ -30349,6 +30738,19 @@ type ClientInterface interface {
 	// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/restores (the `HostingListAccountBackupRestoresV1` operationId).
 	HostingListAccountBackupRestoresV1(ctx context.Context, username UsernamePath, params *HostingListAccountBackupRestoresV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// HostingListBackupSnapshotsV1 List backup snapshots
+	//
+	// Returns the snapshots of the hosting account's backups from the last 49 days, newest first.
+	// A backup is taken of the whole account at a point in time; each snapshot of it holds the
+	// files of the account or one database. Use it to tell which backups exist, of which type and
+	// from when.
+	//
+	// Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list
+	// holds no download links.
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/snapshots (the `HostingListBackupSnapshotsV1` operationId).
+	HostingListBackupSnapshotsV1(ctx context.Context, username UsernamePath, params *HostingListBackupSnapshotsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// HostingListAccountCronJobsV1 List account cron jobs
 	//
 	// Returns the list of cron jobs configured for the specified account, including their schedule and command.
@@ -30566,6 +30968,40 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/git/ssh-key (the `HostingGenerateGitSSHKeyV1` operationId).
 	HostingGenerateGitSSHKeyV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingListMalwareFilesV1 List malware files
+	//
+	// Returns the files and database content the malware scanner detected on the hosting account,
+	// newest detection first, with the path, the classification and what happened to each
+	// detection. Filter with `domain`, `status`, `from` and `to`.
+	//
+	// The scanner is named in `malware_service` of
+	// GET /api/hosting/v1/accounts/{username}/malware/overview. When it is `imunify`, the list
+	// covers the last 30 days, a `domain` that is not on the account returns an empty list, and
+	// without a `status` filter the detections not yet removed or cleaned come first, then the
+	// rest, each group newest first. Otherwise a `domain` that is not on the account is not found.
+	//
+	// Answers 503 while the malware scanner of the server is temporarily unavailable; the call
+	// can be retried later. When the scanner is `monarx`, such a failure can also answer 500.
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/malware/files (the `HostingListMalwareFilesV1` operationId).
+	HostingListMalwareFilesV1(ctx context.Context, username UsernamePath, params *HostingListMalwareFilesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingShowMalwareScanOverviewV1 Show malware scan overview
+	//
+	// Returns the malware scan overview of the hosting account: which scanner protects it, how
+	// many malicious and compromised detections it has and how many of them are not removed or
+	// cleaned yet, and when the last scan ran.
+	//
+	// Use it to check whether an account is infected, then list the detections with
+	// GET /api/hosting/v1/accounts/{username}/malware/files. The scanner is named in
+	// `malware_service`; on a server scanned by `imunify` the counts cover the last 30 days.
+	//
+	// Answers 503 while the malware scanner of the server is temporarily unavailable; the call
+	// can be retried later.
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/malware/overview (the `HostingShowMalwareScanOverviewV1` operationId).
+	HostingShowMalwareScanOverviewV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingListAccountPocketBaseBackendsV1 List account PocketBase backends
 	//
@@ -30932,6 +31368,22 @@ type ClientInterface interface {
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployStaticSiteArchiveV1(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingGetWebsiteErrorLogsV1 Get website error logs
+	//
+	// Returns the most recent lines of the website's web server error log, such as PHP errors and
+	// failed requests, most recent last. Use it to find out why a website answers with an error,
+	// for example HTTP 500.
+	//
+	// `limit` counts lines, and one PHP fatal error takes four of them. A website with nothing
+	// logged returns an empty `logs` list. PHP errors are logged only while the `log_errors` PHP
+	// option of the website is on; turn it on by sending `{"options": {"log_errors": "On"}}` to
+	// PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/options.
+	//
+	// Lines are returned as logged and can hold visitor IP addresses and request paths.
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs (the `HostingGetWebsiteErrorLogsV1` operationId).
+	HostingGetWebsiteErrorLogsV1(ctx context.Context, username UsernamePath, domain Domain, params *HostingGetWebsiteErrorLogsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingListGitAutoDeploymentsV1 List Git auto-deployments
 	//
@@ -32620,6 +33072,45 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/update (the `HostingUpdateWordPressPluginsV1` operationId).
 	HostingUpdateWordPressPluginsV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateWordPressPluginsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingShowWordPressSiteURLV1 Show WordPress site URL
+	//
+	// Returns the addresses the WordPress installation is set to use: `site_url` and `home`.
+	// Compare both with the domain of the installation to find one that still points to another
+	// domain, for example after a domain change or a migration. Such an installation can be reset
+	// with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can be obtained
+	// from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url (the `HostingShowWordPressSiteURLV1` operationId).
+	HostingShowWordPressSiteURLV1(ctx context.Context, username UsernamePath, software SoftwarePath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingResetWordPressSiteURLV1 Reset WordPress site URL
+	//
+	// Resets the site URL of the WordPress installation: `site_url` and `home` are set to the
+	// domain and directory the installation is registered on. Use it when the site still links to
+	// another domain, for example after a domain change or a migration. It cannot be undone, so do
+	// not reset a site that is deliberately served from another domain. A disabled (suspended)
+	// account is refused.
+	//
+	// When the old address is on another domain, it is also replaced across the database of the
+	// site. When the old address is on the domain of the installation and only its directory
+	// differs, the database content is left as it is. Nothing changes when neither of the two
+	// values is a valid URL.
+	//
+	// The request is accepted and the reset runs afterwards; no result is returned. Confirm it
+	// after a minute or two with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url:
+	// `site_url` and `home` then hold the domain and directory of the installation. If they have
+	// not changed after a few minutes, the reset did not apply and can be run again. That
+	// operation confirms the two values only: the database content is replaced after them and the
+	// outcome of that replacement is not reported.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can be obtained
+	// from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset (the `HostingResetWordPressSiteURLV1` operationId).
+	HostingResetWordPressSiteURLV1(ctx context.Context, username UsernamePath, software SoftwarePath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingListInstalledWordPressThemesV1 List installed WordPress themes
 	//
@@ -43434,6 +43925,29 @@ func (c *Client) HostingListAccountBackupRestoresV1(ctx context.Context, usernam
 	return c.Client.Do(req)
 }
 
+// HostingListBackupSnapshotsV1 List backup snapshots
+//
+// Returns the snapshots of the hosting account's backups from the last 49 days, newest first.
+// A backup is taken of the whole account at a point in time; each snapshot of it holds the
+// files of the account or one database. Use it to tell which backups exist, of which type and
+// from when.
+//
+// Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list
+// holds no download links.
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/snapshots (the `HostingListBackupSnapshotsV1` operationId).
+func (c *Client) HostingListBackupSnapshotsV1(ctx context.Context, username UsernamePath, params *HostingListBackupSnapshotsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingListBackupSnapshotsV1Request(c.Server, username, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // HostingListAccountCronJobsV1 List account cron jobs
 //
 // Returns the list of cron jobs configured for the specified account, including their schedule and command.
@@ -43852,6 +44366,60 @@ func (c *Client) HostingGetGitSSHPublicKeyV1(ctx context.Context, username Usern
 // Corresponds with POST /api/hosting/v1/accounts/{username}/git/ssh-key (the `HostingGenerateGitSSHKeyV1` operationId).
 func (c *Client) HostingGenerateGitSSHKeyV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingGenerateGitSSHKeyV1Request(c.Server, username)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingListMalwareFilesV1 List malware files
+//
+// Returns the files and database content the malware scanner detected on the hosting account,
+// newest detection first, with the path, the classification and what happened to each
+// detection. Filter with `domain`, `status`, `from` and `to`.
+//
+// The scanner is named in `malware_service` of
+// GET /api/hosting/v1/accounts/{username}/malware/overview. When it is `imunify`, the list
+// covers the last 30 days, a `domain` that is not on the account returns an empty list, and
+// without a `status` filter the detections not yet removed or cleaned come first, then the
+// rest, each group newest first. Otherwise a `domain` that is not on the account is not found.
+//
+// Answers 503 while the malware scanner of the server is temporarily unavailable; the call
+// can be retried later. When the scanner is `monarx`, such a failure can also answer 500.
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/malware/files (the `HostingListMalwareFilesV1` operationId).
+func (c *Client) HostingListMalwareFilesV1(ctx context.Context, username UsernamePath, params *HostingListMalwareFilesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingListMalwareFilesV1Request(c.Server, username, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingShowMalwareScanOverviewV1 Show malware scan overview
+//
+// Returns the malware scan overview of the hosting account: which scanner protects it, how
+// many malicious and compromised detections it has and how many of them are not removed or
+// cleaned yet, and when the last scan ran.
+//
+// Use it to check whether an account is infected, then list the detections with
+// GET /api/hosting/v1/accounts/{username}/malware/files. The scanner is named in
+// `malware_service`; on a server scanned by `imunify` the counts cover the last 30 days.
+//
+// Answers 503 while the malware scanner of the server is temporarily unavailable; the call
+// can be retried later.
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/malware/overview (the `HostingShowMalwareScanOverviewV1` operationId).
+func (c *Client) HostingShowMalwareScanOverviewV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingShowMalwareScanOverviewV1Request(c.Server, username)
 	if err != nil {
 		return nil, err
 	}
@@ -44396,6 +44964,32 @@ func (c *Client) HostingDeployStaticSiteArchiveV1WithBody(ctx context.Context, u
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) HostingDeployStaticSiteArchiveV1(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingDeployStaticSiteArchiveV1Request(c.Server, username, domain, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingGetWebsiteErrorLogsV1 Get website error logs
+//
+// Returns the most recent lines of the website's web server error log, such as PHP errors and
+// failed requests, most recent last. Use it to find out why a website answers with an error,
+// for example HTTP 500.
+//
+// `limit` counts lines, and one PHP fatal error takes four of them. A website with nothing
+// logged returns an empty `logs` list. PHP errors are logged only while the `log_errors` PHP
+// option of the website is on; turn it on by sending `{"options": {"log_errors": "On"}}` to
+// PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/options.
+//
+// Lines are returned as logged and can hold visitor IP addresses and request paths.
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs (the `HostingGetWebsiteErrorLogsV1` operationId).
+func (c *Client) HostingGetWebsiteErrorLogsV1(ctx context.Context, username UsernamePath, domain Domain, params *HostingGetWebsiteErrorLogsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingGetWebsiteErrorLogsV1Request(c.Server, username, domain, params)
 	if err != nil {
 		return nil, err
 	}
@@ -47105,6 +47699,65 @@ func (c *Client) HostingUpdateWordPressPluginsV1WithBody(ctx context.Context, us
 // Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/update (the `HostingUpdateWordPressPluginsV1` operationId).
 func (c *Client) HostingUpdateWordPressPluginsV1(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateWordPressPluginsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingUpdateWordPressPluginsV1Request(c.Server, username, software, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingShowWordPressSiteURLV1 Show WordPress site URL
+//
+// Returns the addresses the WordPress installation is set to use: `site_url` and `home`.
+// Compare both with the domain of the installation to find one that still points to another
+// domain, for example after a domain change or a migration. Such an installation can be reset
+// with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset.
+//
+// Provide the WordPress installation (software) identifier in the path. It can be obtained
+// from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url (the `HostingShowWordPressSiteURLV1` operationId).
+func (c *Client) HostingShowWordPressSiteURLV1(ctx context.Context, username UsernamePath, software SoftwarePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingShowWordPressSiteURLV1Request(c.Server, username, software)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingResetWordPressSiteURLV1 Reset WordPress site URL
+//
+// Resets the site URL of the WordPress installation: `site_url` and `home` are set to the
+// domain and directory the installation is registered on. Use it when the site still links to
+// another domain, for example after a domain change or a migration. It cannot be undone, so do
+// not reset a site that is deliberately served from another domain. A disabled (suspended)
+// account is refused.
+//
+// When the old address is on another domain, it is also replaced across the database of the
+// site. When the old address is on the domain of the installation and only its directory
+// differs, the database content is left as it is. Nothing changes when neither of the two
+// values is a valid URL.
+//
+// The request is accepted and the reset runs afterwards; no result is returned. Confirm it
+// after a minute or two with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url:
+// `site_url` and `home` then hold the domain and directory of the installation. If they have
+// not changed after a few minutes, the reset did not apply and can be run again. That
+// operation confirms the two values only: the database content is replaced after them and the
+// outcome of that replacement is not reported.
+//
+// Provide the WordPress installation (software) identifier in the path. It can be obtained
+// from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset (the `HostingResetWordPressSiteURLV1` operationId).
+func (c *Client) HostingResetWordPressSiteURLV1(ctx context.Context, username UsernamePath, software SoftwarePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingResetWordPressSiteURLV1Request(c.Server, username, software)
 	if err != nil {
 		return nil, err
 	}
@@ -63363,6 +64016,67 @@ func NewHostingListAccountBackupRestoresV1Request(server string, username Userna
 	return req, nil
 }
 
+// NewHostingListBackupSnapshotsV1Request constructs an http.Request for the HostingListBackupSnapshotsV1 method
+func NewHostingListBackupSnapshotsV1Request(server string, username UsernamePath, params *HostingListBackupSnapshotsV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/backups/snapshots"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Types != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "types", *params.Types, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewHostingListAccountCronJobsV1Request constructs an http.Request for the HostingListAccountCronJobsV1 method
 func NewHostingListAccountCronJobsV1Request(server string, username UsernamePath) (*http.Request, error) {
 	var err error
@@ -64310,6 +65024,161 @@ func NewHostingGenerateGitSSHKeyV1Request(server string, username UsernamePath) 
 	return req, nil
 }
 
+// NewHostingListMalwareFilesV1Request constructs an http.Request for the HostingListMalwareFilesV1 method
+func NewHostingListMalwareFilesV1Request(server string, username UsernamePath, params *HostingListMalwareFilesV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/malware/files"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Domain != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "domain", *params.Domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHostingShowMalwareScanOverviewV1Request constructs an http.Request for the HostingShowMalwareScanOverviewV1 method
+func NewHostingShowMalwareScanOverviewV1Request(server string, username UsernamePath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/malware/overview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewHostingListAccountPocketBaseBackendsV1Request constructs an http.Request for the HostingListAccountPocketBaseBackendsV1 method
 func NewHostingListAccountPocketBaseBackendsV1Request(server string, username UsernamePath) (*http.Request, error) {
 	var err error
@@ -64931,6 +65800,74 @@ func NewHostingDeployStaticSiteArchiveV1RequestWithBody(server string, username 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingGetWebsiteErrorLogsV1Request constructs an http.Request for the HostingGetWebsiteErrorLogsV1 method
+func NewHostingGetWebsiteErrorLogsV1Request(server string, username UsernamePath, domain Domain, params *HostingGetWebsiteErrorLogsV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/websites/" + pathParam1 + "/error-logs"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -68787,6 +69724,88 @@ func NewHostingUpdateWordPressPluginsV1RequestWithBody(server string, username U
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingShowWordPressSiteURLV1Request constructs an http.Request for the HostingShowWordPressSiteURLV1 method
+func NewHostingShowWordPressSiteURLV1Request(server string, username UsernamePath, software SoftwarePath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "software", software, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/wordpress/" + pathParam1 + "/site-url"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHostingResetWordPressSiteURLV1Request constructs an http.Request for the HostingResetWordPressSiteURLV1 method
+func NewHostingResetWordPressSiteURLV1Request(server string, username UsernamePath, software SoftwarePath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "software", software, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/wordpress/" + pathParam1 + "/site-url/reset"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -85161,6 +86180,21 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/restores (the `HostingListAccountBackupRestoresV1` operationId).
 	HostingListAccountBackupRestoresV1WithResponse(ctx context.Context, username UsernamePath, params *HostingListAccountBackupRestoresV1Params, reqEditors ...RequestEditorFn) (*HostingListAccountBackupRestoresV1Response, error)
 
+	// HostingListBackupSnapshotsV1WithResponse List backup snapshots
+	//
+	// Returns the snapshots of the hosting account's backups from the last 49 days, newest first.
+	// A backup is taken of the whole account at a point in time; each snapshot of it holds the
+	// files of the account or one database. Use it to tell which backups exist, of which type and
+	// from when.
+	//
+	// Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list
+	// holds no download links.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/snapshots (the `HostingListBackupSnapshotsV1` operationId).
+	HostingListBackupSnapshotsV1WithResponse(ctx context.Context, username UsernamePath, params *HostingListBackupSnapshotsV1Params, reqEditors ...RequestEditorFn) (*HostingListBackupSnapshotsV1Response, error)
+
 	// HostingListAccountCronJobsV1WithResponse List account cron jobs
 	//
 	// Returns the list of cron jobs configured for the specified account, including their schedule and command.
@@ -85404,6 +86438,44 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/git/ssh-key (the `HostingGenerateGitSSHKeyV1` operationId).
 	HostingGenerateGitSSHKeyV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingGenerateGitSSHKeyV1Response, error)
+
+	// HostingListMalwareFilesV1WithResponse List malware files
+	//
+	// Returns the files and database content the malware scanner detected on the hosting account,
+	// newest detection first, with the path, the classification and what happened to each
+	// detection. Filter with `domain`, `status`, `from` and `to`.
+	//
+	// The scanner is named in `malware_service` of
+	// GET /api/hosting/v1/accounts/{username}/malware/overview. When it is `imunify`, the list
+	// covers the last 30 days, a `domain` that is not on the account returns an empty list, and
+	// without a `status` filter the detections not yet removed or cleaned come first, then the
+	// rest, each group newest first. Otherwise a `domain` that is not on the account is not found.
+	//
+	// Answers 503 while the malware scanner of the server is temporarily unavailable; the call
+	// can be retried later. When the scanner is `monarx`, such a failure can also answer 500.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/malware/files (the `HostingListMalwareFilesV1` operationId).
+	HostingListMalwareFilesV1WithResponse(ctx context.Context, username UsernamePath, params *HostingListMalwareFilesV1Params, reqEditors ...RequestEditorFn) (*HostingListMalwareFilesV1Response, error)
+
+	// HostingShowMalwareScanOverviewV1WithResponse Show malware scan overview
+	//
+	// Returns the malware scan overview of the hosting account: which scanner protects it, how
+	// many malicious and compromised detections it has and how many of them are not removed or
+	// cleaned yet, and when the last scan ran.
+	//
+	// Use it to check whether an account is infected, then list the detections with
+	// GET /api/hosting/v1/accounts/{username}/malware/files. The scanner is named in
+	// `malware_service`; on a server scanned by `imunify` the counts cover the last 30 days.
+	//
+	// Answers 503 while the malware scanner of the server is temporarily unavailable; the call
+	// can be retried later.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/malware/overview (the `HostingShowMalwareScanOverviewV1` operationId).
+	HostingShowMalwareScanOverviewV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingShowMalwareScanOverviewV1Response, error)
 
 	// HostingListAccountPocketBaseBackendsV1WithResponse List account PocketBase backends
 	//
@@ -85786,6 +86858,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	HostingDeployStaticSiteArchiveV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, body HostingDeployStaticSiteArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingDeployStaticSiteArchiveV1Response, error)
+
+	// HostingGetWebsiteErrorLogsV1WithResponse Get website error logs
+	//
+	// Returns the most recent lines of the website's web server error log, such as PHP errors and
+	// failed requests, most recent last. Use it to find out why a website answers with an error,
+	// for example HTTP 500.
+	//
+	// `limit` counts lines, and one PHP fatal error takes four of them. A website with nothing
+	// logged returns an empty `logs` list. PHP errors are logged only while the `log_errors` PHP
+	// option of the website is on; turn it on by sending `{"options": {"log_errors": "On"}}` to
+	// PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/options.
+	//
+	// Lines are returned as logged and can hold visitor IP addresses and request paths.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs (the `HostingGetWebsiteErrorLogsV1` operationId).
+	HostingGetWebsiteErrorLogsV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, params *HostingGetWebsiteErrorLogsV1Params, reqEditors ...RequestEditorFn) (*HostingGetWebsiteErrorLogsV1Response, error)
 
 	// HostingListGitAutoDeploymentsV1WithResponse List Git auto-deployments
 	//
@@ -87558,6 +88648,49 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/update (the `HostingUpdateWordPressPluginsV1` operationId).
 	HostingUpdateWordPressPluginsV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, body HostingUpdateWordPressPluginsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingUpdateWordPressPluginsV1Response, error)
+
+	// HostingShowWordPressSiteURLV1WithResponse Show WordPress site URL
+	//
+	// Returns the addresses the WordPress installation is set to use: `site_url` and `home`.
+	// Compare both with the domain of the installation to find one that still points to another
+	// domain, for example after a domain change or a migration. Such an installation can be reset
+	// with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can be obtained
+	// from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url (the `HostingShowWordPressSiteURLV1` operationId).
+	HostingShowWordPressSiteURLV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, reqEditors ...RequestEditorFn) (*HostingShowWordPressSiteURLV1Response, error)
+
+	// HostingResetWordPressSiteURLV1WithResponse Reset WordPress site URL
+	//
+	// Resets the site URL of the WordPress installation: `site_url` and `home` are set to the
+	// domain and directory the installation is registered on. Use it when the site still links to
+	// another domain, for example after a domain change or a migration. It cannot be undone, so do
+	// not reset a site that is deliberately served from another domain. A disabled (suspended)
+	// account is refused.
+	//
+	// When the old address is on another domain, it is also replaced across the database of the
+	// site. When the old address is on the domain of the installation and only its directory
+	// differs, the database content is left as it is. Nothing changes when neither of the two
+	// values is a valid URL.
+	//
+	// The request is accepted and the reset runs afterwards; no result is returned. Confirm it
+	// after a minute or two with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url:
+	// `site_url` and `home` then hold the domain and directory of the installation. If they have
+	// not changed after a few minutes, the reset did not apply and can be run again. That
+	// operation confirms the two values only: the database content is replaced after them and the
+	// outcome of that replacement is not reported.
+	//
+	// Provide the WordPress installation (software) identifier in the path. It can be obtained
+	// from GET /api/hosting/v1/wordpress/installations (the `id` field).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset (the `HostingResetWordPressSiteURLV1` operationId).
+	HostingResetWordPressSiteURLV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, reqEditors ...RequestEditorFn) (*HostingResetWordPressSiteURLV1Response, error)
 
 	// HostingListInstalledWordPressThemesV1WithResponse List installed WordPress themes
 	//
@@ -103836,6 +104969,68 @@ func (r HostingListAccountBackupRestoresV1Response) ContentType() string {
 	return ""
 }
 
+type HostingListBackupSnapshotsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostingV1BackupsBackupSnapshotCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingListBackupSnapshotsV1Response) GetJSON200() *HostingV1BackupsBackupSnapshotCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingListBackupSnapshotsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingListBackupSnapshotsV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingListBackupSnapshotsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingListBackupSnapshotsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingListBackupSnapshotsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingListBackupSnapshotsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingListBackupSnapshotsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type HostingListAccountCronJobsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -104828,6 +106023,131 @@ func (r HostingGenerateGitSSHKeyV1Response) ContentType() string {
 	return ""
 }
 
+type HostingListMalwareFilesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Data Array of [`Hosting.V1.Malware.MalwareFileResource`](#model/hostingv1malwaremalwarefileresource)
+		Data *HostingV1MalwareMalwareFileCollection `json:"data,omitempty"`
+		Meta *CommonSchemaPaginationMetaSchema      `json:"meta,omitempty"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingListMalwareFilesV1Response) GetJSON200() *struct {
+	// Data Array of [`Hosting.V1.Malware.MalwareFileResource`](#model/hostingv1malwaremalwarefileresource)
+	Data *HostingV1MalwareMalwareFileCollection `json:"data,omitempty"`
+	Meta *CommonSchemaPaginationMetaSchema      `json:"meta,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingListMalwareFilesV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingListMalwareFilesV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingListMalwareFilesV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingListMalwareFilesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingListMalwareFilesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingListMalwareFilesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingListMalwareFilesV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingShowMalwareScanOverviewV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostingV1MalwareMalwareOverviewResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingShowMalwareScanOverviewV1Response) GetJSON200() *HostingV1MalwareMalwareOverviewResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingShowMalwareScanOverviewV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingShowMalwareScanOverviewV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingShowMalwareScanOverviewV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingShowMalwareScanOverviewV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingShowMalwareScanOverviewV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingShowMalwareScanOverviewV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type HostingListAccountPocketBaseBackendsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -105642,6 +106962,68 @@ func (r HostingDeployStaticSiteArchiveV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HostingDeployStaticSiteArchiveV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingGetWebsiteErrorLogsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostingV1WebsitesErrorLogsResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingGetWebsiteErrorLogsV1Response) GetJSON200() *HostingV1WebsitesErrorLogsResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingGetWebsiteErrorLogsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingGetWebsiteErrorLogsV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingGetWebsiteErrorLogsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingGetWebsiteErrorLogsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingGetWebsiteErrorLogsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingGetWebsiteErrorLogsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingGetWebsiteErrorLogsV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -110087,6 +111469,123 @@ func (r HostingUpdateWordPressPluginsV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HostingUpdateWordPressPluginsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingShowWordPressSiteURLV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *WordPressV1InstallationsSiteUrlResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingShowWordPressSiteURLV1Response) GetJSON200() *WordPressV1InstallationsSiteUrlResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingShowWordPressSiteURLV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingShowWordPressSiteURLV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingShowWordPressSiteURLV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingShowWordPressSiteURLV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingShowWordPressSiteURLV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingShowWordPressSiteURLV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingResetWordPressSiteURLV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingResetWordPressSiteURLV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingResetWordPressSiteURLV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingResetWordPressSiteURLV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingResetWordPressSiteURLV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingResetWordPressSiteURLV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingResetWordPressSiteURLV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingResetWordPressSiteURLV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingResetWordPressSiteURLV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -131647,6 +133146,27 @@ func (c *ClientWithResponses) HostingListAccountBackupRestoresV1WithResponse(ctx
 	return ParseHostingListAccountBackupRestoresV1Response(rsp)
 }
 
+// HostingListBackupSnapshotsV1WithResponse List backup snapshots
+//
+// Returns the snapshots of the hosting account's backups from the last 49 days, newest first.
+// A backup is taken of the whole account at a point in time; each snapshot of it holds the
+// files of the account or one database. Use it to tell which backups exist, of which type and
+// from when.
+//
+// Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list
+// holds no download links.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/snapshots (the `HostingListBackupSnapshotsV1` operationId).
+func (c *ClientWithResponses) HostingListBackupSnapshotsV1WithResponse(ctx context.Context, username UsernamePath, params *HostingListBackupSnapshotsV1Params, reqEditors ...RequestEditorFn) (*HostingListBackupSnapshotsV1Response, error) {
+	rsp, err := c.HostingListBackupSnapshotsV1(ctx, username, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingListBackupSnapshotsV1Response(rsp)
+}
+
 // HostingListAccountCronJobsV1WithResponse List account cron jobs
 //
 // Returns the list of cron jobs configured for the specified account, including their schedule and command.
@@ -132015,6 +133535,56 @@ func (c *ClientWithResponses) HostingGenerateGitSSHKeyV1WithResponse(ctx context
 		return nil, err
 	}
 	return ParseHostingGenerateGitSSHKeyV1Response(rsp)
+}
+
+// HostingListMalwareFilesV1WithResponse List malware files
+//
+// Returns the files and database content the malware scanner detected on the hosting account,
+// newest detection first, with the path, the classification and what happened to each
+// detection. Filter with `domain`, `status`, `from` and `to`.
+//
+// The scanner is named in `malware_service` of
+// GET /api/hosting/v1/accounts/{username}/malware/overview. When it is `imunify`, the list
+// covers the last 30 days, a `domain` that is not on the account returns an empty list, and
+// without a `status` filter the detections not yet removed or cleaned come first, then the
+// rest, each group newest first. Otherwise a `domain` that is not on the account is not found.
+//
+// Answers 503 while the malware scanner of the server is temporarily unavailable; the call
+// can be retried later. When the scanner is `monarx`, such a failure can also answer 500.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/malware/files (the `HostingListMalwareFilesV1` operationId).
+func (c *ClientWithResponses) HostingListMalwareFilesV1WithResponse(ctx context.Context, username UsernamePath, params *HostingListMalwareFilesV1Params, reqEditors ...RequestEditorFn) (*HostingListMalwareFilesV1Response, error) {
+	rsp, err := c.HostingListMalwareFilesV1(ctx, username, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingListMalwareFilesV1Response(rsp)
+}
+
+// HostingShowMalwareScanOverviewV1WithResponse Show malware scan overview
+//
+// Returns the malware scan overview of the hosting account: which scanner protects it, how
+// many malicious and compromised detections it has and how many of them are not removed or
+// cleaned yet, and when the last scan ran.
+//
+// Use it to check whether an account is infected, then list the detections with
+// GET /api/hosting/v1/accounts/{username}/malware/files. The scanner is named in
+// `malware_service`; on a server scanned by `imunify` the counts cover the last 30 days.
+//
+// Answers 503 while the malware scanner of the server is temporarily unavailable; the call
+// can be retried later.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/malware/overview (the `HostingShowMalwareScanOverviewV1` operationId).
+func (c *ClientWithResponses) HostingShowMalwareScanOverviewV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingShowMalwareScanOverviewV1Response, error) {
+	rsp, err := c.HostingShowMalwareScanOverviewV1(ctx, username, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingShowMalwareScanOverviewV1Response(rsp)
 }
 
 // HostingListAccountPocketBaseBackendsV1WithResponse List account PocketBase backends
@@ -132504,6 +134074,30 @@ func (c *ClientWithResponses) HostingDeployStaticSiteArchiveV1WithResponse(ctx c
 		return nil, err
 	}
 	return ParseHostingDeployStaticSiteArchiveV1Response(rsp)
+}
+
+// HostingGetWebsiteErrorLogsV1WithResponse Get website error logs
+//
+// Returns the most recent lines of the website's web server error log, such as PHP errors and
+// failed requests, most recent last. Use it to find out why a website answers with an error,
+// for example HTTP 500.
+//
+// `limit` counts lines, and one PHP fatal error takes four of them. A website with nothing
+// logged returns an empty `logs` list. PHP errors are logged only while the `log_errors` PHP
+// option of the website is on; turn it on by sending `{"options": {"log_errors": "On"}}` to
+// PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/options.
+//
+// Lines are returned as logged and can hold visitor IP addresses and request paths.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs (the `HostingGetWebsiteErrorLogsV1` operationId).
+func (c *ClientWithResponses) HostingGetWebsiteErrorLogsV1WithResponse(ctx context.Context, username UsernamePath, domain Domain, params *HostingGetWebsiteErrorLogsV1Params, reqEditors ...RequestEditorFn) (*HostingGetWebsiteErrorLogsV1Response, error) {
+	rsp, err := c.HostingGetWebsiteErrorLogsV1(ctx, username, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingGetWebsiteErrorLogsV1Response(rsp)
 }
 
 // HostingListGitAutoDeploymentsV1WithResponse List Git auto-deployments
@@ -134891,6 +136485,61 @@ func (c *ClientWithResponses) HostingUpdateWordPressPluginsV1WithResponse(ctx co
 		return nil, err
 	}
 	return ParseHostingUpdateWordPressPluginsV1Response(rsp)
+}
+
+// HostingShowWordPressSiteURLV1WithResponse Show WordPress site URL
+//
+// Returns the addresses the WordPress installation is set to use: `site_url` and `home`.
+// Compare both with the domain of the installation to find one that still points to another
+// domain, for example after a domain change or a migration. Such an installation can be reset
+// with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset.
+//
+// Provide the WordPress installation (software) identifier in the path. It can be obtained
+// from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url (the `HostingShowWordPressSiteURLV1` operationId).
+func (c *ClientWithResponses) HostingShowWordPressSiteURLV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, reqEditors ...RequestEditorFn) (*HostingShowWordPressSiteURLV1Response, error) {
+	rsp, err := c.HostingShowWordPressSiteURLV1(ctx, username, software, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingShowWordPressSiteURLV1Response(rsp)
+}
+
+// HostingResetWordPressSiteURLV1WithResponse Reset WordPress site URL
+//
+// Resets the site URL of the WordPress installation: `site_url` and `home` are set to the
+// domain and directory the installation is registered on. Use it when the site still links to
+// another domain, for example after a domain change or a migration. It cannot be undone, so do
+// not reset a site that is deliberately served from another domain. A disabled (suspended)
+// account is refused.
+//
+// When the old address is on another domain, it is also replaced across the database of the
+// site. When the old address is on the domain of the installation and only its directory
+// differs, the database content is left as it is. Nothing changes when neither of the two
+// values is a valid URL.
+//
+// The request is accepted and the reset runs afterwards; no result is returned. Confirm it
+// after a minute or two with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url:
+// `site_url` and `home` then hold the domain and directory of the installation. If they have
+// not changed after a few minutes, the reset did not apply and can be run again. That
+// operation confirms the two values only: the database content is replaced after them and the
+// outcome of that replacement is not reported.
+//
+// Provide the WordPress installation (software) identifier in the path. It can be obtained
+// from GET /api/hosting/v1/wordpress/installations (the `id` field).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset (the `HostingResetWordPressSiteURLV1` operationId).
+func (c *ClientWithResponses) HostingResetWordPressSiteURLV1WithResponse(ctx context.Context, username UsernamePath, software SoftwarePath, reqEditors ...RequestEditorFn) (*HostingResetWordPressSiteURLV1Response, error) {
+	rsp, err := c.HostingResetWordPressSiteURLV1(ctx, username, software, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingResetWordPressSiteURLV1Response(rsp)
 }
 
 // HostingListInstalledWordPressThemesV1WithResponse List installed WordPress themes
@@ -150552,6 +152201,53 @@ func ParseHostingListAccountBackupRestoresV1Response(rsp *http.Response) (*Hosti
 	return response, nil
 }
 
+// ParseHostingListBackupSnapshotsV1Response parses an HTTP response from a HostingListBackupSnapshotsV1WithResponse call
+func ParseHostingListBackupSnapshotsV1Response(rsp *http.Response) (*HostingListBackupSnapshotsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingListBackupSnapshotsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostingV1BackupsBackupSnapshotCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseHostingListAccountCronJobsV1Response parses an HTTP response from a HostingListAccountCronJobsV1WithResponse call
 func ParseHostingListAccountCronJobsV1Response(rsp *http.Response) (*HostingListAccountCronJobsV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -151285,6 +152981,97 @@ func ParseHostingGenerateGitSSHKeyV1Response(rsp *http.Response) (*HostingGenera
 	return response, nil
 }
 
+// ParseHostingListMalwareFilesV1Response parses an HTTP response from a HostingListMalwareFilesV1WithResponse call
+func ParseHostingListMalwareFilesV1Response(rsp *http.Response) (*HostingListMalwareFilesV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingListMalwareFilesV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Data Array of [`Hosting.V1.Malware.MalwareFileResource`](#model/hostingv1malwaremalwarefileresource)
+			Data *HostingV1MalwareMalwareFileCollection `json:"data,omitempty"`
+			Meta *CommonSchemaPaginationMetaSchema      `json:"meta,omitempty"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingShowMalwareScanOverviewV1Response parses an HTTP response from a HostingShowMalwareScanOverviewV1WithResponse call
+func ParseHostingShowMalwareScanOverviewV1Response(rsp *http.Response) (*HostingShowMalwareScanOverviewV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingShowMalwareScanOverviewV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostingV1MalwareMalwareOverviewResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseHostingListAccountPocketBaseBackendsV1Response parses an HTTP response from a HostingListAccountPocketBaseBackendsV1WithResponse call
 func ParseHostingListAccountPocketBaseBackendsV1Response(rsp *http.Response) (*HostingListAccountPocketBaseBackendsV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -151885,6 +153672,53 @@ func ParseHostingDeployStaticSiteArchiveV1Response(rsp *http.Response) (*Hosting
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingGetWebsiteErrorLogsV1Response parses an HTTP response from a HostingGetWebsiteErrorLogsV1WithResponse call
+func ParseHostingGetWebsiteErrorLogsV1Response(rsp *http.Response) (*HostingGetWebsiteErrorLogsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingGetWebsiteErrorLogsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostingV1WebsitesErrorLogsResource
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -155222,6 +157056,93 @@ func ParseHostingUpdateWordPressPluginsV1Response(rsp *http.Response) (*HostingU
 	}
 
 	response := &HostingUpdateWordPressPluginsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingShowWordPressSiteURLV1Response parses an HTTP response from a HostingShowWordPressSiteURLV1WithResponse call
+func ParseHostingShowWordPressSiteURLV1Response(rsp *http.Response) (*HostingShowWordPressSiteURLV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingShowWordPressSiteURLV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest WordPressV1InstallationsSiteUrlResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingResetWordPressSiteURLV1Response parses an HTTP response from a HostingResetWordPressSiteURLV1WithResponse call
+func ParseHostingResetWordPressSiteURLV1Response(rsp *http.Response) (*HostingResetWordPressSiteURLV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingResetWordPressSiteURLV1Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

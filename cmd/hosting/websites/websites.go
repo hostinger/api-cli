@@ -18,6 +18,7 @@ func init() {
 	GroupCmd.AddCommand(DeleteCmd)
 	GroupCmd.AddCommand(DeployStaticSiteArchiveCmd)
 	GroupCmd.AddCommand(DeployStaticSiteArchiveDeprecatedCmd)
+	GroupCmd.AddCommand(ErrorLogsCmd)
 	GroupCmd.AddCommand(GenerateImagesCmd)
 	GroupCmd.AddCommand(ImageGenerationResultCmd)
 	GroupCmd.AddCommand(ListCmd)

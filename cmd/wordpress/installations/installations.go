@@ -22,6 +22,8 @@ func init() {
 	GroupCmd.AddCommand(JwtTokenCmd)
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(ListCoreUpdatesCmd)
+	GroupCmd.AddCommand(ResetSiteUrlCmd)
 	GroupCmd.AddCommand(ShowCoreVersionCmd)
+	GroupCmd.AddCommand(ShowSiteUrlCmd)
 	GroupCmd.AddCommand(UpdateCoreCmd)
 }

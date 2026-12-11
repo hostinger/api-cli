@@ -12,6 +12,7 @@ import (
 	"github.com/hostinger/api-cli/cmd/hosting/git"
 	"github.com/hostinger/api-cli/cmd/hosting/headless"
 	"github.com/hostinger/api-cli/cmd/hosting/jobs"
+	"github.com/hostinger/api-cli/cmd/hosting/malware"
 	"github.com/hostinger/api-cli/cmd/hosting/nodejs"
 	"github.com/hostinger/api-cli/cmd/hosting/orders"
 	"github.com/hostinger/api-cli/cmd/hosting/php"
@@ -44,6 +45,7 @@ func init() {
 	GroupCmd.AddCommand(git.GroupCmd)
 	GroupCmd.AddCommand(headless.GroupCmd)
 	GroupCmd.AddCommand(jobs.GroupCmd)
+	GroupCmd.AddCommand(malware.GroupCmd)
 	GroupCmd.AddCommand(nodejs.GroupCmd)
 	GroupCmd.AddCommand(orders.GroupCmd)
 	GroupCmd.AddCommand(php.GroupCmd)

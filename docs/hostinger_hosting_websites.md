@@ -34,6 +34,7 @@ hostinger hosting websites [flags]
 * [hostinger hosting websites delete](hostinger_hosting_websites_delete.md)	 - Delete website
 * [hostinger hosting websites deploy-static-site-archive](hostinger_hosting_websites_deploy-static-site-archive.md)	 - Deploy static site archive
 * [hostinger hosting websites deploy-static-site-archive-deprecated](hostinger_hosting_websites_deploy-static-site-archive-deprecated.md)	 - Deploy static site archive
+* [hostinger hosting websites error-logs](hostinger_hosting_websites_error-logs.md)	 - Get website error logs
 * [hostinger hosting websites generate-images](hostinger_hosting_websites_generate-images.md)	 - Generate website images
 * [hostinger hosting websites image-generation-result](hostinger_hosting_websites_image-generation-result.md)	 - Get website image generation result
 * [hostinger hosting websites list](hostinger_hosting_websites_list.md)	 - List websites

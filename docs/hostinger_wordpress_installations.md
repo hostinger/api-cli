@@ -38,6 +38,8 @@ hostinger wordpress installations [flags]
 * [hostinger wordpress installations jwt-token](hostinger_wordpress_installations_jwt-token.md)	 - Get installation JWT token
 * [hostinger wordpress installations list](hostinger_wordpress_installations_list.md)	 - List WordPress installations
 * [hostinger wordpress installations list-core-updates](hostinger_wordpress_installations_list-core-updates.md)	 - List available WordPress core updates
+* [hostinger wordpress installations reset-site-url](hostinger_wordpress_installations_reset-site-url.md)	 - Reset WordPress site URL
 * [hostinger wordpress installations show-core-version](hostinger_wordpress_installations_show-core-version.md)	 - Show WordPress core version
+* [hostinger wordpress installations show-site-url](hostinger_wordpress_installations_show-site-url.md)	 - Show WordPress site URL
 * [hostinger wordpress installations update-core](hostinger_wordpress_installations_update-core.md)	 - Update WordPress core
 

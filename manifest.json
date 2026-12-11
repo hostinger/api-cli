@@ -1554,6 +1554,11 @@
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/ssl/status"
   },
+  "hosting_getWebsiteErrorLogsV1": {
+    "command": "hostinger hosting websites error-logs",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/error-logs"
+  },
   "hosting_getWebsiteFileContentV1": {
     "command": "hostinger hosting files website-content",
     "method": "GET",
@@ -1634,6 +1639,11 @@
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/available"
   },
+  "hosting_listBackupSnapshotsV1": {
+    "command": "hostinger hosting backups list-snapshots",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/backups/snapshots"
+  },
   "hosting_listDatabaseRemoteConnectionsV1": {
     "command": "hostinger hosting databases list-remote-connections",
     "method": "GET",
@@ -1663,6 +1673,11 @@
     "command": "hostinger wordpress themes list-installed",
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/themes"
+  },
+  "hosting_listMalwareFilesV1": {
+    "command": "hostinger hosting malware list-files",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/malware/files"
   },
   "hosting_listNode.jsEnvironmentVariablesV1": {
     "command": "hostinger hosting nodejs list-environment-variables",
@@ -1769,6 +1784,11 @@
     "method": "PATCH",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/php/extensions/reset"
   },
+  "hosting_resetWordPressSiteURLV1": {
+    "command": "hostinger wordpress installations reset-site-url",
+    "method": "POST",
+    "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset"
+  },
   "hosting_restartNode.jsApplicationV1": {
     "command": "hostinger hosting nodejs restart-application",
     "method": "POST",
@@ -1809,6 +1829,11 @@
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/maintenance/status"
   },
+  "hosting_showMalwareScanOverviewV1": {
+    "command": "hostinger hosting malware show-scan-overview",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/malware/overview"
+  },
   "hosting_showMemcachedObjectCacheStatusV1": {
     "command": "hostinger wordpress object-cache show-memcached-status",
     "method": "GET",
@@ -1818,6 +1843,11 @@
     "command": "hostinger wordpress installations show-core-version",
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/version"
+  },
+  "hosting_showWordPressSiteURLV1": {
+    "command": "hostinger wordpress installations show-site-url",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/wordpress/{software}/site-url"
   },
   "hosting_startNode.jsBuildV1": {
     "command": "hostinger hosting nodejs start-build",

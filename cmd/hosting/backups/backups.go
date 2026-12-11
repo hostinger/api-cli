@@ -16,4 +16,5 @@ func init() {
 	GroupCmd.AddCommand(CreateCmd)
 	GroupCmd.AddCommand(ListRequestsCmd)
 	GroupCmd.AddCommand(ListRestoresCmd)
+	GroupCmd.AddCommand(ListSnapshotsCmd)
 }
