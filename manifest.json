@@ -1,4 +1,9 @@
 {
+  "DNS_addDNSRecordV1": {
+    "command": "hostinger dns records add",
+    "method": "POST",
+    "path": "/api/dns/v1/zones/{domain}/records"
+  },
   "DNS_checkDNSRecordPropagationV1": {
     "command": "hostinger dns propagation check-record",
     "method": "GET",

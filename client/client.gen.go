@@ -527,6 +527,48 @@ func (e DNSV1ZoneDestroyRequestFiltersType) Valid() bool {
 	}
 }
 
+// Defines values for DNSV1ZoneRecordStoreRequestType.
+const (
+	DNSV1ZoneRecordStoreRequestTypeA     DNSV1ZoneRecordStoreRequestType = "A"
+	DNSV1ZoneRecordStoreRequestTypeAAAA  DNSV1ZoneRecordStoreRequestType = "AAAA"
+	DNSV1ZoneRecordStoreRequestTypeALIAS DNSV1ZoneRecordStoreRequestType = "ALIAS"
+	DNSV1ZoneRecordStoreRequestTypeCAA   DNSV1ZoneRecordStoreRequestType = "CAA"
+	DNSV1ZoneRecordStoreRequestTypeCNAME DNSV1ZoneRecordStoreRequestType = "CNAME"
+	DNSV1ZoneRecordStoreRequestTypeMX    DNSV1ZoneRecordStoreRequestType = "MX"
+	DNSV1ZoneRecordStoreRequestTypeNS    DNSV1ZoneRecordStoreRequestType = "NS"
+	DNSV1ZoneRecordStoreRequestTypeSOA   DNSV1ZoneRecordStoreRequestType = "SOA"
+	DNSV1ZoneRecordStoreRequestTypeSRV   DNSV1ZoneRecordStoreRequestType = "SRV"
+	DNSV1ZoneRecordStoreRequestTypeTXT   DNSV1ZoneRecordStoreRequestType = "TXT"
+)
+
+// Valid indicates whether the value is a known member of the DNSV1ZoneRecordStoreRequestType enum.
+func (e DNSV1ZoneRecordStoreRequestType) Valid() bool {
+	switch e {
+	case DNSV1ZoneRecordStoreRequestTypeA:
+		return true
+	case DNSV1ZoneRecordStoreRequestTypeAAAA:
+		return true
+	case DNSV1ZoneRecordStoreRequestTypeALIAS:
+		return true
+	case DNSV1ZoneRecordStoreRequestTypeCAA:
+		return true
+	case DNSV1ZoneRecordStoreRequestTypeCNAME:
+		return true
+	case DNSV1ZoneRecordStoreRequestTypeMX:
+		return true
+	case DNSV1ZoneRecordStoreRequestTypeNS:
+		return true
+	case DNSV1ZoneRecordStoreRequestTypeSOA:
+		return true
+	case DNSV1ZoneRecordStoreRequestTypeSRV:
+		return true
+	case DNSV1ZoneRecordStoreRequestTypeTXT:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DNSV1ZoneRecordResourceType.
 const (
 	DNSV1ZoneRecordResourceTypeA     DNSV1ZoneRecordResourceType = "A"
@@ -10593,6 +10635,34 @@ type DNSV1ZoneNameRecordResource struct {
 	// Example: false
 	IsDisabled *bool `json:"is_disabled,omitempty"`
 }
+
+// DNSV1ZoneRecordStoreRequest defines model for DNS.V1.Zone.Record.StoreRequest.
+type DNSV1ZoneRecordStoreRequest struct {
+	// Content Value of the record to add, e.g. an IP address for `A` or the text for `TXT`
+	//
+	// Example: google-site-verification=abc123
+	Content string `json:"content"`
+
+	// Name Name of the record: `@` for the domain itself, or a subdomain such as `www`. The full name (`www.example.com`) also works
+	//
+	// Example: @
+	Name string `json:"name"`
+
+	// Ttl TTL (Time-To-Live) in seconds for every value of this name and type. Kept when omitted
+	//
+	// Example: 3600
+	Ttl *int `json:"ttl,omitempty"`
+
+	// Type Type of the record
+	//
+	// Example: TXT
+	Type DNSV1ZoneRecordStoreRequestType `json:"type"`
+}
+
+// DNSV1ZoneRecordStoreRequestType Type of the record
+//
+// Example: TXT
+type DNSV1ZoneRecordStoreRequestType string
 
 // DNSV1ZoneRecordCollection Array of [`DNS.V1.Zone.RecordResource`](#model/dnsv1zonerecordresource)
 type DNSV1ZoneRecordCollection = []DNSV1ZoneRecordResource
@@ -24793,6 +24863,9 @@ type DNSDeleteDNSRecordsV1JSONRequestBody = DNSV1ZoneDestroyRequest
 // DNSUpdateDNSRecordsV1JSONRequestBody defines body for DNSUpdateDNSRecordsV1 for application/json ContentType.
 type DNSUpdateDNSRecordsV1JSONRequestBody = DNSV1ZoneUpdateRequest
 
+// DNSAddDNSRecordV1JSONRequestBody defines body for DNSAddDNSRecordV1 for application/json ContentType.
+type DNSAddDNSRecordV1JSONRequestBody = DNSV1ZoneRecordStoreRequest
+
 // DNSResetDNSRecordsV1JSONRequestBody defines body for DNSResetDNSRecordsV1 for application/json ContentType.
 type DNSResetDNSRecordsV1JSONRequestBody = DNSV1ZoneResetRequest
 
@@ -28010,6 +28083,54 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/dns/v1/zones/{domain} (the `DNSUpdateDNSRecordsV1` operationId).
 	DNSUpdateDNSRecordsV1(ctx context.Context, domain Domain, body DNSUpdateDNSRecordsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DNSAddDNSRecordV1WithBody Add DNS record
+	//
+	// Add one DNS record to the selected domain.
+	//
+	// This endpoint only adds. Other values with the same name and type (for example SPF and verification
+	// `TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name
+	// (`www.example.com`), in any letter case.
+	//
+	// All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them;
+	// when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).
+	//
+	// Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
+	// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
+	// and DMARC), because they would block the new mail setup.
+	//
+	// To replace existing values, use the update DNS records endpoint.
+	//
+	// Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/dns/v1/zones/{domain}/records (the `DNSAddDNSRecordV1` operationId).
+	DNSAddDNSRecordV1WithBody(ctx context.Context, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DNSAddDNSRecordV1 Add DNS record
+	//
+	// Add one DNS record to the selected domain.
+	//
+	// This endpoint only adds. Other values with the same name and type (for example SPF and verification
+	// `TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name
+	// (`www.example.com`), in any letter case.
+	//
+	// All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them;
+	// when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).
+	//
+	// Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
+	// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
+	// and DMARC), because they would block the new mail setup.
+	//
+	// To replace existing values, use the update DNS records endpoint.
+	//
+	// Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/dns/v1/zones/{domain}/records (the `DNSAddDNSRecordV1` operationId).
+	DNSAddDNSRecordV1(ctx context.Context, domain Domain, body DNSAddDNSRecordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DNSResetDNSRecordsV1WithBody Reset DNS records
 	//
@@ -39498,6 +39619,74 @@ func (c *Client) DNSUpdateDNSRecordsV1WithBody(ctx context.Context, domain Domai
 // Corresponds with PUT /api/dns/v1/zones/{domain} (the `DNSUpdateDNSRecordsV1` operationId).
 func (c *Client) DNSUpdateDNSRecordsV1(ctx context.Context, domain Domain, body DNSUpdateDNSRecordsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDNSUpdateDNSRecordsV1Request(c.Server, domain, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DNSAddDNSRecordV1WithBody Add DNS record
+//
+// Add one DNS record to the selected domain.
+//
+// This endpoint only adds. Other values with the same name and type (for example SPF and verification
+// `TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name
+// (`www.example.com`), in any letter case.
+//
+// All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them;
+// when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).
+//
+// Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
+// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
+// and DMARC), because they would block the new mail setup.
+//
+// To replace existing values, use the update DNS records endpoint.
+//
+// Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/dns/v1/zones/{domain}/records (the `DNSAddDNSRecordV1` operationId).
+func (c *Client) DNSAddDNSRecordV1WithBody(ctx context.Context, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDNSAddDNSRecordV1RequestWithBody(c.Server, domain, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DNSAddDNSRecordV1 Add DNS record
+//
+// Add one DNS record to the selected domain.
+//
+// This endpoint only adds. Other values with the same name and type (for example SPF and verification
+// `TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name
+// (`www.example.com`), in any letter case.
+//
+// All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them;
+// when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).
+//
+// Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
+// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
+// and DMARC), because they would block the new mail setup.
+//
+// To replace existing values, use the update DNS records endpoint.
+//
+// Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/dns/v1/zones/{domain}/records (the `DNSAddDNSRecordV1` operationId).
+func (c *Client) DNSAddDNSRecordV1(ctx context.Context, domain Domain, body DNSAddDNSRecordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDNSAddDNSRecordV1Request(c.Server, domain, body)
 	if err != nil {
 		return nil, err
 	}
@@ -58470,6 +58659,53 @@ func NewDNSUpdateDNSRecordsV1RequestWithBody(server string, domain Domain, conte
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDNSAddDNSRecordV1Request calls the generic DNSAddDNSRecordV1 builder with application/json body
+func NewDNSAddDNSRecordV1Request(server string, domain Domain, body DNSAddDNSRecordV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDNSAddDNSRecordV1RequestWithBody(server, domain, "application/json", bodyReader)
+}
+
+// NewDNSAddDNSRecordV1RequestWithBody constructs an http.Request for the DNSAddDNSRecordV1 method, with any body, and a specified content type
+func NewDNSAddDNSRecordV1RequestWithBody(server string, domain Domain, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/dns/v1/zones/" + pathParam0 + "/records"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -82528,6 +82764,54 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/dns/v1/zones/{domain} (the `DNSUpdateDNSRecordsV1` operationId).
 	DNSUpdateDNSRecordsV1WithResponse(ctx context.Context, domain Domain, body DNSUpdateDNSRecordsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DNSUpdateDNSRecordsV1Response, error)
 
+	// DNSAddDNSRecordV1WithBodyWithResponse Add DNS record
+	//
+	// Add one DNS record to the selected domain.
+	//
+	// This endpoint only adds. Other values with the same name and type (for example SPF and verification
+	// `TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name
+	// (`www.example.com`), in any letter case.
+	//
+	// All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them;
+	// when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).
+	//
+	// Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
+	// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
+	// and DMARC), because they would block the new mail setup.
+	//
+	// To replace existing values, use the update DNS records endpoint.
+	//
+	// Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/dns/v1/zones/{domain}/records (the `DNSAddDNSRecordV1` operationId).
+	DNSAddDNSRecordV1WithBodyWithResponse(ctx context.Context, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DNSAddDNSRecordV1Response, error)
+
+	// DNSAddDNSRecordV1WithResponse Add DNS record
+	//
+	// Add one DNS record to the selected domain.
+	//
+	// This endpoint only adds. Other values with the same name and type (for example SPF and verification
+	// `TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name
+	// (`www.example.com`), in any letter case.
+	//
+	// All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them;
+	// when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).
+	//
+	// Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
+	// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
+	// and DMARC), because they would block the new mail setup.
+	//
+	// To replace existing values, use the update DNS records endpoint.
+	//
+	// Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/dns/v1/zones/{domain}/records (the `DNSAddDNSRecordV1` operationId).
+	DNSAddDNSRecordV1WithResponse(ctx context.Context, domain Domain, body DNSAddDNSRecordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DNSAddDNSRecordV1Response, error)
+
 	// DNSResetDNSRecordsV1WithBodyWithResponse Reset DNS records
 	//
 	// Reset DNS zone to the default records.
@@ -96812,6 +97096,68 @@ func (r DNSUpdateDNSRecordsV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r DNSUpdateDNSRecordsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DNSAddDNSRecordV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DNSAddDNSRecordV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DNSAddDNSRecordV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DNSAddDNSRecordV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DNSAddDNSRecordV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DNSAddDNSRecordV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DNSAddDNSRecordV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DNSAddDNSRecordV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DNSAddDNSRecordV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -127980,6 +128326,66 @@ func (c *ClientWithResponses) DNSUpdateDNSRecordsV1WithResponse(ctx context.Cont
 	return ParseDNSUpdateDNSRecordsV1Response(rsp)
 }
 
+// DNSAddDNSRecordV1WithBodyWithResponse Add DNS record
+//
+// Add one DNS record to the selected domain.
+//
+// This endpoint only adds. Other values with the same name and type (for example SPF and verification
+// `TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name
+// (`www.example.com`), in any letter case.
+//
+// All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them;
+// when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).
+//
+// Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
+// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
+// and DMARC), because they would block the new mail setup.
+//
+// To replace existing values, use the update DNS records endpoint.
+//
+// Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/dns/v1/zones/{domain}/records (the `DNSAddDNSRecordV1` operationId).
+func (c *ClientWithResponses) DNSAddDNSRecordV1WithBodyWithResponse(ctx context.Context, domain Domain, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DNSAddDNSRecordV1Response, error) {
+	rsp, err := c.DNSAddDNSRecordV1WithBody(ctx, domain, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDNSAddDNSRecordV1Response(rsp)
+}
+
+// DNSAddDNSRecordV1WithResponse Add DNS record
+//
+// Add one DNS record to the selected domain.
+//
+// This endpoint only adds. Other values with the same name and type (for example SPF and verification
+// `TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name
+// (`www.example.com`), in any letter case.
+//
+// All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them;
+// when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).
+//
+// Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
+// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
+// and DMARC), because they would block the new mail setup.
+//
+// To replace existing values, use the update DNS records endpoint.
+//
+// Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/dns/v1/zones/{domain}/records (the `DNSAddDNSRecordV1` operationId).
+func (c *ClientWithResponses) DNSAddDNSRecordV1WithResponse(ctx context.Context, domain Domain, body DNSAddDNSRecordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*DNSAddDNSRecordV1Response, error) {
+	rsp, err := c.DNSAddDNSRecordV1(ctx, domain, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDNSAddDNSRecordV1Response(rsp)
+}
+
 // DNSResetDNSRecordsV1WithBodyWithResponse Reset DNS records
 //
 // Reset DNS zone to the default records.
@@ -145008,6 +145414,53 @@ func ParseDNSUpdateDNSRecordsV1Response(rsp *http.Response) (*DNSUpdateDNSRecord
 	}
 
 	response := &DNSUpdateDNSRecordsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDNSAddDNSRecordV1Response parses an HTTP response from a DNSAddDNSRecordV1WithResponse call
+func ParseDNSAddDNSRecordV1Response(rsp *http.Response) (*DNSAddDNSRecordV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DNSAddDNSRecordV1Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
