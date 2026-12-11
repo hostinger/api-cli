@@ -22,8 +22,10 @@ hostinger managed-apps firewalls deactivate-on-virtual-machine <virtual-machine-
 ### Options
 
 ```
-  -h, --help[=true|false]   help for deactivate-on-virtual-machine
-  -y, --yes[=true|false]    Skip the confirmation prompt
+  -h, --help[=true|false]       help for deactivate-on-virtual-machine
+      --wait[=true|false]       Wait until the action finishes
+      --wait-timeout duration   Maximum time to wait with --wait (default 10m0s)
+  -y, --yes[=true|false]        Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

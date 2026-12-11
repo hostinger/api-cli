@@ -21,7 +21,9 @@ hostinger managed-apps virtual-machines power-on <virtual-machine-id> [flags]
 ### Options
 
 ```
-  -h, --help[=true|false]   help for power-on
+  -h, --help[=true|false]       help for power-on
+      --wait[=true|false]       Wait until the action finishes
+      --wait-timeout duration   Maximum time to wait with --wait (default 10m0s)
 ```
 
 ### Options inherited from parent commands

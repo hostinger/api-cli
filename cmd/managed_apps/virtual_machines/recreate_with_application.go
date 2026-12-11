@@ -55,7 +55,28 @@ var RecreateWithApplicationCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
-		return output.Format(cmd, respBody, status)
+		var waitErr error
+		if wait, _ := cmd.Flags().GetBool("wait"); wait && status < 300 {
+			respBody, status, waitErr = utils.Wait(cmd, respBody, utils.WaitSpec{
+				IDField:    "id",
+				StateField: "state",
+				Done:       []string{"success"},
+				Failed:     []string{"error"},
+			}, func(ctx context.Context, id string) ([]byte, int, error) {
+				r, err := api.Request().ManagedAppsGetActionV1WithResponse(ctx, uuid.MustParse(args[0]), utils.StringToInt(id))
+				if err != nil {
+					return nil, 0, err
+				}
+				return r.Body, r.StatusCode(), nil
+			})
+			if respBody == nil {
+				return waitErr
+			}
+		}
+		if err := output.Format(cmd, respBody, status); err != nil {
+			return err
+		}
+		return waitErr
 	},
 }
 
@@ -67,6 +88,7 @@ func init() {
 	RecreateWithApplicationCmd.RegisterFlagCompletionFunc("catalog-application-id", cobra.NoFileCompletions)
 	RecreateWithApplicationCmd.RegisterFlagCompletionFunc("environment", cobra.NoFileCompletions)
 	RecreateWithApplicationCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
+	utils.RegisterWaitFlags(RecreateWithApplicationCmd)
 }
 
 func recreateWithApplicationBody(cmd *cobra.Command) (map[string]any, error) {

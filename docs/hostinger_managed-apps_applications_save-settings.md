@@ -26,9 +26,11 @@ hostinger managed-apps applications save-settings <virtual-machine-id> <project-
 ### Options
 
 ```
-      --content "8080:3000"   The whole docker-compose.yaml. It must parse as YAML, and the first published port must give its container port as a number ("8080:3000"); that service gets public port 80
-      --environment string    The whole .env, one KEY=value per line, written as sent: keys left out are removed. A hidden secret line sent back exactly as Get application settings returned it keeps its current value
-  -h, --help[=true|false]     help for save-settings
+      --content "8080:3000"     The whole docker-compose.yaml. It must parse as YAML, and the first published port must give its container port as a number ("8080:3000"); that service gets public port 80
+      --environment string      The whole .env, one KEY=value per line, written as sent: keys left out are removed. A hidden secret line sent back exactly as Get application settings returned it keeps its current value
+  -h, --help[=true|false]       help for save-settings
+      --wait[=true|false]       Wait until the action finishes
+      --wait-timeout duration   Maximum time to wait with --wait (default 10m0s)
 ```
 
 ### Options inherited from parent commands

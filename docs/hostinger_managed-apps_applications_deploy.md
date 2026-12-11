@@ -28,8 +28,10 @@ hostinger managed-apps applications deploy <virtual-machine-id> <catalog-applica
 ### Options
 
 ```
-      --environment string   .env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD set the owner account: the password is stored only as a hash, and both settings are removed once the app runs
-  -h, --help[=true|false]    help for deploy
+      --environment string      .env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD set the owner account: the password is stored only as a hash, and both settings are removed once the app runs
+  -h, --help[=true|false]       help for deploy
+      --wait[=true|false]       Wait until the action finishes
+      --wait-timeout duration   Maximum time to wait with --wait (default 10m0s)
 ```
 
 ### Options inherited from parent commands

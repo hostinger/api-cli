@@ -23,8 +23,10 @@ hostinger managed-apps virtual-machines set-root-password <virtual-machine-id> [
 ### Options
 
 ```
-  -h, --help[=true|false]   help for set-root-password
-      --password string     Root password for the virtual machine. 12 to 50 latin letters, numbers and symbols, with an uppercase letter, a lowercase letter, a number and at least one of -().&@?'#;/,+ (no other symbols). Known compromised passwords are rejected.
+  -h, --help[=true|false]       help for set-root-password
+      --password string         Root password for the virtual machine. 12 to 50 latin letters, numbers and symbols, with an uppercase letter, a lowercase letter, a number and at least one of -().&@?'#;/,+ (no other symbols). Known compromised passwords are rejected.
+      --wait[=true|false]       Wait until the action finishes
+      --wait-timeout duration   Maximum time to wait with --wait (default 10m0s)
 ```
 
 ### Options inherited from parent commands

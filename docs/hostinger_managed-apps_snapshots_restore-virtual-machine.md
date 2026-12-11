@@ -23,8 +23,10 @@ hostinger managed-apps snapshots restore-virtual-machine <virtual-machine-id> [f
 ### Options
 
 ```
-  -h, --help[=true|false]   help for restore-virtual-machine
-  -y, --yes[=true|false]    Skip the confirmation prompt
+  -h, --help[=true|false]       help for restore-virtual-machine
+      --wait[=true|false]       Wait until the action finishes
+      --wait-timeout duration   Maximum time to wait with --wait (default 10m0s)
+  -y, --yes[=true|false]        Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

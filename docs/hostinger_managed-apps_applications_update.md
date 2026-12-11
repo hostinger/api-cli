@@ -23,7 +23,9 @@ hostinger managed-apps applications update <virtual-machine-id> <project-name> [
 ### Options
 
 ```
-  -h, --help[=true|false]   help for update
+  -h, --help[=true|false]       help for update
+      --wait[=true|false]       Wait until the action finishes
+      --wait-timeout duration   Maximum time to wait with --wait (default 10m0s)
 ```
 
 ### Options inherited from parent commands
