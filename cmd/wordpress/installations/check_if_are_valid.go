@@ -15,7 +15,7 @@ import (
 var CheckIfAreValidCmd = &cobra.Command{
 	Use:     "check-if-are-valid [username]",
 	Short:   "Check if WordPress installations are valid",
-	Long:    "Check whether one or more WordPress installations are valid and working\ncorrectly. Detects broken installations caused by missing files, broken\nplugins, themes and similar issues.\n\nProvide the WordPress installation (software) identifiers in the body. They\ncan be obtained from GET /api/hosting/v1/wordpress/installations (the `id`\nfield).\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
+	Long:    "Check whether one or more WordPress installations are valid. An installation\nis valid when WordPress core is intact: its files are present and WordPress\nloads with plugins and themes skipped.\n\nAn error in a plugin or theme does not make an installation invalid, so a\nwebsite that answers with an error can still be valid. To look for such an\nerror, read the website's error log with\nGET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs.\n\nProvide the WordPress installation (software) identifiers in the body. They\ncan be obtained from GET /api/hosting/v1/wordpress/installations (the `id`\nfield).\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
 	Example: "  hostinger wordpress installations check-if-are-valid u123456789 --software-ids 123,456",
 	ValidArgsFunction: utils.CompleteArgs(&utils.ArgSource{
 		Value: "username",
@@ -58,8 +58,8 @@ var CheckIfAreValidCmd = &cobra.Command{
 
 func init() {
 	utils.RegisterScopedArgs(CheckIfAreValidCmd, 1, utils.StringArg("username"))
-	CheckIfAreValidCmd.Flags().BoolP("force", "", false, "Force fresh validation without cache. Preferable for troubleshooting purposes.")
-	CheckIfAreValidCmd.Flags().StringSliceP("software-ids", "", nil, "WordPress installation (software) identifiers to validate.")
+	CheckIfAreValidCmd.Flags().BoolP("force", "", false, "Run a fresh check of WordPress core instead of using the cached result. Set to true when troubleshooting, because the cached result can be outdated.")
+	CheckIfAreValidCmd.Flags().StringSliceP("software-ids", "", nil, "WordPress installation (software) identifiers to check.")
 	CheckIfAreValidCmd.MarkFlagRequired("software-ids")
 	CheckIfAreValidCmd.RegisterFlagCompletionFunc("force", cobra.FixedCompletions([]cobra.Completion{"true", "false"}, cobra.ShellCompDirectiveNoFileComp))
 	CheckIfAreValidCmd.RegisterFlagCompletionFunc("software-ids", cobra.NoFileCompletions)

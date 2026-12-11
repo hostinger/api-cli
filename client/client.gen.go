@@ -22769,12 +22769,13 @@ type WordPressV1HostingerPluginsUpdateAiOptionStatusRequestOption string
 
 // WordPressV1InstallationsCheckIsValidRequest defines model for WordPress.V1.Installations.CheckIsValidRequest.
 type WordPressV1InstallationsCheckIsValidRequest struct {
-	// Force Force fresh validation without cache. Preferable for troubleshooting purposes.
+	// Force Run a fresh check of WordPress core instead of using the cached result. Set to true when
+	// troubleshooting, because the cached result can be outdated.
 	//
 	// Example: false
 	Force *bool `json:"force,omitempty"`
 
-	// SoftwareIds WordPress installation (software) identifiers to validate.
+	// SoftwareIds WordPress installation (software) identifiers to check.
 	//
 	// Example: ["123","456"]
 	SoftwareIds []string `json:"software_ids"`
@@ -22785,7 +22786,8 @@ type WordPressV1InstallationsCheckIsValidResultCollection = []WordPressV1Install
 
 // WordPressV1InstallationsCheckIsValidResultResource defines model for WordPress.V1.Installations.CheckIsValidResultResource.
 type WordPressV1InstallationsCheckIsValidResultResource struct {
-	// IsValid Whether the WordPress installation is valid and working correctly
+	// IsValid Whether WordPress core is intact: its files are present and WordPress loads with plugins and themes
+	// skipped. An error in a plugin or theme does not make it false.
 	//
 	// Example: true
 	IsValid *bool `json:"is_valid,omitempty"`
@@ -32510,9 +32512,14 @@ type ClientInterface interface {
 
 	// HostingCheckIfWordPressInstallationsAreValidV1WithBody Check if WordPress installations are valid
 	//
-	// Check whether one or more WordPress installations are valid and working
-	// correctly. Detects broken installations caused by missing files, broken
-	// plugins, themes and similar issues.
+	// Check whether one or more WordPress installations are valid. An installation
+	// is valid when WordPress core is intact: its files are present and WordPress
+	// loads with plugins and themes skipped.
+	//
+	// An error in a plugin or theme does not make an installation invalid, so a
+	// website that answers with an error can still be valid. To look for such an
+	// error, read the website's error log with
+	// GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs.
 	//
 	// Provide the WordPress installation (software) identifiers in the body. They
 	// can be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
@@ -32525,9 +32532,14 @@ type ClientInterface interface {
 
 	// HostingCheckIfWordPressInstallationsAreValidV1 Check if WordPress installations are valid
 	//
-	// Check whether one or more WordPress installations are valid and working
-	// correctly. Detects broken installations caused by missing files, broken
-	// plugins, themes and similar issues.
+	// Check whether one or more WordPress installations are valid. An installation
+	// is valid when WordPress core is intact: its files are present and WordPress
+	// loads with plugins and themes skipped.
+	//
+	// An error in a plugin or theme does not make an installation invalid, so a
+	// website that answers with an error can still be valid. To look for such an
+	// error, read the website's error log with
+	// GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs.
 	//
 	// Provide the WordPress installation (software) identifiers in the body. They
 	// can be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
@@ -46808,9 +46820,14 @@ func (c *Client) HostingInstallWordPressV1(ctx context.Context, username Usernam
 
 // HostingCheckIfWordPressInstallationsAreValidV1WithBody Check if WordPress installations are valid
 //
-// Check whether one or more WordPress installations are valid and working
-// correctly. Detects broken installations caused by missing files, broken
-// plugins, themes and similar issues.
+// Check whether one or more WordPress installations are valid. An installation
+// is valid when WordPress core is intact: its files are present and WordPress
+// loads with plugins and themes skipped.
+//
+// An error in a plugin or theme does not make an installation invalid, so a
+// website that answers with an error can still be valid. To look for such an
+// error, read the website's error log with
+// GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs.
 //
 // Provide the WordPress installation (software) identifiers in the body. They
 // can be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
@@ -46833,9 +46850,14 @@ func (c *Client) HostingCheckIfWordPressInstallationsAreValidV1WithBody(ctx cont
 
 // HostingCheckIfWordPressInstallationsAreValidV1 Check if WordPress installations are valid
 //
-// Check whether one or more WordPress installations are valid and working
-// correctly. Detects broken installations caused by missing files, broken
-// plugins, themes and similar issues.
+// Check whether one or more WordPress installations are valid. An installation
+// is valid when WordPress core is intact: its files are present and WordPress
+// loads with plugins and themes skipped.
+//
+// An error in a plugin or theme does not make an installation invalid, so a
+// website that answers with an error can still be valid. To look for such an
+// error, read the website's error log with
+// GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs.
 //
 // Provide the WordPress installation (software) identifiers in the body. They
 // can be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
@@ -88064,9 +88086,14 @@ type ClientWithResponsesInterface interface {
 
 	// HostingCheckIfWordPressInstallationsAreValidV1WithBodyWithResponse Check if WordPress installations are valid
 	//
-	// Check whether one or more WordPress installations are valid and working
-	// correctly. Detects broken installations caused by missing files, broken
-	// plugins, themes and similar issues.
+	// Check whether one or more WordPress installations are valid. An installation
+	// is valid when WordPress core is intact: its files are present and WordPress
+	// loads with plugins and themes skipped.
+	//
+	// An error in a plugin or theme does not make an installation invalid, so a
+	// website that answers with an error can still be valid. To look for such an
+	// error, read the website's error log with
+	// GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs.
 	//
 	// Provide the WordPress installation (software) identifiers in the body. They
 	// can be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
@@ -88079,9 +88106,14 @@ type ClientWithResponsesInterface interface {
 
 	// HostingCheckIfWordPressInstallationsAreValidV1WithResponse Check if WordPress installations are valid
 	//
-	// Check whether one or more WordPress installations are valid and working
-	// correctly. Detects broken installations caused by missing files, broken
-	// plugins, themes and similar issues.
+	// Check whether one or more WordPress installations are valid. An installation
+	// is valid when WordPress core is intact: its files are present and WordPress
+	// loads with plugins and themes skipped.
+	//
+	// An error in a plugin or theme does not make an installation invalid, so a
+	// website that answers with an error can still be valid. To look for such an
+	// error, read the website's error log with
+	// GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs.
 	//
 	// Provide the WordPress installation (software) identifiers in the body. They
 	// can be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
@@ -135698,9 +135730,14 @@ func (c *ClientWithResponses) HostingInstallWordPressV1WithResponse(ctx context.
 
 // HostingCheckIfWordPressInstallationsAreValidV1WithBodyWithResponse Check if WordPress installations are valid
 //
-// Check whether one or more WordPress installations are valid and working
-// correctly. Detects broken installations caused by missing files, broken
-// plugins, themes and similar issues.
+// Check whether one or more WordPress installations are valid. An installation
+// is valid when WordPress core is intact: its files are present and WordPress
+// loads with plugins and themes skipped.
+//
+// An error in a plugin or theme does not make an installation invalid, so a
+// website that answers with an error can still be valid. To look for such an
+// error, read the website's error log with
+// GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs.
 //
 // Provide the WordPress installation (software) identifiers in the body. They
 // can be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
@@ -135719,9 +135756,14 @@ func (c *ClientWithResponses) HostingCheckIfWordPressInstallationsAreValidV1With
 
 // HostingCheckIfWordPressInstallationsAreValidV1WithResponse Check if WordPress installations are valid
 //
-// Check whether one or more WordPress installations are valid and working
-// correctly. Detects broken installations caused by missing files, broken
-// plugins, themes and similar issues.
+// Check whether one or more WordPress installations are valid. An installation
+// is valid when WordPress core is intact: its files are present and WordPress
+// loads with plugins and themes skipped.
+//
+// An error in a plugin or theme does not make an installation invalid, so a
+// website that answers with an error can still be valid. To look for such an
+// error, read the website's error log with
+// GET /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs.
 //
 // Provide the WordPress installation (software) identifiers in the body. They
 // can be obtained from GET /api/hosting/v1/wordpress/installations (the `id`
