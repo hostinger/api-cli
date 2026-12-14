@@ -1029,6 +1029,11 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/sales-channels"
   },
+  "ecommerce_createATaxRegionV1": {
+    "command": "hostinger ecommerce taxes create-tax-region",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions"
+  },
   "ecommerce_createAnEcommerceWebhookV1": {
     "command": "hostinger ecommerce webhooks create",
     "method": "POST",
@@ -1058,6 +1063,11 @@
     "command": "hostinger ecommerce product-variants delete",
     "method": "DELETE",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/{variant_id}"
+  },
+  "ecommerce_deleteATaxRegionV1": {
+    "command": "hostinger ecommerce taxes delete-tax-region",
+    "method": "DELETE",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}"
   },
   "ecommerce_deleteAnEcommerceWebhookV1": {
     "command": "hostinger ecommerce webhooks delete",
@@ -1154,6 +1164,16 @@
     "method": "GET",
     "path": "/api/ecommerce/v1/stores/{store_id}/payment-providers"
   },
+  "ecommerce_listTaxRegionCountriesV1": {
+    "command": "hostinger ecommerce taxes list-tax-region-countries",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions/countries"
+  },
+  "ecommerce_listTaxRegionsV1": {
+    "command": "hostinger ecommerce taxes list-tax-regions",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions"
+  },
   "ecommerce_retrieveAnOrderV1": {
     "command": "hostinger ecommerce orders retrieve",
     "method": "GET",
@@ -1169,6 +1189,11 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test"
   },
+  "ecommerce_setATaxRegionRateV1": {
+    "command": "hostinger ecommerce taxes set-tax-region-rate",
+    "method": "PUT",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}/tax-rate"
+  },
   "ecommerce_setStoreShippingV1": {
     "command": "hostinger ecommerce shipping set-store",
     "method": "POST",
@@ -1178,6 +1203,11 @@
     "command": "hostinger ecommerce products update",
     "method": "PATCH",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/{product_id}"
+  },
+  "ecommerce_updateATaxRegionV1": {
+    "command": "hostinger ecommerce taxes update-tax-region",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}"
   },
   "ecommerce_updateAnEcommerceWebhookV1": {
     "command": "hostinger ecommerce webhooks update",

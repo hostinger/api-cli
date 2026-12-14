@@ -13733,6 +13733,132 @@ type EcommerceV1StoreStoreResource struct {
 	Version *string `json:"version,omitempty"`
 }
 
+// EcommerceV1TaxSetRateRequest defines model for Ecommerce.V1.Tax.SetRateRequest.
+type EcommerceV1TaxSetRateRequest struct {
+	// Code The tax name shown to shoppers, such as VAT or GST.
+	//
+	// Example: VAT
+	Code string `json:"code"`
+
+	// IsAppliedToShipping Whether the rate is also charged on shipping. Omit to keep the current value (false for a new rate).
+	//
+	// Example: false
+	IsAppliedToShipping *bool `json:"is_applied_to_shipping,omitempty"`
+
+	// Rate The rate as a percentage with at most 3 decimal places; 21 means 21%.
+	//
+	// Example: 21
+	Rate float32 `json:"rate"`
+}
+
+// EcommerceV1TaxStoreRequest defines model for Ecommerce.V1.Tax.StoreRequest.
+type EcommerceV1TaxStoreRequest struct {
+	// Countries The countries in the region, each once. A country or province can be in only one region of the store.
+	Countries []EcommerceV1TaxTaxRegionCountry `json:"countries"`
+
+	// Name The region name the store owner sees.
+	//
+	// Example: European Union
+	Name string `json:"name"`
+}
+
+// EcommerceV1TaxTaxRateResource defines model for Ecommerce.V1.Tax.TaxRateResource.
+type EcommerceV1TaxTaxRateResource struct {
+	// Code The tax name shown to shoppers.
+	//
+	// Example: VAT
+	Code *string `json:"code,omitempty"`
+
+	// Id The tax rate ID.
+	//
+	// Example: txr_01K4A6J01SV40DT2NJM1H4CEV8
+	Id *string `json:"id,omitempty"`
+
+	// IsAppliedToShipping Whether the rate is also charged on shipping.
+	//
+	// Example: false
+	IsAppliedToShipping *bool `json:"is_applied_to_shipping,omitempty"`
+
+	// Rate The rate as a percentage; 21 means 21%.
+	//
+	// Example: 21
+	Rate *float32 `json:"rate,omitempty"`
+}
+
+// EcommerceV1TaxTaxRegionCountry defines model for Ecommerce.V1.Tax.TaxRegionCountry.
+type EcommerceV1TaxTaxRegionCountry struct {
+	// CountryCode Lowercase ISO 3166-1 alpha-2 code from the tax region countries list.
+	//
+	// Example: us
+	CountryCode string `json:"country_code"`
+
+	// Provinces Province codes the region covers, from the tax region countries list. Send [] when the country has none.
+	Provinces []string `json:"provinces"`
+}
+
+// EcommerceV1TaxTaxRegionCountryListResource defines model for Ecommerce.V1.Tax.TaxRegionCountryListResource.
+type EcommerceV1TaxTaxRegionCountryListResource struct {
+	// Data Countries a tax region can contain.
+	Data []EcommerceV1TaxTaxRegionCountryResource `json:"data"`
+}
+
+// EcommerceV1TaxTaxRegionCountryResource defines model for Ecommerce.V1.Tax.TaxRegionCountryResource.
+type EcommerceV1TaxTaxRegionCountryResource struct {
+	// CountryCode Lowercase ISO 3166-1 alpha-2 country code.
+	//
+	// Example: us
+	CountryCode *string `json:"country_code,omitempty"`
+
+	// Provinces Province codes prefixed with the country code, e.g. `us-ca`; empty when the country is taxed as one unit.
+	Provinces *[]string `json:"provinces,omitempty"`
+}
+
+// EcommerceV1TaxTaxRegionCreationResource defines model for Ecommerce.V1.Tax.TaxRegionCreationResource.
+type EcommerceV1TaxTaxRegionCreationResource struct {
+	Data *EcommerceV1TaxTaxRegionResource `json:"data,omitempty"`
+}
+
+// EcommerceV1TaxTaxRegionListResource defines model for Ecommerce.V1.Tax.TaxRegionListResource.
+type EcommerceV1TaxTaxRegionListResource struct {
+	// Data All tax regions of the store.
+	Data []EcommerceV1TaxTaxRegionResource `json:"data"`
+}
+
+// EcommerceV1TaxTaxRegionResource defines model for Ecommerce.V1.Tax.TaxRegionResource.
+type EcommerceV1TaxTaxRegionResource struct {
+	// Countries The countries in the region.
+	Countries *[]EcommerceV1TaxTaxRegionCountryResource `json:"countries,omitempty"`
+
+	// Id The tax region ID.
+	//
+	// Example: txreg_01K4A6J01SV40DT2NJM1H4CEV8
+	Id *string `json:"id,omitempty"`
+
+	// Name The region name the store owner sees.
+	//
+	// Example: European Union
+	Name *string `json:"name,omitempty"`
+
+	// TaxRates The rate charged in the region. Empty when no rate is set, so its shoppers pay no tax.
+	TaxRates *[]EcommerceV1TaxTaxRateResource `json:"tax_rates,omitempty"`
+}
+
+// EcommerceV1TaxTaxRegionResponseResource defines model for Ecommerce.V1.Tax.TaxRegionResponseResource.
+type EcommerceV1TaxTaxRegionResponseResource struct {
+	Data *EcommerceV1TaxTaxRegionResource `json:"data,omitempty"`
+}
+
+// EcommerceV1TaxUpdateRequest defines model for Ecommerce.V1.Tax.UpdateRequest.
+type EcommerceV1TaxUpdateRequest struct {
+	// Countries The full country list for the region. It replaces the saved list, so include every country to keep.
+	Countries []EcommerceV1TaxTaxRegionCountry `json:"countries"`
+
+	// Name The region name the store owner sees. Omit to keep it.
+	//
+	// Example: European Union
+	Name *string `json:"name,omitempty"`
+}
+
 // EcommerceV1VariantBatchUpdateVariantsRequest defines model for Ecommerce.V1.Variant.BatchUpdateVariantsRequest.
 type EcommerceV1VariantBatchUpdateVariantsRequest struct {
 	// Variants Variants to update in place by id, up to 100. Variants omitted from the list are left untouched.
@@ -26016,6 +26142,15 @@ type EcommerceUpdateSalesChannelV1JSONRequestBody = EcommerceV1SalesChannelUpdat
 // EcommerceSetStoreShippingV1JSONRequestBody defines body for EcommerceSetStoreShippingV1 for application/json ContentType.
 type EcommerceSetStoreShippingV1JSONRequestBody = EcommerceV1ShippingSetShippingRequest
 
+// EcommerceCreateATaxRegionV1JSONRequestBody defines body for EcommerceCreateATaxRegionV1 for application/json ContentType.
+type EcommerceCreateATaxRegionV1JSONRequestBody = EcommerceV1TaxStoreRequest
+
+// EcommerceUpdateATaxRegionV1JSONRequestBody defines body for EcommerceUpdateATaxRegionV1 for application/json ContentType.
+type EcommerceUpdateATaxRegionV1JSONRequestBody = EcommerceV1TaxUpdateRequest
+
+// EcommerceSetATaxRegionRateV1JSONRequestBody defines body for EcommerceSetATaxRegionRateV1 for application/json ContentType.
+type EcommerceSetATaxRegionRateV1JSONRequestBody = EcommerceV1TaxSetRateRequest
+
 // EcommerceCreateAnEcommerceWebhookV1JSONRequestBody defines body for EcommerceCreateAnEcommerceWebhookV1 for application/json ContentType.
 type EcommerceCreateAnEcommerceWebhookV1JSONRequestBody = EcommerceV1WebhookStoreRequest
 
@@ -30817,6 +30952,109 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping (the `EcommerceSetStoreShippingV1` operationId).
 	EcommerceSetStoreShippingV1(ctx context.Context, storeId string, body EcommerceSetStoreShippingV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceListTaxRegionsV1 List tax regions
+	//
+	// List all of the store's tax regions. A tax region is a named group of countries, or of provinces
+	// such as `us-ca`, that share one tax rate; a shopper is taxed by the region covering their billing
+	// country, and shoppers outside every region pay no tax. Each region returns its countries and
+	// `tax_rates` (empty when no rate is set). A country or province belongs to at most one region.
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/tax-regions (the `EcommerceListTaxRegionsV1` operationId).
+	EcommerceListTaxRegionsV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceCreateATaxRegionV1WithBody Create a tax region
+	//
+	// Create a tax region for countries no other region of the store covers, with codes from the tax
+	// region countries list. The region charges no tax until its rate is set. 400: a country not allowed
+	// in tax regions (tax_region_country_not_allowed), or a country or province already in another region.
+	// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/tax-regions (the `EcommerceCreateATaxRegionV1` operationId).
+	EcommerceCreateATaxRegionV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceCreateATaxRegionV1 Create a tax region
+	//
+	// Create a tax region for countries no other region of the store covers, with codes from the tax
+	// region countries list. The region charges no tax until its rate is set. 400: a country not allowed
+	// in tax regions (tax_region_country_not_allowed), or a country or province already in another region.
+	// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/tax-regions (the `EcommerceCreateATaxRegionV1` operationId).
+	EcommerceCreateATaxRegionV1(ctx context.Context, storeId string, body EcommerceCreateATaxRegionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceListTaxRegionCountriesV1 List tax region countries
+	//
+	// List the countries a tax region can contain, each with the province codes to send for it. For a
+	// country with a non-empty `provinces` list send the province codes the region covers; otherwise send
+	// `provinces: []`. The list does not exclude countries another region already covers.
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/tax-regions/countries (the `EcommerceListTaxRegionCountriesV1` operationId).
+	EcommerceListTaxRegionCountriesV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceDeleteATaxRegionV1 Delete a tax region
+	//
+	// Delete a tax region and its rate; it cannot be restored. Open checkouts from its countries stop
+	// being taxed until another region covers them. Placed orders keep their tax.
+	//
+	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} (the `EcommerceDeleteATaxRegionV1` operationId).
+	EcommerceDeleteATaxRegionV1(ctx context.Context, storeId string, taxRegionId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateATaxRegionV1WithBody Update a tax region
+	//
+	// Rename a tax region and replace its countries. `countries` replaces the saved list: a country or
+	// province left out is removed from the region and its shoppers stop paying tax until another region
+	// covers it. Read the region first and send its full list with the change applied. The region's tax
+	// rate is kept. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} (the `EcommerceUpdateATaxRegionV1` operationId).
+	EcommerceUpdateATaxRegionV1WithBody(ctx context.Context, storeId string, taxRegionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateATaxRegionV1 Update a tax region
+	//
+	// Rename a tax region and replace its countries. `countries` replaces the saved list: a country or
+	// province left out is removed from the region and its shoppers stop paying tax until another region
+	// covers it. Read the region first and send its full list with the change applied. The region's tax
+	// rate is kept. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} (the `EcommerceUpdateATaxRegionV1` operationId).
+	EcommerceUpdateATaxRegionV1(ctx context.Context, storeId string, taxRegionId string, body EcommerceUpdateATaxRegionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceSetATaxRegionRateV1WithBody Set a tax region rate
+	//
+	// Set the rate shoppers from a tax region pay. A region has one rate: this creates it when the region
+	// has none and otherwise replaces its code and rate. Open checkouts pick up the new rate when their
+	// items, address, discounts or shipping change; placed orders keep their tax. To stop charging tax in
+	// a region, delete it. 409 tax_region_has_multiple_tax_rates: the region already has more than one
+	// rate; delete and recreate it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}/tax-rate (the `EcommerceSetATaxRegionRateV1` operationId).
+	EcommerceSetATaxRegionRateV1WithBody(ctx context.Context, storeId string, taxRegionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceSetATaxRegionRateV1 Set a tax region rate
+	//
+	// Set the rate shoppers from a tax region pay. A region has one rate: this creates it when the region
+	// has none and otherwise replaces its code and rate. Open checkouts pick up the new rate when their
+	// items, address, discounts or shipping change; placed orders keep their tax. To stop charging tax in
+	// a region, delete it. 409 tax_region_has_multiple_tax_rates: the region already has more than one
+	// rate; delete and recreate it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}/tax-rate (the `EcommerceSetATaxRegionRateV1` operationId).
+	EcommerceSetATaxRegionRateV1(ctx context.Context, storeId string, taxRegionId string, body EcommerceSetATaxRegionRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcommerceListEcommerceWebhooksV1 List ecommerce webhooks
 	//
@@ -43836,6 +44074,199 @@ func (c *Client) EcommerceSetStoreShippingV1WithBody(ctx context.Context, storeI
 // Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping (the `EcommerceSetStoreShippingV1` operationId).
 func (c *Client) EcommerceSetStoreShippingV1(ctx context.Context, storeId string, body EcommerceSetStoreShippingV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcommerceSetStoreShippingV1Request(c.Server, storeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceListTaxRegionsV1 List tax regions
+//
+// List all of the store's tax regions. A tax region is a named group of countries, or of provinces
+// such as `us-ca`, that share one tax rate; a shopper is taxed by the region covering their billing
+// country, and shoppers outside every region pay no tax. Each region returns its countries and
+// `tax_rates` (empty when no rate is set). A country or province belongs to at most one region.
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/tax-regions (the `EcommerceListTaxRegionsV1` operationId).
+func (c *Client) EcommerceListTaxRegionsV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceListTaxRegionsV1Request(c.Server, storeId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceCreateATaxRegionV1WithBody Create a tax region
+//
+// Create a tax region for countries no other region of the store covers, with codes from the tax
+// region countries list. The region charges no tax until its rate is set. 400: a country not allowed
+// in tax regions (tax_region_country_not_allowed), or a country or province already in another region.
+// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/tax-regions (the `EcommerceCreateATaxRegionV1` operationId).
+func (c *Client) EcommerceCreateATaxRegionV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceCreateATaxRegionV1RequestWithBody(c.Server, storeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceCreateATaxRegionV1 Create a tax region
+//
+// Create a tax region for countries no other region of the store covers, with codes from the tax
+// region countries list. The region charges no tax until its rate is set. 400: a country not allowed
+// in tax regions (tax_region_country_not_allowed), or a country or province already in another region.
+// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/tax-regions (the `EcommerceCreateATaxRegionV1` operationId).
+func (c *Client) EcommerceCreateATaxRegionV1(ctx context.Context, storeId string, body EcommerceCreateATaxRegionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceCreateATaxRegionV1Request(c.Server, storeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceListTaxRegionCountriesV1 List tax region countries
+//
+// List the countries a tax region can contain, each with the province codes to send for it. For a
+// country with a non-empty `provinces` list send the province codes the region covers; otherwise send
+// `provinces: []`. The list does not exclude countries another region already covers.
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/tax-regions/countries (the `EcommerceListTaxRegionCountriesV1` operationId).
+func (c *Client) EcommerceListTaxRegionCountriesV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceListTaxRegionCountriesV1Request(c.Server, storeId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceDeleteATaxRegionV1 Delete a tax region
+//
+// Delete a tax region and its rate; it cannot be restored. Open checkouts from its countries stop
+// being taxed until another region covers them. Placed orders keep their tax.
+//
+// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} (the `EcommerceDeleteATaxRegionV1` operationId).
+func (c *Client) EcommerceDeleteATaxRegionV1(ctx context.Context, storeId string, taxRegionId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceDeleteATaxRegionV1Request(c.Server, storeId, taxRegionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateATaxRegionV1WithBody Update a tax region
+//
+// Rename a tax region and replace its countries. `countries` replaces the saved list: a country or
+// province left out is removed from the region and its shoppers stop paying tax until another region
+// covers it. Read the region first and send its full list with the change applied. The region's tax
+// rate is kept. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} (the `EcommerceUpdateATaxRegionV1` operationId).
+func (c *Client) EcommerceUpdateATaxRegionV1WithBody(ctx context.Context, storeId string, taxRegionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateATaxRegionV1RequestWithBody(c.Server, storeId, taxRegionId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateATaxRegionV1 Update a tax region
+//
+// Rename a tax region and replace its countries. `countries` replaces the saved list: a country or
+// province left out is removed from the region and its shoppers stop paying tax until another region
+// covers it. Read the region first and send its full list with the change applied. The region's tax
+// rate is kept. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} (the `EcommerceUpdateATaxRegionV1` operationId).
+func (c *Client) EcommerceUpdateATaxRegionV1(ctx context.Context, storeId string, taxRegionId string, body EcommerceUpdateATaxRegionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateATaxRegionV1Request(c.Server, storeId, taxRegionId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceSetATaxRegionRateV1WithBody Set a tax region rate
+//
+// Set the rate shoppers from a tax region pay. A region has one rate: this creates it when the region
+// has none and otherwise replaces its code and rate. Open checkouts pick up the new rate when their
+// items, address, discounts or shipping change; placed orders keep their tax. To stop charging tax in
+// a region, delete it. 409 tax_region_has_multiple_tax_rates: the region already has more than one
+// rate; delete and recreate it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}/tax-rate (the `EcommerceSetATaxRegionRateV1` operationId).
+func (c *Client) EcommerceSetATaxRegionRateV1WithBody(ctx context.Context, storeId string, taxRegionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceSetATaxRegionRateV1RequestWithBody(c.Server, storeId, taxRegionId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceSetATaxRegionRateV1 Set a tax region rate
+//
+// Set the rate shoppers from a tax region pay. A region has one rate: this creates it when the region
+// has none and otherwise replaces its code and rate. Open checkouts pick up the new rate when their
+// items, address, discounts or shipping change; placed orders keep their tax. To stop charging tax in
+// a region, delete it. 409 tax_region_has_multiple_tax_rates: the region already has more than one
+// rate; delete and recreate it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}/tax-rate (the `EcommerceSetATaxRegionRateV1` operationId).
+func (c *Client) EcommerceSetATaxRegionRateV1(ctx context.Context, storeId string, taxRegionId string, body EcommerceSetATaxRegionRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceSetATaxRegionRateV1Request(c.Server, storeId, taxRegionId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -64048,6 +64479,270 @@ func NewEcommerceSetStoreShippingV1RequestWithBody(server string, storeId string
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceListTaxRegionsV1Request constructs an http.Request for the EcommerceListTaxRegionsV1 method
+func NewEcommerceListTaxRegionsV1Request(server string, storeId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/tax-regions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceCreateATaxRegionV1Request calls the generic EcommerceCreateATaxRegionV1 builder with application/json body
+func NewEcommerceCreateATaxRegionV1Request(server string, storeId string, body EcommerceCreateATaxRegionV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceCreateATaxRegionV1RequestWithBody(server, storeId, "application/json", bodyReader)
+}
+
+// NewEcommerceCreateATaxRegionV1RequestWithBody constructs an http.Request for the EcommerceCreateATaxRegionV1 method, with any body, and a specified content type
+func NewEcommerceCreateATaxRegionV1RequestWithBody(server string, storeId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/tax-regions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceListTaxRegionCountriesV1Request constructs an http.Request for the EcommerceListTaxRegionCountriesV1 method
+func NewEcommerceListTaxRegionCountriesV1Request(server string, storeId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/tax-regions/countries"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceDeleteATaxRegionV1Request constructs an http.Request for the EcommerceDeleteATaxRegionV1 method
+func NewEcommerceDeleteATaxRegionV1Request(server string, storeId string, taxRegionId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tax_region_id", taxRegionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/tax-regions/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceUpdateATaxRegionV1Request calls the generic EcommerceUpdateATaxRegionV1 builder with application/json body
+func NewEcommerceUpdateATaxRegionV1Request(server string, storeId string, taxRegionId string, body EcommerceUpdateATaxRegionV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceUpdateATaxRegionV1RequestWithBody(server, storeId, taxRegionId, "application/json", bodyReader)
+}
+
+// NewEcommerceUpdateATaxRegionV1RequestWithBody constructs an http.Request for the EcommerceUpdateATaxRegionV1 method, with any body, and a specified content type
+func NewEcommerceUpdateATaxRegionV1RequestWithBody(server string, storeId string, taxRegionId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tax_region_id", taxRegionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/tax-regions/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceSetATaxRegionRateV1Request calls the generic EcommerceSetATaxRegionRateV1 builder with application/json body
+func NewEcommerceSetATaxRegionRateV1Request(server string, storeId string, taxRegionId string, body EcommerceSetATaxRegionRateV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceSetATaxRegionRateV1RequestWithBody(server, storeId, taxRegionId, "application/json", bodyReader)
+}
+
+// NewEcommerceSetATaxRegionRateV1RequestWithBody constructs an http.Request for the EcommerceSetATaxRegionRateV1 method, with any body, and a specified content type
+func NewEcommerceSetATaxRegionRateV1RequestWithBody(server string, storeId string, taxRegionId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tax_region_id", taxRegionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/tax-regions/" + pathParam1 + "/tax-rate"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -87177,6 +87872,115 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping (the `EcommerceSetStoreShippingV1` operationId).
 	EcommerceSetStoreShippingV1WithResponse(ctx context.Context, storeId string, body EcommerceSetStoreShippingV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceSetStoreShippingV1Response, error)
 
+	// EcommerceListTaxRegionsV1WithResponse List tax regions
+	//
+	// List all of the store's tax regions. A tax region is a named group of countries, or of provinces
+	// such as `us-ca`, that share one tax rate; a shopper is taxed by the region covering their billing
+	// country, and shoppers outside every region pay no tax. Each region returns its countries and
+	// `tax_rates` (empty when no rate is set). A country or province belongs to at most one region.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/tax-regions (the `EcommerceListTaxRegionsV1` operationId).
+	EcommerceListTaxRegionsV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceListTaxRegionsV1Response, error)
+
+	// EcommerceCreateATaxRegionV1WithBodyWithResponse Create a tax region
+	//
+	// Create a tax region for countries no other region of the store covers, with codes from the tax
+	// region countries list. The region charges no tax until its rate is set. 400: a country not allowed
+	// in tax regions (tax_region_country_not_allowed), or a country or province already in another region.
+	// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/tax-regions (the `EcommerceCreateATaxRegionV1` operationId).
+	EcommerceCreateATaxRegionV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceCreateATaxRegionV1Response, error)
+
+	// EcommerceCreateATaxRegionV1WithResponse Create a tax region
+	//
+	// Create a tax region for countries no other region of the store covers, with codes from the tax
+	// region countries list. The region charges no tax until its rate is set. 400: a country not allowed
+	// in tax regions (tax_region_country_not_allowed), or a country or province already in another region.
+	// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/tax-regions (the `EcommerceCreateATaxRegionV1` operationId).
+	EcommerceCreateATaxRegionV1WithResponse(ctx context.Context, storeId string, body EcommerceCreateATaxRegionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceCreateATaxRegionV1Response, error)
+
+	// EcommerceListTaxRegionCountriesV1WithResponse List tax region countries
+	//
+	// List the countries a tax region can contain, each with the province codes to send for it. For a
+	// country with a non-empty `provinces` list send the province codes the region covers; otherwise send
+	// `provinces: []`. The list does not exclude countries another region already covers.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/tax-regions/countries (the `EcommerceListTaxRegionCountriesV1` operationId).
+	EcommerceListTaxRegionCountriesV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceListTaxRegionCountriesV1Response, error)
+
+	// EcommerceDeleteATaxRegionV1WithResponse Delete a tax region
+	//
+	// Delete a tax region and its rate; it cannot be restored. Open checkouts from its countries stop
+	// being taxed until another region covers them. Placed orders keep their tax.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} (the `EcommerceDeleteATaxRegionV1` operationId).
+	EcommerceDeleteATaxRegionV1WithResponse(ctx context.Context, storeId string, taxRegionId string, reqEditors ...RequestEditorFn) (*EcommerceDeleteATaxRegionV1Response, error)
+
+	// EcommerceUpdateATaxRegionV1WithBodyWithResponse Update a tax region
+	//
+	// Rename a tax region and replace its countries. `countries` replaces the saved list: a country or
+	// province left out is removed from the region and its shoppers stop paying tax until another region
+	// covers it. Read the region first and send its full list with the change applied. The region's tax
+	// rate is kept. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} (the `EcommerceUpdateATaxRegionV1` operationId).
+	EcommerceUpdateATaxRegionV1WithBodyWithResponse(ctx context.Context, storeId string, taxRegionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateATaxRegionV1Response, error)
+
+	// EcommerceUpdateATaxRegionV1WithResponse Update a tax region
+	//
+	// Rename a tax region and replace its countries. `countries` replaces the saved list: a country or
+	// province left out is removed from the region and its shoppers stop paying tax until another region
+	// covers it. Read the region first and send its full list with the change applied. The region's tax
+	// rate is kept. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} (the `EcommerceUpdateATaxRegionV1` operationId).
+	EcommerceUpdateATaxRegionV1WithResponse(ctx context.Context, storeId string, taxRegionId string, body EcommerceUpdateATaxRegionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateATaxRegionV1Response, error)
+
+	// EcommerceSetATaxRegionRateV1WithBodyWithResponse Set a tax region rate
+	//
+	// Set the rate shoppers from a tax region pay. A region has one rate: this creates it when the region
+	// has none and otherwise replaces its code and rate. Open checkouts pick up the new rate when their
+	// items, address, discounts or shipping change; placed orders keep their tax. To stop charging tax in
+	// a region, delete it. 409 tax_region_has_multiple_tax_rates: the region already has more than one
+	// rate; delete and recreate it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}/tax-rate (the `EcommerceSetATaxRegionRateV1` operationId).
+	EcommerceSetATaxRegionRateV1WithBodyWithResponse(ctx context.Context, storeId string, taxRegionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceSetATaxRegionRateV1Response, error)
+
+	// EcommerceSetATaxRegionRateV1WithResponse Set a tax region rate
+	//
+	// Set the rate shoppers from a tax region pay. A region has one rate: this creates it when the region
+	// has none and otherwise replaces its code and rate. Open checkouts pick up the new rate when their
+	// items, address, discounts or shipping change; placed orders keep their tax. To stop charging tax in
+	// a region, delete it. 409 tax_region_has_multiple_tax_rates: the region already has more than one
+	// rate; delete and recreate it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}/tax-rate (the `EcommerceSetATaxRegionRateV1` operationId).
+	EcommerceSetATaxRegionRateV1WithResponse(ctx context.Context, storeId string, taxRegionId string, body EcommerceSetATaxRegionRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceSetATaxRegionRateV1Response, error)
+
 	// EcommerceListEcommerceWebhooksV1WithResponse List ecommerce webhooks
 	//
 	// List your store's subscriptions for external automation systems, without signing secrets.
@@ -104861,6 +105665,441 @@ func (r EcommerceSetStoreShippingV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcommerceSetStoreShippingV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceListTaxRegionsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1TaxTaxRegionListResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceListTaxRegionsV1Response) GetJSON200() *EcommerceV1TaxTaxRegionListResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceListTaxRegionsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceListTaxRegionsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceListTaxRegionsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceListTaxRegionsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceListTaxRegionsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceListTaxRegionsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceCreateATaxRegionV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *EcommerceV1TaxTaxRegionCreationResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r EcommerceCreateATaxRegionV1Response) GetJSON201() *EcommerceV1TaxTaxRegionCreationResource {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceCreateATaxRegionV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceCreateATaxRegionV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceCreateATaxRegionV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceCreateATaxRegionV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceCreateATaxRegionV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceCreateATaxRegionV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceCreateATaxRegionV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceCreateATaxRegionV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceListTaxRegionCountriesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1TaxTaxRegionCountryListResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceListTaxRegionCountriesV1Response) GetJSON200() *EcommerceV1TaxTaxRegionCountryListResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceListTaxRegionCountriesV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceListTaxRegionCountriesV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceListTaxRegionCountriesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceListTaxRegionCountriesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceListTaxRegionCountriesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceListTaxRegionCountriesV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceDeleteATaxRegionV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceDeleteATaxRegionV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceDeleteATaxRegionV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceDeleteATaxRegionV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceDeleteATaxRegionV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceDeleteATaxRegionV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceDeleteATaxRegionV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceDeleteATaxRegionV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceDeleteATaxRegionV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceDeleteATaxRegionV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceDeleteATaxRegionV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceUpdateATaxRegionV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1TaxTaxRegionResponseResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceUpdateATaxRegionV1Response) GetJSON200() *EcommerceV1TaxTaxRegionResponseResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceUpdateATaxRegionV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceUpdateATaxRegionV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceUpdateATaxRegionV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceUpdateATaxRegionV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceUpdateATaxRegionV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceUpdateATaxRegionV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceUpdateATaxRegionV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceUpdateATaxRegionV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceUpdateATaxRegionV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceUpdateATaxRegionV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceSetATaxRegionRateV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceSetATaxRegionRateV1
+type EcommerceSetATaxRegionRateV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceSetATaxRegionRateV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1TaxTaxRegionResponseResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceSetATaxRegionRateV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceSetATaxRegionRateV1Response) GetJSON200() *EcommerceV1TaxTaxRegionResponseResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceSetATaxRegionRateV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceSetATaxRegionRateV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceSetATaxRegionRateV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceSetATaxRegionRateV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceSetATaxRegionRateV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceSetATaxRegionRateV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceSetATaxRegionRateV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceSetATaxRegionRateV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceSetATaxRegionRateV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceSetATaxRegionRateV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceSetATaxRegionRateV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -134797,6 +136036,169 @@ func (c *ClientWithResponses) EcommerceSetStoreShippingV1WithResponse(ctx contex
 	return ParseEcommerceSetStoreShippingV1Response(rsp)
 }
 
+// EcommerceListTaxRegionsV1WithResponse List tax regions
+//
+// List all of the store's tax regions. A tax region is a named group of countries, or of provinces
+// such as `us-ca`, that share one tax rate; a shopper is taxed by the region covering their billing
+// country, and shoppers outside every region pay no tax. Each region returns its countries and
+// `tax_rates` (empty when no rate is set). A country or province belongs to at most one region.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/tax-regions (the `EcommerceListTaxRegionsV1` operationId).
+func (c *ClientWithResponses) EcommerceListTaxRegionsV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceListTaxRegionsV1Response, error) {
+	rsp, err := c.EcommerceListTaxRegionsV1(ctx, storeId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceListTaxRegionsV1Response(rsp)
+}
+
+// EcommerceCreateATaxRegionV1WithBodyWithResponse Create a tax region
+//
+// Create a tax region for countries no other region of the store covers, with codes from the tax
+// region countries list. The region charges no tax until its rate is set. 400: a country not allowed
+// in tax regions (tax_region_country_not_allowed), or a country or province already in another region.
+// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/tax-regions (the `EcommerceCreateATaxRegionV1` operationId).
+func (c *ClientWithResponses) EcommerceCreateATaxRegionV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceCreateATaxRegionV1Response, error) {
+	rsp, err := c.EcommerceCreateATaxRegionV1WithBody(ctx, storeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceCreateATaxRegionV1Response(rsp)
+}
+
+// EcommerceCreateATaxRegionV1WithResponse Create a tax region
+//
+// Create a tax region for countries no other region of the store covers, with codes from the tax
+// region countries list. The region charges no tax until its rate is set. 400: a country not allowed
+// in tax regions (tax_region_country_not_allowed), or a country or province already in another region.
+// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/tax-regions (the `EcommerceCreateATaxRegionV1` operationId).
+func (c *ClientWithResponses) EcommerceCreateATaxRegionV1WithResponse(ctx context.Context, storeId string, body EcommerceCreateATaxRegionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceCreateATaxRegionV1Response, error) {
+	rsp, err := c.EcommerceCreateATaxRegionV1(ctx, storeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceCreateATaxRegionV1Response(rsp)
+}
+
+// EcommerceListTaxRegionCountriesV1WithResponse List tax region countries
+//
+// List the countries a tax region can contain, each with the province codes to send for it. For a
+// country with a non-empty `provinces` list send the province codes the region covers; otherwise send
+// `provinces: []`. The list does not exclude countries another region already covers.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/tax-regions/countries (the `EcommerceListTaxRegionCountriesV1` operationId).
+func (c *ClientWithResponses) EcommerceListTaxRegionCountriesV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceListTaxRegionCountriesV1Response, error) {
+	rsp, err := c.EcommerceListTaxRegionCountriesV1(ctx, storeId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceListTaxRegionCountriesV1Response(rsp)
+}
+
+// EcommerceDeleteATaxRegionV1WithResponse Delete a tax region
+//
+// Delete a tax region and its rate; it cannot be restored. Open checkouts from its countries stop
+// being taxed until another region covers them. Placed orders keep their tax.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} (the `EcommerceDeleteATaxRegionV1` operationId).
+func (c *ClientWithResponses) EcommerceDeleteATaxRegionV1WithResponse(ctx context.Context, storeId string, taxRegionId string, reqEditors ...RequestEditorFn) (*EcommerceDeleteATaxRegionV1Response, error) {
+	rsp, err := c.EcommerceDeleteATaxRegionV1(ctx, storeId, taxRegionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceDeleteATaxRegionV1Response(rsp)
+}
+
+// EcommerceUpdateATaxRegionV1WithBodyWithResponse Update a tax region
+//
+// Rename a tax region and replace its countries. `countries` replaces the saved list: a country or
+// province left out is removed from the region and its shoppers stop paying tax until another region
+// covers it. Read the region first and send its full list with the change applied. The region's tax
+// rate is kept. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} (the `EcommerceUpdateATaxRegionV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateATaxRegionV1WithBodyWithResponse(ctx context.Context, storeId string, taxRegionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateATaxRegionV1Response, error) {
+	rsp, err := c.EcommerceUpdateATaxRegionV1WithBody(ctx, storeId, taxRegionId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateATaxRegionV1Response(rsp)
+}
+
+// EcommerceUpdateATaxRegionV1WithResponse Update a tax region
+//
+// Rename a tax region and replace its countries. `countries` replaces the saved list: a country or
+// province left out is removed from the region and its shoppers stop paying tax until another region
+// covers it. Read the region first and send its full list with the change applied. The region's tax
+// rate is kept. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} (the `EcommerceUpdateATaxRegionV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateATaxRegionV1WithResponse(ctx context.Context, storeId string, taxRegionId string, body EcommerceUpdateATaxRegionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateATaxRegionV1Response, error) {
+	rsp, err := c.EcommerceUpdateATaxRegionV1(ctx, storeId, taxRegionId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateATaxRegionV1Response(rsp)
+}
+
+// EcommerceSetATaxRegionRateV1WithBodyWithResponse Set a tax region rate
+//
+// Set the rate shoppers from a tax region pay. A region has one rate: this creates it when the region
+// has none and otherwise replaces its code and rate. Open checkouts pick up the new rate when their
+// items, address, discounts or shipping change; placed orders keep their tax. To stop charging tax in
+// a region, delete it. 409 tax_region_has_multiple_tax_rates: the region already has more than one
+// rate; delete and recreate it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}/tax-rate (the `EcommerceSetATaxRegionRateV1` operationId).
+func (c *ClientWithResponses) EcommerceSetATaxRegionRateV1WithBodyWithResponse(ctx context.Context, storeId string, taxRegionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceSetATaxRegionRateV1Response, error) {
+	rsp, err := c.EcommerceSetATaxRegionRateV1WithBody(ctx, storeId, taxRegionId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceSetATaxRegionRateV1Response(rsp)
+}
+
+// EcommerceSetATaxRegionRateV1WithResponse Set a tax region rate
+//
+// Set the rate shoppers from a tax region pay. A region has one rate: this creates it when the region
+// has none and otherwise replaces its code and rate. Open checkouts pick up the new rate when their
+// items, address, discounts or shipping change; placed orders keep their tax. To stop charging tax in
+// a region, delete it. 409 tax_region_has_multiple_tax_rates: the region already has more than one
+// rate; delete and recreate it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}/tax-rate (the `EcommerceSetATaxRegionRateV1` operationId).
+func (c *ClientWithResponses) EcommerceSetATaxRegionRateV1WithResponse(ctx context.Context, storeId string, taxRegionId string, body EcommerceSetATaxRegionRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceSetATaxRegionRateV1Response, error) {
+	rsp, err := c.EcommerceSetATaxRegionRateV1(ctx, storeId, taxRegionId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceSetATaxRegionRateV1Response(rsp)
+}
+
 // EcommerceListEcommerceWebhooksV1WithResponse List ecommerce webhooks
 //
 // List your store's subscriptions for external automation systems, without signing secrets.
@@ -153462,6 +154864,357 @@ func ParseEcommerceSetStoreShippingV1Response(rsp *http.Response) (*EcommerceSet
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceListTaxRegionsV1Response parses an HTTP response from a EcommerceListTaxRegionsV1WithResponse call
+func ParseEcommerceListTaxRegionsV1Response(rsp *http.Response) (*EcommerceListTaxRegionsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceListTaxRegionsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1TaxTaxRegionListResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceCreateATaxRegionV1Response parses an HTTP response from a EcommerceCreateATaxRegionV1WithResponse call
+func ParseEcommerceCreateATaxRegionV1Response(rsp *http.Response) (*EcommerceCreateATaxRegionV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceCreateATaxRegionV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest EcommerceV1TaxTaxRegionCreationResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceListTaxRegionCountriesV1Response parses an HTTP response from a EcommerceListTaxRegionCountriesV1WithResponse call
+func ParseEcommerceListTaxRegionCountriesV1Response(rsp *http.Response) (*EcommerceListTaxRegionCountriesV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceListTaxRegionCountriesV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1TaxTaxRegionCountryListResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceDeleteATaxRegionV1Response parses an HTTP response from a EcommerceDeleteATaxRegionV1WithResponse call
+func ParseEcommerceDeleteATaxRegionV1Response(rsp *http.Response) (*EcommerceDeleteATaxRegionV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceDeleteATaxRegionV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceUpdateATaxRegionV1Response parses an HTTP response from a EcommerceUpdateATaxRegionV1WithResponse call
+func ParseEcommerceUpdateATaxRegionV1Response(rsp *http.Response) (*EcommerceUpdateATaxRegionV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceUpdateATaxRegionV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1TaxTaxRegionResponseResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceSetATaxRegionRateV1Response parses an HTTP response from a EcommerceSetATaxRegionRateV1WithResponse call
+func ParseEcommerceSetATaxRegionRateV1Response(rsp *http.Response) (*EcommerceSetATaxRegionRateV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceSetATaxRegionRateV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1TaxTaxRegionResponseResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceSetATaxRegionRateV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil

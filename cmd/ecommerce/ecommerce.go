@@ -10,6 +10,7 @@ import (
 	"github.com/hostinger/api-cli/cmd/ecommerce/sales_channels"
 	"github.com/hostinger/api-cli/cmd/ecommerce/shipping"
 	"github.com/hostinger/api-cli/cmd/ecommerce/stores"
+	"github.com/hostinger/api-cli/cmd/ecommerce/taxes"
 	"github.com/hostinger/api-cli/cmd/ecommerce/webhooks"
 
 	"github.com/hostinger/api-cli/utils"
@@ -33,5 +34,6 @@ func init() {
 	GroupCmd.AddCommand(sales_channels.GroupCmd)
 	GroupCmd.AddCommand(shipping.GroupCmd)
 	GroupCmd.AddCommand(stores.GroupCmd)
+	GroupCmd.AddCommand(taxes.GroupCmd)
 	GroupCmd.AddCommand(webhooks.GroupCmd)
 }
