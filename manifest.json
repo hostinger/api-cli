@@ -1114,6 +1114,11 @@
     "method": "DELETE",
     "path": "/api/ecommerce/v1/stores/{store_id}"
   },
+  "ecommerce_disableTestPaymentMethodV1": {
+    "command": "hostinger ecommerce payments disable-test-method",
+    "method": "DELETE",
+    "path": "/api/ecommerce/v1/stores/{store_id}/payment-methods/test"
+  },
   "ecommerce_disconnectPrintfulV1": {
     "command": "hostinger ecommerce integrations disconnect-printful",
     "method": "DELETE",
@@ -1259,6 +1264,11 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/change-type/preview"
   },
+  "ecommerce_removeAPaymentMethodV1": {
+    "command": "hostinger ecommerce payments remove-method",
+    "method": "DELETE",
+    "path": "/api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id}"
+  },
   "ecommerce_resendOrderDigitalProductsEmailV1": {
     "command": "hostinger ecommerce orders resend-digital-products-email",
     "method": "POST",
@@ -1303,6 +1313,11 @@
     "command": "hostinger ecommerce integrations sync-products-from-printful",
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/integrations/printful/sync"
+  },
+  "ecommerce_updateAPaymentMethodV1": {
+    "command": "hostinger ecommerce payments update-method",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id}"
   },
   "ecommerce_updateAProductV1": {
     "command": "hostinger ecommerce products update",

@@ -14,6 +14,9 @@ var GroupCmd = &cobra.Command{
 
 func init() {
 	GroupCmd.AddCommand(CreateProviderConnectLinkCmd)
+	GroupCmd.AddCommand(DisableTestMethodCmd)
 	GroupCmd.AddCommand(EnableManualMethodCmd)
 	GroupCmd.AddCommand(ListStoreProvidersCmd)
+	GroupCmd.AddCommand(RemoveMethodCmd)
+	GroupCmd.AddCommand(UpdateMethodCmd)
 }

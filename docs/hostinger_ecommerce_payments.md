@@ -30,6 +30,9 @@ hostinger ecommerce payments [flags]
 
 * [hostinger ecommerce](hostinger_ecommerce.md)	 - Ecommerce commands
 * [hostinger ecommerce payments create-provider-connect-link](hostinger_ecommerce_payments_create-provider-connect-link.md)	 - Create a payment provider connect link
+* [hostinger ecommerce payments disable-test-method](hostinger_ecommerce_payments_disable-test-method.md)	 - Disable test payment method
 * [hostinger ecommerce payments enable-manual-method](hostinger_ecommerce_payments_enable-manual-method.md)	 - Enable manual payment method
 * [hostinger ecommerce payments list-store-providers](hostinger_ecommerce_payments_list-store-providers.md)	 - List store payment providers
+* [hostinger ecommerce payments remove-method](hostinger_ecommerce_payments_remove-method.md)	 - Remove a payment method
+* [hostinger ecommerce payments update-method](hostinger_ecommerce_payments_update-method.md)	 - Update a payment method
 

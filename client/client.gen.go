@@ -1193,6 +1193,147 @@ func (e EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedStatus
 	}
 }
 
+// Defines values for EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatus.
+const (
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatusOff     EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatus = "off"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatusOn      EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatus = "on"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatusUnknown EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatus = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatus enum.
+func (e EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatus) Valid() bool {
+	switch e {
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatusOff:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatusOn:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatusUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodType.
+const (
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodTypeBankDepositWireTransfer EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodType = "bank-deposit-wire-transfer"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodTypeCashOnDelivery          EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodType = "cash-on-delivery"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodTypeCustom                  EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodType = "custom"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodType enum.
+func (e EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodType) Valid() bool {
+	switch e {
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodTypeBankDepositWireTransfer:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodTypeCashOnDelivery:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodTypeCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatus.
+const (
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatusActionRequired      EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatus = "action_required"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatusIncomplete          EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatus = "incomplete"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatusPendingVerification EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatus = "pending_verification"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatus enum.
+func (e EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatus) Valid() bool {
+	switch e {
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatusActionRequired:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatusIncomplete:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatusPendingVerification:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatus.
+const (
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusConnected  EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatus = "connected"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusInvalid    EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatus = "invalid"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusNew        EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatus = "new"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusPending    EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatus = "pending"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusRestricted EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatus = "restricted"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatus enum.
+func (e EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatus) Valid() bool {
+	switch e {
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusConnected:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusInvalid:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusNew:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusPending:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusRestricted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReason.
+const (
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReasonFraud          EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReason = "fraud"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReasonListed         EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReason = "listed"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReasonOther          EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReason = "other"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReasonRejected       EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReason = "rejected"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReasonTermsOfService EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReason = "terms_of_service"
+	EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReasonUnderReview    EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReason = "under_review"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReason enum.
+func (e EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReason) Valid() bool {
+	switch e {
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReasonFraud:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReasonListed:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReasonOther:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReasonRejected:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReasonTermsOfService:
+		return true
+	case EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReasonUnderReview:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1PaymentProviderUpdateRequestMethodType.
+const (
+	EcommerceV1PaymentProviderUpdateRequestMethodTypeBankDepositWireTransfer EcommerceV1PaymentProviderUpdateRequestMethodType = "bank-deposit-wire-transfer"
+	EcommerceV1PaymentProviderUpdateRequestMethodTypeCashOnDelivery          EcommerceV1PaymentProviderUpdateRequestMethodType = "cash-on-delivery"
+	EcommerceV1PaymentProviderUpdateRequestMethodTypeCustom                  EcommerceV1PaymentProviderUpdateRequestMethodType = "custom"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1PaymentProviderUpdateRequestMethodType enum.
+func (e EcommerceV1PaymentProviderUpdateRequestMethodType) Valid() bool {
+	switch e {
+	case EcommerceV1PaymentProviderUpdateRequestMethodTypeBankDepositWireTransfer:
+		return true
+	case EcommerceV1PaymentProviderUpdateRequestMethodTypeCashOnDelivery:
+		return true
+	case EcommerceV1PaymentProviderUpdateRequestMethodTypeCustom:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EcommerceV1PrintfulPrintfulConnectionResourceConnectionsReauthReason.
 const (
 	RefreshTokenInvalid EcommerceV1PrintfulPrintfulConnectionResourceConnectionsReauthReason = "refresh_token_invalid"
@@ -13428,6 +13569,35 @@ type EcommerceV1PaymentManualPaymentResource struct {
 	} `json:"payment_method,omitempty"`
 }
 
+// EcommerceV1PaymentTestPaymentResource defines model for Ecommerce.V1.Payment.TestPaymentResource.
+type EcommerceV1PaymentTestPaymentResource struct {
+	// AdminUrl Admin UI deep-link to manage payment settings.
+	//
+	// Example: https://admin.example.com/store_01.../store-settings/payment-management
+	AdminUrl      *string `json:"admin_url,omitempty"`
+	PaymentMethod *struct {
+		// Id Store payment provider ID.
+		//
+		// Example: storepp_01J8Z5F8W9K8M4A7B3C2D1E0FG
+		Id *string `json:"id,omitempty"`
+
+		// IsEnabled Whether the payment method is shown at checkout.
+		//
+		// Example: true
+		IsEnabled *bool `json:"is_enabled,omitempty"`
+
+		// ProviderId The payment provider identifier.
+		//
+		// Example: test
+		ProviderId *string `json:"provider_id,omitempty"`
+
+		// Title Display name shown to customers at checkout.
+		//
+		// Example: Test payment
+		Title *string `json:"title,omitempty"`
+	} `json:"payment_method,omitempty"`
+}
+
 // EcommerceV1PaymentProviderPaymentProviderConnectLinkResource defines model for Ecommerce.V1.PaymentProvider.PaymentProviderConnectLinkResource.
 type EcommerceV1PaymentProviderPaymentProviderConnectLinkResource struct {
 	Data *struct {
@@ -13440,6 +13610,26 @@ type EcommerceV1PaymentProviderPaymentProviderConnectLinkResource struct {
 		//
 		// Example: https://connect.stripe.com/setup/s/example
 		Url *string `json:"url,omitempty"`
+	} `json:"data,omitempty"`
+}
+
+// EcommerceV1PaymentProviderPaymentProviderDeletedResource defines model for Ecommerce.V1.PaymentProvider.PaymentProviderDeletedResource.
+type EcommerceV1PaymentProviderPaymentProviderDeletedResource struct {
+	Data *struct {
+		// Deleted Always true.
+		Deleted *bool `json:"deleted,omitempty"`
+
+		// Id The ID of the removed payment method.
+		Id *string `json:"id,omitempty"`
+
+		// ProviderId The gateway the removed method used.
+		ProviderId *string `json:"provider_id,omitempty"`
+
+		// StoreCanTakePayments Whether another real payment method still shows at checkout. False means the store cannot take money.
+		StoreCanTakePayments *bool `json:"store_can_take_payments,omitempty"`
+
+		// Title What shoppers saw at checkout for the removed method.
+		Title *string `json:"title"`
 	} `json:"data,omitempty"`
 }
 
@@ -13511,6 +13701,136 @@ type EcommerceV1PaymentProviderPaymentProviderListResource struct {
 //
 // Example: connected
 type EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedStatus string
+
+// EcommerceV1PaymentProviderPaymentProviderUpdateResource defines model for Ecommerce.V1.PaymentProvider.PaymentProviderUpdateResource.
+type EcommerceV1PaymentProviderPaymentProviderUpdateResource struct {
+	Data *struct {
+		// ApplePay The Apple Pay result when this call changed it; null otherwise.
+		ApplePay *struct {
+			// InactiveDomains Store domains where Apple Pay does not show yet. Empty when it shows everywhere.
+			InactiveDomains *[]string `json:"inactive_domains,omitempty"`
+
+			// Status The Apple Pay preference Stripe now holds; `unknown` when Stripe could not confirm it.
+			//
+			// Example: on
+			Status *EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatus `json:"status,omitempty"`
+		} `json:"apple_pay"`
+
+		// ExpressCheckoutEnabled Whether Stripe express checkout is on. Null for every other gateway.
+		ExpressCheckoutEnabled *bool `json:"express_checkout_enabled"`
+
+		// PaymentProvider The payment method after the change.
+		PaymentProvider *struct {
+			// Description A manual method's checkout instructions; null for gateways or when unset.
+			//
+			// Example: Pay the courier in cash.
+			Description *string `json:"description"`
+
+			// Id The store payment provider row ID.
+			//
+			// Example: storepp_01J8Z5F8W9K8M4A7B3C2D1E0FG
+			Id *string `json:"id,omitempty"`
+
+			// IsEnabled Whether the owner switched this method on.
+			//
+			// Example: true
+			IsEnabled *bool `json:"is_enabled,omitempty"`
+
+			// MethodType A manual method's kind; null for gateways or when unset.
+			//
+			// Example: cash-on-delivery
+			MethodType *EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodType `json:"method_type"`
+
+			// ProviderId The payment gateway ID, e.g. stripe or manual.
+			//
+			// Example: manual
+			ProviderId *string `json:"provider_id,omitempty"`
+
+			// SetupStatus Why setup is pending; null when not applicable or unknown. May reflect a previous check when `status_stale` is true.
+			SetupStatus *EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatus `json:"setup_status"`
+
+			// ShowsAtCheckout Whether the method shows at checkout.
+			//
+			// Example: true
+			ShowsAtCheckout *bool `json:"shows_at_checkout,omitempty"`
+
+			// Status The connection status; null when it could not be checked.
+			//
+			// Example: connected
+			Status *EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatus `json:"status"`
+
+			// StatusConfirmedAt When the gateway last confirmed the account status; null if never.
+			StatusConfirmedAt *time.Time `json:"status_confirmed_at"`
+
+			// StatusReason Why the gateway restricted the account; null when it is not restricted.
+			StatusReason *EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReason `json:"status_reason"`
+
+			// StatusStale Whether the last confirmed status is kept because a refresh failed.
+			//
+			// Example: false
+			StatusStale *bool `json:"status_stale,omitempty"`
+
+			// Title What the shopper sees at checkout, or null.
+			//
+			// Example: Cash on delivery
+			Title *string `json:"title"`
+		} `json:"payment_provider,omitempty"`
+	} `json:"data,omitempty"`
+}
+
+// EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatus The Apple Pay preference Stripe now holds; `unknown` when Stripe could not confirm it.
+//
+// Example: on
+type EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePayStatus string
+
+// EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodType A manual method's kind; null for gateways or when unset.
+//
+// Example: cash-on-delivery
+type EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderMethodType string
+
+// EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatus Why setup is pending; null when not applicable or unknown. May reflect a previous check when `status_stale` is true.
+type EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderSetupStatus string
+
+// EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatus The connection status; null when it could not be checked.
+//
+// Example: connected
+type EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatus string
+
+// EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReason Why the gateway restricted the account; null when it is not restricted.
+type EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProviderStatusReason string
+
+// EcommerceV1PaymentProviderUpdateRequest `title`, `description` and `method_type` apply to manual methods only; `express_checkout_enabled` and `apple_pay_enabled` apply to Stripe only. Send at least one.
+type EcommerceV1PaymentProviderUpdateRequest struct {
+	// ApplePayEnabled Stripe only. Offers Apple Pay among the express checkout wallets; needs express checkout on.
+	//
+	// Example: true
+	ApplePayEnabled *bool `json:"apple_pay_enabled,omitempty"`
+
+	// Description Instructions shown to shoppers who pick this method, such as bank details. Plain text or simple HTML.
+	//
+	// Example: Pay the courier in cash.
+	Description *string `json:"description,omitempty"`
+
+	// ExpressCheckoutEnabled Stripe only. True shows wallet buttons such as Apple Pay and Google Pay at checkout.
+	//
+	// Example: true
+	ExpressCheckoutEnabled *bool `json:"express_checkout_enabled,omitempty"`
+
+	// MethodType What kind of offline payment this is.
+	//
+	// Example: cash-on-delivery
+	MethodType *EcommerceV1PaymentProviderUpdateRequestMethodType `json:"method_type,omitempty"`
+
+	// Title The name shoppers see at checkout, such as "Cash on delivery".
+	//
+	// Example: Cash on delivery
+	Title *string `json:"title,omitempty"`
+}
+
+// EcommerceV1PaymentProviderUpdateRequestMethodType What kind of offline payment this is.
+//
+// Example: cash-on-delivery
+type EcommerceV1PaymentProviderUpdateRequestMethodType string
 
 // EcommerceV1PrintfulPrintfulConnectionResource defines model for Ecommerce.V1.Printful.PrintfulConnectionResource.
 type EcommerceV1PrintfulPrintfulConnectionResource struct {
@@ -27384,6 +27704,9 @@ type EcommerceUpdateOrderTrackingV1JSONRequestBody = EcommerceV1OrderUpdateTrack
 // EcommerceEnableManualPaymentMethodV1JSONRequestBody defines body for EcommerceEnableManualPaymentMethodV1 for application/json ContentType.
 type EcommerceEnableManualPaymentMethodV1JSONRequestBody = EcommerceV1PaymentEnableManualPaymentRequest
 
+// EcommerceUpdateAPaymentMethodV1JSONRequestBody defines body for EcommerceUpdateAPaymentMethodV1 for application/json ContentType.
+type EcommerceUpdateAPaymentMethodV1JSONRequestBody = EcommerceV1PaymentProviderUpdateRequest
+
 // EcommerceChangeProductTypeV1JSONRequestBody defines body for EcommerceChangeProductTypeV1 for application/json ContentType.
 type EcommerceChangeProductTypeV1JSONRequestBody = EcommerceV1ProductChangeProductTypeRequest
 
@@ -32219,6 +32542,14 @@ type ClientInterface interface {
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/payment-methods/manual (the `EcommerceEnableManualPaymentMethodV1` operationId).
 	EcommerceEnableManualPaymentMethodV1(ctx context.Context, storeId string, body EcommerceEnableManualPaymentMethodV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// EcommerceDisableTestPaymentMethodV1 Disable test payment method
+	//
+	// Disable the test payment method so shoppers can no longer place orders without paying. The owner
+	// can enable it again in the store admin. 404 when the store has no test payment method.
+	//
+	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/payment-methods/test (the `EcommerceDisableTestPaymentMethodV1` operationId).
+	EcommerceDisableTestPaymentMethodV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EcommerceListStorePaymentProvidersV1 List store payment providers
 	//
 	// List a store's payment providers, split into providers already connected to the store and
@@ -32234,6 +32565,53 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/payment-providers/{provider_id}/connect-link (the `EcommerceCreateAPaymentProviderConnectLinkV1` operationId).
 	EcommerceCreateAPaymentProviderConnectLinkV1(ctx context.Context, storeId string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceRemoveAPaymentMethodV1 Remove a payment method
+	//
+	// Remove one of the store's payment methods so shoppers can no longer pay with it. A removed gateway
+	// such as Stripe is disconnected and only the owner can reconnect it; a removed manual method loses
+	// its title and instructions. This cannot be undone. Removing the last method that can take money
+	// returns 409; the test method never counts as one. `store_can_take_payments: false` in the response
+	// means the store can no longer take money. 502: a gateway account status could not be read, so
+	// nothing was removed; retry shortly. Errors return the upstream code in `message`, as
+	// `[Ecommerce:<code>] <reason>`.
+	//
+	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} (the `EcommerceRemoveAPaymentMethodV1` operationId).
+	EcommerceRemoveAPaymentMethodV1(ctx context.Context, storeId string, storePaymentProviderId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateAPaymentMethodV1WithBody Update a payment method
+	//
+	// Change settings on one of the store's payment methods. Send only the fields to change. `title`,
+	// `description` and `method_type` apply to manual methods only; `express_checkout_enabled` and
+	// `apple_pay_enabled` apply to Stripe only; any other mix returns 400. Switching express checkout on
+	// also switches Apple Pay on, and Apple Pay cannot be on while express checkout is off (409). Apple
+	// Pay shows only on store domains Apple has verified; sending `apple_pay_enabled: true` again
+	// registers the domains in `apple_pay.inactive_domains` again. It does not switch a method on or off
+	// and cannot change gateway credentials or accounts. 502: Stripe could not complete the payment domain
+	// setup; retry shortly. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} (the `EcommerceUpdateAPaymentMethodV1` operationId).
+	EcommerceUpdateAPaymentMethodV1WithBody(ctx context.Context, storeId string, storePaymentProviderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateAPaymentMethodV1 Update a payment method
+	//
+	// Change settings on one of the store's payment methods. Send only the fields to change. `title`,
+	// `description` and `method_type` apply to manual methods only; `express_checkout_enabled` and
+	// `apple_pay_enabled` apply to Stripe only; any other mix returns 400. Switching express checkout on
+	// also switches Apple Pay on, and Apple Pay cannot be on while express checkout is off (409). Apple
+	// Pay shows only on store domains Apple has verified; sending `apple_pay_enabled: true` again
+	// registers the domains in `apple_pay.inactive_domains` again. It does not switch a method on or off
+	// and cannot change gateway credentials or accounts. 502: Stripe could not complete the payment domain
+	// setup; retry shortly. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} (the `EcommerceUpdateAPaymentMethodV1` operationId).
+	EcommerceUpdateAPaymentMethodV1(ctx context.Context, storeId string, storePaymentProviderId string, body EcommerceUpdateAPaymentMethodV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcommerceListProductsV1 List products
 	//
@@ -45824,6 +46202,24 @@ func (c *Client) EcommerceEnableManualPaymentMethodV1(ctx context.Context, store
 	return c.Client.Do(req)
 }
 
+// EcommerceDisableTestPaymentMethodV1 Disable test payment method
+//
+// Disable the test payment method so shoppers can no longer place orders without paying. The owner
+// can enable it again in the store admin. 404 when the store has no test payment method.
+//
+// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/payment-methods/test (the `EcommerceDisableTestPaymentMethodV1` operationId).
+func (c *Client) EcommerceDisableTestPaymentMethodV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceDisableTestPaymentMethodV1Request(c.Server, storeId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // EcommerceListStorePaymentProvidersV1 List store payment providers
 //
 // List a store's payment providers, split into providers already connected to the store and
@@ -45850,6 +46246,83 @@ func (c *Client) EcommerceListStorePaymentProvidersV1(ctx context.Context, store
 // Corresponds with POST /api/ecommerce/v1/stores/{store_id}/payment-providers/{provider_id}/connect-link (the `EcommerceCreateAPaymentProviderConnectLinkV1` operationId).
 func (c *Client) EcommerceCreateAPaymentProviderConnectLinkV1(ctx context.Context, storeId string, providerId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcommerceCreateAPaymentProviderConnectLinkV1Request(c.Server, storeId, providerId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceRemoveAPaymentMethodV1 Remove a payment method
+//
+// Remove one of the store's payment methods so shoppers can no longer pay with it. A removed gateway
+// such as Stripe is disconnected and only the owner can reconnect it; a removed manual method loses
+// its title and instructions. This cannot be undone. Removing the last method that can take money
+// returns 409; the test method never counts as one. `store_can_take_payments: false` in the response
+// means the store can no longer take money. 502: a gateway account status could not be read, so
+// nothing was removed; retry shortly. Errors return the upstream code in `message`, as
+// `[Ecommerce:<code>] <reason>`.
+//
+// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} (the `EcommerceRemoveAPaymentMethodV1` operationId).
+func (c *Client) EcommerceRemoveAPaymentMethodV1(ctx context.Context, storeId string, storePaymentProviderId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceRemoveAPaymentMethodV1Request(c.Server, storeId, storePaymentProviderId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateAPaymentMethodV1WithBody Update a payment method
+//
+// Change settings on one of the store's payment methods. Send only the fields to change. `title`,
+// `description` and `method_type` apply to manual methods only; `express_checkout_enabled` and
+// `apple_pay_enabled` apply to Stripe only; any other mix returns 400. Switching express checkout on
+// also switches Apple Pay on, and Apple Pay cannot be on while express checkout is off (409). Apple
+// Pay shows only on store domains Apple has verified; sending `apple_pay_enabled: true` again
+// registers the domains in `apple_pay.inactive_domains` again. It does not switch a method on or off
+// and cannot change gateway credentials or accounts. 502: Stripe could not complete the payment domain
+// setup; retry shortly. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} (the `EcommerceUpdateAPaymentMethodV1` operationId).
+func (c *Client) EcommerceUpdateAPaymentMethodV1WithBody(ctx context.Context, storeId string, storePaymentProviderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateAPaymentMethodV1RequestWithBody(c.Server, storeId, storePaymentProviderId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateAPaymentMethodV1 Update a payment method
+//
+// Change settings on one of the store's payment methods. Send only the fields to change. `title`,
+// `description` and `method_type` apply to manual methods only; `express_checkout_enabled` and
+// `apple_pay_enabled` apply to Stripe only; any other mix returns 400. Switching express checkout on
+// also switches Apple Pay on, and Apple Pay cannot be on while express checkout is off (409). Apple
+// Pay shows only on store domains Apple has verified; sending `apple_pay_enabled: true` again
+// registers the domains in `apple_pay.inactive_domains` again. It does not switch a method on or off
+// and cannot change gateway credentials or accounts. 502: Stripe could not complete the payment domain
+// setup; retry shortly. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} (the `EcommerceUpdateAPaymentMethodV1` operationId).
+func (c *Client) EcommerceUpdateAPaymentMethodV1(ctx context.Context, storeId string, storePaymentProviderId string, body EcommerceUpdateAPaymentMethodV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateAPaymentMethodV1Request(c.Server, storeId, storePaymentProviderId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -66929,6 +67402,40 @@ func NewEcommerceEnableManualPaymentMethodV1RequestWithBody(server string, store
 	return req, nil
 }
 
+// NewEcommerceDisableTestPaymentMethodV1Request constructs an http.Request for the EcommerceDisableTestPaymentMethodV1 method
+func NewEcommerceDisableTestPaymentMethodV1Request(server string, storeId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/payment-methods/test"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewEcommerceListStorePaymentProvidersV1Request constructs an http.Request for the EcommerceListStorePaymentProvidersV1 method
 func NewEcommerceListStorePaymentProvidersV1Request(server string, storeId string, params *EcommerceListStorePaymentProvidersV1Params) (*http.Request, error) {
 	var err error
@@ -67027,6 +67534,101 @@ func NewEcommerceCreateAPaymentProviderConnectLinkV1Request(server string, store
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewEcommerceRemoveAPaymentMethodV1Request constructs an http.Request for the EcommerceRemoveAPaymentMethodV1 method
+func NewEcommerceRemoveAPaymentMethodV1Request(server string, storeId string, storePaymentProviderId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "store_payment_provider_id", storePaymentProviderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/payment-providers/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceUpdateAPaymentMethodV1Request calls the generic EcommerceUpdateAPaymentMethodV1 builder with application/json body
+func NewEcommerceUpdateAPaymentMethodV1Request(server string, storeId string, storePaymentProviderId string, body EcommerceUpdateAPaymentMethodV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceUpdateAPaymentMethodV1RequestWithBody(server, storeId, storePaymentProviderId, "application/json", bodyReader)
+}
+
+// NewEcommerceUpdateAPaymentMethodV1RequestWithBody constructs an http.Request for the EcommerceUpdateAPaymentMethodV1 method, with any body, and a specified content type
+func NewEcommerceUpdateAPaymentMethodV1RequestWithBody(server string, storeId string, storePaymentProviderId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "store_payment_provider_id", storePaymentProviderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/payment-providers/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -91885,6 +92487,16 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/payment-methods/manual (the `EcommerceEnableManualPaymentMethodV1` operationId).
 	EcommerceEnableManualPaymentMethodV1WithResponse(ctx context.Context, storeId string, body EcommerceEnableManualPaymentMethodV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceEnableManualPaymentMethodV1Response, error)
 
+	// EcommerceDisableTestPaymentMethodV1WithResponse Disable test payment method
+	//
+	// Disable the test payment method so shoppers can no longer place orders without paying. The owner
+	// can enable it again in the store admin. 404 when the store has no test payment method.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/payment-methods/test (the `EcommerceDisableTestPaymentMethodV1` operationId).
+	EcommerceDisableTestPaymentMethodV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceDisableTestPaymentMethodV1Response, error)
+
 	// EcommerceListStorePaymentProvidersV1WithResponse List store payment providers
 	//
 	// List a store's payment providers, split into providers already connected to the store and
@@ -91904,6 +92516,55 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/payment-providers/{provider_id}/connect-link (the `EcommerceCreateAPaymentProviderConnectLinkV1` operationId).
 	EcommerceCreateAPaymentProviderConnectLinkV1WithResponse(ctx context.Context, storeId string, providerId string, reqEditors ...RequestEditorFn) (*EcommerceCreateAPaymentProviderConnectLinkV1Response, error)
+
+	// EcommerceRemoveAPaymentMethodV1WithResponse Remove a payment method
+	//
+	// Remove one of the store's payment methods so shoppers can no longer pay with it. A removed gateway
+	// such as Stripe is disconnected and only the owner can reconnect it; a removed manual method loses
+	// its title and instructions. This cannot be undone. Removing the last method that can take money
+	// returns 409; the test method never counts as one. `store_can_take_payments: false` in the response
+	// means the store can no longer take money. 502: a gateway account status could not be read, so
+	// nothing was removed; retry shortly. Errors return the upstream code in `message`, as
+	// `[Ecommerce:<code>] <reason>`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} (the `EcommerceRemoveAPaymentMethodV1` operationId).
+	EcommerceRemoveAPaymentMethodV1WithResponse(ctx context.Context, storeId string, storePaymentProviderId string, reqEditors ...RequestEditorFn) (*EcommerceRemoveAPaymentMethodV1Response, error)
+
+	// EcommerceUpdateAPaymentMethodV1WithBodyWithResponse Update a payment method
+	//
+	// Change settings on one of the store's payment methods. Send only the fields to change. `title`,
+	// `description` and `method_type` apply to manual methods only; `express_checkout_enabled` and
+	// `apple_pay_enabled` apply to Stripe only; any other mix returns 400. Switching express checkout on
+	// also switches Apple Pay on, and Apple Pay cannot be on while express checkout is off (409). Apple
+	// Pay shows only on store domains Apple has verified; sending `apple_pay_enabled: true` again
+	// registers the domains in `apple_pay.inactive_domains` again. It does not switch a method on or off
+	// and cannot change gateway credentials or accounts. 502: Stripe could not complete the payment domain
+	// setup; retry shortly. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} (the `EcommerceUpdateAPaymentMethodV1` operationId).
+	EcommerceUpdateAPaymentMethodV1WithBodyWithResponse(ctx context.Context, storeId string, storePaymentProviderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateAPaymentMethodV1Response, error)
+
+	// EcommerceUpdateAPaymentMethodV1WithResponse Update a payment method
+	//
+	// Change settings on one of the store's payment methods. Send only the fields to change. `title`,
+	// `description` and `method_type` apply to manual methods only; `express_checkout_enabled` and
+	// `apple_pay_enabled` apply to Stripe only; any other mix returns 400. Switching express checkout on
+	// also switches Apple Pay on, and Apple Pay cannot be on while express checkout is off (409). Apple
+	// Pay shows only on store domains Apple has verified; sending `apple_pay_enabled: true` again
+	// registers the domains in `apple_pay.inactive_domains` again. It does not switch a method on or off
+	// and cannot change gateway credentials or accounts. 502: Stripe could not complete the payment domain
+	// setup; retry shortly. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} (the `EcommerceUpdateAPaymentMethodV1` operationId).
+	EcommerceUpdateAPaymentMethodV1WithResponse(ctx context.Context, storeId string, storePaymentProviderId string, body EcommerceUpdateAPaymentMethodV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateAPaymentMethodV1Response, error)
 
 	// EcommerceListProductsV1WithResponse List products
 	//
@@ -110162,6 +110823,68 @@ func (r EcommerceEnableManualPaymentMethodV1Response) ContentType() string {
 	return ""
 }
 
+type EcommerceDisableTestPaymentMethodV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1PaymentTestPaymentResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceDisableTestPaymentMethodV1Response) GetJSON200() *EcommerceV1PaymentTestPaymentResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceDisableTestPaymentMethodV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceDisableTestPaymentMethodV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceDisableTestPaymentMethodV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceDisableTestPaymentMethodV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceDisableTestPaymentMethodV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceDisableTestPaymentMethodV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceDisableTestPaymentMethodV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type EcommerceListStorePaymentProvidersV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -110266,6 +110989,179 @@ func (r EcommerceCreateAPaymentProviderConnectLinkV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcommerceCreateAPaymentProviderConnectLinkV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceRemoveAPaymentMethodV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceRemoveAPaymentMethodV1
+type EcommerceRemoveAPaymentMethodV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceRemoveAPaymentMethodV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1PaymentProviderPaymentProviderDeletedResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceRemoveAPaymentMethodV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceRemoveAPaymentMethodV1Response) GetJSON200() *EcommerceV1PaymentProviderPaymentProviderDeletedResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceRemoveAPaymentMethodV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceRemoveAPaymentMethodV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceRemoveAPaymentMethodV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceRemoveAPaymentMethodV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceRemoveAPaymentMethodV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceRemoveAPaymentMethodV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceRemoveAPaymentMethodV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceRemoveAPaymentMethodV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceRemoveAPaymentMethodV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceUpdateAPaymentMethodV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceUpdateAPaymentMethodV1
+type EcommerceUpdateAPaymentMethodV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceUpdateAPaymentMethodV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1PaymentProviderPaymentProviderUpdateResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceUpdateAPaymentMethodV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceUpdateAPaymentMethodV1Response) GetJSON200() *EcommerceV1PaymentProviderPaymentProviderUpdateResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceUpdateAPaymentMethodV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceUpdateAPaymentMethodV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceUpdateAPaymentMethodV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceUpdateAPaymentMethodV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceUpdateAPaymentMethodV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceUpdateAPaymentMethodV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceUpdateAPaymentMethodV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceUpdateAPaymentMethodV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceUpdateAPaymentMethodV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceUpdateAPaymentMethodV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -142624,6 +143520,22 @@ func (c *ClientWithResponses) EcommerceEnableManualPaymentMethodV1WithResponse(c
 	return ParseEcommerceEnableManualPaymentMethodV1Response(rsp)
 }
 
+// EcommerceDisableTestPaymentMethodV1WithResponse Disable test payment method
+//
+// Disable the test payment method so shoppers can no longer place orders without paying. The owner
+// can enable it again in the store admin. 404 when the store has no test payment method.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/payment-methods/test (the `EcommerceDisableTestPaymentMethodV1` operationId).
+func (c *ClientWithResponses) EcommerceDisableTestPaymentMethodV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceDisableTestPaymentMethodV1Response, error) {
+	rsp, err := c.EcommerceDisableTestPaymentMethodV1(ctx, storeId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceDisableTestPaymentMethodV1Response(rsp)
+}
+
 // EcommerceListStorePaymentProvidersV1WithResponse List store payment providers
 //
 // List a store's payment providers, split into providers already connected to the store and
@@ -142654,6 +143566,73 @@ func (c *ClientWithResponses) EcommerceCreateAPaymentProviderConnectLinkV1WithRe
 		return nil, err
 	}
 	return ParseEcommerceCreateAPaymentProviderConnectLinkV1Response(rsp)
+}
+
+// EcommerceRemoveAPaymentMethodV1WithResponse Remove a payment method
+//
+// Remove one of the store's payment methods so shoppers can no longer pay with it. A removed gateway
+// such as Stripe is disconnected and only the owner can reconnect it; a removed manual method loses
+// its title and instructions. This cannot be undone. Removing the last method that can take money
+// returns 409; the test method never counts as one. `store_can_take_payments: false` in the response
+// means the store can no longer take money. 502: a gateway account status could not be read, so
+// nothing was removed; retry shortly. Errors return the upstream code in `message`, as
+// `[Ecommerce:<code>] <reason>`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} (the `EcommerceRemoveAPaymentMethodV1` operationId).
+func (c *ClientWithResponses) EcommerceRemoveAPaymentMethodV1WithResponse(ctx context.Context, storeId string, storePaymentProviderId string, reqEditors ...RequestEditorFn) (*EcommerceRemoveAPaymentMethodV1Response, error) {
+	rsp, err := c.EcommerceRemoveAPaymentMethodV1(ctx, storeId, storePaymentProviderId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceRemoveAPaymentMethodV1Response(rsp)
+}
+
+// EcommerceUpdateAPaymentMethodV1WithBodyWithResponse Update a payment method
+//
+// Change settings on one of the store's payment methods. Send only the fields to change. `title`,
+// `description` and `method_type` apply to manual methods only; `express_checkout_enabled` and
+// `apple_pay_enabled` apply to Stripe only; any other mix returns 400. Switching express checkout on
+// also switches Apple Pay on, and Apple Pay cannot be on while express checkout is off (409). Apple
+// Pay shows only on store domains Apple has verified; sending `apple_pay_enabled: true` again
+// registers the domains in `apple_pay.inactive_domains` again. It does not switch a method on or off
+// and cannot change gateway credentials or accounts. 502: Stripe could not complete the payment domain
+// setup; retry shortly. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} (the `EcommerceUpdateAPaymentMethodV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateAPaymentMethodV1WithBodyWithResponse(ctx context.Context, storeId string, storePaymentProviderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateAPaymentMethodV1Response, error) {
+	rsp, err := c.EcommerceUpdateAPaymentMethodV1WithBody(ctx, storeId, storePaymentProviderId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateAPaymentMethodV1Response(rsp)
+}
+
+// EcommerceUpdateAPaymentMethodV1WithResponse Update a payment method
+//
+// Change settings on one of the store's payment methods. Send only the fields to change. `title`,
+// `description` and `method_type` apply to manual methods only; `express_checkout_enabled` and
+// `apple_pay_enabled` apply to Stripe only; any other mix returns 400. Switching express checkout on
+// also switches Apple Pay on, and Apple Pay cannot be on while express checkout is off (409). Apple
+// Pay shows only on store domains Apple has verified; sending `apple_pay_enabled: true` again
+// registers the domains in `apple_pay.inactive_domains` again. It does not switch a method on or off
+// and cannot change gateway credentials or accounts. 502: Stripe could not complete the payment domain
+// setup; retry shortly. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} (the `EcommerceUpdateAPaymentMethodV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateAPaymentMethodV1WithResponse(ctx context.Context, storeId string, storePaymentProviderId string, body EcommerceUpdateAPaymentMethodV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateAPaymentMethodV1Response, error) {
+	rsp, err := c.EcommerceUpdateAPaymentMethodV1(ctx, storeId, storePaymentProviderId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateAPaymentMethodV1Response(rsp)
 }
 
 // EcommerceListProductsV1WithResponse List products
@@ -162354,6 +163333,53 @@ func ParseEcommerceEnableManualPaymentMethodV1Response(rsp *http.Response) (*Eco
 	return response, nil
 }
 
+// ParseEcommerceDisableTestPaymentMethodV1Response parses an HTTP response from a EcommerceDisableTestPaymentMethodV1WithResponse call
+func ParseEcommerceDisableTestPaymentMethodV1Response(rsp *http.Response) (*EcommerceDisableTestPaymentMethodV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceDisableTestPaymentMethodV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1PaymentTestPaymentResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseEcommerceListStorePaymentProvidersV1Response parses an HTTP response from a EcommerceListStorePaymentProvidersV1WithResponse call
 func ParseEcommerceListStorePaymentProvidersV1Response(rsp *http.Response) (*EcommerceListStorePaymentProvidersV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -162429,6 +163455,161 @@ func ParseEcommerceCreateAPaymentProviderConnectLinkV1Response(rsp *http.Respons
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceRemoveAPaymentMethodV1Response parses an HTTP response from a EcommerceRemoveAPaymentMethodV1WithResponse call
+func ParseEcommerceRemoveAPaymentMethodV1Response(rsp *http.Response) (*EcommerceRemoveAPaymentMethodV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceRemoveAPaymentMethodV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1PaymentProviderPaymentProviderDeletedResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceRemoveAPaymentMethodV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceUpdateAPaymentMethodV1Response parses an HTTP response from a EcommerceUpdateAPaymentMethodV1WithResponse call
+func ParseEcommerceUpdateAPaymentMethodV1Response(rsp *http.Response) (*EcommerceUpdateAPaymentMethodV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceUpdateAPaymentMethodV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1PaymentProviderPaymentProviderUpdateResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceUpdateAPaymentMethodV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil
