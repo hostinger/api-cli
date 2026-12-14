@@ -13,5 +13,13 @@ var GroupCmd = &cobra.Command{
 }
 
 func init() {
+	GroupCmd.AddCommand(CreateRateCmd)
+	GroupCmd.AddCommand(CreateZoneCmd)
+	GroupCmd.AddCommand(DeleteRateCmd)
+	GroupCmd.AddCommand(DeleteZoneCmd)
+	GroupCmd.AddCommand(ListProvidersCmd)
+	GroupCmd.AddCommand(ListZonesCmd)
 	GroupCmd.AddCommand(SetStoreCmd)
+	GroupCmd.AddCommand(UpdateRateCmd)
+	GroupCmd.AddCommand(UpdateZoneCmd)
 }

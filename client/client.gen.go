@@ -14040,6 +14040,167 @@ type EcommerceV1SalesChannelUpdateRequest struct {
 	Url *string `json:"url"`
 }
 
+// EcommerceV1ShippingProviderProviderListResource defines model for Ecommerce.V1.Shipping.Provider.ProviderListResource.
+type EcommerceV1ShippingProviderProviderListResource struct {
+	// Data Providers a rate of this store can use, `manual` first.
+	Data []EcommerceV1ShippingProviderProviderResource `json:"data"`
+}
+
+// EcommerceV1ShippingProviderProviderResource defines model for Ecommerce.V1.Shipping.Provider.ProviderResource.
+type EcommerceV1ShippingProviderProviderResource struct {
+	// Id Pass as `provider_id` when creating or updating a shipping rate.
+	//
+	// Example: omniva
+	Id *string `json:"id,omitempty"`
+
+	// Name The provider name.
+	//
+	// Example: Omniva
+	Name *string `json:"name,omitempty"`
+}
+
+// EcommerceV1ShippingRateRateCreationResource defines model for Ecommerce.V1.Shipping.Rate.RateCreationResource.
+type EcommerceV1ShippingRateRateCreationResource struct {
+	Data *EcommerceV1ShippingRateRateResource `json:"data,omitempty"`
+}
+
+// EcommerceV1ShippingRateRateResource defines model for Ecommerce.V1.Shipping.Rate.RateResource.
+type EcommerceV1ShippingRateRateResource struct {
+	// Amount Price in the smallest currency unit. Null when the provider calculates it at checkout.
+	//
+	// Example: 500
+	Amount *int `json:"amount"`
+
+	// Id The shipping rate ID.
+	//
+	// Example: so_01K4A6J01SV40DT2NJM1H4CEV8
+	Id *string `json:"id,omitempty"`
+
+	// ManagedBy Null for a manual flat rate. Otherwise the provider that delivers the rate, e.g. `lp-express`; only providers returned by the shipping providers list can be managed here.
+	ManagedBy *string `json:"managed_by"`
+
+	// MaxSubtotal The rate is offered below this cart subtotal (exclusive), in the smallest currency unit.
+	//
+	// Example: 20000
+	MaxSubtotal *int `json:"max_subtotal"`
+
+	// MaxWeight The rate is offered below this total cart weight in grams (exclusive).
+	//
+	// Example: 5000
+	MaxWeight *int `json:"max_weight"`
+
+	// MinSubtotal The rate is offered from this cart subtotal (inclusive), in the smallest currency unit.
+	//
+	// Example: 5000
+	MinSubtotal *int `json:"min_subtotal"`
+
+	// MinWeight The rate is offered from this total cart weight in grams (inclusive).
+	//
+	// Example: 1000
+	MinWeight *int `json:"min_weight"`
+
+	// Name The rate name shoppers see at checkout.
+	//
+	// Example: Express
+	Name *string `json:"name,omitempty"`
+
+	// Preselected Whether checkout selects this rate by default.
+	//
+	// Example: false
+	Preselected *bool `json:"preselected,omitempty"`
+}
+
+// EcommerceV1ShippingRateRateResponseResource defines model for Ecommerce.V1.Shipping.Rate.RateResponseResource.
+type EcommerceV1ShippingRateRateResponseResource struct {
+	Data *EcommerceV1ShippingRateRateResource `json:"data,omitempty"`
+}
+
+// EcommerceV1ShippingRateStoreRequest defines model for Ecommerce.V1.Shipping.Rate.StoreRequest.
+type EcommerceV1ShippingRateStoreRequest struct {
+	// Amount Price in the smallest unit of the zone currency (e.g. cents). 0 is free shipping.
+	//
+	// Example: 500
+	Amount int `json:"amount"`
+
+	// MaxSubtotal Offer the rate below this cart subtotal (exclusive), in the smallest currency unit. 0 or null: no maximum.
+	//
+	// Example: 20000
+	MaxSubtotal *int `json:"max_subtotal"`
+
+	// MaxWeight Offer the rate below this total cart weight in grams (exclusive). 0 or null: no maximum.
+	//
+	// Example: 5000
+	MaxWeight *int `json:"max_weight"`
+
+	// MinSubtotal Offer the rate from this cart subtotal (inclusive), in the smallest currency unit. 0 or null: no minimum. Use subtotal or weight conditions, not both.
+	//
+	// Example: 5000
+	MinSubtotal *int `json:"min_subtotal"`
+
+	// MinWeight Offer the rate from this total cart weight in grams (inclusive). 0 or null: no minimum.
+	//
+	// Example: 1000
+	MinWeight *int `json:"min_weight"`
+
+	// Name Name shoppers see at checkout. Required for a `manual` rate; a carrier rate takes the carrier's name.
+	//
+	// Example: Express
+	Name *string `json:"name,omitempty"`
+
+	// Preselected Select this rate by default at checkout. Clears the default from other rates of the zone whose subtotal range overlaps.
+	//
+	// Example: false
+	Preselected *bool `json:"preselected,omitempty"`
+
+	// ProviderId Who delivers: `manual` (default) for the store's own rate, or a carrier `id` from the shipping providers list.
+	//
+	// Example: manual
+	ProviderId *string `json:"provider_id,omitempty"`
+}
+
+// EcommerceV1ShippingRateUpdateRequest Omitted fields keep their value. Sending any of min_subtotal, max_subtotal, min_weight or max_weight replaces all of the rate's conditions: send every condition the rate should keep.
+type EcommerceV1ShippingRateUpdateRequest struct {
+	// Amount New price in the smallest unit of the zone currency. 0 is free shipping.
+	//
+	// Example: 500
+	Amount *int `json:"amount,omitempty"`
+
+	// MaxSubtotal Offer the rate below this cart subtotal (exclusive), in the smallest currency unit. 0 or null: no maximum.
+	//
+	// Example: 20000
+	MaxSubtotal *int `json:"max_subtotal"`
+
+	// MaxWeight Offer the rate below this total cart weight in grams (exclusive). 0 or null: no maximum.
+	//
+	// Example: 5000
+	MaxWeight *int `json:"max_weight"`
+
+	// MinSubtotal Offer the rate from this cart subtotal (inclusive), in the smallest currency unit. 0 or null: no minimum. Use subtotal or weight conditions, not both.
+	//
+	// Example: 5000
+	MinSubtotal *int `json:"min_subtotal"`
+
+	// MinWeight Offer the rate from this total cart weight in grams (inclusive). 0 or null: no minimum.
+	//
+	// Example: 1000
+	MinWeight *int `json:"min_weight"`
+
+	// Name Omit to keep the name. Required when moving a carrier rate to `manual`.
+	//
+	// Example: Express
+	Name *string `json:"name,omitempty"`
+
+	// Preselected Select this rate by default at checkout. Clears the default from other rates of the zone whose subtotal range overlaps.
+	//
+	// Example: true
+	Preselected *bool `json:"preselected,omitempty"`
+
+	// ProviderId Omit to keep the rate's provider. `manual` for the store's own rate, or a carrier `id` from the shipping providers list.
+	//
+	// Example: manual
+	ProviderId *string `json:"provider_id,omitempty"`
+}
+
 // EcommerceV1ShippingSetShippingRequest defines model for Ecommerce.V1.Shipping.SetShippingRequest.
 type EcommerceV1ShippingSetShippingRequest struct {
 	// Price Flat shipping rate in the smallest currency unit (e.g. cents). Use 0 for free shipping.
@@ -14070,6 +14231,89 @@ type EcommerceV1ShippingShippingResource struct {
 		// Example: so_01J8Z5F8W9K8M4A7B3C2D1E0FG
 		Id *string `json:"id,omitempty"`
 	} `json:"shipping_option,omitempty"`
+}
+
+// EcommerceV1ShippingZoneStoreRequest defines model for Ecommerce.V1.Shipping.Zone.StoreRequest.
+type EcommerceV1ShippingZoneStoreRequest struct {
+	// Countries Countries the zone ships to. A country or province can belong to only one zone of the store.
+	Countries []EcommerceV1ShippingZoneZoneCountry `json:"countries"`
+
+	// Name Zone name the store owner sees in the admin.
+	//
+	// Example: Europe
+	Name string `json:"name"`
+
+	// Price Price of the zone's first flat rate in the smallest currency unit (e.g. cents). 0 is free shipping.
+	//
+	// Example: 500
+	Price int `json:"price"`
+}
+
+// EcommerceV1ShippingZoneUpdateRequest defines model for Ecommerce.V1.Shipping.Zone.UpdateRequest.
+type EcommerceV1ShippingZoneUpdateRequest struct {
+	// Countries The zone's full country list. It replaces the current one: a country or province left out stops shipping through this zone. Omit to only rename.
+	Countries *[]EcommerceV1ShippingZoneZoneCountry `json:"countries,omitempty"`
+
+	// Name New zone name. Omit to keep it.
+	//
+	// Example: Europe
+	Name *string `json:"name,omitempty"`
+}
+
+// EcommerceV1ShippingZoneZoneCollection Array of [`Ecommerce.V1.Shipping.Zone.ZoneResource`](#model/ecommercev1shippingzonezoneresource)
+type EcommerceV1ShippingZoneZoneCollection = []EcommerceV1ShippingZoneZoneResource
+
+// EcommerceV1ShippingZoneZoneCountry defines model for Ecommerce.V1.Shipping.Zone.ZoneCountry.
+type EcommerceV1ShippingZoneZoneCountry struct {
+	// CountryCode ISO 3166-1 alpha-2 country code.
+	//
+	// Example: de
+	CountryCode string `json:"country_code"`
+
+	// Provinces ISO 3166-2 province codes, e.g. `ca-bc`. Only US, CA, AU, BR and IN take provinces; omit or send [] to cover the whole country.
+	Provinces *[]string `json:"provinces,omitempty"`
+}
+
+// EcommerceV1ShippingZoneZoneCreationResource defines model for Ecommerce.V1.Shipping.Zone.ZoneCreationResource.
+type EcommerceV1ShippingZoneZoneCreationResource struct {
+	Data *EcommerceV1ShippingZoneZoneResource `json:"data,omitempty"`
+}
+
+// EcommerceV1ShippingZoneZoneResource defines model for Ecommerce.V1.Shipping.Zone.ZoneResource.
+type EcommerceV1ShippingZoneZoneResource struct {
+	// Countries Countries the zone ships to.
+	Countries *[]struct {
+		// CountryCode ISO 3166-1 alpha-2 country code.
+		//
+		// Example: de
+		CountryCode *string `json:"country_code,omitempty"`
+
+		// Provinces ISO 3166-2 province codes covered; empty for a country without provinces.
+		Provinces *[]string `json:"provinces,omitempty"`
+	} `json:"countries,omitempty"`
+
+	// CurrencyCode Currency the zone's rates are charged in.
+	//
+	// Example: eur
+	CurrencyCode *string `json:"currency_code,omitempty"`
+
+	// Id The shipping zone ID.
+	//
+	// Example: reg_01K4A6J01SV40DT2NJM1H4CEV8
+	Id *string `json:"id,omitempty"`
+
+	// Name The zone name.
+	//
+	// Example: Europe
+	Name *string `json:"name,omitempty"`
+
+	// Rates The zone's shipping rates, oldest first.
+	Rates *[]EcommerceV1ShippingRateRateResource `json:"rates,omitempty"`
+}
+
+// EcommerceV1ShippingZoneZoneResponseResource defines model for Ecommerce.V1.Shipping.Zone.ZoneResponseResource.
+type EcommerceV1ShippingZoneZoneResponseResource struct {
+	Data *EcommerceV1ShippingZoneZoneResource `json:"data,omitempty"`
 }
 
 // EcommerceV1StoreStoreCollection Array of [`Ecommerce.V1.Store.StoreResource`](#model/ecommercev1storestoreresource)
@@ -25596,6 +25840,12 @@ type EcommerceListProductVariantsV1Params struct {
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 }
 
+// EcommerceListShippingZonesV1Params defines parameters for EcommerceListShippingZonesV1.
+type EcommerceListShippingZonesV1Params struct {
+	// Page Page number
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+}
+
 // EcommerceListEcommerceWebhookSamplesV1Params defines parameters for EcommerceListEcommerceWebhookSamplesV1.
 type EcommerceListEcommerceWebhookSamplesV1Params struct {
 	// Type Catalog event type to sample.
@@ -26678,6 +26928,18 @@ type EcommerceUpdateSalesChannelV1JSONRequestBody = EcommerceV1SalesChannelUpdat
 
 // EcommerceSetStoreShippingV1JSONRequestBody defines body for EcommerceSetStoreShippingV1 for application/json ContentType.
 type EcommerceSetStoreShippingV1JSONRequestBody = EcommerceV1ShippingSetShippingRequest
+
+// EcommerceCreateAShippingZoneV1JSONRequestBody defines body for EcommerceCreateAShippingZoneV1 for application/json ContentType.
+type EcommerceCreateAShippingZoneV1JSONRequestBody = EcommerceV1ShippingZoneStoreRequest
+
+// EcommerceUpdateAShippingZoneV1JSONRequestBody defines body for EcommerceUpdateAShippingZoneV1 for application/json ContentType.
+type EcommerceUpdateAShippingZoneV1JSONRequestBody = EcommerceV1ShippingZoneUpdateRequest
+
+// EcommerceCreateAShippingRateV1JSONRequestBody defines body for EcommerceCreateAShippingRateV1 for application/json ContentType.
+type EcommerceCreateAShippingRateV1JSONRequestBody = EcommerceV1ShippingRateStoreRequest
+
+// EcommerceUpdateAShippingRateV1JSONRequestBody defines body for EcommerceUpdateAShippingRateV1 for application/json ContentType.
+type EcommerceUpdateAShippingRateV1JSONRequestBody = EcommerceV1ShippingRateUpdateRequest
 
 // EcommerceCreateATaxRegionV1JSONRequestBody defines body for EcommerceCreateATaxRegionV1 for application/json ContentType.
 type EcommerceCreateATaxRegionV1JSONRequestBody = EcommerceV1TaxStoreRequest
@@ -31637,6 +31899,168 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping (the `EcommerceSetStoreShippingV1` operationId).
 	EcommerceSetStoreShippingV1(ctx context.Context, storeId string, body EcommerceSetStoreShippingV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceListShippingProvidersV1 List shipping providers
+	//
+	// List who can deliver a shipping rate of this store: `manual` (the store's own rate) and the carriers
+	// available for the store's country, e.g. Omniva or LP Express. Pass an `id` as `provider_id` when
+	// creating or updating a shipping rate. Connecting a carrier account is done in the store admin.
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/shipping/providers (the `EcommerceListShippingProvidersV1` operationId).
+	EcommerceListShippingProvidersV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceListShippingZonesV1 List shipping zones
+	//
+	// List the store's shipping zones, oldest first: the countries each ships to and its rates with price,
+	// subtotal and weight conditions and default selection. Use it to see where the store ships and at
+	// what cost, and to get zone and rate IDs. A rate with a non-null `managed_by` from a provider the
+	// shipping providers list does not return is changed only in the store admin. Amounts are in the
+	// smallest currency unit.
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/shipping/zones (the `EcommerceListShippingZonesV1` operationId).
+	EcommerceListShippingZonesV1(ctx context.Context, storeId string, params *EcommerceListShippingZonesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceCreateAShippingZoneV1WithBody Create a shipping zone
+	//
+	// Create a shipping zone for countries or provinces no zone of the store covers yet, with one flat
+	// rate at `price` charged in the store's default currency. Omit `provinces` to cover the whole
+	// country. Other zones are not changed. A country or province can belong to only one zone: one already
+	// covered returns 409 shipping_zone_country_taken and nothing is created; list the shipping zones to
+	// see which zone covers it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones (the `EcommerceCreateAShippingZoneV1` operationId).
+	EcommerceCreateAShippingZoneV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceCreateAShippingZoneV1 Create a shipping zone
+	//
+	// Create a shipping zone for countries or provinces no zone of the store covers yet, with one flat
+	// rate at `price` charged in the store's default currency. Omit `provinces` to cover the whole
+	// country. Other zones are not changed. A country or province can belong to only one zone: one already
+	// covered returns 409 shipping_zone_country_taken and nothing is created; list the shipping zones to
+	// see which zone covers it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones (the `EcommerceCreateAShippingZoneV1` operationId).
+	EcommerceCreateAShippingZoneV1(ctx context.Context, storeId string, body EcommerceCreateAShippingZoneV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceDeleteAShippingZoneV1 Delete a shipping zone
+	//
+	// Delete a shipping zone together with all of its rates; they cannot be restored. Shoppers in its
+	// countries can no longer check out unless another zone covers them. Placed orders keep their
+	// shipping. The store's last zone cannot be deleted (409 shipping_zone_last). Deleting an already
+	// deleted zone succeeds. To stop shipping to only some countries, update the zone instead. Errors
+	// return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} (the `EcommerceDeleteAShippingZoneV1` operationId).
+	EcommerceDeleteAShippingZoneV1(ctx context.Context, storeId string, zoneId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateAShippingZoneV1WithBody Update a shipping zone
+	//
+	// Rename a shipping zone, replace its countries, or both; its rates stay unchanged. `countries`
+	// replaces the zone's whole list: a country or province left out stops shipping through this zone, and
+	// shoppers there can no longer check out unless another zone covers it. Send the zone's current
+	// countries with the change applied. A country or province another zone covers returns 409
+	// shipping_zone_country_taken and nothing changes; remove it from that zone first. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} (the `EcommerceUpdateAShippingZoneV1` operationId).
+	EcommerceUpdateAShippingZoneV1WithBody(ctx context.Context, storeId string, zoneId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateAShippingZoneV1 Update a shipping zone
+	//
+	// Rename a shipping zone, replace its countries, or both; its rates stay unchanged. `countries`
+	// replaces the zone's whole list: a country or province left out stops shipping through this zone, and
+	// shoppers there can no longer check out unless another zone covers it. Send the zone's current
+	// countries with the change applied. A country or province another zone covers returns 409
+	// shipping_zone_country_taken and nothing changes; remove it from that zone first. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} (the `EcommerceUpdateAShippingZoneV1` operationId).
+	EcommerceUpdateAShippingZoneV1(ctx context.Context, storeId string, zoneId string, body EcommerceUpdateAShippingZoneV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceCreateAShippingRateV1WithBody Create a shipping rate
+	//
+	// Add a flat shipping rate to a shipping zone. Shoppers in the zone's countries can pick it at
+	// checkout. Amounts are in the smallest unit of the zone currency and weights in grams. Limit the rate
+	// to a cart subtotal range or a cart weight range, not both. `preselected: true` makes it the default
+	// and clears the default from other rates whose subtotal range overlaps. Carrier rates use a
+	// `provider_id` from the shipping providers list; prices calculated by a carrier at checkout are not
+	// supported. 400 codes: shipping_rate_provider_unavailable. 404: shipping_zone_not_found. 409:
+	// shipping_rate_limit_reached (a zone holds at most 25 rates). Errors return the upstream code in
+	// `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates (the `EcommerceCreateAShippingRateV1` operationId).
+	EcommerceCreateAShippingRateV1WithBody(ctx context.Context, storeId string, zoneId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceCreateAShippingRateV1 Create a shipping rate
+	//
+	// Add a flat shipping rate to a shipping zone. Shoppers in the zone's countries can pick it at
+	// checkout. Amounts are in the smallest unit of the zone currency and weights in grams. Limit the rate
+	// to a cart subtotal range or a cart weight range, not both. `preselected: true` makes it the default
+	// and clears the default from other rates whose subtotal range overlaps. Carrier rates use a
+	// `provider_id` from the shipping providers list; prices calculated by a carrier at checkout are not
+	// supported. 400 codes: shipping_rate_provider_unavailable. 404: shipping_zone_not_found. 409:
+	// shipping_rate_limit_reached (a zone holds at most 25 rates). Errors return the upstream code in
+	// `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates (the `EcommerceCreateAShippingRateV1` operationId).
+	EcommerceCreateAShippingRateV1(ctx context.Context, storeId string, zoneId string, body EcommerceCreateAShippingRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceDeleteAShippingRateV1 Delete a shipping rate
+	//
+	// Remove a rate from a shipping zone so shoppers can no longer pick it at checkout; placed orders keep
+	// their shipping. The removal is permanent. A zone must keep at least one rate: removing its last rate
+	// returns 409 shipping_rate_last, so create the replacement rate first. 409
+	// shipping_rate_provider_managed: the rate belongs to a provider changed only in the store admin.
+	// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceDeleteAShippingRateV1` operationId).
+	EcommerceDeleteAShippingRateV1(ctx context.Context, storeId string, zoneId string, rateId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateAShippingRateV1WithBody Update a shipping rate
+	//
+	// Change a rate of a shipping zone. Omitted fields keep their value. The subtotal and weight
+	// conditions are replaced as a whole when any of them is sent: send every condition the rate should
+	// keep, because an omitted one is removed and the rate is then offered to more carts. Amounts are in
+	// the smallest currency unit, weights in grams. 400 codes: shipping_rate_provider_unavailable,
+	// shipping_rate_name_required (moving a carrier rate to `manual` without a name). 404:
+	// shipping_zone_not_found, shipping_rate_not_found. 409: shipping_rate_provider_managed (the rate
+	// belongs to a provider changed only in the store admin). Errors return the upstream code in
+	// `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceUpdateAShippingRateV1` operationId).
+	EcommerceUpdateAShippingRateV1WithBody(ctx context.Context, storeId string, zoneId string, rateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateAShippingRateV1 Update a shipping rate
+	//
+	// Change a rate of a shipping zone. Omitted fields keep their value. The subtotal and weight
+	// conditions are replaced as a whole when any of them is sent: send every condition the rate should
+	// keep, because an omitted one is removed and the rate is then offered to more carts. Amounts are in
+	// the smallest currency unit, weights in grams. 400 codes: shipping_rate_provider_unavailable,
+	// shipping_rate_name_required (moving a carrier rate to `manual` without a name). 404:
+	// shipping_zone_not_found, shipping_rate_not_found. 409: shipping_rate_provider_managed (the rate
+	// belongs to a provider changed only in the store admin). Errors return the upstream code in
+	// `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceUpdateAShippingRateV1` operationId).
+	EcommerceUpdateAShippingRateV1(ctx context.Context, storeId string, zoneId string, rateId string, body EcommerceUpdateAShippingRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcommerceListTaxRegionsV1 List tax regions
 	//
@@ -45017,6 +45441,288 @@ func (c *Client) EcommerceSetStoreShippingV1WithBody(ctx context.Context, storeI
 // Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping (the `EcommerceSetStoreShippingV1` operationId).
 func (c *Client) EcommerceSetStoreShippingV1(ctx context.Context, storeId string, body EcommerceSetStoreShippingV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcommerceSetStoreShippingV1Request(c.Server, storeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceListShippingProvidersV1 List shipping providers
+//
+// List who can deliver a shipping rate of this store: `manual` (the store's own rate) and the carriers
+// available for the store's country, e.g. Omniva or LP Express. Pass an `id` as `provider_id` when
+// creating or updating a shipping rate. Connecting a carrier account is done in the store admin.
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/shipping/providers (the `EcommerceListShippingProvidersV1` operationId).
+func (c *Client) EcommerceListShippingProvidersV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceListShippingProvidersV1Request(c.Server, storeId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceListShippingZonesV1 List shipping zones
+//
+// List the store's shipping zones, oldest first: the countries each ships to and its rates with price,
+// subtotal and weight conditions and default selection. Use it to see where the store ships and at
+// what cost, and to get zone and rate IDs. A rate with a non-null `managed_by` from a provider the
+// shipping providers list does not return is changed only in the store admin. Amounts are in the
+// smallest currency unit.
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/shipping/zones (the `EcommerceListShippingZonesV1` operationId).
+func (c *Client) EcommerceListShippingZonesV1(ctx context.Context, storeId string, params *EcommerceListShippingZonesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceListShippingZonesV1Request(c.Server, storeId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceCreateAShippingZoneV1WithBody Create a shipping zone
+//
+// Create a shipping zone for countries or provinces no zone of the store covers yet, with one flat
+// rate at `price` charged in the store's default currency. Omit `provinces` to cover the whole
+// country. Other zones are not changed. A country or province can belong to only one zone: one already
+// covered returns 409 shipping_zone_country_taken and nothing is created; list the shipping zones to
+// see which zone covers it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones (the `EcommerceCreateAShippingZoneV1` operationId).
+func (c *Client) EcommerceCreateAShippingZoneV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceCreateAShippingZoneV1RequestWithBody(c.Server, storeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceCreateAShippingZoneV1 Create a shipping zone
+//
+// Create a shipping zone for countries or provinces no zone of the store covers yet, with one flat
+// rate at `price` charged in the store's default currency. Omit `provinces` to cover the whole
+// country. Other zones are not changed. A country or province can belong to only one zone: one already
+// covered returns 409 shipping_zone_country_taken and nothing is created; list the shipping zones to
+// see which zone covers it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones (the `EcommerceCreateAShippingZoneV1` operationId).
+func (c *Client) EcommerceCreateAShippingZoneV1(ctx context.Context, storeId string, body EcommerceCreateAShippingZoneV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceCreateAShippingZoneV1Request(c.Server, storeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceDeleteAShippingZoneV1 Delete a shipping zone
+//
+// Delete a shipping zone together with all of its rates; they cannot be restored. Shoppers in its
+// countries can no longer check out unless another zone covers them. Placed orders keep their
+// shipping. The store's last zone cannot be deleted (409 shipping_zone_last). Deleting an already
+// deleted zone succeeds. To stop shipping to only some countries, update the zone instead. Errors
+// return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} (the `EcommerceDeleteAShippingZoneV1` operationId).
+func (c *Client) EcommerceDeleteAShippingZoneV1(ctx context.Context, storeId string, zoneId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceDeleteAShippingZoneV1Request(c.Server, storeId, zoneId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateAShippingZoneV1WithBody Update a shipping zone
+//
+// Rename a shipping zone, replace its countries, or both; its rates stay unchanged. `countries`
+// replaces the zone's whole list: a country or province left out stops shipping through this zone, and
+// shoppers there can no longer check out unless another zone covers it. Send the zone's current
+// countries with the change applied. A country or province another zone covers returns 409
+// shipping_zone_country_taken and nothing changes; remove it from that zone first. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} (the `EcommerceUpdateAShippingZoneV1` operationId).
+func (c *Client) EcommerceUpdateAShippingZoneV1WithBody(ctx context.Context, storeId string, zoneId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateAShippingZoneV1RequestWithBody(c.Server, storeId, zoneId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateAShippingZoneV1 Update a shipping zone
+//
+// Rename a shipping zone, replace its countries, or both; its rates stay unchanged. `countries`
+// replaces the zone's whole list: a country or province left out stops shipping through this zone, and
+// shoppers there can no longer check out unless another zone covers it. Send the zone's current
+// countries with the change applied. A country or province another zone covers returns 409
+// shipping_zone_country_taken and nothing changes; remove it from that zone first. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} (the `EcommerceUpdateAShippingZoneV1` operationId).
+func (c *Client) EcommerceUpdateAShippingZoneV1(ctx context.Context, storeId string, zoneId string, body EcommerceUpdateAShippingZoneV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateAShippingZoneV1Request(c.Server, storeId, zoneId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceCreateAShippingRateV1WithBody Create a shipping rate
+//
+// Add a flat shipping rate to a shipping zone. Shoppers in the zone's countries can pick it at
+// checkout. Amounts are in the smallest unit of the zone currency and weights in grams. Limit the rate
+// to a cart subtotal range or a cart weight range, not both. `preselected: true` makes it the default
+// and clears the default from other rates whose subtotal range overlaps. Carrier rates use a
+// `provider_id` from the shipping providers list; prices calculated by a carrier at checkout are not
+// supported. 400 codes: shipping_rate_provider_unavailable. 404: shipping_zone_not_found. 409:
+// shipping_rate_limit_reached (a zone holds at most 25 rates). Errors return the upstream code in
+// `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates (the `EcommerceCreateAShippingRateV1` operationId).
+func (c *Client) EcommerceCreateAShippingRateV1WithBody(ctx context.Context, storeId string, zoneId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceCreateAShippingRateV1RequestWithBody(c.Server, storeId, zoneId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceCreateAShippingRateV1 Create a shipping rate
+//
+// Add a flat shipping rate to a shipping zone. Shoppers in the zone's countries can pick it at
+// checkout. Amounts are in the smallest unit of the zone currency and weights in grams. Limit the rate
+// to a cart subtotal range or a cart weight range, not both. `preselected: true` makes it the default
+// and clears the default from other rates whose subtotal range overlaps. Carrier rates use a
+// `provider_id` from the shipping providers list; prices calculated by a carrier at checkout are not
+// supported. 400 codes: shipping_rate_provider_unavailable. 404: shipping_zone_not_found. 409:
+// shipping_rate_limit_reached (a zone holds at most 25 rates). Errors return the upstream code in
+// `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates (the `EcommerceCreateAShippingRateV1` operationId).
+func (c *Client) EcommerceCreateAShippingRateV1(ctx context.Context, storeId string, zoneId string, body EcommerceCreateAShippingRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceCreateAShippingRateV1Request(c.Server, storeId, zoneId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceDeleteAShippingRateV1 Delete a shipping rate
+//
+// Remove a rate from a shipping zone so shoppers can no longer pick it at checkout; placed orders keep
+// their shipping. The removal is permanent. A zone must keep at least one rate: removing its last rate
+// returns 409 shipping_rate_last, so create the replacement rate first. 409
+// shipping_rate_provider_managed: the rate belongs to a provider changed only in the store admin.
+// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceDeleteAShippingRateV1` operationId).
+func (c *Client) EcommerceDeleteAShippingRateV1(ctx context.Context, storeId string, zoneId string, rateId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceDeleteAShippingRateV1Request(c.Server, storeId, zoneId, rateId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateAShippingRateV1WithBody Update a shipping rate
+//
+// Change a rate of a shipping zone. Omitted fields keep their value. The subtotal and weight
+// conditions are replaced as a whole when any of them is sent: send every condition the rate should
+// keep, because an omitted one is removed and the rate is then offered to more carts. Amounts are in
+// the smallest currency unit, weights in grams. 400 codes: shipping_rate_provider_unavailable,
+// shipping_rate_name_required (moving a carrier rate to `manual` without a name). 404:
+// shipping_zone_not_found, shipping_rate_not_found. 409: shipping_rate_provider_managed (the rate
+// belongs to a provider changed only in the store admin). Errors return the upstream code in
+// `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceUpdateAShippingRateV1` operationId).
+func (c *Client) EcommerceUpdateAShippingRateV1WithBody(ctx context.Context, storeId string, zoneId string, rateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateAShippingRateV1RequestWithBody(c.Server, storeId, zoneId, rateId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateAShippingRateV1 Update a shipping rate
+//
+// Change a rate of a shipping zone. Omitted fields keep their value. The subtotal and weight
+// conditions are replaced as a whole when any of them is sent: send every condition the rate should
+// keep, because an omitted one is removed and the rate is then offered to more carts. Amounts are in
+// the smallest currency unit, weights in grams. 400 codes: shipping_rate_provider_unavailable,
+// shipping_rate_name_required (moving a carrier rate to `manual` without a name). 404:
+// shipping_zone_not_found, shipping_rate_not_found. 409: shipping_rate_provider_managed (the rate
+// belongs to a provider changed only in the store admin). Errors return the upstream code in
+// `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceUpdateAShippingRateV1` operationId).
+func (c *Client) EcommerceUpdateAShippingRateV1(ctx context.Context, storeId string, zoneId string, rateId string, body EcommerceUpdateAShippingRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateAShippingRateV1Request(c.Server, storeId, zoneId, rateId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -65733,6 +66439,406 @@ func NewEcommerceSetStoreShippingV1RequestWithBody(server string, storeId string
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceListShippingProvidersV1Request constructs an http.Request for the EcommerceListShippingProvidersV1 method
+func NewEcommerceListShippingProvidersV1Request(server string, storeId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/shipping/providers"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceListShippingZonesV1Request constructs an http.Request for the EcommerceListShippingZonesV1 method
+func NewEcommerceListShippingZonesV1Request(server string, storeId string, params *EcommerceListShippingZonesV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/shipping/zones"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceCreateAShippingZoneV1Request calls the generic EcommerceCreateAShippingZoneV1 builder with application/json body
+func NewEcommerceCreateAShippingZoneV1Request(server string, storeId string, body EcommerceCreateAShippingZoneV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceCreateAShippingZoneV1RequestWithBody(server, storeId, "application/json", bodyReader)
+}
+
+// NewEcommerceCreateAShippingZoneV1RequestWithBody constructs an http.Request for the EcommerceCreateAShippingZoneV1 method, with any body, and a specified content type
+func NewEcommerceCreateAShippingZoneV1RequestWithBody(server string, storeId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/shipping/zones"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceDeleteAShippingZoneV1Request constructs an http.Request for the EcommerceDeleteAShippingZoneV1 method
+func NewEcommerceDeleteAShippingZoneV1Request(server string, storeId string, zoneId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "zone_id", zoneId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/shipping/zones/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceUpdateAShippingZoneV1Request calls the generic EcommerceUpdateAShippingZoneV1 builder with application/json body
+func NewEcommerceUpdateAShippingZoneV1Request(server string, storeId string, zoneId string, body EcommerceUpdateAShippingZoneV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceUpdateAShippingZoneV1RequestWithBody(server, storeId, zoneId, "application/json", bodyReader)
+}
+
+// NewEcommerceUpdateAShippingZoneV1RequestWithBody constructs an http.Request for the EcommerceUpdateAShippingZoneV1 method, with any body, and a specified content type
+func NewEcommerceUpdateAShippingZoneV1RequestWithBody(server string, storeId string, zoneId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "zone_id", zoneId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/shipping/zones/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceCreateAShippingRateV1Request calls the generic EcommerceCreateAShippingRateV1 builder with application/json body
+func NewEcommerceCreateAShippingRateV1Request(server string, storeId string, zoneId string, body EcommerceCreateAShippingRateV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceCreateAShippingRateV1RequestWithBody(server, storeId, zoneId, "application/json", bodyReader)
+}
+
+// NewEcommerceCreateAShippingRateV1RequestWithBody constructs an http.Request for the EcommerceCreateAShippingRateV1 method, with any body, and a specified content type
+func NewEcommerceCreateAShippingRateV1RequestWithBody(server string, storeId string, zoneId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "zone_id", zoneId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/shipping/zones/" + pathParam1 + "/rates"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceDeleteAShippingRateV1Request constructs an http.Request for the EcommerceDeleteAShippingRateV1 method
+func NewEcommerceDeleteAShippingRateV1Request(server string, storeId string, zoneId string, rateId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "zone_id", zoneId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "rate_id", rateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/shipping/zones/" + pathParam1 + "/rates/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceUpdateAShippingRateV1Request calls the generic EcommerceUpdateAShippingRateV1 builder with application/json body
+func NewEcommerceUpdateAShippingRateV1Request(server string, storeId string, zoneId string, rateId string, body EcommerceUpdateAShippingRateV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceUpdateAShippingRateV1RequestWithBody(server, storeId, zoneId, rateId, "application/json", bodyReader)
+}
+
+// NewEcommerceUpdateAShippingRateV1RequestWithBody constructs an http.Request for the EcommerceUpdateAShippingRateV1 method, with any body, and a specified content type
+func NewEcommerceUpdateAShippingRateV1RequestWithBody(server string, storeId string, zoneId string, rateId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "zone_id", zoneId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "rate_id", rateId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/shipping/zones/" + pathParam1 + "/rates/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -89284,6 +90390,176 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping (the `EcommerceSetStoreShippingV1` operationId).
 	EcommerceSetStoreShippingV1WithResponse(ctx context.Context, storeId string, body EcommerceSetStoreShippingV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceSetStoreShippingV1Response, error)
 
+	// EcommerceListShippingProvidersV1WithResponse List shipping providers
+	//
+	// List who can deliver a shipping rate of this store: `manual` (the store's own rate) and the carriers
+	// available for the store's country, e.g. Omniva or LP Express. Pass an `id` as `provider_id` when
+	// creating or updating a shipping rate. Connecting a carrier account is done in the store admin.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/shipping/providers (the `EcommerceListShippingProvidersV1` operationId).
+	EcommerceListShippingProvidersV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceListShippingProvidersV1Response, error)
+
+	// EcommerceListShippingZonesV1WithResponse List shipping zones
+	//
+	// List the store's shipping zones, oldest first: the countries each ships to and its rates with price,
+	// subtotal and weight conditions and default selection. Use it to see where the store ships and at
+	// what cost, and to get zone and rate IDs. A rate with a non-null `managed_by` from a provider the
+	// shipping providers list does not return is changed only in the store admin. Amounts are in the
+	// smallest currency unit.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/shipping/zones (the `EcommerceListShippingZonesV1` operationId).
+	EcommerceListShippingZonesV1WithResponse(ctx context.Context, storeId string, params *EcommerceListShippingZonesV1Params, reqEditors ...RequestEditorFn) (*EcommerceListShippingZonesV1Response, error)
+
+	// EcommerceCreateAShippingZoneV1WithBodyWithResponse Create a shipping zone
+	//
+	// Create a shipping zone for countries or provinces no zone of the store covers yet, with one flat
+	// rate at `price` charged in the store's default currency. Omit `provinces` to cover the whole
+	// country. Other zones are not changed. A country or province can belong to only one zone: one already
+	// covered returns 409 shipping_zone_country_taken and nothing is created; list the shipping zones to
+	// see which zone covers it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones (the `EcommerceCreateAShippingZoneV1` operationId).
+	EcommerceCreateAShippingZoneV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceCreateAShippingZoneV1Response, error)
+
+	// EcommerceCreateAShippingZoneV1WithResponse Create a shipping zone
+	//
+	// Create a shipping zone for countries or provinces no zone of the store covers yet, with one flat
+	// rate at `price` charged in the store's default currency. Omit `provinces` to cover the whole
+	// country. Other zones are not changed. A country or province can belong to only one zone: one already
+	// covered returns 409 shipping_zone_country_taken and nothing is created; list the shipping zones to
+	// see which zone covers it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones (the `EcommerceCreateAShippingZoneV1` operationId).
+	EcommerceCreateAShippingZoneV1WithResponse(ctx context.Context, storeId string, body EcommerceCreateAShippingZoneV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceCreateAShippingZoneV1Response, error)
+
+	// EcommerceDeleteAShippingZoneV1WithResponse Delete a shipping zone
+	//
+	// Delete a shipping zone together with all of its rates; they cannot be restored. Shoppers in its
+	// countries can no longer check out unless another zone covers them. Placed orders keep their
+	// shipping. The store's last zone cannot be deleted (409 shipping_zone_last). Deleting an already
+	// deleted zone succeeds. To stop shipping to only some countries, update the zone instead. Errors
+	// return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} (the `EcommerceDeleteAShippingZoneV1` operationId).
+	EcommerceDeleteAShippingZoneV1WithResponse(ctx context.Context, storeId string, zoneId string, reqEditors ...RequestEditorFn) (*EcommerceDeleteAShippingZoneV1Response, error)
+
+	// EcommerceUpdateAShippingZoneV1WithBodyWithResponse Update a shipping zone
+	//
+	// Rename a shipping zone, replace its countries, or both; its rates stay unchanged. `countries`
+	// replaces the zone's whole list: a country or province left out stops shipping through this zone, and
+	// shoppers there can no longer check out unless another zone covers it. Send the zone's current
+	// countries with the change applied. A country or province another zone covers returns 409
+	// shipping_zone_country_taken and nothing changes; remove it from that zone first. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} (the `EcommerceUpdateAShippingZoneV1` operationId).
+	EcommerceUpdateAShippingZoneV1WithBodyWithResponse(ctx context.Context, storeId string, zoneId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateAShippingZoneV1Response, error)
+
+	// EcommerceUpdateAShippingZoneV1WithResponse Update a shipping zone
+	//
+	// Rename a shipping zone, replace its countries, or both; its rates stay unchanged. `countries`
+	// replaces the zone's whole list: a country or province left out stops shipping through this zone, and
+	// shoppers there can no longer check out unless another zone covers it. Send the zone's current
+	// countries with the change applied. A country or province another zone covers returns 409
+	// shipping_zone_country_taken and nothing changes; remove it from that zone first. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} (the `EcommerceUpdateAShippingZoneV1` operationId).
+	EcommerceUpdateAShippingZoneV1WithResponse(ctx context.Context, storeId string, zoneId string, body EcommerceUpdateAShippingZoneV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateAShippingZoneV1Response, error)
+
+	// EcommerceCreateAShippingRateV1WithBodyWithResponse Create a shipping rate
+	//
+	// Add a flat shipping rate to a shipping zone. Shoppers in the zone's countries can pick it at
+	// checkout. Amounts are in the smallest unit of the zone currency and weights in grams. Limit the rate
+	// to a cart subtotal range or a cart weight range, not both. `preselected: true` makes it the default
+	// and clears the default from other rates whose subtotal range overlaps. Carrier rates use a
+	// `provider_id` from the shipping providers list; prices calculated by a carrier at checkout are not
+	// supported. 400 codes: shipping_rate_provider_unavailable. 404: shipping_zone_not_found. 409:
+	// shipping_rate_limit_reached (a zone holds at most 25 rates). Errors return the upstream code in
+	// `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates (the `EcommerceCreateAShippingRateV1` operationId).
+	EcommerceCreateAShippingRateV1WithBodyWithResponse(ctx context.Context, storeId string, zoneId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceCreateAShippingRateV1Response, error)
+
+	// EcommerceCreateAShippingRateV1WithResponse Create a shipping rate
+	//
+	// Add a flat shipping rate to a shipping zone. Shoppers in the zone's countries can pick it at
+	// checkout. Amounts are in the smallest unit of the zone currency and weights in grams. Limit the rate
+	// to a cart subtotal range or a cart weight range, not both. `preselected: true` makes it the default
+	// and clears the default from other rates whose subtotal range overlaps. Carrier rates use a
+	// `provider_id` from the shipping providers list; prices calculated by a carrier at checkout are not
+	// supported. 400 codes: shipping_rate_provider_unavailable. 404: shipping_zone_not_found. 409:
+	// shipping_rate_limit_reached (a zone holds at most 25 rates). Errors return the upstream code in
+	// `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates (the `EcommerceCreateAShippingRateV1` operationId).
+	EcommerceCreateAShippingRateV1WithResponse(ctx context.Context, storeId string, zoneId string, body EcommerceCreateAShippingRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceCreateAShippingRateV1Response, error)
+
+	// EcommerceDeleteAShippingRateV1WithResponse Delete a shipping rate
+	//
+	// Remove a rate from a shipping zone so shoppers can no longer pick it at checkout; placed orders keep
+	// their shipping. The removal is permanent. A zone must keep at least one rate: removing its last rate
+	// returns 409 shipping_rate_last, so create the replacement rate first. 409
+	// shipping_rate_provider_managed: the rate belongs to a provider changed only in the store admin.
+	// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceDeleteAShippingRateV1` operationId).
+	EcommerceDeleteAShippingRateV1WithResponse(ctx context.Context, storeId string, zoneId string, rateId string, reqEditors ...RequestEditorFn) (*EcommerceDeleteAShippingRateV1Response, error)
+
+	// EcommerceUpdateAShippingRateV1WithBodyWithResponse Update a shipping rate
+	//
+	// Change a rate of a shipping zone. Omitted fields keep their value. The subtotal and weight
+	// conditions are replaced as a whole when any of them is sent: send every condition the rate should
+	// keep, because an omitted one is removed and the rate is then offered to more carts. Amounts are in
+	// the smallest currency unit, weights in grams. 400 codes: shipping_rate_provider_unavailable,
+	// shipping_rate_name_required (moving a carrier rate to `manual` without a name). 404:
+	// shipping_zone_not_found, shipping_rate_not_found. 409: shipping_rate_provider_managed (the rate
+	// belongs to a provider changed only in the store admin). Errors return the upstream code in
+	// `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceUpdateAShippingRateV1` operationId).
+	EcommerceUpdateAShippingRateV1WithBodyWithResponse(ctx context.Context, storeId string, zoneId string, rateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateAShippingRateV1Response, error)
+
+	// EcommerceUpdateAShippingRateV1WithResponse Update a shipping rate
+	//
+	// Change a rate of a shipping zone. Omitted fields keep their value. The subtotal and weight
+	// conditions are replaced as a whole when any of them is sent: send every condition the rate should
+	// keep, because an omitted one is removed and the rate is then offered to more carts. Amounts are in
+	// the smallest currency unit, weights in grams. 400 codes: shipping_rate_provider_unavailable,
+	// shipping_rate_name_required (moving a carrier rate to `manual` without a name). 404:
+	// shipping_zone_not_found, shipping_rate_not_found. 409: shipping_rate_provider_managed (the rate
+	// belongs to a provider changed only in the store admin). Errors return the upstream code in
+	// `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceUpdateAShippingRateV1` operationId).
+	EcommerceUpdateAShippingRateV1WithResponse(ctx context.Context, storeId string, zoneId string, rateId string, body EcommerceUpdateAShippingRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateAShippingRateV1Response, error)
+
 	// EcommerceListTaxRegionsV1WithResponse List tax regions
 	//
 	// List all of the store's tax regions. A tax region is a named group of countries, or of provinces
@@ -107629,6 +108905,664 @@ func (r EcommerceSetStoreShippingV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcommerceSetStoreShippingV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceListShippingProvidersV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1ShippingProviderProviderListResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceListShippingProvidersV1Response) GetJSON200() *EcommerceV1ShippingProviderProviderListResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceListShippingProvidersV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceListShippingProvidersV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceListShippingProvidersV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceListShippingProvidersV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceListShippingProvidersV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceListShippingProvidersV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceListShippingZonesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Data Array of [`Ecommerce.V1.Shipping.Zone.ZoneResource`](#model/ecommercev1shippingzonezoneresource)
+		Data *EcommerceV1ShippingZoneZoneCollection `json:"data,omitempty"`
+		Meta *CommonSchemaPaginationMetaSchema      `json:"meta,omitempty"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceListShippingZonesV1Response) GetJSON200() *struct {
+	// Data Array of [`Ecommerce.V1.Shipping.Zone.ZoneResource`](#model/ecommercev1shippingzonezoneresource)
+	Data *EcommerceV1ShippingZoneZoneCollection `json:"data,omitempty"`
+	Meta *CommonSchemaPaginationMetaSchema      `json:"meta,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceListShippingZonesV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceListShippingZonesV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceListShippingZonesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceListShippingZonesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceListShippingZonesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceListShippingZonesV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceCreateAShippingZoneV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceCreateAShippingZoneV1
+type EcommerceCreateAShippingZoneV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceCreateAShippingZoneV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *EcommerceV1ShippingZoneZoneCreationResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceCreateAShippingZoneV1Response409Headers
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r EcommerceCreateAShippingZoneV1Response) GetJSON201() *EcommerceV1ShippingZoneZoneCreationResource {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceCreateAShippingZoneV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceCreateAShippingZoneV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceCreateAShippingZoneV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceCreateAShippingZoneV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceCreateAShippingZoneV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceCreateAShippingZoneV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceCreateAShippingZoneV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceCreateAShippingZoneV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceCreateAShippingZoneV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceDeleteAShippingZoneV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceDeleteAShippingZoneV1
+type EcommerceDeleteAShippingZoneV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceDeleteAShippingZoneV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceDeleteAShippingZoneV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceDeleteAShippingZoneV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceDeleteAShippingZoneV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceDeleteAShippingZoneV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceDeleteAShippingZoneV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceDeleteAShippingZoneV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceDeleteAShippingZoneV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceDeleteAShippingZoneV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceDeleteAShippingZoneV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceDeleteAShippingZoneV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceDeleteAShippingZoneV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceDeleteAShippingZoneV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceUpdateAShippingZoneV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceUpdateAShippingZoneV1
+type EcommerceUpdateAShippingZoneV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceUpdateAShippingZoneV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1ShippingZoneZoneResponseResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceUpdateAShippingZoneV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceUpdateAShippingZoneV1Response) GetJSON200() *EcommerceV1ShippingZoneZoneResponseResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceUpdateAShippingZoneV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceUpdateAShippingZoneV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceUpdateAShippingZoneV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceUpdateAShippingZoneV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceUpdateAShippingZoneV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceUpdateAShippingZoneV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceUpdateAShippingZoneV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceUpdateAShippingZoneV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceUpdateAShippingZoneV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceUpdateAShippingZoneV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceUpdateAShippingZoneV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceCreateAShippingRateV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceCreateAShippingRateV1
+type EcommerceCreateAShippingRateV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceCreateAShippingRateV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *EcommerceV1ShippingRateRateCreationResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceCreateAShippingRateV1Response409Headers
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r EcommerceCreateAShippingRateV1Response) GetJSON201() *EcommerceV1ShippingRateRateCreationResource {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceCreateAShippingRateV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceCreateAShippingRateV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceCreateAShippingRateV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceCreateAShippingRateV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceCreateAShippingRateV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceCreateAShippingRateV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceCreateAShippingRateV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceCreateAShippingRateV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceCreateAShippingRateV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceCreateAShippingRateV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceDeleteAShippingRateV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceDeleteAShippingRateV1
+type EcommerceDeleteAShippingRateV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceDeleteAShippingRateV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceDeleteAShippingRateV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceDeleteAShippingRateV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceDeleteAShippingRateV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceDeleteAShippingRateV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceDeleteAShippingRateV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceDeleteAShippingRateV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceDeleteAShippingRateV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceDeleteAShippingRateV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceDeleteAShippingRateV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceDeleteAShippingRateV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceDeleteAShippingRateV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceUpdateAShippingRateV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceUpdateAShippingRateV1
+type EcommerceUpdateAShippingRateV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceUpdateAShippingRateV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1ShippingRateRateResponseResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceUpdateAShippingRateV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceUpdateAShippingRateV1Response) GetJSON200() *EcommerceV1ShippingRateRateResponseResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceUpdateAShippingRateV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceUpdateAShippingRateV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceUpdateAShippingRateV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceUpdateAShippingRateV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceUpdateAShippingRateV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceUpdateAShippingRateV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceUpdateAShippingRateV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceUpdateAShippingRateV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceUpdateAShippingRateV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceUpdateAShippingRateV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceUpdateAShippingRateV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -138224,6 +140158,248 @@ func (c *ClientWithResponses) EcommerceSetStoreShippingV1WithResponse(ctx contex
 	return ParseEcommerceSetStoreShippingV1Response(rsp)
 }
 
+// EcommerceListShippingProvidersV1WithResponse List shipping providers
+//
+// List who can deliver a shipping rate of this store: `manual` (the store's own rate) and the carriers
+// available for the store's country, e.g. Omniva or LP Express. Pass an `id` as `provider_id` when
+// creating or updating a shipping rate. Connecting a carrier account is done in the store admin.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/shipping/providers (the `EcommerceListShippingProvidersV1` operationId).
+func (c *ClientWithResponses) EcommerceListShippingProvidersV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceListShippingProvidersV1Response, error) {
+	rsp, err := c.EcommerceListShippingProvidersV1(ctx, storeId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceListShippingProvidersV1Response(rsp)
+}
+
+// EcommerceListShippingZonesV1WithResponse List shipping zones
+//
+// List the store's shipping zones, oldest first: the countries each ships to and its rates with price,
+// subtotal and weight conditions and default selection. Use it to see where the store ships and at
+// what cost, and to get zone and rate IDs. A rate with a non-null `managed_by` from a provider the
+// shipping providers list does not return is changed only in the store admin. Amounts are in the
+// smallest currency unit.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/shipping/zones (the `EcommerceListShippingZonesV1` operationId).
+func (c *ClientWithResponses) EcommerceListShippingZonesV1WithResponse(ctx context.Context, storeId string, params *EcommerceListShippingZonesV1Params, reqEditors ...RequestEditorFn) (*EcommerceListShippingZonesV1Response, error) {
+	rsp, err := c.EcommerceListShippingZonesV1(ctx, storeId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceListShippingZonesV1Response(rsp)
+}
+
+// EcommerceCreateAShippingZoneV1WithBodyWithResponse Create a shipping zone
+//
+// Create a shipping zone for countries or provinces no zone of the store covers yet, with one flat
+// rate at `price` charged in the store's default currency. Omit `provinces` to cover the whole
+// country. Other zones are not changed. A country or province can belong to only one zone: one already
+// covered returns 409 shipping_zone_country_taken and nothing is created; list the shipping zones to
+// see which zone covers it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones (the `EcommerceCreateAShippingZoneV1` operationId).
+func (c *ClientWithResponses) EcommerceCreateAShippingZoneV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceCreateAShippingZoneV1Response, error) {
+	rsp, err := c.EcommerceCreateAShippingZoneV1WithBody(ctx, storeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceCreateAShippingZoneV1Response(rsp)
+}
+
+// EcommerceCreateAShippingZoneV1WithResponse Create a shipping zone
+//
+// Create a shipping zone for countries or provinces no zone of the store covers yet, with one flat
+// rate at `price` charged in the store's default currency. Omit `provinces` to cover the whole
+// country. Other zones are not changed. A country or province can belong to only one zone: one already
+// covered returns 409 shipping_zone_country_taken and nothing is created; list the shipping zones to
+// see which zone covers it. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones (the `EcommerceCreateAShippingZoneV1` operationId).
+func (c *ClientWithResponses) EcommerceCreateAShippingZoneV1WithResponse(ctx context.Context, storeId string, body EcommerceCreateAShippingZoneV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceCreateAShippingZoneV1Response, error) {
+	rsp, err := c.EcommerceCreateAShippingZoneV1(ctx, storeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceCreateAShippingZoneV1Response(rsp)
+}
+
+// EcommerceDeleteAShippingZoneV1WithResponse Delete a shipping zone
+//
+// Delete a shipping zone together with all of its rates; they cannot be restored. Shoppers in its
+// countries can no longer check out unless another zone covers them. Placed orders keep their
+// shipping. The store's last zone cannot be deleted (409 shipping_zone_last). Deleting an already
+// deleted zone succeeds. To stop shipping to only some countries, update the zone instead. Errors
+// return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} (the `EcommerceDeleteAShippingZoneV1` operationId).
+func (c *ClientWithResponses) EcommerceDeleteAShippingZoneV1WithResponse(ctx context.Context, storeId string, zoneId string, reqEditors ...RequestEditorFn) (*EcommerceDeleteAShippingZoneV1Response, error) {
+	rsp, err := c.EcommerceDeleteAShippingZoneV1(ctx, storeId, zoneId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceDeleteAShippingZoneV1Response(rsp)
+}
+
+// EcommerceUpdateAShippingZoneV1WithBodyWithResponse Update a shipping zone
+//
+// Rename a shipping zone, replace its countries, or both; its rates stay unchanged. `countries`
+// replaces the zone's whole list: a country or province left out stops shipping through this zone, and
+// shoppers there can no longer check out unless another zone covers it. Send the zone's current
+// countries with the change applied. A country or province another zone covers returns 409
+// shipping_zone_country_taken and nothing changes; remove it from that zone first. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} (the `EcommerceUpdateAShippingZoneV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateAShippingZoneV1WithBodyWithResponse(ctx context.Context, storeId string, zoneId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateAShippingZoneV1Response, error) {
+	rsp, err := c.EcommerceUpdateAShippingZoneV1WithBody(ctx, storeId, zoneId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateAShippingZoneV1Response(rsp)
+}
+
+// EcommerceUpdateAShippingZoneV1WithResponse Update a shipping zone
+//
+// Rename a shipping zone, replace its countries, or both; its rates stay unchanged. `countries`
+// replaces the zone's whole list: a country or province left out stops shipping through this zone, and
+// shoppers there can no longer check out unless another zone covers it. Send the zone's current
+// countries with the change applied. A country or province another zone covers returns 409
+// shipping_zone_country_taken and nothing changes; remove it from that zone first. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} (the `EcommerceUpdateAShippingZoneV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateAShippingZoneV1WithResponse(ctx context.Context, storeId string, zoneId string, body EcommerceUpdateAShippingZoneV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateAShippingZoneV1Response, error) {
+	rsp, err := c.EcommerceUpdateAShippingZoneV1(ctx, storeId, zoneId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateAShippingZoneV1Response(rsp)
+}
+
+// EcommerceCreateAShippingRateV1WithBodyWithResponse Create a shipping rate
+//
+// Add a flat shipping rate to a shipping zone. Shoppers in the zone's countries can pick it at
+// checkout. Amounts are in the smallest unit of the zone currency and weights in grams. Limit the rate
+// to a cart subtotal range or a cart weight range, not both. `preselected: true` makes it the default
+// and clears the default from other rates whose subtotal range overlaps. Carrier rates use a
+// `provider_id` from the shipping providers list; prices calculated by a carrier at checkout are not
+// supported. 400 codes: shipping_rate_provider_unavailable. 404: shipping_zone_not_found. 409:
+// shipping_rate_limit_reached (a zone holds at most 25 rates). Errors return the upstream code in
+// `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates (the `EcommerceCreateAShippingRateV1` operationId).
+func (c *ClientWithResponses) EcommerceCreateAShippingRateV1WithBodyWithResponse(ctx context.Context, storeId string, zoneId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceCreateAShippingRateV1Response, error) {
+	rsp, err := c.EcommerceCreateAShippingRateV1WithBody(ctx, storeId, zoneId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceCreateAShippingRateV1Response(rsp)
+}
+
+// EcommerceCreateAShippingRateV1WithResponse Create a shipping rate
+//
+// Add a flat shipping rate to a shipping zone. Shoppers in the zone's countries can pick it at
+// checkout. Amounts are in the smallest unit of the zone currency and weights in grams. Limit the rate
+// to a cart subtotal range or a cart weight range, not both. `preselected: true` makes it the default
+// and clears the default from other rates whose subtotal range overlaps. Carrier rates use a
+// `provider_id` from the shipping providers list; prices calculated by a carrier at checkout are not
+// supported. 400 codes: shipping_rate_provider_unavailable. 404: shipping_zone_not_found. 409:
+// shipping_rate_limit_reached (a zone holds at most 25 rates). Errors return the upstream code in
+// `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates (the `EcommerceCreateAShippingRateV1` operationId).
+func (c *ClientWithResponses) EcommerceCreateAShippingRateV1WithResponse(ctx context.Context, storeId string, zoneId string, body EcommerceCreateAShippingRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceCreateAShippingRateV1Response, error) {
+	rsp, err := c.EcommerceCreateAShippingRateV1(ctx, storeId, zoneId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceCreateAShippingRateV1Response(rsp)
+}
+
+// EcommerceDeleteAShippingRateV1WithResponse Delete a shipping rate
+//
+// Remove a rate from a shipping zone so shoppers can no longer pick it at checkout; placed orders keep
+// their shipping. The removal is permanent. A zone must keep at least one rate: removing its last rate
+// returns 409 shipping_rate_last, so create the replacement rate first. 409
+// shipping_rate_provider_managed: the rate belongs to a provider changed only in the store admin.
+// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceDeleteAShippingRateV1` operationId).
+func (c *ClientWithResponses) EcommerceDeleteAShippingRateV1WithResponse(ctx context.Context, storeId string, zoneId string, rateId string, reqEditors ...RequestEditorFn) (*EcommerceDeleteAShippingRateV1Response, error) {
+	rsp, err := c.EcommerceDeleteAShippingRateV1(ctx, storeId, zoneId, rateId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceDeleteAShippingRateV1Response(rsp)
+}
+
+// EcommerceUpdateAShippingRateV1WithBodyWithResponse Update a shipping rate
+//
+// Change a rate of a shipping zone. Omitted fields keep their value. The subtotal and weight
+// conditions are replaced as a whole when any of them is sent: send every condition the rate should
+// keep, because an omitted one is removed and the rate is then offered to more carts. Amounts are in
+// the smallest currency unit, weights in grams. 400 codes: shipping_rate_provider_unavailable,
+// shipping_rate_name_required (moving a carrier rate to `manual` without a name). 404:
+// shipping_zone_not_found, shipping_rate_not_found. 409: shipping_rate_provider_managed (the rate
+// belongs to a provider changed only in the store admin). Errors return the upstream code in
+// `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceUpdateAShippingRateV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateAShippingRateV1WithBodyWithResponse(ctx context.Context, storeId string, zoneId string, rateId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateAShippingRateV1Response, error) {
+	rsp, err := c.EcommerceUpdateAShippingRateV1WithBody(ctx, storeId, zoneId, rateId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateAShippingRateV1Response(rsp)
+}
+
+// EcommerceUpdateAShippingRateV1WithResponse Update a shipping rate
+//
+// Change a rate of a shipping zone. Omitted fields keep their value. The subtotal and weight
+// conditions are replaced as a whole when any of them is sent: send every condition the rate should
+// keep, because an omitted one is removed and the rate is then offered to more carts. Amounts are in
+// the smallest currency unit, weights in grams. 400 codes: shipping_rate_provider_unavailable,
+// shipping_rate_name_required (moving a carrier rate to `manual` without a name). 404:
+// shipping_zone_not_found, shipping_rate_not_found. 409: shipping_rate_provider_managed (the rate
+// belongs to a provider changed only in the store admin). Errors return the upstream code in
+// `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceUpdateAShippingRateV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateAShippingRateV1WithResponse(ctx context.Context, storeId string, zoneId string, rateId string, body EcommerceUpdateAShippingRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateAShippingRateV1Response, error) {
+	rsp, err := c.EcommerceUpdateAShippingRateV1(ctx, storeId, zoneId, rateId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateAShippingRateV1Response(rsp)
+}
+
 // EcommerceListTaxRegionsV1WithResponse List tax regions
 //
 // List all of the store's tax regions. A tax region is a named group of countries, or of provinces
@@ -157496,6 +159672,576 @@ func ParseEcommerceSetStoreShippingV1Response(rsp *http.Response) (*EcommerceSet
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceListShippingProvidersV1Response parses an HTTP response from a EcommerceListShippingProvidersV1WithResponse call
+func ParseEcommerceListShippingProvidersV1Response(rsp *http.Response) (*EcommerceListShippingProvidersV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceListShippingProvidersV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1ShippingProviderProviderListResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceListShippingZonesV1Response parses an HTTP response from a EcommerceListShippingZonesV1WithResponse call
+func ParseEcommerceListShippingZonesV1Response(rsp *http.Response) (*EcommerceListShippingZonesV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceListShippingZonesV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Data Array of [`Ecommerce.V1.Shipping.Zone.ZoneResource`](#model/ecommercev1shippingzonezoneresource)
+			Data *EcommerceV1ShippingZoneZoneCollection `json:"data,omitempty"`
+			Meta *CommonSchemaPaginationMetaSchema      `json:"meta,omitempty"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceCreateAShippingZoneV1Response parses an HTTP response from a EcommerceCreateAShippingZoneV1WithResponse call
+func ParseEcommerceCreateAShippingZoneV1Response(rsp *http.Response) (*EcommerceCreateAShippingZoneV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceCreateAShippingZoneV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest EcommerceV1ShippingZoneZoneCreationResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceCreateAShippingZoneV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceDeleteAShippingZoneV1Response parses an HTTP response from a EcommerceDeleteAShippingZoneV1WithResponse call
+func ParseEcommerceDeleteAShippingZoneV1Response(rsp *http.Response) (*EcommerceDeleteAShippingZoneV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceDeleteAShippingZoneV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceDeleteAShippingZoneV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceUpdateAShippingZoneV1Response parses an HTTP response from a EcommerceUpdateAShippingZoneV1WithResponse call
+func ParseEcommerceUpdateAShippingZoneV1Response(rsp *http.Response) (*EcommerceUpdateAShippingZoneV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceUpdateAShippingZoneV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1ShippingZoneZoneResponseResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceUpdateAShippingZoneV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceCreateAShippingRateV1Response parses an HTTP response from a EcommerceCreateAShippingRateV1WithResponse call
+func ParseEcommerceCreateAShippingRateV1Response(rsp *http.Response) (*EcommerceCreateAShippingRateV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceCreateAShippingRateV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest EcommerceV1ShippingRateRateCreationResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceCreateAShippingRateV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceDeleteAShippingRateV1Response parses an HTTP response from a EcommerceDeleteAShippingRateV1WithResponse call
+func ParseEcommerceDeleteAShippingRateV1Response(rsp *http.Response) (*EcommerceDeleteAShippingRateV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceDeleteAShippingRateV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceDeleteAShippingRateV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceUpdateAShippingRateV1Response parses an HTTP response from a EcommerceUpdateAShippingRateV1WithResponse call
+func ParseEcommerceUpdateAShippingRateV1Response(rsp *http.Response) (*EcommerceUpdateAShippingRateV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceUpdateAShippingRateV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1ShippingRateRateResponseResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceUpdateAShippingRateV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil

@@ -1034,6 +1034,16 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/sales-channels"
   },
+  "ecommerce_createAShippingRateV1": {
+    "command": "hostinger ecommerce shipping create-rate",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates"
+  },
+  "ecommerce_createAShippingZoneV1": {
+    "command": "hostinger ecommerce shipping create-zone",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones"
+  },
   "ecommerce_createATaxRegionV1": {
     "command": "hostinger ecommerce taxes create-tax-region",
     "method": "POST",
@@ -1073,6 +1083,16 @@
     "command": "hostinger ecommerce product-variants delete",
     "method": "DELETE",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/{variant_id}"
+  },
+  "ecommerce_deleteAShippingRateV1": {
+    "command": "hostinger ecommerce shipping delete-rate",
+    "method": "DELETE",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id}"
+  },
+  "ecommerce_deleteAShippingZoneV1": {
+    "command": "hostinger ecommerce shipping delete-zone",
+    "method": "DELETE",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}"
   },
   "ecommerce_deleteATaxRegionV1": {
     "command": "hostinger ecommerce taxes delete-tax-region",
@@ -1179,6 +1199,16 @@
     "method": "GET",
     "path": "/api/ecommerce/v1/stores/{store_id}/sales-channels"
   },
+  "ecommerce_listShippingProvidersV1": {
+    "command": "hostinger ecommerce shipping list-providers",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/providers"
+  },
+  "ecommerce_listShippingZonesV1": {
+    "command": "hostinger ecommerce shipping list-zones",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones"
+  },
   "ecommerce_listStoreOrdersV1": {
     "command": "hostinger ecommerce orders list-store",
     "method": "GET",
@@ -1243,6 +1273,16 @@
     "command": "hostinger ecommerce products update",
     "method": "PATCH",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/{product_id}"
+  },
+  "ecommerce_updateAShippingRateV1": {
+    "command": "hostinger ecommerce shipping update-rate",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id}"
+  },
+  "ecommerce_updateAShippingZoneV1": {
+    "command": "hostinger ecommerce shipping update-zone",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}"
   },
   "ecommerce_updateATaxRegionV1": {
     "command": "hostinger ecommerce taxes update-tax-region",

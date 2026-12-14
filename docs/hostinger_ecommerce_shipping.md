@@ -29,5 +29,13 @@ hostinger ecommerce shipping [flags]
 ### SEE ALSO
 
 * [hostinger ecommerce](hostinger_ecommerce.md)	 - Ecommerce commands
+* [hostinger ecommerce shipping create-rate](hostinger_ecommerce_shipping_create-rate.md)	 - Create a shipping rate
+* [hostinger ecommerce shipping create-zone](hostinger_ecommerce_shipping_create-zone.md)	 - Create a shipping zone
+* [hostinger ecommerce shipping delete-rate](hostinger_ecommerce_shipping_delete-rate.md)	 - Delete a shipping rate
+* [hostinger ecommerce shipping delete-zone](hostinger_ecommerce_shipping_delete-zone.md)	 - Delete a shipping zone
+* [hostinger ecommerce shipping list-providers](hostinger_ecommerce_shipping_list-providers.md)	 - List shipping providers
+* [hostinger ecommerce shipping list-zones](hostinger_ecommerce_shipping_list-zones.md)	 - List shipping zones
 * [hostinger ecommerce shipping set-store](hostinger_ecommerce_shipping_set-store.md)	 - Set store shipping
+* [hostinger ecommerce shipping update-rate](hostinger_ecommerce_shipping_update-rate.md)	 - Update a shipping rate
+* [hostinger ecommerce shipping update-zone](hostinger_ecommerce_shipping_update-zone.md)	 - Update a shipping zone
 
