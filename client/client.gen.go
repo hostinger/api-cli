@@ -26042,6 +26042,9 @@ type CountType string
 // CronJobUidPath Example: cron_abc123
 type CronJobUidPath = string
 
+// DatabaseDomain Example: example.com
+type DatabaseDomain = string
+
 // DatabaseIsAssigned Example: true
 type DatabaseIsAssigned = bool
 
@@ -26407,6 +26410,9 @@ type WebsiteUuids = []string
 
 // WhoisId Example: 564651
 type WhoisId = int
+
+// WoocommerceDomain Example: example.com
+type WoocommerceDomain = string
 
 // WordpressGenerationType Example: image-generation
 type WordpressGenerationType string
@@ -26780,8 +26786,10 @@ type HostingListAccountDatabasesV1Params struct {
 	// PerPage Number of items per page
 	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
 
-	// Domain Filter by domain name (case-insensitive substring match)
-	Domain *DomainFilter `form:"domain,omitempty" json:"domain,omitempty"`
+	// Domain Return databases assigned to this domain or one of its subdomains or parked domains
+	// (exact domain match, not substring).
+	// Unassigned databases are included too unless is_assigned is true.
+	Domain *DatabaseDomain `form:"domain,omitempty" json:"domain,omitempty"`
 
 	// IsAssigned When used with domain, return only databases assigned to that domain.
 	IsAssigned *DatabaseIsAssigned `form:"is_assigned,omitempty" json:"is_assigned,omitempty"`
@@ -27137,8 +27145,9 @@ type HostingSearchWordPressPluginsV1Params struct {
 
 // HostingCheckIfWooCommerceIsInstalledV1Params defines parameters for HostingCheckIfWooCommerceIsInstalledV1.
 type HostingCheckIfWooCommerceIsInstalledV1Params struct {
-	// Domain Filter by domain name (case-insensitive substring match)
-	Domain *DomainFilter `form:"domain,omitempty" json:"domain,omitempty"`
+	// Domain Domain of the WordPress installation to check (exact match, not substring).
+	// Omit to check all installations.
+	Domain *WoocommerceDomain `form:"domain,omitempty" json:"domain,omitempty"`
 }
 
 // HostingListSuggestedWordPressPluginsV1Params defines parameters for HostingListSuggestedWordPressPluginsV1.
@@ -37398,8 +37407,8 @@ type ClientInterface interface {
 
 	// HostingCheckIfWooCommerceIsInstalledV1 Check if WooCommerce is installed
 	//
-	// Check whether WooCommerce is installed on any WordPress installation of a
-	// domain. Optionally filter by domain to scope the check.
+	// Check whether WooCommerce is installed on any of your WordPress installations,
+	// or only on the one at the given domain.
 	//
 	// Corresponds with GET /api/hosting/v1/wordpress/plugins/is-woocommerce-installed (the `HostingCheckIfWooCommerceIsInstalledV1` operationId).
 	HostingCheckIfWooCommerceIsInstalledV1(ctx context.Context, params *HostingCheckIfWooCommerceIsInstalledV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -54133,8 +54142,8 @@ func (c *Client) HostingSearchWordPressPluginsV1(ctx context.Context, params *Ho
 
 // HostingCheckIfWooCommerceIsInstalledV1 Check if WooCommerce is installed
 //
-// Check whether WooCommerce is installed on any WordPress installation of a
-// domain. Optionally filter by domain to scope the check.
+// Check whether WooCommerce is installed on any of your WordPress installations,
+// or only on the one at the given domain.
 //
 // Corresponds with GET /api/hosting/v1/wordpress/plugins/is-woocommerce-installed (the `HostingCheckIfWooCommerceIsInstalledV1` operationId).
 func (c *Client) HostingCheckIfWooCommerceIsInstalledV1(ctx context.Context, params *HostingCheckIfWooCommerceIsInstalledV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -97955,8 +97964,8 @@ type ClientWithResponsesInterface interface {
 
 	// HostingCheckIfWooCommerceIsInstalledV1WithResponse Check if WooCommerce is installed
 	//
-	// Check whether WooCommerce is installed on any WordPress installation of a
-	// domain. Optionally filter by domain to scope the check.
+	// Check whether WooCommerce is installed on any of your WordPress installations,
+	// or only on the one at the given domain.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -151011,8 +151020,8 @@ func (c *ClientWithResponses) HostingSearchWordPressPluginsV1WithResponse(ctx co
 
 // HostingCheckIfWooCommerceIsInstalledV1WithResponse Check if WooCommerce is installed
 //
-// Check whether WooCommerce is installed on any WordPress installation of a
-// domain. Optionally filter by domain to scope the check.
+// Check whether WooCommerce is installed on any of your WordPress installations,
+// or only on the one at the given domain.
 //
 // Returns a wrapper object for the known response body format(s).
 //

@@ -24,7 +24,7 @@ hostinger hosting databases list [username] [flags]
 
 ```
       --all[=true|false]           Fetch every page and print all items
-      --domain string              Filter by domain name (case-insensitive substring match)
+      --domain string              Return databases assigned to this domain or one of its subdomains or parked domains (exact domain match, not substring). Unassigned databases are included too unless is_assigned is true.
   -h, --help[=true|false]          help for list
       --is-assigned[=true|false]   When used with domain, return only databases assigned to that domain.
       --page int                   Page number

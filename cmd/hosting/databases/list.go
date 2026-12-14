@@ -55,7 +55,7 @@ func init() {
 	utils.RegisterScopedArgs(ListCmd, 1, utils.StringArg("username"))
 	ListCmd.Flags().IntP("page", "", 0, "Page number")
 	ListCmd.Flags().IntP("per-page", "", 25, "Number of items per page")
-	ListCmd.Flags().StringP("domain", "", "", "Filter by domain name (case-insensitive substring match)")
+	ListCmd.Flags().StringP("domain", "", "", "Return databases assigned to this domain or one of its subdomains or parked domains (exact domain match, not substring). Unassigned databases are included too unless is_assigned is true.")
 	ListCmd.Flags().BoolP("is-assigned", "", false, "When used with domain, return only databases assigned to that domain.")
 	ListCmd.Flags().StringP("search", "", "", "Search databases by name, user, or creation date.")
 	ListCmd.RegisterFlagCompletionFunc("page", cobra.NoFileCompletions)

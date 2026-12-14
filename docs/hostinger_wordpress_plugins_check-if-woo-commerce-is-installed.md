@@ -4,8 +4,8 @@ Check if WooCommerce is installed
 
 ### Synopsis
 
-Check whether WooCommerce is installed on any WordPress installation of a
-domain. Optionally filter by domain to scope the check.
+Check whether WooCommerce is installed on any of your WordPress installations,
+or only on the one at the given domain.
 
 ```
 hostinger wordpress plugins check-if-woo-commerce-is-installed [flags]
@@ -20,7 +20,7 @@ hostinger wordpress plugins check-if-woo-commerce-is-installed [flags]
 ### Options
 
 ```
-      --domain string       Filter by domain name (case-insensitive substring match)
+      --domain string       Domain of the WordPress installation to check (exact match, not substring). Omit to check all installations.
   -h, --help[=true|false]   help for check-if-woo-commerce-is-installed
 ```
 
