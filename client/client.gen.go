@@ -1592,6 +1592,24 @@ func (e EcommerceV1SalesChannelStoreRequestType) Valid() bool {
 	}
 }
 
+// Defines values for EcommerceV1StoreDetailsUpdateRequestMeasurementSystem.
+const (
+	EcommerceV1StoreDetailsUpdateRequestMeasurementSystemImperial EcommerceV1StoreDetailsUpdateRequestMeasurementSystem = "imperial"
+	EcommerceV1StoreDetailsUpdateRequestMeasurementSystemMetric   EcommerceV1StoreDetailsUpdateRequestMeasurementSystem = "metric"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1StoreDetailsUpdateRequestMeasurementSystem enum.
+func (e EcommerceV1StoreDetailsUpdateRequestMeasurementSystem) Valid() bool {
+	switch e {
+	case EcommerceV1StoreDetailsUpdateRequestMeasurementSystemImperial:
+		return true
+	case EcommerceV1StoreDetailsUpdateRequestMeasurementSystemMetric:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EcommerceV1StoreStoreCreationResourceSalesChannelType.
 const (
 	EcommerceV1StoreStoreCreationResourceSalesChannelTypeBuilder   EcommerceV1StoreStoreCreationResourceSalesChannelType = "builder"
@@ -1622,6 +1640,60 @@ func (e EcommerceV1StoreStoreCreationResourceSalesChannelType) Valid() bool {
 	}
 }
 
+// Defines values for EcommerceV1StoreStoreDetailsResourceStoreLogoGenerationStatus.
+const (
+	EcommerceV1StoreStoreDetailsResourceStoreLogoGenerationStatusGenerating EcommerceV1StoreStoreDetailsResourceStoreLogoGenerationStatus = "generating"
+	EcommerceV1StoreStoreDetailsResourceStoreLogoGenerationStatusIdle       EcommerceV1StoreStoreDetailsResourceStoreLogoGenerationStatus = "idle"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1StoreStoreDetailsResourceStoreLogoGenerationStatus enum.
+func (e EcommerceV1StoreStoreDetailsResourceStoreLogoGenerationStatus) Valid() bool {
+	switch e {
+	case EcommerceV1StoreStoreDetailsResourceStoreLogoGenerationStatusGenerating:
+		return true
+	case EcommerceV1StoreStoreDetailsResourceStoreLogoGenerationStatusIdle:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1StoreStoreDetailsResourceStoreMeasurementSystem.
+const (
+	EcommerceV1StoreStoreDetailsResourceStoreMeasurementSystemImperial EcommerceV1StoreStoreDetailsResourceStoreMeasurementSystem = "imperial"
+	EcommerceV1StoreStoreDetailsResourceStoreMeasurementSystemMetric   EcommerceV1StoreStoreDetailsResourceStoreMeasurementSystem = "metric"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1StoreStoreDetailsResourceStoreMeasurementSystem enum.
+func (e EcommerceV1StoreStoreDetailsResourceStoreMeasurementSystem) Valid() bool {
+	switch e {
+	case EcommerceV1StoreStoreDetailsResourceStoreMeasurementSystemImperial:
+		return true
+	case EcommerceV1StoreStoreDetailsResourceStoreMeasurementSystemMetric:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1StoreStoreDetailsResourceStoreTaxModel.
+const (
+	EcommerceV1StoreStoreDetailsResourceStoreTaxModelCalculatedOnTop        EcommerceV1StoreStoreDetailsResourceStoreTaxModel = "calculated_on_top"
+	EcommerceV1StoreStoreDetailsResourceStoreTaxModelIncludedInProductPrice EcommerceV1StoreStoreDetailsResourceStoreTaxModel = "included_in_product_price"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1StoreStoreDetailsResourceStoreTaxModel enum.
+func (e EcommerceV1StoreStoreDetailsResourceStoreTaxModel) Valid() bool {
+	switch e {
+	case EcommerceV1StoreStoreDetailsResourceStoreTaxModelCalculatedOnTop:
+		return true
+	case EcommerceV1StoreStoreDetailsResourceStoreTaxModelIncludedInProductPrice:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EcommerceV1StoreStoreRequestSalesChannelType.
 const (
 	EcommerceV1StoreStoreRequestSalesChannelTypeCustom EcommerceV1StoreStoreRequestSalesChannelType = "custom"
@@ -1631,6 +1703,24 @@ const (
 func (e EcommerceV1StoreStoreRequestSalesChannelType) Valid() bool {
 	switch e {
 	case EcommerceV1StoreStoreRequestSalesChannelTypeCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1StoreTaxModelUpdateRequestTaxModel.
+const (
+	EcommerceV1StoreTaxModelUpdateRequestTaxModelCalculatedOnTop        EcommerceV1StoreTaxModelUpdateRequestTaxModel = "calculated_on_top"
+	EcommerceV1StoreTaxModelUpdateRequestTaxModelIncludedInProductPrice EcommerceV1StoreTaxModelUpdateRequestTaxModel = "included_in_product_price"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1StoreTaxModelUpdateRequestTaxModel enum.
+func (e EcommerceV1StoreTaxModelUpdateRequestTaxModel) Valid() bool {
+	switch e {
+	case EcommerceV1StoreTaxModelUpdateRequestTaxModelCalculatedOnTop:
+		return true
+	case EcommerceV1StoreTaxModelUpdateRequestTaxModelIncludedInProductPrice:
 		return true
 	default:
 		return false
@@ -14316,6 +14406,82 @@ type EcommerceV1ShippingZoneZoneResponseResource struct {
 	Data *EcommerceV1ShippingZoneZoneResource `json:"data,omitempty"`
 }
 
+// EcommerceV1StoreDetailsUpdateRequest defines model for Ecommerce.V1.Store.DetailsUpdateRequest.
+type EcommerceV1StoreDetailsUpdateRequest struct {
+	// CompanyAddress Business address fields to change; omitted fields keep their values, null clears one. The country cannot be changed.
+	CompanyAddress *struct {
+		// Address1 Example: 1 Main St
+		Address1 *string `json:"address_1"`
+
+		// City Example: Vilnius
+		City *string `json:"city"`
+
+		// Phone Example: +37060000000
+		Phone *string `json:"phone"`
+
+		// PostalCode Example: 01100
+		PostalCode   *string `json:"postal_code"`
+		ProvinceCode *string `json:"province_code"`
+	} `json:"company_address,omitempty"`
+
+	// CompanyEmail Store contact email. Order notifications go to it and shoppers see it.
+	//
+	// Example: owner@example.com
+	CompanyEmail *string `json:"company_email,omitempty"`
+
+	// CompanyName Legal company name printed on invoices.
+	//
+	// Example: My Company
+	CompanyName *string `json:"company_name,omitempty"`
+
+	// InvoiceLogoUrl Logo URL: an https image already on the store CDN. Send null or an empty string to remove the logo.
+	InvoiceLogoUrl *string `json:"invoice_logo_url"`
+
+	// Language Store language: a code as returned (e.g. `EN`, `SA`) or a lowercase ISO 639-1 code, e.g. `ar` (Arabic, saved as `SA`).
+	//
+	// Example: en
+	Language *string `json:"language,omitempty"`
+
+	// MeasurementSystem Unit system for product weights and dimensions.
+	//
+	// Example: metric
+	MeasurementSystem *EcommerceV1StoreDetailsUpdateRequestMeasurementSystem `json:"measurement_system,omitempty"`
+}
+
+// EcommerceV1StoreDetailsUpdateRequestMeasurementSystem Unit system for product weights and dimensions.
+//
+// Example: metric
+type EcommerceV1StoreDetailsUpdateRequestMeasurementSystem string
+
+// EcommerceV1StoreSocialProfileUpdateRequest defines model for Ecommerce.V1.Store.SocialProfileUpdateRequest.
+type EcommerceV1StoreSocialProfileUpdateRequest struct {
+	// Facebook Full profile URL, or null to remove the link.
+	//
+	// Example: https://www.facebook.com/myshop
+	Facebook *string `json:"facebook"`
+
+	// Instagram Full profile URL, or null to remove the link.
+	//
+	// Example: https://www.instagram.com/myshop
+	Instagram *string `json:"instagram"`
+
+	// Tiktok Full profile URL, or null to remove the link.
+	Tiktok *string `json:"tiktok"`
+}
+
+// EcommerceV1StoreSocialProfilesResource defines model for Ecommerce.V1.Store.SocialProfilesResource.
+type EcommerceV1StoreSocialProfilesResource struct {
+	// SocialProfiles Null when the store has no Quick Link.
+	SocialProfiles *struct {
+		// Facebook Example: https://www.facebook.com/myshop
+		Facebook *string `json:"facebook"`
+
+		// Instagram Example: https://www.instagram.com/myshop
+		Instagram *string `json:"instagram"`
+		Tiktok    *string `json:"tiktok"`
+	} `json:"social_profiles"`
+}
+
 // EcommerceV1StoreStoreCollection Array of [`Ecommerce.V1.Store.StoreResource`](#model/ecommercev1storestoreresource)
 type EcommerceV1StoreStoreCollection = []EcommerceV1StoreStoreResource
 
@@ -14385,6 +14551,85 @@ type EcommerceV1StoreStoreDeleteResource struct {
 	// Example: true
 	IsDeleted *bool `json:"is_deleted,omitempty"`
 }
+
+// EcommerceV1StoreStoreDetailsResource defines model for Ecommerce.V1.Store.StoreDetailsResource.
+type EcommerceV1StoreStoreDetailsResource struct {
+	Store *struct {
+		// CompanyAddress Business address.
+		CompanyAddress *struct {
+			// Address1 Example: 1 Main St
+			Address1 *string `json:"address_1"`
+
+			// City Example: Vilnius
+			City *string `json:"city"`
+
+			// CountryCode Lowercase ISO 3166-1 alpha-2 code of the store country.
+			//
+			// Example: lt
+			CountryCode *string `json:"country_code"`
+
+			// Phone Example: +37060000000
+			Phone *string `json:"phone"`
+
+			// PostalCode Example: 01100
+			PostalCode   *string `json:"postal_code"`
+			ProvinceCode *string `json:"province_code"`
+		} `json:"company_address"`
+
+		// CompanyEmail Store contact email.
+		//
+		// Example: owner@example.com
+		CompanyEmail *string `json:"company_email"`
+
+		// CompanyName Legal company name printed on invoices.
+		//
+		// Example: My Company
+		CompanyName *string `json:"company_name"`
+
+		// Id Store ID
+		//
+		// Example: store_01J8Z5F8W9K8M4A7B3C2D1E0FG
+		Id *string `json:"id,omitempty"`
+
+		// InvoiceLogoUrl Logo URL, or null when the store has none.
+		InvoiceLogoUrl *string `json:"invoice_logo_url"`
+
+		// Language Store language code.
+		//
+		// Example: EN
+		Language *string `json:"language"`
+
+		// LogoGenerationStatus `generating` while a logo is being made for the store; saving a new logo sets `idle`.
+		//
+		// Example: idle
+		LogoGenerationStatus *EcommerceV1StoreStoreDetailsResourceStoreLogoGenerationStatus `json:"logo_generation_status,omitempty"`
+
+		// MeasurementSystem Unit system for product weights and dimensions.
+		//
+		// Example: metric
+		MeasurementSystem *EcommerceV1StoreStoreDetailsResourceStoreMeasurementSystem `json:"measurement_system"`
+
+		// TaxModel Whether prices include tax or tax is added at checkout.
+		//
+		// Example: included_in_product_price
+		TaxModel *EcommerceV1StoreStoreDetailsResourceStoreTaxModel `json:"tax_model"`
+	} `json:"store,omitempty"`
+}
+
+// EcommerceV1StoreStoreDetailsResourceStoreLogoGenerationStatus `generating` while a logo is being made for the store; saving a new logo sets `idle`.
+//
+// Example: idle
+type EcommerceV1StoreStoreDetailsResourceStoreLogoGenerationStatus string
+
+// EcommerceV1StoreStoreDetailsResourceStoreMeasurementSystem Unit system for product weights and dimensions.
+//
+// Example: metric
+type EcommerceV1StoreStoreDetailsResourceStoreMeasurementSystem string
+
+// EcommerceV1StoreStoreDetailsResourceStoreTaxModel Whether prices include tax or tax is added at checkout.
+//
+// Example: included_in_product_price
+type EcommerceV1StoreStoreDetailsResourceStoreTaxModel string
 
 // EcommerceV1StoreStoreMetadataResource defines model for Ecommerce.V1.Store.StoreMetadataResource.
 type EcommerceV1StoreStoreMetadataResource struct {
@@ -14503,6 +14748,30 @@ type EcommerceV1StoreStoreResource struct {
 	//
 	// Example: v2_standalone
 	Version *string `json:"version,omitempty"`
+}
+
+// EcommerceV1StoreStoreUpdateResource defines model for Ecommerce.V1.Store.StoreUpdateResource.
+type EcommerceV1StoreStoreUpdateResource struct {
+	Store *EcommerceV1StoreStoreResource `json:"store,omitempty"`
+}
+
+// EcommerceV1StoreTaxModelUpdateRequest defines model for Ecommerce.V1.Store.TaxModelUpdateRequest.
+type EcommerceV1StoreTaxModelUpdateRequest struct {
+	// TaxModel `included_in_product_price`: the tax is part of the product price. `calculated_on_top`: tax is added as a separate line at checkout.
+	//
+	// Example: included_in_product_price
+	TaxModel EcommerceV1StoreTaxModelUpdateRequestTaxModel `json:"tax_model"`
+}
+
+// EcommerceV1StoreTaxModelUpdateRequestTaxModel `included_in_product_price`: the tax is part of the product price. `calculated_on_top`: tax is added as a separate line at checkout.
+//
+// Example: included_in_product_price
+type EcommerceV1StoreTaxModelUpdateRequestTaxModel string
+
+// EcommerceV1StoreUpdateRequest defines model for Ecommerce.V1.Store.UpdateRequest.
+type EcommerceV1StoreUpdateRequest struct {
+	// Name Example: My Store
+	Name string `json:"name"`
 }
 
 // EcommerceV1TaxSetRateRequest defines model for Ecommerce.V1.Tax.SetRateRequest.
@@ -26881,6 +27150,12 @@ type DomainsChangeWHOISProfileForDomainV1JSONRequestBody = DomainsV1WHOISChangeU
 // EcommerceCreateStoreV1JSONRequestBody defines body for EcommerceCreateStoreV1 for application/json ContentType.
 type EcommerceCreateStoreV1JSONRequestBody = EcommerceV1StoreStoreRequest
 
+// EcommerceUpdateStoreV1JSONRequestBody defines body for EcommerceUpdateStoreV1 for application/json ContentType.
+type EcommerceUpdateStoreV1JSONRequestBody = EcommerceV1StoreUpdateRequest
+
+// EcommerceUpdateStoreSettingsV1JSONRequestBody defines body for EcommerceUpdateStoreSettingsV1 for application/json ContentType.
+type EcommerceUpdateStoreSettingsV1JSONRequestBody = EcommerceV1StoreDetailsUpdateRequest
+
 // EcommerceCreateADiscountV1JSONRequestBody defines body for EcommerceCreateADiscountV1 for application/json ContentType.
 type EcommerceCreateADiscountV1JSONRequestBody = EcommerceV1DiscountCreateDiscountRequest
 
@@ -26920,6 +27195,9 @@ type EcommerceCreateAProductVariantV1JSONRequestBody = EcommerceV1VariantCreateV
 // EcommerceUpdateProductVariantsInBatchV1JSONRequestBody defines body for EcommerceUpdateProductVariantsInBatchV1 for application/json ContentType.
 type EcommerceUpdateProductVariantsInBatchV1JSONRequestBody = EcommerceV1VariantBatchUpdateVariantsRequest
 
+// EcommerceUpdateQuickLinkSocialProfilesV1JSONRequestBody defines body for EcommerceUpdateQuickLinkSocialProfilesV1 for application/json ContentType.
+type EcommerceUpdateQuickLinkSocialProfilesV1JSONRequestBody = EcommerceV1StoreSocialProfileUpdateRequest
+
 // EcommerceCreateASalesChannelV1JSONRequestBody defines body for EcommerceCreateASalesChannelV1 for application/json ContentType.
 type EcommerceCreateASalesChannelV1JSONRequestBody = EcommerceV1SalesChannelStoreRequest
 
@@ -26940,6 +27218,9 @@ type EcommerceCreateAShippingRateV1JSONRequestBody = EcommerceV1ShippingRateStor
 
 // EcommerceUpdateAShippingRateV1JSONRequestBody defines body for EcommerceUpdateAShippingRateV1 for application/json ContentType.
 type EcommerceUpdateAShippingRateV1JSONRequestBody = EcommerceV1ShippingRateUpdateRequest
+
+// EcommerceSetStoreTaxModelV1JSONRequestBody defines body for EcommerceSetStoreTaxModelV1 for application/json ContentType.
+type EcommerceSetStoreTaxModelV1JSONRequestBody = EcommerceV1StoreTaxModelUpdateRequest
 
 // EcommerceCreateATaxRegionV1JSONRequestBody defines body for EcommerceCreateATaxRegionV1 for application/json ContentType.
 type EcommerceCreateATaxRegionV1JSONRequestBody = EcommerceV1TaxStoreRequest
@@ -31381,6 +31662,60 @@ type ClientInterface interface {
 	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id} (the `EcommerceDeleteStoreV1` operationId).
 	EcommerceDeleteStoreV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// EcommerceUpdateStoreV1WithBody Update store
+	//
+	// Update a store. Only the name can be changed for now: it is trimmed and must be 1-255 characters;
+	// no other store field changes. To change the legal company name or contact details, update the store
+	// details instead. Plans are managed in hPanel only.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id} (the `EcommerceUpdateStoreV1` operationId).
+	EcommerceUpdateStoreV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateStoreV1 Update store
+	//
+	// Update a store. Only the name can be changed for now: it is trimmed and must be 1-255 characters;
+	// no other store field changes. To change the legal company name or contact details, update the store
+	// details instead. Plans are managed in hPanel only.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id} (the `EcommerceUpdateStoreV1` operationId).
+	EcommerceUpdateStoreV1(ctx context.Context, storeId string, body EcommerceUpdateStoreV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateStoreSettingsV1WithBody Update store settings
+	//
+	// Change the store's legal company name, contact email, language, business address, invoice logo or
+	// measurement system. Send at least one field; omitted fields keep their values. In `company_address`
+	// only the sent fields change, and null clears one. The store name (rename the store instead) and the
+	// store country cannot be changed here. The contact email receives order notifications and is shown to
+	// shoppers. Returns the store details after the change. 400: the logo is not an image on the store
+	// CDN, the email is refused, or the store has no contact email yet and none was sent. 403: delegated
+	// access cannot change store details. Errors return the upstream code in `message`, as
+	// `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/details (the `EcommerceUpdateStoreSettingsV1` operationId).
+	EcommerceUpdateStoreSettingsV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateStoreSettingsV1 Update store settings
+	//
+	// Change the store's legal company name, contact email, language, business address, invoice logo or
+	// measurement system. Send at least one field; omitted fields keep their values. In `company_address`
+	// only the sent fields change, and null clears one. The store name (rename the store instead) and the
+	// store country cannot be changed here. The contact email receives order notifications and is shown to
+	// shoppers. Returns the store details after the change. 400: the logo is not an image on the store
+	// CDN, the email is refused, or the store has no contact email yet and none was sent. 403: delegated
+	// access cannot change store details. Errors return the upstream code in `message`, as
+	// `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/details (the `EcommerceUpdateStoreSettingsV1` operationId).
+	EcommerceUpdateStoreSettingsV1(ctx context.Context, storeId string, body EcommerceUpdateStoreSettingsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EcommerceListDiscountsV1 List discounts
 	//
 	// List a store's discounts. Filter by free text over code and name, or by disabled state.
@@ -31833,6 +32168,38 @@ type ClientInterface interface {
 	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/{variant_id} (the `EcommerceDeleteAProductVariantV1` operationId).
 	EcommerceDeleteAProductVariantV1(ctx context.Context, storeId string, productId string, variantId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// EcommerceGetQuickLinkSocialProfilesV1 Get Quick Link social profiles
+	//
+	// Get the public Facebook, Instagram and TikTok profile URLs shown on the store's Quick Link page.
+	// `social_profiles` is null when the store has no Quick Link.
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles (the `EcommerceGetQuickLinkSocialProfilesV1` operationId).
+	EcommerceGetQuickLinkSocialProfilesV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateQuickLinkSocialProfilesV1WithBody Update Quick Link social profiles
+	//
+	// Add, change or clear the Facebook, Instagram and TikTok links on the store's Quick Link page. Send a
+	// full HTTP or HTTPS profile URL, or null to remove a link; omitted networks keep their links. Returns
+	// all three saved values. 403: the store has no Quick Link, or delegated access cannot change store
+	// details.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles (the `EcommerceUpdateQuickLinkSocialProfilesV1` operationId).
+	EcommerceUpdateQuickLinkSocialProfilesV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateQuickLinkSocialProfilesV1 Update Quick Link social profiles
+	//
+	// Add, change or clear the Facebook, Instagram and TikTok links on the store's Quick Link page. Send a
+	// full HTTP or HTTPS profile URL, or null to remove a link; omitted networks keep their links. Returns
+	// all three saved values. 403: the store has no Quick Link, or delegated access cannot change store
+	// details.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles (the `EcommerceUpdateQuickLinkSocialProfilesV1` operationId).
+	EcommerceUpdateQuickLinkSocialProfilesV1(ctx context.Context, storeId string, body EcommerceUpdateQuickLinkSocialProfilesV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EcommerceListSalesChannelsV1 List sales channels
 	//
 	// List a store's active sales channels with their full metadata.
@@ -32061,6 +32428,34 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceUpdateAShippingRateV1` operationId).
 	EcommerceUpdateAShippingRateV1(ctx context.Context, storeId string, zoneId string, rateId string, body EcommerceUpdateAShippingRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceSetStoreTaxModelV1WithBody Set store tax model
+	//
+	// Set how the store collects tax: `included_in_product_price` (the shopper pays the product price and
+	// the tax is part of it) or `calculated_on_top` (tax is added as a separate line at checkout). It
+	// applies to the rates of the store's tax regions; shoppers outside every region pay no tax either
+	// way. Open checkouts pick up the change when their items, address, discounts or shipping change;
+	// placed orders keep their totals. Returns the store details after the change. 403: delegated access
+	// cannot change the tax model.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-model (the `EcommerceSetStoreTaxModelV1` operationId).
+	EcommerceSetStoreTaxModelV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceSetStoreTaxModelV1 Set store tax model
+	//
+	// Set how the store collects tax: `included_in_product_price` (the shopper pays the product price and
+	// the tax is part of it) or `calculated_on_top` (tax is added as a separate line at checkout). It
+	// applies to the rates of the store's tax regions; shoppers outside every region pay no tax either
+	// way. Open checkouts pick up the change when their items, address, discounts or shipping change;
+	// placed orders keep their totals. Returns the store details after the change. 403: delegated access
+	// cannot change the tax model.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-model (the `EcommerceSetStoreTaxModelV1` operationId).
+	EcommerceSetStoreTaxModelV1(ctx context.Context, storeId string, body EcommerceSetStoreTaxModelV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcommerceListTaxRegionsV1 List tax regions
 	//
@@ -44442,6 +44837,100 @@ func (c *Client) EcommerceDeleteStoreV1(ctx context.Context, storeId string, req
 	return c.Client.Do(req)
 }
 
+// EcommerceUpdateStoreV1WithBody Update store
+//
+// Update a store. Only the name can be changed for now: it is trimmed and must be 1-255 characters;
+// no other store field changes. To change the legal company name or contact details, update the store
+// details instead. Plans are managed in hPanel only.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id} (the `EcommerceUpdateStoreV1` operationId).
+func (c *Client) EcommerceUpdateStoreV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateStoreV1RequestWithBody(c.Server, storeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateStoreV1 Update store
+//
+// Update a store. Only the name can be changed for now: it is trimmed and must be 1-255 characters;
+// no other store field changes. To change the legal company name or contact details, update the store
+// details instead. Plans are managed in hPanel only.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id} (the `EcommerceUpdateStoreV1` operationId).
+func (c *Client) EcommerceUpdateStoreV1(ctx context.Context, storeId string, body EcommerceUpdateStoreV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateStoreV1Request(c.Server, storeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateStoreSettingsV1WithBody Update store settings
+//
+// Change the store's legal company name, contact email, language, business address, invoice logo or
+// measurement system. Send at least one field; omitted fields keep their values. In `company_address`
+// only the sent fields change, and null clears one. The store name (rename the store instead) and the
+// store country cannot be changed here. The contact email receives order notifications and is shown to
+// shoppers. Returns the store details after the change. 400: the logo is not an image on the store
+// CDN, the email is refused, or the store has no contact email yet and none was sent. 403: delegated
+// access cannot change store details. Errors return the upstream code in `message`, as
+// `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/details (the `EcommerceUpdateStoreSettingsV1` operationId).
+func (c *Client) EcommerceUpdateStoreSettingsV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateStoreSettingsV1RequestWithBody(c.Server, storeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateStoreSettingsV1 Update store settings
+//
+// Change the store's legal company name, contact email, language, business address, invoice logo or
+// measurement system. Send at least one field; omitted fields keep their values. In `company_address`
+// only the sent fields change, and null clears one. The store name (rename the store instead) and the
+// store country cannot be changed here. The contact email receives order notifications and is shown to
+// shoppers. Returns the store details after the change. 400: the logo is not an image on the store
+// CDN, the email is refused, or the store has no contact email yet and none was sent. 403: delegated
+// access cannot change store details. Errors return the upstream code in `message`, as
+// `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/details (the `EcommerceUpdateStoreSettingsV1` operationId).
+func (c *Client) EcommerceUpdateStoreSettingsV1(ctx context.Context, storeId string, body EcommerceUpdateStoreSettingsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateStoreSettingsV1Request(c.Server, storeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // EcommerceListDiscountsV1 List discounts
 //
 // List a store's discounts. Filter by free text over code and name, or by disabled state.
@@ -45314,6 +45803,68 @@ func (c *Client) EcommerceDeleteAProductVariantV1(ctx context.Context, storeId s
 	return c.Client.Do(req)
 }
 
+// EcommerceGetQuickLinkSocialProfilesV1 Get Quick Link social profiles
+//
+// Get the public Facebook, Instagram and TikTok profile URLs shown on the store's Quick Link page.
+// `social_profiles` is null when the store has no Quick Link.
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles (the `EcommerceGetQuickLinkSocialProfilesV1` operationId).
+func (c *Client) EcommerceGetQuickLinkSocialProfilesV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceGetQuickLinkSocialProfilesV1Request(c.Server, storeId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateQuickLinkSocialProfilesV1WithBody Update Quick Link social profiles
+//
+// Add, change or clear the Facebook, Instagram and TikTok links on the store's Quick Link page. Send a
+// full HTTP or HTTPS profile URL, or null to remove a link; omitted networks keep their links. Returns
+// all three saved values. 403: the store has no Quick Link, or delegated access cannot change store
+// details.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles (the `EcommerceUpdateQuickLinkSocialProfilesV1` operationId).
+func (c *Client) EcommerceUpdateQuickLinkSocialProfilesV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateQuickLinkSocialProfilesV1RequestWithBody(c.Server, storeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateQuickLinkSocialProfilesV1 Update Quick Link social profiles
+//
+// Add, change or clear the Facebook, Instagram and TikTok links on the store's Quick Link page. Send a
+// full HTTP or HTTPS profile URL, or null to remove a link; omitted networks keep their links. Returns
+// all three saved values. 403: the store has no Quick Link, or delegated access cannot change store
+// details.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles (the `EcommerceUpdateQuickLinkSocialProfilesV1` operationId).
+func (c *Client) EcommerceUpdateQuickLinkSocialProfilesV1(ctx context.Context, storeId string, body EcommerceUpdateQuickLinkSocialProfilesV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateQuickLinkSocialProfilesV1Request(c.Server, storeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // EcommerceListSalesChannelsV1 List sales channels
 //
 // List a store's active sales channels with their full metadata.
@@ -45723,6 +46274,54 @@ func (c *Client) EcommerceUpdateAShippingRateV1WithBody(ctx context.Context, sto
 // Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceUpdateAShippingRateV1` operationId).
 func (c *Client) EcommerceUpdateAShippingRateV1(ctx context.Context, storeId string, zoneId string, rateId string, body EcommerceUpdateAShippingRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcommerceUpdateAShippingRateV1Request(c.Server, storeId, zoneId, rateId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceSetStoreTaxModelV1WithBody Set store tax model
+//
+// Set how the store collects tax: `included_in_product_price` (the shopper pays the product price and
+// the tax is part of it) or `calculated_on_top` (tax is added as a separate line at checkout). It
+// applies to the rates of the store's tax regions; shoppers outside every region pay no tax either
+// way. Open checkouts pick up the change when their items, address, discounts or shipping change;
+// placed orders keep their totals. Returns the store details after the change. 403: delegated access
+// cannot change the tax model.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-model (the `EcommerceSetStoreTaxModelV1` operationId).
+func (c *Client) EcommerceSetStoreTaxModelV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceSetStoreTaxModelV1RequestWithBody(c.Server, storeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceSetStoreTaxModelV1 Set store tax model
+//
+// Set how the store collects tax: `included_in_product_price` (the shopper pays the product price and
+// the tax is part of it) or `calculated_on_top` (tax is added as a separate line at checkout). It
+// applies to the rates of the store's tax regions; shoppers outside every region pay no tax either
+// way. Open checkouts pick up the change when their items, address, discounts or shipping change;
+// placed orders keep their totals. Returns the store details after the change. 403: delegated access
+// cannot change the tax model.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-model (the `EcommerceSetStoreTaxModelV1` operationId).
+func (c *Client) EcommerceSetStoreTaxModelV1(ctx context.Context, storeId string, body EcommerceSetStoreTaxModelV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceSetStoreTaxModelV1Request(c.Server, storeId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -64717,6 +65316,100 @@ func NewEcommerceDeleteStoreV1Request(server string, storeId string) (*http.Requ
 	return req, nil
 }
 
+// NewEcommerceUpdateStoreV1Request calls the generic EcommerceUpdateStoreV1 builder with application/json body
+func NewEcommerceUpdateStoreV1Request(server string, storeId string, body EcommerceUpdateStoreV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceUpdateStoreV1RequestWithBody(server, storeId, "application/json", bodyReader)
+}
+
+// NewEcommerceUpdateStoreV1RequestWithBody constructs an http.Request for the EcommerceUpdateStoreV1 method, with any body, and a specified content type
+func NewEcommerceUpdateStoreV1RequestWithBody(server string, storeId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceUpdateStoreSettingsV1Request calls the generic EcommerceUpdateStoreSettingsV1 builder with application/json body
+func NewEcommerceUpdateStoreSettingsV1Request(server string, storeId string, body EcommerceUpdateStoreSettingsV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceUpdateStoreSettingsV1RequestWithBody(server, storeId, "application/json", bodyReader)
+}
+
+// NewEcommerceUpdateStoreSettingsV1RequestWithBody constructs an http.Request for the EcommerceUpdateStoreSettingsV1 method, with any body, and a specified content type
+func NewEcommerceUpdateStoreSettingsV1RequestWithBody(server string, storeId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/details"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewEcommerceListDiscountsV1Request constructs an http.Request for the EcommerceListDiscountsV1 method
 func NewEcommerceListDiscountsV1Request(server string, storeId string, params *EcommerceListDiscountsV1Params) (*http.Request, error) {
 	var err error
@@ -66266,6 +66959,87 @@ func NewEcommerceDeleteAProductVariantV1Request(server string, storeId string, p
 	return req, nil
 }
 
+// NewEcommerceGetQuickLinkSocialProfilesV1Request constructs an http.Request for the EcommerceGetQuickLinkSocialProfilesV1 method
+func NewEcommerceGetQuickLinkSocialProfilesV1Request(server string, storeId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/quick-link/social-profiles"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceUpdateQuickLinkSocialProfilesV1Request calls the generic EcommerceUpdateQuickLinkSocialProfilesV1 builder with application/json body
+func NewEcommerceUpdateQuickLinkSocialProfilesV1Request(server string, storeId string, body EcommerceUpdateQuickLinkSocialProfilesV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceUpdateQuickLinkSocialProfilesV1RequestWithBody(server, storeId, "application/json", bodyReader)
+}
+
+// NewEcommerceUpdateQuickLinkSocialProfilesV1RequestWithBody constructs an http.Request for the EcommerceUpdateQuickLinkSocialProfilesV1 method, with any body, and a specified content type
+func NewEcommerceUpdateQuickLinkSocialProfilesV1RequestWithBody(server string, storeId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/quick-link/social-profiles"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewEcommerceListSalesChannelsV1Request constructs an http.Request for the EcommerceListSalesChannelsV1 method
 func NewEcommerceListSalesChannelsV1Request(server string, storeId string) (*http.Request, error) {
 	var err error
@@ -66829,6 +67603,53 @@ func NewEcommerceUpdateAShippingRateV1RequestWithBody(server string, storeId str
 	}
 
 	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/shipping/zones/" + pathParam1 + "/rates/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceSetStoreTaxModelV1Request calls the generic EcommerceSetStoreTaxModelV1 builder with application/json body
+func NewEcommerceSetStoreTaxModelV1Request(server string, storeId string, body EcommerceSetStoreTaxModelV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceSetStoreTaxModelV1RequestWithBody(server, storeId, "application/json", bodyReader)
+}
+
+// NewEcommerceSetStoreTaxModelV1RequestWithBody constructs an http.Request for the EcommerceSetStoreTaxModelV1 method, with any body, and a specified content type
+func NewEcommerceSetStoreTaxModelV1RequestWithBody(server string, storeId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/tax-model"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -89837,6 +90658,60 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id} (the `EcommerceDeleteStoreV1` operationId).
 	EcommerceDeleteStoreV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceDeleteStoreV1Response, error)
 
+	// EcommerceUpdateStoreV1WithBodyWithResponse Update store
+	//
+	// Update a store. Only the name can be changed for now: it is trimmed and must be 1-255 characters;
+	// no other store field changes. To change the legal company name or contact details, update the store
+	// details instead. Plans are managed in hPanel only.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id} (the `EcommerceUpdateStoreV1` operationId).
+	EcommerceUpdateStoreV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateStoreV1Response, error)
+
+	// EcommerceUpdateStoreV1WithResponse Update store
+	//
+	// Update a store. Only the name can be changed for now: it is trimmed and must be 1-255 characters;
+	// no other store field changes. To change the legal company name or contact details, update the store
+	// details instead. Plans are managed in hPanel only.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id} (the `EcommerceUpdateStoreV1` operationId).
+	EcommerceUpdateStoreV1WithResponse(ctx context.Context, storeId string, body EcommerceUpdateStoreV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateStoreV1Response, error)
+
+	// EcommerceUpdateStoreSettingsV1WithBodyWithResponse Update store settings
+	//
+	// Change the store's legal company name, contact email, language, business address, invoice logo or
+	// measurement system. Send at least one field; omitted fields keep their values. In `company_address`
+	// only the sent fields change, and null clears one. The store name (rename the store instead) and the
+	// store country cannot be changed here. The contact email receives order notifications and is shown to
+	// shoppers. Returns the store details after the change. 400: the logo is not an image on the store
+	// CDN, the email is refused, or the store has no contact email yet and none was sent. 403: delegated
+	// access cannot change store details. Errors return the upstream code in `message`, as
+	// `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/details (the `EcommerceUpdateStoreSettingsV1` operationId).
+	EcommerceUpdateStoreSettingsV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateStoreSettingsV1Response, error)
+
+	// EcommerceUpdateStoreSettingsV1WithResponse Update store settings
+	//
+	// Change the store's legal company name, contact email, language, business address, invoice logo or
+	// measurement system. Send at least one field; omitted fields keep their values. In `company_address`
+	// only the sent fields change, and null clears one. The store name (rename the store instead) and the
+	// store country cannot be changed here. The contact email receives order notifications and is shown to
+	// shoppers. Returns the store details after the change. 400: the logo is not an image on the store
+	// CDN, the email is refused, or the store has no contact email yet and none was sent. 403: delegated
+	// access cannot change store details. Errors return the upstream code in `message`, as
+	// `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/details (the `EcommerceUpdateStoreSettingsV1` operationId).
+	EcommerceUpdateStoreSettingsV1WithResponse(ctx context.Context, storeId string, body EcommerceUpdateStoreSettingsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateStoreSettingsV1Response, error)
+
 	// EcommerceListDiscountsV1WithResponse List discounts
 	//
 	// List a store's discounts. Filter by free text over code and name, or by disabled state.
@@ -90321,6 +91196,40 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/{variant_id} (the `EcommerceDeleteAProductVariantV1` operationId).
 	EcommerceDeleteAProductVariantV1WithResponse(ctx context.Context, storeId string, productId string, variantId string, reqEditors ...RequestEditorFn) (*EcommerceDeleteAProductVariantV1Response, error)
 
+	// EcommerceGetQuickLinkSocialProfilesV1WithResponse Get Quick Link social profiles
+	//
+	// Get the public Facebook, Instagram and TikTok profile URLs shown on the store's Quick Link page.
+	// `social_profiles` is null when the store has no Quick Link.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles (the `EcommerceGetQuickLinkSocialProfilesV1` operationId).
+	EcommerceGetQuickLinkSocialProfilesV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceGetQuickLinkSocialProfilesV1Response, error)
+
+	// EcommerceUpdateQuickLinkSocialProfilesV1WithBodyWithResponse Update Quick Link social profiles
+	//
+	// Add, change or clear the Facebook, Instagram and TikTok links on the store's Quick Link page. Send a
+	// full HTTP or HTTPS profile URL, or null to remove a link; omitted networks keep their links. Returns
+	// all three saved values. 403: the store has no Quick Link, or delegated access cannot change store
+	// details.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles (the `EcommerceUpdateQuickLinkSocialProfilesV1` operationId).
+	EcommerceUpdateQuickLinkSocialProfilesV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateQuickLinkSocialProfilesV1Response, error)
+
+	// EcommerceUpdateQuickLinkSocialProfilesV1WithResponse Update Quick Link social profiles
+	//
+	// Add, change or clear the Facebook, Instagram and TikTok links on the store's Quick Link page. Send a
+	// full HTTP or HTTPS profile URL, or null to remove a link; omitted networks keep their links. Returns
+	// all three saved values. 403: the store has no Quick Link, or delegated access cannot change store
+	// details.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles (the `EcommerceUpdateQuickLinkSocialProfilesV1` operationId).
+	EcommerceUpdateQuickLinkSocialProfilesV1WithResponse(ctx context.Context, storeId string, body EcommerceUpdateQuickLinkSocialProfilesV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateQuickLinkSocialProfilesV1Response, error)
+
 	// EcommerceListSalesChannelsV1WithResponse List sales channels
 	//
 	// List a store's active sales channels with their full metadata.
@@ -90559,6 +91468,34 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id}/rates/{rate_id} (the `EcommerceUpdateAShippingRateV1` operationId).
 	EcommerceUpdateAShippingRateV1WithResponse(ctx context.Context, storeId string, zoneId string, rateId string, body EcommerceUpdateAShippingRateV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateAShippingRateV1Response, error)
+
+	// EcommerceSetStoreTaxModelV1WithBodyWithResponse Set store tax model
+	//
+	// Set how the store collects tax: `included_in_product_price` (the shopper pays the product price and
+	// the tax is part of it) or `calculated_on_top` (tax is added as a separate line at checkout). It
+	// applies to the rates of the store's tax regions; shoppers outside every region pay no tax either
+	// way. Open checkouts pick up the change when their items, address, discounts or shipping change;
+	// placed orders keep their totals. Returns the store details after the change. 403: delegated access
+	// cannot change the tax model.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-model (the `EcommerceSetStoreTaxModelV1` operationId).
+	EcommerceSetStoreTaxModelV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceSetStoreTaxModelV1Response, error)
+
+	// EcommerceSetStoreTaxModelV1WithResponse Set store tax model
+	//
+	// Set how the store collects tax: `included_in_product_price` (the shopper pays the product price and
+	// the tax is part of it) or `calculated_on_top` (tax is added as a separate line at checkout). It
+	// applies to the rates of the store's tax regions; shoppers outside every region pay no tax either
+	// way. Open checkouts pick up the change when their items, address, discounts or shipping change;
+	// placed orders keep their totals. Returns the store details after the change. 403: delegated access
+	// cannot change the tax model.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-model (the `EcommerceSetStoreTaxModelV1` operationId).
+	EcommerceSetStoreTaxModelV1WithResponse(ctx context.Context, storeId string, body EcommerceSetStoreTaxModelV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceSetStoreTaxModelV1Response, error)
 
 	// EcommerceListTaxRegionsV1WithResponse List tax regions
 	//
@@ -106847,6 +107784,151 @@ func (r EcommerceDeleteStoreV1Response) ContentType() string {
 	return ""
 }
 
+type EcommerceUpdateStoreV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1StoreStoreUpdateResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceUpdateStoreV1Response) GetJSON200() *EcommerceV1StoreStoreUpdateResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceUpdateStoreV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceUpdateStoreV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceUpdateStoreV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceUpdateStoreV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceUpdateStoreV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceUpdateStoreV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceUpdateStoreV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceUpdateStoreV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceUpdateStoreSettingsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1StoreStoreDetailsResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceUpdateStoreSettingsV1Response) GetJSON200() *EcommerceV1StoreStoreDetailsResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceUpdateStoreSettingsV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceUpdateStoreSettingsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceUpdateStoreSettingsV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceUpdateStoreSettingsV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceUpdateStoreSettingsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceUpdateStoreSettingsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceUpdateStoreSettingsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceUpdateStoreSettingsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceUpdateStoreSettingsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type EcommerceListDiscountsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -108670,6 +109752,130 @@ func (r EcommerceDeleteAProductVariantV1Response) ContentType() string {
 	return ""
 }
 
+type EcommerceGetQuickLinkSocialProfilesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1StoreSocialProfilesResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceGetQuickLinkSocialProfilesV1Response) GetJSON200() *EcommerceV1StoreSocialProfilesResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceGetQuickLinkSocialProfilesV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceGetQuickLinkSocialProfilesV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceGetQuickLinkSocialProfilesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceGetQuickLinkSocialProfilesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceGetQuickLinkSocialProfilesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceGetQuickLinkSocialProfilesV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceUpdateQuickLinkSocialProfilesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1StoreSocialProfilesResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceUpdateQuickLinkSocialProfilesV1Response) GetJSON200() *EcommerceV1StoreSocialProfilesResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceUpdateQuickLinkSocialProfilesV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceUpdateQuickLinkSocialProfilesV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceUpdateQuickLinkSocialProfilesV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceUpdateQuickLinkSocialProfilesV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceUpdateQuickLinkSocialProfilesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceUpdateQuickLinkSocialProfilesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceUpdateQuickLinkSocialProfilesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceUpdateQuickLinkSocialProfilesV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type EcommerceListSalesChannelsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -109563,6 +110769,75 @@ func (r EcommerceUpdateAShippingRateV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcommerceUpdateAShippingRateV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceSetStoreTaxModelV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1StoreStoreDetailsResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceSetStoreTaxModelV1Response) GetJSON200() *EcommerceV1StoreStoreDetailsResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceSetStoreTaxModelV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceSetStoreTaxModelV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceSetStoreTaxModelV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceSetStoreTaxModelV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceSetStoreTaxModelV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceSetStoreTaxModelV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceSetStoreTaxModelV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceSetStoreTaxModelV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -139311,6 +140586,84 @@ func (c *ClientWithResponses) EcommerceDeleteStoreV1WithResponse(ctx context.Con
 	return ParseEcommerceDeleteStoreV1Response(rsp)
 }
 
+// EcommerceUpdateStoreV1WithBodyWithResponse Update store
+//
+// Update a store. Only the name can be changed for now: it is trimmed and must be 1-255 characters;
+// no other store field changes. To change the legal company name or contact details, update the store
+// details instead. Plans are managed in hPanel only.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id} (the `EcommerceUpdateStoreV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateStoreV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateStoreV1Response, error) {
+	rsp, err := c.EcommerceUpdateStoreV1WithBody(ctx, storeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateStoreV1Response(rsp)
+}
+
+// EcommerceUpdateStoreV1WithResponse Update store
+//
+// Update a store. Only the name can be changed for now: it is trimmed and must be 1-255 characters;
+// no other store field changes. To change the legal company name or contact details, update the store
+// details instead. Plans are managed in hPanel only.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id} (the `EcommerceUpdateStoreV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateStoreV1WithResponse(ctx context.Context, storeId string, body EcommerceUpdateStoreV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateStoreV1Response, error) {
+	rsp, err := c.EcommerceUpdateStoreV1(ctx, storeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateStoreV1Response(rsp)
+}
+
+// EcommerceUpdateStoreSettingsV1WithBodyWithResponse Update store settings
+//
+// Change the store's legal company name, contact email, language, business address, invoice logo or
+// measurement system. Send at least one field; omitted fields keep their values. In `company_address`
+// only the sent fields change, and null clears one. The store name (rename the store instead) and the
+// store country cannot be changed here. The contact email receives order notifications and is shown to
+// shoppers. Returns the store details after the change. 400: the logo is not an image on the store
+// CDN, the email is refused, or the store has no contact email yet and none was sent. 403: delegated
+// access cannot change store details. Errors return the upstream code in `message`, as
+// `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/details (the `EcommerceUpdateStoreSettingsV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateStoreSettingsV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateStoreSettingsV1Response, error) {
+	rsp, err := c.EcommerceUpdateStoreSettingsV1WithBody(ctx, storeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateStoreSettingsV1Response(rsp)
+}
+
+// EcommerceUpdateStoreSettingsV1WithResponse Update store settings
+//
+// Change the store's legal company name, contact email, language, business address, invoice logo or
+// measurement system. Send at least one field; omitted fields keep their values. In `company_address`
+// only the sent fields change, and null clears one. The store name (rename the store instead) and the
+// store country cannot be changed here. The contact email receives order notifications and is shown to
+// shoppers. Returns the store details after the change. 400: the logo is not an image on the store
+// CDN, the email is refused, or the store has no contact email yet and none was sent. 403: delegated
+// access cannot change store details. Errors return the upstream code in `message`, as
+// `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/details (the `EcommerceUpdateStoreSettingsV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateStoreSettingsV1WithResponse(ctx context.Context, storeId string, body EcommerceUpdateStoreSettingsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateStoreSettingsV1Response, error) {
+	rsp, err := c.EcommerceUpdateStoreSettingsV1(ctx, storeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateStoreSettingsV1Response(rsp)
+}
+
 // EcommerceListDiscountsV1WithResponse List discounts
 //
 // List a store's discounts. Filter by free text over code and name, or by disabled state.
@@ -140047,6 +141400,58 @@ func (c *ClientWithResponses) EcommerceDeleteAProductVariantV1WithResponse(ctx c
 	return ParseEcommerceDeleteAProductVariantV1Response(rsp)
 }
 
+// EcommerceGetQuickLinkSocialProfilesV1WithResponse Get Quick Link social profiles
+//
+// Get the public Facebook, Instagram and TikTok profile URLs shown on the store's Quick Link page.
+// `social_profiles` is null when the store has no Quick Link.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles (the `EcommerceGetQuickLinkSocialProfilesV1` operationId).
+func (c *ClientWithResponses) EcommerceGetQuickLinkSocialProfilesV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceGetQuickLinkSocialProfilesV1Response, error) {
+	rsp, err := c.EcommerceGetQuickLinkSocialProfilesV1(ctx, storeId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceGetQuickLinkSocialProfilesV1Response(rsp)
+}
+
+// EcommerceUpdateQuickLinkSocialProfilesV1WithBodyWithResponse Update Quick Link social profiles
+//
+// Add, change or clear the Facebook, Instagram and TikTok links on the store's Quick Link page. Send a
+// full HTTP or HTTPS profile URL, or null to remove a link; omitted networks keep their links. Returns
+// all three saved values. 403: the store has no Quick Link, or delegated access cannot change store
+// details.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles (the `EcommerceUpdateQuickLinkSocialProfilesV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateQuickLinkSocialProfilesV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateQuickLinkSocialProfilesV1Response, error) {
+	rsp, err := c.EcommerceUpdateQuickLinkSocialProfilesV1WithBody(ctx, storeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateQuickLinkSocialProfilesV1Response(rsp)
+}
+
+// EcommerceUpdateQuickLinkSocialProfilesV1WithResponse Update Quick Link social profiles
+//
+// Add, change or clear the Facebook, Instagram and TikTok links on the store's Quick Link page. Send a
+// full HTTP or HTTPS profile URL, or null to remove a link; omitted networks keep their links. Returns
+// all three saved values. 403: the store has no Quick Link, or delegated access cannot change store
+// details.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles (the `EcommerceUpdateQuickLinkSocialProfilesV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateQuickLinkSocialProfilesV1WithResponse(ctx context.Context, storeId string, body EcommerceUpdateQuickLinkSocialProfilesV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateQuickLinkSocialProfilesV1Response, error) {
+	rsp, err := c.EcommerceUpdateQuickLinkSocialProfilesV1(ctx, storeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateQuickLinkSocialProfilesV1Response(rsp)
+}
+
 // EcommerceListSalesChannelsV1WithResponse List sales channels
 //
 // List a store's active sales channels with their full metadata.
@@ -140398,6 +141803,46 @@ func (c *ClientWithResponses) EcommerceUpdateAShippingRateV1WithResponse(ctx con
 		return nil, err
 	}
 	return ParseEcommerceUpdateAShippingRateV1Response(rsp)
+}
+
+// EcommerceSetStoreTaxModelV1WithBodyWithResponse Set store tax model
+//
+// Set how the store collects tax: `included_in_product_price` (the shopper pays the product price and
+// the tax is part of it) or `calculated_on_top` (tax is added as a separate line at checkout). It
+// applies to the rates of the store's tax regions; shoppers outside every region pay no tax either
+// way. Open checkouts pick up the change when their items, address, discounts or shipping change;
+// placed orders keep their totals. Returns the store details after the change. 403: delegated access
+// cannot change the tax model.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-model (the `EcommerceSetStoreTaxModelV1` operationId).
+func (c *ClientWithResponses) EcommerceSetStoreTaxModelV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceSetStoreTaxModelV1Response, error) {
+	rsp, err := c.EcommerceSetStoreTaxModelV1WithBody(ctx, storeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceSetStoreTaxModelV1Response(rsp)
+}
+
+// EcommerceSetStoreTaxModelV1WithResponse Set store tax model
+//
+// Set how the store collects tax: `included_in_product_price` (the shopper pays the product price and
+// the tax is part of it) or `calculated_on_top` (tax is added as a separate line at checkout). It
+// applies to the rates of the store's tax regions; shoppers outside every region pay no tax either
+// way. Open checkouts pick up the change when their items, address, discounts or shipping change;
+// placed orders keep their totals. Returns the store details after the change. 403: delegated access
+// cannot change the tax model.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/tax-model (the `EcommerceSetStoreTaxModelV1` operationId).
+func (c *ClientWithResponses) EcommerceSetStoreTaxModelV1WithResponse(ctx context.Context, storeId string, body EcommerceSetStoreTaxModelV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceSetStoreTaxModelV1Response, error) {
+	rsp, err := c.EcommerceSetStoreTaxModelV1(ctx, storeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceSetStoreTaxModelV1Response(rsp)
 }
 
 // EcommerceListTaxRegionsV1WithResponse List tax regions
@@ -158112,6 +159557,121 @@ func ParseEcommerceDeleteStoreV1Response(rsp *http.Response) (*EcommerceDeleteSt
 	return response, nil
 }
 
+// ParseEcommerceUpdateStoreV1Response parses an HTTP response from a EcommerceUpdateStoreV1WithResponse call
+func ParseEcommerceUpdateStoreV1Response(rsp *http.Response) (*EcommerceUpdateStoreV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceUpdateStoreV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1StoreStoreUpdateResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceUpdateStoreSettingsV1Response parses an HTTP response from a EcommerceUpdateStoreSettingsV1WithResponse call
+func ParseEcommerceUpdateStoreSettingsV1Response(rsp *http.Response) (*EcommerceUpdateStoreSettingsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceUpdateStoreSettingsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1StoreStoreDetailsResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseEcommerceListDiscountsV1Response parses an HTTP response from a EcommerceListDiscountsV1WithResponse call
 func ParseEcommerceListDiscountsV1Response(rsp *http.Response) (*EcommerceListDiscountsV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -159496,6 +161056,100 @@ func ParseEcommerceDeleteAProductVariantV1Response(rsp *http.Response) (*Ecommer
 	return response, nil
 }
 
+// ParseEcommerceGetQuickLinkSocialProfilesV1Response parses an HTTP response from a EcommerceGetQuickLinkSocialProfilesV1WithResponse call
+func ParseEcommerceGetQuickLinkSocialProfilesV1Response(rsp *http.Response) (*EcommerceGetQuickLinkSocialProfilesV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceGetQuickLinkSocialProfilesV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1StoreSocialProfilesResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceUpdateQuickLinkSocialProfilesV1Response parses an HTTP response from a EcommerceUpdateQuickLinkSocialProfilesV1WithResponse call
+func ParseEcommerceUpdateQuickLinkSocialProfilesV1Response(rsp *http.Response) (*EcommerceUpdateQuickLinkSocialProfilesV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceUpdateQuickLinkSocialProfilesV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1StoreSocialProfilesResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseEcommerceListSalesChannelsV1Response parses an HTTP response from a EcommerceListSalesChannelsV1WithResponse call
 func ParseEcommerceListSalesChannelsV1Response(rsp *http.Response) (*EcommerceListSalesChannelsV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -160242,6 +161896,60 @@ func ParseEcommerceUpdateAShippingRateV1Response(rsp *http.Response) (*Ecommerce
 			headers.RetryAfter = &value
 		}
 		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceSetStoreTaxModelV1Response parses an HTTP response from a EcommerceSetStoreTaxModelV1WithResponse call
+func ParseEcommerceSetStoreTaxModelV1Response(rsp *http.Response) (*EcommerceSetStoreTaxModelV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceSetStoreTaxModelV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1StoreStoreDetailsResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
 	}
 
 	return response, nil

@@ -17,4 +17,9 @@ func init() {
 	GroupCmd.AddCommand(DeleteCmd)
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(MetadataCmd)
+	GroupCmd.AddCommand(QuickLinkSocialProfilesCmd)
+	GroupCmd.AddCommand(SetTaxModelCmd)
+	GroupCmd.AddCommand(UpdateCmd)
+	GroupCmd.AddCommand(UpdateQuickLinkSocialProfilesCmd)
+	GroupCmd.AddCommand(UpdateSettingsCmd)
 }

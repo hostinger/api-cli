@@ -33,4 +33,9 @@ hostinger ecommerce stores [flags]
 * [hostinger ecommerce stores delete](hostinger_ecommerce_stores_delete.md)	 - Delete store
 * [hostinger ecommerce stores list](hostinger_ecommerce_stores_list.md)	 - Get stores
 * [hostinger ecommerce stores metadata](hostinger_ecommerce_stores_metadata.md)	 - Get store metadata
+* [hostinger ecommerce stores quick-link-social-profiles](hostinger_ecommerce_stores_quick-link-social-profiles.md)	 - Get Quick Link social profiles
+* [hostinger ecommerce stores set-tax-model](hostinger_ecommerce_stores_set-tax-model.md)	 - Set store tax model
+* [hostinger ecommerce stores update](hostinger_ecommerce_stores_update.md)	 - Update store
+* [hostinger ecommerce stores update-quick-link-social-profiles](hostinger_ecommerce_stores_update-quick-link-social-profiles.md)	 - Update Quick Link social profiles
+* [hostinger ecommerce stores update-settings](hostinger_ecommerce_stores_update-settings.md)	 - Update store settings
 

@@ -1149,6 +1149,11 @@
     "method": "GET",
     "path": "/api/ecommerce/v1/stores/{store_id}/integrations/printful/connection"
   },
+  "ecommerce_getQuickLinkSocialProfilesV1": {
+    "command": "hostinger ecommerce stores quick-link-social-profiles",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles"
+  },
   "ecommerce_getStoreMetadataV1": {
     "command": "hostinger ecommerce stores metadata",
     "method": "GET",
@@ -1259,6 +1264,11 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/shipping"
   },
+  "ecommerce_setStoreTaxModelV1": {
+    "command": "hostinger ecommerce stores set-tax-model",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/tax-model"
+  },
   "ecommerce_sortAllProductsV1": {
     "command": "hostinger ecommerce products sort-all",
     "method": "POST",
@@ -1299,10 +1309,25 @@
     "method": "PATCH",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/batch"
   },
+  "ecommerce_updateQuickLinkSocialProfilesV1": {
+    "command": "hostinger ecommerce stores update-quick-link-social-profiles",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles"
+  },
   "ecommerce_updateSalesChannelV1": {
     "command": "hostinger ecommerce sales-channels update",
     "method": "PATCH",
     "path": "/api/ecommerce/v1/stores/{store_id}/sales-channels/{sales_channel_id}"
+  },
+  "ecommerce_updateStoreSettingsV1": {
+    "command": "hostinger ecommerce stores update-settings",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}/details"
+  },
+  "ecommerce_updateStoreV1": {
+    "command": "hostinger ecommerce stores update",
+    "method": "PATCH",
+    "path": "/api/ecommerce/v1/stores/{store_id}"
   },
   "ecommerce_uploadAndAttachAProductImageV1": {
     "command": "hostinger ecommerce products upload-and-attach-image",
