@@ -1376,6 +1376,51 @@ func (e EcommerceV1StoreStoreRequestSalesChannelType) Valid() bool {
 	}
 }
 
+// Defines values for EcommerceV1WebhookSendTestRequestType.
+const (
+	EcommerceV1WebhookSendTestRequestTypeFulfillmentCancelled EcommerceV1WebhookSendTestRequestType = "fulfillment.cancelled"
+	EcommerceV1WebhookSendTestRequestTypeFulfillmentCreated   EcommerceV1WebhookSendTestRequestType = "fulfillment.created"
+	EcommerceV1WebhookSendTestRequestTypeFulfillmentUpdated   EcommerceV1WebhookSendTestRequestType = "fulfillment.updated"
+	EcommerceV1WebhookSendTestRequestTypeOrderCancelled       EcommerceV1WebhookSendTestRequestType = "order.cancelled"
+	EcommerceV1WebhookSendTestRequestTypeOrderFulfilled       EcommerceV1WebhookSendTestRequestType = "order.fulfilled"
+	EcommerceV1WebhookSendTestRequestTypeOrderPaid            EcommerceV1WebhookSendTestRequestType = "order.paid"
+	EcommerceV1WebhookSendTestRequestTypeOrderPlaced          EcommerceV1WebhookSendTestRequestType = "order.placed"
+	EcommerceV1WebhookSendTestRequestTypeOrderRefunded        EcommerceV1WebhookSendTestRequestType = "order.refunded"
+	EcommerceV1WebhookSendTestRequestTypeProductCreated       EcommerceV1WebhookSendTestRequestType = "product.created"
+	EcommerceV1WebhookSendTestRequestTypeProductDeleted       EcommerceV1WebhookSendTestRequestType = "product.deleted"
+	EcommerceV1WebhookSendTestRequestTypeProductUpdated       EcommerceV1WebhookSendTestRequestType = "product.updated"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1WebhookSendTestRequestType enum.
+func (e EcommerceV1WebhookSendTestRequestType) Valid() bool {
+	switch e {
+	case EcommerceV1WebhookSendTestRequestTypeFulfillmentCancelled:
+		return true
+	case EcommerceV1WebhookSendTestRequestTypeFulfillmentCreated:
+		return true
+	case EcommerceV1WebhookSendTestRequestTypeFulfillmentUpdated:
+		return true
+	case EcommerceV1WebhookSendTestRequestTypeOrderCancelled:
+		return true
+	case EcommerceV1WebhookSendTestRequestTypeOrderFulfilled:
+		return true
+	case EcommerceV1WebhookSendTestRequestTypeOrderPaid:
+		return true
+	case EcommerceV1WebhookSendTestRequestTypeOrderPlaced:
+		return true
+	case EcommerceV1WebhookSendTestRequestTypeOrderRefunded:
+		return true
+	case EcommerceV1WebhookSendTestRequestTypeProductCreated:
+		return true
+	case EcommerceV1WebhookSendTestRequestTypeProductDeleted:
+		return true
+	case EcommerceV1WebhookSendTestRequestTypeProductUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EcommerceV1WebhookStoreRequestEvents.
 const (
 	EcommerceV1WebhookStoreRequestEventsFulfillmentCancelled EcommerceV1WebhookStoreRequestEvents = "fulfillment.cancelled"
@@ -1466,6 +1511,156 @@ func (e EcommerceV1WebhookUpdateRequestEvents) Valid() bool {
 	}
 }
 
+// Defines values for EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType.
+const (
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeFulfillmentCancelled EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType = "fulfillment.cancelled"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeFulfillmentCreated   EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType = "fulfillment.created"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeFulfillmentUpdated   EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType = "fulfillment.updated"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeOrderCancelled       EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType = "order.cancelled"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeOrderFulfilled       EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType = "order.fulfilled"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeOrderPaid            EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType = "order.paid"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeOrderPlaced          EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType = "order.placed"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeOrderRefunded        EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType = "order.refunded"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeProductCreated       EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType = "product.created"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeProductDeleted       EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType = "product.deleted"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeProductUpdated       EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType = "product.updated"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType enum.
+func (e EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType) Valid() bool {
+	switch e {
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeFulfillmentCancelled:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeFulfillmentCreated:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeFulfillmentUpdated:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeOrderCancelled:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeOrderFulfilled:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeOrderPaid:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeOrderPlaced:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeOrderRefunded:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeProductCreated:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeProductDeleted:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventTypeProductUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatus.
+const (
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatusCancelled EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatus = "cancelled"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatusDead      EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatus = "dead"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatusInFlight  EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatus = "in_flight"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatusPending   EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatus = "pending"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatusRetrying  EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatus = "retrying"
+	EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatusSucceeded EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatus = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatus enum.
+func (e EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatus) Valid() bool {
+	switch e {
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatusCancelled:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatusDead:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatusInFlight:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatusPending:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatusRetrying:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatusSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1WebhookWebhookDeliveryResourceEventType.
+const (
+	EcommerceV1WebhookWebhookDeliveryResourceEventTypeFulfillmentCancelled EcommerceV1WebhookWebhookDeliveryResourceEventType = "fulfillment.cancelled"
+	EcommerceV1WebhookWebhookDeliveryResourceEventTypeFulfillmentCreated   EcommerceV1WebhookWebhookDeliveryResourceEventType = "fulfillment.created"
+	EcommerceV1WebhookWebhookDeliveryResourceEventTypeFulfillmentUpdated   EcommerceV1WebhookWebhookDeliveryResourceEventType = "fulfillment.updated"
+	EcommerceV1WebhookWebhookDeliveryResourceEventTypeOrderCancelled       EcommerceV1WebhookWebhookDeliveryResourceEventType = "order.cancelled"
+	EcommerceV1WebhookWebhookDeliveryResourceEventTypeOrderFulfilled       EcommerceV1WebhookWebhookDeliveryResourceEventType = "order.fulfilled"
+	EcommerceV1WebhookWebhookDeliveryResourceEventTypeOrderPaid            EcommerceV1WebhookWebhookDeliveryResourceEventType = "order.paid"
+	EcommerceV1WebhookWebhookDeliveryResourceEventTypeOrderPlaced          EcommerceV1WebhookWebhookDeliveryResourceEventType = "order.placed"
+	EcommerceV1WebhookWebhookDeliveryResourceEventTypeOrderRefunded        EcommerceV1WebhookWebhookDeliveryResourceEventType = "order.refunded"
+	EcommerceV1WebhookWebhookDeliveryResourceEventTypeProductCreated       EcommerceV1WebhookWebhookDeliveryResourceEventType = "product.created"
+	EcommerceV1WebhookWebhookDeliveryResourceEventTypeProductDeleted       EcommerceV1WebhookWebhookDeliveryResourceEventType = "product.deleted"
+	EcommerceV1WebhookWebhookDeliveryResourceEventTypeProductUpdated       EcommerceV1WebhookWebhookDeliveryResourceEventType = "product.updated"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1WebhookWebhookDeliveryResourceEventType enum.
+func (e EcommerceV1WebhookWebhookDeliveryResourceEventType) Valid() bool {
+	switch e {
+	case EcommerceV1WebhookWebhookDeliveryResourceEventTypeFulfillmentCancelled:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceEventTypeFulfillmentCreated:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceEventTypeFulfillmentUpdated:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceEventTypeOrderCancelled:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceEventTypeOrderFulfilled:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceEventTypeOrderPaid:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceEventTypeOrderPlaced:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceEventTypeOrderRefunded:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceEventTypeProductCreated:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceEventTypeProductDeleted:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceEventTypeProductUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1WebhookWebhookDeliveryResourceStatus.
+const (
+	EcommerceV1WebhookWebhookDeliveryResourceStatusCancelled EcommerceV1WebhookWebhookDeliveryResourceStatus = "cancelled"
+	EcommerceV1WebhookWebhookDeliveryResourceStatusDead      EcommerceV1WebhookWebhookDeliveryResourceStatus = "dead"
+	EcommerceV1WebhookWebhookDeliveryResourceStatusInFlight  EcommerceV1WebhookWebhookDeliveryResourceStatus = "in_flight"
+	EcommerceV1WebhookWebhookDeliveryResourceStatusPending   EcommerceV1WebhookWebhookDeliveryResourceStatus = "pending"
+	EcommerceV1WebhookWebhookDeliveryResourceStatusRetrying  EcommerceV1WebhookWebhookDeliveryResourceStatus = "retrying"
+	EcommerceV1WebhookWebhookDeliveryResourceStatusSucceeded EcommerceV1WebhookWebhookDeliveryResourceStatus = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1WebhookWebhookDeliveryResourceStatus enum.
+func (e EcommerceV1WebhookWebhookDeliveryResourceStatus) Valid() bool {
+	switch e {
+	case EcommerceV1WebhookWebhookDeliveryResourceStatusCancelled:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceStatusDead:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceStatusInFlight:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceStatusPending:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceStatusRetrying:
+		return true
+	case EcommerceV1WebhookWebhookDeliveryResourceStatusSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EcommerceV1WebhookWebhookEndpointResourceDisabledReason.
 const (
 	MerchantDisabled EcommerceV1WebhookWebhookEndpointResourceDisabledReason = "merchant_disabled"
@@ -1535,6 +1730,96 @@ func (e EcommerceV1WebhookWebhookEndpointResourceEvents) Valid() bool {
 	case EcommerceV1WebhookWebhookEndpointResourceEventsProductDeleted:
 		return true
 	case EcommerceV1WebhookWebhookEndpointResourceEventsProductUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1WebhookWebhookEnvelopeResourceType.
+const (
+	EcommerceV1WebhookWebhookEnvelopeResourceTypeFulfillmentCancelled EcommerceV1WebhookWebhookEnvelopeResourceType = "fulfillment.cancelled"
+	EcommerceV1WebhookWebhookEnvelopeResourceTypeFulfillmentCreated   EcommerceV1WebhookWebhookEnvelopeResourceType = "fulfillment.created"
+	EcommerceV1WebhookWebhookEnvelopeResourceTypeFulfillmentUpdated   EcommerceV1WebhookWebhookEnvelopeResourceType = "fulfillment.updated"
+	EcommerceV1WebhookWebhookEnvelopeResourceTypeOrderCancelled       EcommerceV1WebhookWebhookEnvelopeResourceType = "order.cancelled"
+	EcommerceV1WebhookWebhookEnvelopeResourceTypeOrderFulfilled       EcommerceV1WebhookWebhookEnvelopeResourceType = "order.fulfilled"
+	EcommerceV1WebhookWebhookEnvelopeResourceTypeOrderPaid            EcommerceV1WebhookWebhookEnvelopeResourceType = "order.paid"
+	EcommerceV1WebhookWebhookEnvelopeResourceTypeOrderPlaced          EcommerceV1WebhookWebhookEnvelopeResourceType = "order.placed"
+	EcommerceV1WebhookWebhookEnvelopeResourceTypeOrderRefunded        EcommerceV1WebhookWebhookEnvelopeResourceType = "order.refunded"
+	EcommerceV1WebhookWebhookEnvelopeResourceTypeProductCreated       EcommerceV1WebhookWebhookEnvelopeResourceType = "product.created"
+	EcommerceV1WebhookWebhookEnvelopeResourceTypeProductDeleted       EcommerceV1WebhookWebhookEnvelopeResourceType = "product.deleted"
+	EcommerceV1WebhookWebhookEnvelopeResourceTypeProductUpdated       EcommerceV1WebhookWebhookEnvelopeResourceType = "product.updated"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1WebhookWebhookEnvelopeResourceType enum.
+func (e EcommerceV1WebhookWebhookEnvelopeResourceType) Valid() bool {
+	switch e {
+	case EcommerceV1WebhookWebhookEnvelopeResourceTypeFulfillmentCancelled:
+		return true
+	case EcommerceV1WebhookWebhookEnvelopeResourceTypeFulfillmentCreated:
+		return true
+	case EcommerceV1WebhookWebhookEnvelopeResourceTypeFulfillmentUpdated:
+		return true
+	case EcommerceV1WebhookWebhookEnvelopeResourceTypeOrderCancelled:
+		return true
+	case EcommerceV1WebhookWebhookEnvelopeResourceTypeOrderFulfilled:
+		return true
+	case EcommerceV1WebhookWebhookEnvelopeResourceTypeOrderPaid:
+		return true
+	case EcommerceV1WebhookWebhookEnvelopeResourceTypeOrderPlaced:
+		return true
+	case EcommerceV1WebhookWebhookEnvelopeResourceTypeOrderRefunded:
+		return true
+	case EcommerceV1WebhookWebhookEnvelopeResourceTypeProductCreated:
+		return true
+	case EcommerceV1WebhookWebhookEnvelopeResourceTypeProductDeleted:
+		return true
+	case EcommerceV1WebhookWebhookEnvelopeResourceTypeProductUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1WebhookWebhookTestResourceTestEventType.
+const (
+	EcommerceV1WebhookWebhookTestResourceTestEventTypeFulfillmentCancelled EcommerceV1WebhookWebhookTestResourceTestEventType = "fulfillment.cancelled"
+	EcommerceV1WebhookWebhookTestResourceTestEventTypeFulfillmentCreated   EcommerceV1WebhookWebhookTestResourceTestEventType = "fulfillment.created"
+	EcommerceV1WebhookWebhookTestResourceTestEventTypeFulfillmentUpdated   EcommerceV1WebhookWebhookTestResourceTestEventType = "fulfillment.updated"
+	EcommerceV1WebhookWebhookTestResourceTestEventTypeOrderCancelled       EcommerceV1WebhookWebhookTestResourceTestEventType = "order.cancelled"
+	EcommerceV1WebhookWebhookTestResourceTestEventTypeOrderFulfilled       EcommerceV1WebhookWebhookTestResourceTestEventType = "order.fulfilled"
+	EcommerceV1WebhookWebhookTestResourceTestEventTypeOrderPaid            EcommerceV1WebhookWebhookTestResourceTestEventType = "order.paid"
+	EcommerceV1WebhookWebhookTestResourceTestEventTypeOrderPlaced          EcommerceV1WebhookWebhookTestResourceTestEventType = "order.placed"
+	EcommerceV1WebhookWebhookTestResourceTestEventTypeOrderRefunded        EcommerceV1WebhookWebhookTestResourceTestEventType = "order.refunded"
+	EcommerceV1WebhookWebhookTestResourceTestEventTypeProductCreated       EcommerceV1WebhookWebhookTestResourceTestEventType = "product.created"
+	EcommerceV1WebhookWebhookTestResourceTestEventTypeProductDeleted       EcommerceV1WebhookWebhookTestResourceTestEventType = "product.deleted"
+	EcommerceV1WebhookWebhookTestResourceTestEventTypeProductUpdated       EcommerceV1WebhookWebhookTestResourceTestEventType = "product.updated"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1WebhookWebhookTestResourceTestEventType enum.
+func (e EcommerceV1WebhookWebhookTestResourceTestEventType) Valid() bool {
+	switch e {
+	case EcommerceV1WebhookWebhookTestResourceTestEventTypeFulfillmentCancelled:
+		return true
+	case EcommerceV1WebhookWebhookTestResourceTestEventTypeFulfillmentCreated:
+		return true
+	case EcommerceV1WebhookWebhookTestResourceTestEventTypeFulfillmentUpdated:
+		return true
+	case EcommerceV1WebhookWebhookTestResourceTestEventTypeOrderCancelled:
+		return true
+	case EcommerceV1WebhookWebhookTestResourceTestEventTypeOrderFulfilled:
+		return true
+	case EcommerceV1WebhookWebhookTestResourceTestEventTypeOrderPaid:
+		return true
+	case EcommerceV1WebhookWebhookTestResourceTestEventTypeOrderPlaced:
+		return true
+	case EcommerceV1WebhookWebhookTestResourceTestEventTypeOrderRefunded:
+		return true
+	case EcommerceV1WebhookWebhookTestResourceTestEventTypeProductCreated:
+		return true
+	case EcommerceV1WebhookWebhookTestResourceTestEventTypeProductDeleted:
+		return true
+	case EcommerceV1WebhookWebhookTestResourceTestEventTypeProductUpdated:
 		return true
 	default:
 		return false
@@ -7475,6 +7760,51 @@ func (e EcommerceListProductsV1ParamsInclude) Valid() bool {
 	case Media:
 		return true
 	case Variants:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceListEcommerceWebhookSamplesV1ParamsType.
+const (
+	EcommerceListEcommerceWebhookSamplesV1ParamsTypeFulfillmentCancelled EcommerceListEcommerceWebhookSamplesV1ParamsType = "fulfillment.cancelled"
+	EcommerceListEcommerceWebhookSamplesV1ParamsTypeFulfillmentCreated   EcommerceListEcommerceWebhookSamplesV1ParamsType = "fulfillment.created"
+	EcommerceListEcommerceWebhookSamplesV1ParamsTypeFulfillmentUpdated   EcommerceListEcommerceWebhookSamplesV1ParamsType = "fulfillment.updated"
+	EcommerceListEcommerceWebhookSamplesV1ParamsTypeOrderCancelled       EcommerceListEcommerceWebhookSamplesV1ParamsType = "order.cancelled"
+	EcommerceListEcommerceWebhookSamplesV1ParamsTypeOrderFulfilled       EcommerceListEcommerceWebhookSamplesV1ParamsType = "order.fulfilled"
+	EcommerceListEcommerceWebhookSamplesV1ParamsTypeOrderPaid            EcommerceListEcommerceWebhookSamplesV1ParamsType = "order.paid"
+	EcommerceListEcommerceWebhookSamplesV1ParamsTypeOrderPlaced          EcommerceListEcommerceWebhookSamplesV1ParamsType = "order.placed"
+	EcommerceListEcommerceWebhookSamplesV1ParamsTypeOrderRefunded        EcommerceListEcommerceWebhookSamplesV1ParamsType = "order.refunded"
+	EcommerceListEcommerceWebhookSamplesV1ParamsTypeProductCreated       EcommerceListEcommerceWebhookSamplesV1ParamsType = "product.created"
+	EcommerceListEcommerceWebhookSamplesV1ParamsTypeProductDeleted       EcommerceListEcommerceWebhookSamplesV1ParamsType = "product.deleted"
+	EcommerceListEcommerceWebhookSamplesV1ParamsTypeProductUpdated       EcommerceListEcommerceWebhookSamplesV1ParamsType = "product.updated"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceListEcommerceWebhookSamplesV1ParamsType enum.
+func (e EcommerceListEcommerceWebhookSamplesV1ParamsType) Valid() bool {
+	switch e {
+	case EcommerceListEcommerceWebhookSamplesV1ParamsTypeFulfillmentCancelled:
+		return true
+	case EcommerceListEcommerceWebhookSamplesV1ParamsTypeFulfillmentCreated:
+		return true
+	case EcommerceListEcommerceWebhookSamplesV1ParamsTypeFulfillmentUpdated:
+		return true
+	case EcommerceListEcommerceWebhookSamplesV1ParamsTypeOrderCancelled:
+		return true
+	case EcommerceListEcommerceWebhookSamplesV1ParamsTypeOrderFulfilled:
+		return true
+	case EcommerceListEcommerceWebhookSamplesV1ParamsTypeOrderPaid:
+		return true
+	case EcommerceListEcommerceWebhookSamplesV1ParamsTypeOrderPlaced:
+		return true
+	case EcommerceListEcommerceWebhookSamplesV1ParamsTypeOrderRefunded:
+		return true
+	case EcommerceListEcommerceWebhookSamplesV1ParamsTypeProductCreated:
+		return true
+	case EcommerceListEcommerceWebhookSamplesV1ParamsTypeProductDeleted:
+		return true
+	case EcommerceListEcommerceWebhookSamplesV1ParamsTypeProductUpdated:
 		return true
 	default:
 		return false
@@ -13592,6 +13922,19 @@ type EcommerceV1VariantVariantResponseResource struct {
 	Data *EcommerceV1VariantVariantResource `json:"data,omitempty"`
 }
 
+// EcommerceV1WebhookSendTestRequest defines model for Ecommerce.V1.Webhook.SendTestRequest.
+type EcommerceV1WebhookSendTestRequest struct {
+	// Type Event type of the test event; any catalog type. Defaults to the endpoint's first subscribed type.
+	//
+	// Example: order.placed
+	Type *EcommerceV1WebhookSendTestRequestType `json:"type,omitempty"`
+}
+
+// EcommerceV1WebhookSendTestRequestType Event type of the test event; any catalog type. Defaults to the endpoint's first subscribed type.
+//
+// Example: order.placed
+type EcommerceV1WebhookSendTestRequestType string
+
 // EcommerceV1WebhookStoreRequest defines model for Ecommerce.V1.Webhook.StoreRequest.
 type EcommerceV1WebhookStoreRequest struct {
 	// Events Event types to subscribe to.
@@ -13683,6 +14026,129 @@ type EcommerceV1WebhookWebhookCreationResource struct {
 	Secret string `json:"secret"`
 }
 
+// EcommerceV1WebhookWebhookDeliveryAttemptResource defines model for Ecommerce.V1.Webhook.WebhookDeliveryAttemptResource.
+type EcommerceV1WebhookWebhookDeliveryAttemptResource struct {
+	// AttemptNumber Example: 1
+	AttemptNumber int       `json:"attempt_number"`
+	CreatedAt     time.Time `json:"created_at"`
+
+	// DurationMs Example: 120
+	DurationMs int `json:"duration_ms"`
+
+	// Error Null when the receiver answered 2xx; otherwise the failure code.
+	Error *string `json:"error"`
+
+	// Id Example: whatt_01J8Z5F8W9K8M4A7B3C2D1E0FG
+	Id string `json:"id"`
+
+	// ResponseBody First 2048 bytes of the receiver response; null when absent or after payload expiry.
+	ResponseBody *string `json:"response_body"`
+
+	// StatusCode Receiver HTTP status; null without a receiver response.
+	//
+	// Example: 200
+	StatusCode *int `json:"status_code"`
+}
+
+// EcommerceV1WebhookWebhookDeliveryCollection Array of [`Ecommerce.V1.Webhook.WebhookDeliveryResource`](#model/ecommercev1webhookwebhookdeliveryresource)
+type EcommerceV1WebhookWebhookDeliveryCollection = []EcommerceV1WebhookWebhookDeliveryResource
+
+// EcommerceV1WebhookWebhookDeliveryDetailResource defines model for Ecommerce.V1.Webhook.WebhookDeliveryDetailResource.
+type EcommerceV1WebhookWebhookDeliveryDetailResource struct {
+	// Delivery The delivery with every attempt in order, first attempt first.
+	Delivery struct {
+		AttemptCount int                                                 `json:"attempt_count"`
+		Attempts     *[]EcommerceV1WebhookWebhookDeliveryAttemptResource `json:"attempts,omitempty"`
+
+		// CancellationReason Why the delivery stopped without being sent; a local decision, not a receiver failure.
+		CancellationReason *string    `json:"cancellation_reason"`
+		CancelledAt        *time.Time `json:"cancelled_at"`
+		CompletedAt        *time.Time `json:"completed_at"`
+		CreatedAt          time.Time  `json:"created_at"`
+
+		// EndpointId Example: whep_01J8Z5F8W9K8M4A7B3C2D1E0FG
+		EndpointId string `json:"endpoint_id"`
+
+		// EventId Event ID; equal to the `webhook-id` header and the envelope `id`.
+		//
+		// Example: msg_01J8Z5F8W9K8M4A7B3C2D1E0FG
+		EventId         string    `json:"event_id"`
+		EventOccurredAt time.Time `json:"event_occurred_at"`
+
+		// EventType Example: order.placed
+		EventType EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType `json:"event_type"`
+
+		// Id Example: whdel_01J8Z5F8W9K8M4A7B3C2D1E0FG
+		Id string `json:"id"`
+
+		// LastError Latest attempt failure code, or `retry_window_exhausted`; null before any failure and after success. `receiver_http_<status>`: the receiver answered with that non-2xx status.
+		LastError *string `json:"last_error"`
+
+		// NextAttemptAt When the next attempt is due; null unless pending or retrying.
+		NextAttemptAt *time.Time `json:"next_attempt_at"`
+
+		// PayloadExpiresAt After this time the payload and response snippets are cleared; audit metadata remains.
+		PayloadExpiresAt time.Time                                                     `json:"payload_expires_at"`
+		Status           EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatus `json:"status"`
+
+		// Truncated True when the delivered body was a pointer to the frozen payload; read the full payload with the event payload operation.
+		Truncated bool      `json:"truncated"`
+		UpdatedAt time.Time `json:"updated_at"`
+	} `json:"delivery"`
+}
+
+// EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType Example: order.placed
+type EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryEventType string
+
+// EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatus defines model for EcommerceV1WebhookWebhookDeliveryDetailResource.Delivery.Status.
+type EcommerceV1WebhookWebhookDeliveryDetailResourceDeliveryStatus string
+
+// EcommerceV1WebhookWebhookDeliveryResource defines model for Ecommerce.V1.Webhook.WebhookDeliveryResource.
+type EcommerceV1WebhookWebhookDeliveryResource struct {
+	AttemptCount int `json:"attempt_count"`
+
+	// CancellationReason Why the delivery stopped without being sent; a local decision, not a receiver failure.
+	CancellationReason *string    `json:"cancellation_reason"`
+	CancelledAt        *time.Time `json:"cancelled_at"`
+	CompletedAt        *time.Time `json:"completed_at"`
+	CreatedAt          time.Time  `json:"created_at"`
+
+	// EndpointId Example: whep_01J8Z5F8W9K8M4A7B3C2D1E0FG
+	EndpointId string `json:"endpoint_id"`
+
+	// EventId Event ID; equal to the `webhook-id` header and the envelope `id`.
+	//
+	// Example: msg_01J8Z5F8W9K8M4A7B3C2D1E0FG
+	EventId         string    `json:"event_id"`
+	EventOccurredAt time.Time `json:"event_occurred_at"`
+
+	// EventType Example: order.placed
+	EventType EcommerceV1WebhookWebhookDeliveryResourceEventType `json:"event_type"`
+
+	// Id Example: whdel_01J8Z5F8W9K8M4A7B3C2D1E0FG
+	Id string `json:"id"`
+
+	// LastError Latest attempt failure code, or `retry_window_exhausted`; null before any failure and after success. `receiver_http_<status>`: the receiver answered with that non-2xx status.
+	LastError *string `json:"last_error"`
+
+	// NextAttemptAt When the next attempt is due; null unless pending or retrying.
+	NextAttemptAt *time.Time `json:"next_attempt_at"`
+
+	// PayloadExpiresAt After this time the payload and response snippets are cleared; audit metadata remains.
+	PayloadExpiresAt time.Time                                       `json:"payload_expires_at"`
+	Status           EcommerceV1WebhookWebhookDeliveryResourceStatus `json:"status"`
+
+	// Truncated True when the delivered body was a pointer to the frozen payload; read the full payload with the event payload operation.
+	Truncated bool      `json:"truncated"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// EcommerceV1WebhookWebhookDeliveryResourceEventType Example: order.placed
+type EcommerceV1WebhookWebhookDeliveryResourceEventType string
+
+// EcommerceV1WebhookWebhookDeliveryResourceStatus defines model for EcommerceV1WebhookWebhookDeliveryResource.Status.
+type EcommerceV1WebhookWebhookDeliveryResourceStatus string
+
 // EcommerceV1WebhookWebhookEndpointResource defines model for Ecommerce.V1.Webhook.WebhookEndpointResource.
 type EcommerceV1WebhookWebhookEndpointResource struct {
 	CreatedAt  time.Time  `json:"created_at"`
@@ -13747,6 +14213,45 @@ type EcommerceV1WebhookWebhookEndpointResourceDisabledReason string
 // EcommerceV1WebhookWebhookEndpointResourceEvents defines model for EcommerceV1WebhookWebhookEndpointResource.Events.
 type EcommerceV1WebhookWebhookEndpointResourceEvents string
 
+// EcommerceV1WebhookWebhookEnvelopeResource A webhook event envelope, as delivered in the request body.
+type EcommerceV1WebhookWebhookEnvelopeResource struct {
+	// Data The event object: `order`, `fulfillment` or `product`, keyed by its kind.
+	Data map[string]any `json:"data"`
+
+	// Id Event ID; equal to the `webhook-id` header. Samples use the `msg_sample_` prefix.
+	//
+	// Example: msg_01J8Z5F8W9K8M4A7B3C2D1E0FG
+	Id         string    `json:"id"`
+	OccurredAt time.Time `json:"occurred_at"`
+
+	// OrderingKey Example: order:order_01J8Z5F8W9K8M4A7B3C2D1E0FG
+	OrderingKey string `json:"ordering_key"`
+
+	// SalesChannelId Order and fulfillment events: the order's sales channel, or null.
+	SalesChannelId *string `json:"sales_channel_id"`
+
+	// SalesChannelIds Product events: channels the product is visible on.
+	SalesChannelIds *[]string `json:"sales_channel_ids,omitempty"`
+
+	// SchemaVersion Example: 1
+	SchemaVersion string `json:"schema_version"`
+
+	// StoreId Example: store_01J8Z5F8W9K8M4A7B3C2D1E0FG
+	StoreId string `json:"store_id"`
+
+	// Type Example: order.placed
+	Type EcommerceV1WebhookWebhookEnvelopeResourceType `json:"type"`
+
+	// Version Example: 3
+	Version string `json:"version"`
+}
+
+// EcommerceV1WebhookWebhookEnvelopeResourceType Example: order.placed
+type EcommerceV1WebhookWebhookEnvelopeResourceType string
+
+// EcommerceV1WebhookWebhookEventPayloadResource The full event envelope captured when the event happened, returned byte for byte as medusa stored it.
+type EcommerceV1WebhookWebhookEventPayloadResource = EcommerceV1WebhookWebhookEnvelopeResource
+
 // EcommerceV1WebhookWebhookListResource defines model for Ecommerce.V1.Webhook.WebhookListResource.
 type EcommerceV1WebhookWebhookListResource struct {
 	Endpoints []EcommerceV1WebhookWebhookEndpointResource `json:"endpoints"`
@@ -13757,6 +14262,12 @@ type EcommerceV1WebhookWebhookResource struct {
 	Endpoint EcommerceV1WebhookWebhookEndpointResource `json:"endpoint"`
 }
 
+// EcommerceV1WebhookWebhookSampleListResource defines model for Ecommerce.V1.Webhook.WebhookSampleListResource.
+type EcommerceV1WebhookWebhookSampleListResource struct {
+	// Samples Unsigned event envelopes shaped like real deliveries, newest first, always with full `data`, returned byte for byte as medusa built them. Sample IDs have the `msg_sample_` prefix and are not stored.
+	Samples []EcommerceV1WebhookWebhookEnvelopeResource `json:"samples"`
+}
+
 // EcommerceV1WebhookWebhookSecretResource defines model for Ecommerce.V1.Webhook.WebhookSecretResource.
 type EcommerceV1WebhookWebhookSecretResource struct {
 	Endpoint EcommerceV1WebhookWebhookEndpointResource `json:"endpoint"`
@@ -13764,6 +14275,33 @@ type EcommerceV1WebhookWebhookSecretResource struct {
 	// Secret New whsec_ signing secret, returned only on create or rotation. Save securely.
 	Secret string `json:"secret"`
 }
+
+// EcommerceV1WebhookWebhookTestResource defines model for Ecommerce.V1.Webhook.WebhookTestResource.
+type EcommerceV1WebhookWebhookTestResource struct {
+	// Test The test result. HTTP 200 means the test ran, not that the receiver accepted it.
+	Test struct {
+		DurationMs int `json:"duration_ms"`
+
+		// Error Null only when the receiver answered 2xx. `receiver_http_<status>`: the receiver answered with that non-2xx status; `invocation_http_504` usually means it did not answer within 10 seconds. Treat an unknown code as a failure.
+		Error *string `json:"error"`
+
+		// EventId Test event ID (`msg_test_` prefix); equal to the `webhook-id` header.
+		EventId   string                                             `json:"event_id"`
+		EventType EcommerceV1WebhookWebhookTestResourceTestEventType `json:"event_type"`
+
+		// Payload The exact signed request body, as a JSON string. Not stored.
+		Payload string `json:"payload"`
+
+		// ResponseBody First 2048 bytes of the receiver response; null without a receiver response.
+		ResponseBody *string `json:"response_body"`
+
+		// StatusCode Receiver HTTP status; null without a receiver response.
+		StatusCode *int `json:"status_code"`
+	} `json:"test"`
+}
+
+// EcommerceV1WebhookWebhookTestResourceTestEventType defines model for EcommerceV1WebhookWebhookTestResource.Test.EventType.
+type EcommerceV1WebhookWebhookTestResourceTestEventType string
 
 // GPUV1ExposedServiceExposedServiceCollection Array of [`GPU.V1.ExposedService.ExposedServiceResource`](#model/gpuv1exposedserviceexposedserviceresource)
 type GPUV1ExposedServiceExposedServiceCollection = []GPUV1ExposedServiceExposedServiceResource
@@ -24404,6 +24942,24 @@ type EcommerceListProductVariantsV1Params struct {
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 }
 
+// EcommerceListEcommerceWebhookSamplesV1Params defines parameters for EcommerceListEcommerceWebhookSamplesV1.
+type EcommerceListEcommerceWebhookSamplesV1Params struct {
+	// Type Catalog event type to sample.
+	Type EcommerceListEcommerceWebhookSamplesV1ParamsType `form:"type" json:"type"`
+
+	// Limit Maximum samples to return (1-10, default 3). The static example is always a single sample.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// EcommerceListEcommerceWebhookSamplesV1ParamsType defines parameters for EcommerceListEcommerceWebhookSamplesV1.
+type EcommerceListEcommerceWebhookSamplesV1ParamsType string
+
+// EcommerceListEcommerceWebhookDeliveriesV1Params defines parameters for EcommerceListEcommerceWebhookDeliveriesV1.
+type EcommerceListEcommerceWebhookDeliveriesV1Params struct {
+	// Page Page number
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+}
+
 // HostingListAccountBackupRestoresV1Params defines parameters for HostingListAccountBackupRestoresV1.
 type HostingListAccountBackupRestoresV1Params struct {
 	// Types Filter by restore type, e.g. files,databases. Accepts a comma-separated list. When omitted, restores of every type are listed.
@@ -25465,6 +26021,9 @@ type EcommerceCreateAnEcommerceWebhookV1JSONRequestBody = EcommerceV1WebhookStor
 
 // EcommerceUpdateAnEcommerceWebhookV1JSONRequestBody defines body for EcommerceUpdateAnEcommerceWebhookV1 for application/json ContentType.
 type EcommerceUpdateAnEcommerceWebhookV1JSONRequestBody = EcommerceV1WebhookUpdateRequest
+
+// EcommerceSendATestEcommerceWebhookEventV1JSONRequestBody defines body for EcommerceSendATestEcommerceWebhookEventV1 for application/json ContentType.
+type EcommerceSendATestEcommerceWebhookEventV1JSONRequestBody = EcommerceV1WebhookSendTestRequest
 
 // GPUCreateInstanceV1JSONRequestBody defines body for GPUCreateInstanceV1 for application/json ContentType.
 type GPUCreateInstanceV1JSONRequestBody = GPUV1InstanceStoreRequest
@@ -30302,6 +30861,32 @@ type ClientInterface interface {
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks (the `EcommerceCreateAnEcommerceWebhookV1` operationId).
 	EcommerceCreateAnEcommerceWebhookV1(ctx context.Context, storeId string, body EcommerceCreateAnEcommerceWebhookV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// EcommerceGetAnEcommerceWebhookEventPayloadV1 Get an ecommerce webhook event payload
+	//
+	// Return the full event envelope captured when the event happened, byte for byte as stored. For a truncated
+	// delivery this is the full payload its pointer refers to. Never rebuilt from current product or order
+	// state. Payloads are kept for 30 days after the event; reading does not extend that. 404
+	// webhook_event_not_found. 410 webhook_payload_expired: the 30-day retention has ended. 503
+	// webhook_payload_unavailable: retry later. Errors return the upstream code in `message`, as
+	// `[Ecommerce:<code>] <reason>`.
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/events/{event_id}/payload (the `EcommerceGetAnEcommerceWebhookEventPayloadV1` operationId).
+	EcommerceGetAnEcommerceWebhookEventPayloadV1(ctx context.Context, storeId string, eventId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceListEcommerceWebhookSamplesV1 List ecommerce webhook samples
+	//
+	// Build example events of one type from the store's newest matching orders, fulfillments or products,
+	// shaped exactly like real deliveries, for setting up an integration. Orders match by state:
+	// `order.paid` by captured or refunded payment, `order.refunded` by refunded payment,
+	// `order.cancelled` by cancellation, `order.fulfilled` by fulfilled, shipped or returned fulfillment
+	// status; `fulfillment.cancelled` by cancelled fulfillments; `product.deleted` by deleted products,
+	// with only their ID. When nothing matches, returns one static example with this store's ID. Samples
+	// are unsigned and not stored: nothing is sent, no delivery history is added, and `data` is always
+	// complete.
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/samples (the `EcommerceListEcommerceWebhookSamplesV1` operationId).
+	EcommerceListEcommerceWebhookSamplesV1(ctx context.Context, storeId string, params *EcommerceListEcommerceWebhookSamplesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EcommerceDeleteAnEcommerceWebhookV1 Delete an ecommerce webhook
 	//
 	// Delete a subscription owned by your store, retaining delivery audit records.
@@ -30352,6 +30937,24 @@ type ClientInterface interface {
 	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} (the `EcommerceUpdateAnEcommerceWebhookV1` operationId).
 	EcommerceUpdateAnEcommerceWebhookV1(ctx context.Context, storeId string, endpointId string, body EcommerceUpdateAnEcommerceWebhookV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// EcommerceListEcommerceWebhookDeliveriesV1 List ecommerce webhook deliveries
+	//
+	// List an endpoint's deliveries, newest first, with their status, attempt count, latest error and
+	// cancellation reason. Deliveries are not ordered by event time and may repeat an event for a retry.
+	// Use it to see whether a receiver got an event and why a delivery failed.
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries (the `EcommerceListEcommerceWebhookDeliveriesV1` operationId).
+	EcommerceListEcommerceWebhookDeliveriesV1(ctx context.Context, storeId string, endpointId string, params *EcommerceListEcommerceWebhookDeliveriesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceGetAnEcommerceWebhookDeliveryV1 Get an ecommerce webhook delivery
+	//
+	// Return one delivery with every attempt: receiver status code, duration, the first 2048 bytes of the
+	// response and the failure code. 404 webhook_delivery_not_found. Errors return the upstream code in
+	// `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries/{delivery_id} (the `EcommerceGetAnEcommerceWebhookDeliveryV1` operationId).
+	EcommerceGetAnEcommerceWebhookDeliveryV1(ctx context.Context, storeId string, endpointId string, deliveryId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EcommerceRotateAnEcommerceWebhookSecretV1 Rotate an ecommerce webhook secret
 	//
 	// Explicitly rotate the signing secret of an enabled endpoint on an active store. Save the new secret
@@ -30365,6 +30968,38 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/rotate-secret (the `EcommerceRotateAnEcommerceWebhookSecretV1` operationId).
 	EcommerceRotateAnEcommerceWebhookSecretV1(ctx context.Context, storeId string, endpointId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceSendATestEcommerceWebhookEventV1WithBody Send a test ecommerce webhook event
+	//
+	// Send one signed test event with static example content to the endpoint's saved URL and return the
+	// receiver's answer with the exact payload sent. This is a real HTTP request that can trigger the
+	// receiver's automation. Signed like real deliveries, with every live signing secret. Disabled
+	// endpoints can be tested; testing never enables an endpoint, changes its health, retries, or adds
+	// delivery history. A receiver failure or timeout is reported in `test.error` with status 200. 409
+	// codes: webhook_endpoint_revoked, webhook_store_inactive. 429 webhook_test_rate_limited: ten tests
+	// per endpoint per minute; retry after `Retry-After` seconds. 503 webhook_test_unavailable: retry
+	// later. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test (the `EcommerceSendATestEcommerceWebhookEventV1` operationId).
+	EcommerceSendATestEcommerceWebhookEventV1WithBody(ctx context.Context, storeId string, endpointId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceSendATestEcommerceWebhookEventV1 Send a test ecommerce webhook event
+	//
+	// Send one signed test event with static example content to the endpoint's saved URL and return the
+	// receiver's answer with the exact payload sent. This is a real HTTP request that can trigger the
+	// receiver's automation. Signed like real deliveries, with every live signing secret. Disabled
+	// endpoints can be tested; testing never enables an endpoint, changes its health, retries, or adds
+	// delivery history. A receiver failure or timeout is reported in `test.error` with status 200. 409
+	// codes: webhook_endpoint_revoked, webhook_store_inactive. 429 webhook_test_rate_limited: ten tests
+	// per endpoint per minute; retry after `Retry-After` seconds. 503 webhook_test_unavailable: retry
+	// later. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test (the `EcommerceSendATestEcommerceWebhookEventV1` operationId).
+	EcommerceSendATestEcommerceWebhookEventV1(ctx context.Context, storeId string, endpointId string, body EcommerceSendATestEcommerceWebhookEventV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GPUGetInstancesV1 Get instances
 	//
@@ -43284,6 +43919,52 @@ func (c *Client) EcommerceCreateAnEcommerceWebhookV1(ctx context.Context, storeI
 	return c.Client.Do(req)
 }
 
+// EcommerceGetAnEcommerceWebhookEventPayloadV1 Get an ecommerce webhook event payload
+//
+// Return the full event envelope captured when the event happened, byte for byte as stored. For a truncated
+// delivery this is the full payload its pointer refers to. Never rebuilt from current product or order
+// state. Payloads are kept for 30 days after the event; reading does not extend that. 404
+// webhook_event_not_found. 410 webhook_payload_expired: the 30-day retention has ended. 503
+// webhook_payload_unavailable: retry later. Errors return the upstream code in `message`, as
+// `[Ecommerce:<code>] <reason>`.
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/events/{event_id}/payload (the `EcommerceGetAnEcommerceWebhookEventPayloadV1` operationId).
+func (c *Client) EcommerceGetAnEcommerceWebhookEventPayloadV1(ctx context.Context, storeId string, eventId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceGetAnEcommerceWebhookEventPayloadV1Request(c.Server, storeId, eventId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceListEcommerceWebhookSamplesV1 List ecommerce webhook samples
+//
+// Build example events of one type from the store's newest matching orders, fulfillments or products,
+// shaped exactly like real deliveries, for setting up an integration. Orders match by state:
+// `order.paid` by captured or refunded payment, `order.refunded` by refunded payment,
+// `order.cancelled` by cancellation, `order.fulfilled` by fulfilled, shipped or returned fulfillment
+// status; `fulfillment.cancelled` by cancelled fulfillments; `product.deleted` by deleted products,
+// with only their ID. When nothing matches, returns one static example with this store's ID. Samples
+// are unsigned and not stored: nothing is sent, no delivery history is added, and `data` is always
+// complete.
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/samples (the `EcommerceListEcommerceWebhookSamplesV1` operationId).
+func (c *Client) EcommerceListEcommerceWebhookSamplesV1(ctx context.Context, storeId string, params *EcommerceListEcommerceWebhookSamplesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceListEcommerceWebhookSamplesV1Request(c.Server, storeId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // EcommerceDeleteAnEcommerceWebhookV1 Delete an ecommerce webhook
 //
 // Delete a subscription owned by your store, retaining delivery audit records.
@@ -43374,6 +44055,44 @@ func (c *Client) EcommerceUpdateAnEcommerceWebhookV1(ctx context.Context, storeI
 	return c.Client.Do(req)
 }
 
+// EcommerceListEcommerceWebhookDeliveriesV1 List ecommerce webhook deliveries
+//
+// List an endpoint's deliveries, newest first, with their status, attempt count, latest error and
+// cancellation reason. Deliveries are not ordered by event time and may repeat an event for a retry.
+// Use it to see whether a receiver got an event and why a delivery failed.
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries (the `EcommerceListEcommerceWebhookDeliveriesV1` operationId).
+func (c *Client) EcommerceListEcommerceWebhookDeliveriesV1(ctx context.Context, storeId string, endpointId string, params *EcommerceListEcommerceWebhookDeliveriesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceListEcommerceWebhookDeliveriesV1Request(c.Server, storeId, endpointId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceGetAnEcommerceWebhookDeliveryV1 Get an ecommerce webhook delivery
+//
+// Return one delivery with every attempt: receiver status code, duration, the first 2048 bytes of the
+// response and the failure code. 404 webhook_delivery_not_found. Errors return the upstream code in
+// `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries/{delivery_id} (the `EcommerceGetAnEcommerceWebhookDeliveryV1` operationId).
+func (c *Client) EcommerceGetAnEcommerceWebhookDeliveryV1(ctx context.Context, storeId string, endpointId string, deliveryId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceGetAnEcommerceWebhookDeliveryV1Request(c.Server, storeId, endpointId, deliveryId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // EcommerceRotateAnEcommerceWebhookSecretV1 Rotate an ecommerce webhook secret
 //
 // Explicitly rotate the signing secret of an enabled endpoint on an active store. Save the new secret
@@ -43388,6 +44107,58 @@ func (c *Client) EcommerceUpdateAnEcommerceWebhookV1(ctx context.Context, storeI
 // Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/rotate-secret (the `EcommerceRotateAnEcommerceWebhookSecretV1` operationId).
 func (c *Client) EcommerceRotateAnEcommerceWebhookSecretV1(ctx context.Context, storeId string, endpointId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcommerceRotateAnEcommerceWebhookSecretV1Request(c.Server, storeId, endpointId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceSendATestEcommerceWebhookEventV1WithBody Send a test ecommerce webhook event
+//
+// Send one signed test event with static example content to the endpoint's saved URL and return the
+// receiver's answer with the exact payload sent. This is a real HTTP request that can trigger the
+// receiver's automation. Signed like real deliveries, with every live signing secret. Disabled
+// endpoints can be tested; testing never enables an endpoint, changes its health, retries, or adds
+// delivery history. A receiver failure or timeout is reported in `test.error` with status 200. 409
+// codes: webhook_endpoint_revoked, webhook_store_inactive. 429 webhook_test_rate_limited: ten tests
+// per endpoint per minute; retry after `Retry-After` seconds. 503 webhook_test_unavailable: retry
+// later. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test (the `EcommerceSendATestEcommerceWebhookEventV1` operationId).
+func (c *Client) EcommerceSendATestEcommerceWebhookEventV1WithBody(ctx context.Context, storeId string, endpointId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceSendATestEcommerceWebhookEventV1RequestWithBody(c.Server, storeId, endpointId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceSendATestEcommerceWebhookEventV1 Send a test ecommerce webhook event
+//
+// Send one signed test event with static example content to the endpoint's saved URL and return the
+// receiver's answer with the exact payload sent. This is a real HTTP request that can trigger the
+// receiver's automation. Signed like real deliveries, with every live signing secret. Disabled
+// endpoints can be tested; testing never enables an endpoint, changes its health, retries, or adds
+// delivery history. A receiver failure or timeout is reported in `test.error` with status 200. 409
+// codes: webhook_endpoint_revoked, webhook_store_inactive. 429 webhook_test_rate_limited: ten tests
+// per endpoint per minute; retry after `Retry-After` seconds. 503 webhook_test_unavailable: retry
+// later. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test (the `EcommerceSendATestEcommerceWebhookEventV1` operationId).
+func (c *Client) EcommerceSendATestEcommerceWebhookEventV1(ctx context.Context, storeId string, endpointId string, body EcommerceSendATestEcommerceWebhookEventV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceSendATestEcommerceWebhookEventV1Request(c.Server, storeId, endpointId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -63367,6 +64138,116 @@ func NewEcommerceCreateAnEcommerceWebhookV1RequestWithBody(server string, storeI
 	return req, nil
 }
 
+// NewEcommerceGetAnEcommerceWebhookEventPayloadV1Request constructs an http.Request for the EcommerceGetAnEcommerceWebhookEventPayloadV1 method
+func NewEcommerceGetAnEcommerceWebhookEventPayloadV1Request(server string, storeId string, eventId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "event_id", eventId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/webhooks/events/" + pathParam1 + "/payload"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceListEcommerceWebhookSamplesV1Request constructs an http.Request for the EcommerceListEcommerceWebhookSamplesV1 method
+func NewEcommerceListEcommerceWebhookSamplesV1Request(server string, storeId string, params *EcommerceListEcommerceWebhookSamplesV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/webhooks/samples"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewEcommerceDeleteAnEcommerceWebhookV1Request constructs an http.Request for the EcommerceDeleteAnEcommerceWebhookV1 method
 func NewEcommerceDeleteAnEcommerceWebhookV1Request(server string, storeId string, endpointId string) (*http.Request, error) {
 	var err error
@@ -63503,6 +64384,122 @@ func NewEcommerceUpdateAnEcommerceWebhookV1RequestWithBody(server string, storeI
 	return req, nil
 }
 
+// NewEcommerceListEcommerceWebhookDeliveriesV1Request constructs an http.Request for the EcommerceListEcommerceWebhookDeliveriesV1 method
+func NewEcommerceListEcommerceWebhookDeliveriesV1Request(server string, storeId string, endpointId string, params *EcommerceListEcommerceWebhookDeliveriesV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "endpoint_id", endpointId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/webhooks/" + pathParam1 + "/deliveries"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceGetAnEcommerceWebhookDeliveryV1Request constructs an http.Request for the EcommerceGetAnEcommerceWebhookDeliveryV1 method
+func NewEcommerceGetAnEcommerceWebhookDeliveryV1Request(server string, storeId string, endpointId string, deliveryId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "endpoint_id", endpointId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "delivery_id", deliveryId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/webhooks/" + pathParam1 + "/deliveries/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewEcommerceRotateAnEcommerceWebhookSecretV1Request constructs an http.Request for the EcommerceRotateAnEcommerceWebhookSecretV1 method
 func NewEcommerceRotateAnEcommerceWebhookSecretV1Request(server string, storeId string, endpointId string) (*http.Request, error) {
 	var err error
@@ -63540,6 +64537,60 @@ func NewEcommerceRotateAnEcommerceWebhookSecretV1Request(server string, storeId 
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewEcommerceSendATestEcommerceWebhookEventV1Request calls the generic EcommerceSendATestEcommerceWebhookEventV1 builder with application/json body
+func NewEcommerceSendATestEcommerceWebhookEventV1Request(server string, storeId string, endpointId string, body EcommerceSendATestEcommerceWebhookEventV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceSendATestEcommerceWebhookEventV1RequestWithBody(server, storeId, endpointId, "application/json", bodyReader)
+}
+
+// NewEcommerceSendATestEcommerceWebhookEventV1RequestWithBody constructs an http.Request for the EcommerceSendATestEcommerceWebhookEventV1 method, with any body, and a specified content type
+func NewEcommerceSendATestEcommerceWebhookEventV1RequestWithBody(server string, storeId string, endpointId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "endpoint_id", endpointId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/webhooks/" + pathParam1 + "/test"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -86171,6 +87222,36 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks (the `EcommerceCreateAnEcommerceWebhookV1` operationId).
 	EcommerceCreateAnEcommerceWebhookV1WithResponse(ctx context.Context, storeId string, body EcommerceCreateAnEcommerceWebhookV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceCreateAnEcommerceWebhookV1Response, error)
 
+	// EcommerceGetAnEcommerceWebhookEventPayloadV1WithResponse Get an ecommerce webhook event payload
+	//
+	// Return the full event envelope captured when the event happened, byte for byte as stored. For a truncated
+	// delivery this is the full payload its pointer refers to. Never rebuilt from current product or order
+	// state. Payloads are kept for 30 days after the event; reading does not extend that. 404
+	// webhook_event_not_found. 410 webhook_payload_expired: the 30-day retention has ended. 503
+	// webhook_payload_unavailable: retry later. Errors return the upstream code in `message`, as
+	// `[Ecommerce:<code>] <reason>`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/events/{event_id}/payload (the `EcommerceGetAnEcommerceWebhookEventPayloadV1` operationId).
+	EcommerceGetAnEcommerceWebhookEventPayloadV1WithResponse(ctx context.Context, storeId string, eventId string, reqEditors ...RequestEditorFn) (*EcommerceGetAnEcommerceWebhookEventPayloadV1Response, error)
+
+	// EcommerceListEcommerceWebhookSamplesV1WithResponse List ecommerce webhook samples
+	//
+	// Build example events of one type from the store's newest matching orders, fulfillments or products,
+	// shaped exactly like real deliveries, for setting up an integration. Orders match by state:
+	// `order.paid` by captured or refunded payment, `order.refunded` by refunded payment,
+	// `order.cancelled` by cancellation, `order.fulfilled` by fulfilled, shipped or returned fulfillment
+	// status; `fulfillment.cancelled` by cancelled fulfillments; `product.deleted` by deleted products,
+	// with only their ID. When nothing matches, returns one static example with this store's ID. Samples
+	// are unsigned and not stored: nothing is sent, no delivery history is added, and `data` is always
+	// complete.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/samples (the `EcommerceListEcommerceWebhookSamplesV1` operationId).
+	EcommerceListEcommerceWebhookSamplesV1WithResponse(ctx context.Context, storeId string, params *EcommerceListEcommerceWebhookSamplesV1Params, reqEditors ...RequestEditorFn) (*EcommerceListEcommerceWebhookSamplesV1Response, error)
+
 	// EcommerceDeleteAnEcommerceWebhookV1WithResponse Delete an ecommerce webhook
 	//
 	// Delete a subscription owned by your store, retaining delivery audit records.
@@ -86225,6 +87306,28 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} (the `EcommerceUpdateAnEcommerceWebhookV1` operationId).
 	EcommerceUpdateAnEcommerceWebhookV1WithResponse(ctx context.Context, storeId string, endpointId string, body EcommerceUpdateAnEcommerceWebhookV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateAnEcommerceWebhookV1Response, error)
 
+	// EcommerceListEcommerceWebhookDeliveriesV1WithResponse List ecommerce webhook deliveries
+	//
+	// List an endpoint's deliveries, newest first, with their status, attempt count, latest error and
+	// cancellation reason. Deliveries are not ordered by event time and may repeat an event for a retry.
+	// Use it to see whether a receiver got an event and why a delivery failed.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries (the `EcommerceListEcommerceWebhookDeliveriesV1` operationId).
+	EcommerceListEcommerceWebhookDeliveriesV1WithResponse(ctx context.Context, storeId string, endpointId string, params *EcommerceListEcommerceWebhookDeliveriesV1Params, reqEditors ...RequestEditorFn) (*EcommerceListEcommerceWebhookDeliveriesV1Response, error)
+
+	// EcommerceGetAnEcommerceWebhookDeliveryV1WithResponse Get an ecommerce webhook delivery
+	//
+	// Return one delivery with every attempt: receiver status code, duration, the first 2048 bytes of the
+	// response and the failure code. 404 webhook_delivery_not_found. Errors return the upstream code in
+	// `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries/{delivery_id} (the `EcommerceGetAnEcommerceWebhookDeliveryV1` operationId).
+	EcommerceGetAnEcommerceWebhookDeliveryV1WithResponse(ctx context.Context, storeId string, endpointId string, deliveryId string, reqEditors ...RequestEditorFn) (*EcommerceGetAnEcommerceWebhookDeliveryV1Response, error)
+
 	// EcommerceRotateAnEcommerceWebhookSecretV1WithResponse Rotate an ecommerce webhook secret
 	//
 	// Explicitly rotate the signing secret of an enabled endpoint on an active store. Save the new secret
@@ -86240,6 +87343,38 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/rotate-secret (the `EcommerceRotateAnEcommerceWebhookSecretV1` operationId).
 	EcommerceRotateAnEcommerceWebhookSecretV1WithResponse(ctx context.Context, storeId string, endpointId string, reqEditors ...RequestEditorFn) (*EcommerceRotateAnEcommerceWebhookSecretV1Response, error)
+
+	// EcommerceSendATestEcommerceWebhookEventV1WithBodyWithResponse Send a test ecommerce webhook event
+	//
+	// Send one signed test event with static example content to the endpoint's saved URL and return the
+	// receiver's answer with the exact payload sent. This is a real HTTP request that can trigger the
+	// receiver's automation. Signed like real deliveries, with every live signing secret. Disabled
+	// endpoints can be tested; testing never enables an endpoint, changes its health, retries, or adds
+	// delivery history. A receiver failure or timeout is reported in `test.error` with status 200. 409
+	// codes: webhook_endpoint_revoked, webhook_store_inactive. 429 webhook_test_rate_limited: ten tests
+	// per endpoint per minute; retry after `Retry-After` seconds. 503 webhook_test_unavailable: retry
+	// later. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test (the `EcommerceSendATestEcommerceWebhookEventV1` operationId).
+	EcommerceSendATestEcommerceWebhookEventV1WithBodyWithResponse(ctx context.Context, storeId string, endpointId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceSendATestEcommerceWebhookEventV1Response, error)
+
+	// EcommerceSendATestEcommerceWebhookEventV1WithResponse Send a test ecommerce webhook event
+	//
+	// Send one signed test event with static example content to the endpoint's saved URL and return the
+	// receiver's answer with the exact payload sent. This is a real HTTP request that can trigger the
+	// receiver's automation. Signed like real deliveries, with every live signing secret. Disabled
+	// endpoints can be tested; testing never enables an endpoint, changes its health, retries, or adds
+	// delivery history. A receiver failure or timeout is reported in `test.error` with status 200. 409
+	// codes: webhook_endpoint_revoked, webhook_store_inactive. 429 webhook_test_rate_limited: ten tests
+	// per endpoint per minute; retry after `Retry-After` seconds. 503 webhook_test_unavailable: retry
+	// later. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test (the `EcommerceSendATestEcommerceWebhookEventV1` operationId).
+	EcommerceSendATestEcommerceWebhookEventV1WithResponse(ctx context.Context, storeId string, endpointId string, body EcommerceSendATestEcommerceWebhookEventV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceSendATestEcommerceWebhookEventV1Response, error)
 
 	// GPUGetInstancesV1WithResponse Get instances
 	//
@@ -103870,6 +105005,130 @@ func (r EcommerceCreateAnEcommerceWebhookV1Response) ContentType() string {
 	return ""
 }
 
+type EcommerceGetAnEcommerceWebhookEventPayloadV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1WebhookWebhookEventPayloadResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceGetAnEcommerceWebhookEventPayloadV1Response) GetJSON200() *EcommerceV1WebhookWebhookEventPayloadResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceGetAnEcommerceWebhookEventPayloadV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceGetAnEcommerceWebhookEventPayloadV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceGetAnEcommerceWebhookEventPayloadV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceGetAnEcommerceWebhookEventPayloadV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceGetAnEcommerceWebhookEventPayloadV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceGetAnEcommerceWebhookEventPayloadV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceGetAnEcommerceWebhookEventPayloadV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceListEcommerceWebhookSamplesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1WebhookWebhookSampleListResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceListEcommerceWebhookSamplesV1Response) GetJSON200() *EcommerceV1WebhookWebhookSampleListResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceListEcommerceWebhookSamplesV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceListEcommerceWebhookSamplesV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceListEcommerceWebhookSamplesV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceListEcommerceWebhookSamplesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceListEcommerceWebhookSamplesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceListEcommerceWebhookSamplesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceListEcommerceWebhookSamplesV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type EcommerceDeleteAnEcommerceWebhookV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -104084,6 +105343,138 @@ func (r EcommerceUpdateAnEcommerceWebhookV1Response) ContentType() string {
 	return ""
 }
 
+type EcommerceListEcommerceWebhookDeliveriesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Data Array of [`Ecommerce.V1.Webhook.WebhookDeliveryResource`](#model/ecommercev1webhookwebhookdeliveryresource)
+		Data *EcommerceV1WebhookWebhookDeliveryCollection `json:"data,omitempty"`
+		Meta *CommonSchemaPaginationMetaSchema            `json:"meta,omitempty"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceListEcommerceWebhookDeliveriesV1Response) GetJSON200() *struct {
+	// Data Array of [`Ecommerce.V1.Webhook.WebhookDeliveryResource`](#model/ecommercev1webhookwebhookdeliveryresource)
+	Data *EcommerceV1WebhookWebhookDeliveryCollection `json:"data,omitempty"`
+	Meta *CommonSchemaPaginationMetaSchema            `json:"meta,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceListEcommerceWebhookDeliveriesV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceListEcommerceWebhookDeliveriesV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceListEcommerceWebhookDeliveriesV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceListEcommerceWebhookDeliveriesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceListEcommerceWebhookDeliveriesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceListEcommerceWebhookDeliveriesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceListEcommerceWebhookDeliveriesV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceGetAnEcommerceWebhookDeliveryV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1WebhookWebhookDeliveryDetailResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceGetAnEcommerceWebhookDeliveryV1Response) GetJSON200() *EcommerceV1WebhookWebhookDeliveryDetailResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceGetAnEcommerceWebhookDeliveryV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceGetAnEcommerceWebhookDeliveryV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceGetAnEcommerceWebhookDeliveryV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceGetAnEcommerceWebhookDeliveryV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceGetAnEcommerceWebhookDeliveryV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceGetAnEcommerceWebhookDeliveryV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceGetAnEcommerceWebhookDeliveryV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // EcommerceRotateAnEcommerceWebhookSecretV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceRotateAnEcommerceWebhookSecretV1
 type EcommerceRotateAnEcommerceWebhookSecretV1Response409Headers struct {
 	RetryAfter *int
@@ -104154,6 +105545,96 @@ func (r EcommerceRotateAnEcommerceWebhookSecretV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcommerceRotateAnEcommerceWebhookSecretV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceSendATestEcommerceWebhookEventV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceSendATestEcommerceWebhookEventV1
+type EcommerceSendATestEcommerceWebhookEventV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceSendATestEcommerceWebhookEventV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1WebhookWebhookTestResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceSendATestEcommerceWebhookEventV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceSendATestEcommerceWebhookEventV1Response) GetJSON200() *EcommerceV1WebhookWebhookTestResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceSendATestEcommerceWebhookEventV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceSendATestEcommerceWebhookEventV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceSendATestEcommerceWebhookEventV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceSendATestEcommerceWebhookEventV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r EcommerceSendATestEcommerceWebhookEventV1Response) GetJSON429() *CommonResponseErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceSendATestEcommerceWebhookEventV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceSendATestEcommerceWebhookEventV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceSendATestEcommerceWebhookEventV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceSendATestEcommerceWebhookEventV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceSendATestEcommerceWebhookEventV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -133379,6 +134860,48 @@ func (c *ClientWithResponses) EcommerceCreateAnEcommerceWebhookV1WithResponse(ct
 	return ParseEcommerceCreateAnEcommerceWebhookV1Response(rsp)
 }
 
+// EcommerceGetAnEcommerceWebhookEventPayloadV1WithResponse Get an ecommerce webhook event payload
+//
+// Return the full event envelope captured when the event happened, byte for byte as stored. For a truncated
+// delivery this is the full payload its pointer refers to. Never rebuilt from current product or order
+// state. Payloads are kept for 30 days after the event; reading does not extend that. 404
+// webhook_event_not_found. 410 webhook_payload_expired: the 30-day retention has ended. 503
+// webhook_payload_unavailable: retry later. Errors return the upstream code in `message`, as
+// `[Ecommerce:<code>] <reason>`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/events/{event_id}/payload (the `EcommerceGetAnEcommerceWebhookEventPayloadV1` operationId).
+func (c *ClientWithResponses) EcommerceGetAnEcommerceWebhookEventPayloadV1WithResponse(ctx context.Context, storeId string, eventId string, reqEditors ...RequestEditorFn) (*EcommerceGetAnEcommerceWebhookEventPayloadV1Response, error) {
+	rsp, err := c.EcommerceGetAnEcommerceWebhookEventPayloadV1(ctx, storeId, eventId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceGetAnEcommerceWebhookEventPayloadV1Response(rsp)
+}
+
+// EcommerceListEcommerceWebhookSamplesV1WithResponse List ecommerce webhook samples
+//
+// Build example events of one type from the store's newest matching orders, fulfillments or products,
+// shaped exactly like real deliveries, for setting up an integration. Orders match by state:
+// `order.paid` by captured or refunded payment, `order.refunded` by refunded payment,
+// `order.cancelled` by cancellation, `order.fulfilled` by fulfilled, shipped or returned fulfillment
+// status; `fulfillment.cancelled` by cancelled fulfillments; `product.deleted` by deleted products,
+// with only their ID. When nothing matches, returns one static example with this store's ID. Samples
+// are unsigned and not stored: nothing is sent, no delivery history is added, and `data` is always
+// complete.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/samples (the `EcommerceListEcommerceWebhookSamplesV1` operationId).
+func (c *ClientWithResponses) EcommerceListEcommerceWebhookSamplesV1WithResponse(ctx context.Context, storeId string, params *EcommerceListEcommerceWebhookSamplesV1Params, reqEditors ...RequestEditorFn) (*EcommerceListEcommerceWebhookSamplesV1Response, error) {
+	rsp, err := c.EcommerceListEcommerceWebhookSamplesV1(ctx, storeId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceListEcommerceWebhookSamplesV1Response(rsp)
+}
+
 // EcommerceDeleteAnEcommerceWebhookV1WithResponse Delete an ecommerce webhook
 //
 // Delete a subscription owned by your store, retaining delivery audit records.
@@ -133457,6 +134980,40 @@ func (c *ClientWithResponses) EcommerceUpdateAnEcommerceWebhookV1WithResponse(ct
 	return ParseEcommerceUpdateAnEcommerceWebhookV1Response(rsp)
 }
 
+// EcommerceListEcommerceWebhookDeliveriesV1WithResponse List ecommerce webhook deliveries
+//
+// List an endpoint's deliveries, newest first, with their status, attempt count, latest error and
+// cancellation reason. Deliveries are not ordered by event time and may repeat an event for a retry.
+// Use it to see whether a receiver got an event and why a delivery failed.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries (the `EcommerceListEcommerceWebhookDeliveriesV1` operationId).
+func (c *ClientWithResponses) EcommerceListEcommerceWebhookDeliveriesV1WithResponse(ctx context.Context, storeId string, endpointId string, params *EcommerceListEcommerceWebhookDeliveriesV1Params, reqEditors ...RequestEditorFn) (*EcommerceListEcommerceWebhookDeliveriesV1Response, error) {
+	rsp, err := c.EcommerceListEcommerceWebhookDeliveriesV1(ctx, storeId, endpointId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceListEcommerceWebhookDeliveriesV1Response(rsp)
+}
+
+// EcommerceGetAnEcommerceWebhookDeliveryV1WithResponse Get an ecommerce webhook delivery
+//
+// Return one delivery with every attempt: receiver status code, duration, the first 2048 bytes of the
+// response and the failure code. 404 webhook_delivery_not_found. Errors return the upstream code in
+// `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries/{delivery_id} (the `EcommerceGetAnEcommerceWebhookDeliveryV1` operationId).
+func (c *ClientWithResponses) EcommerceGetAnEcommerceWebhookDeliveryV1WithResponse(ctx context.Context, storeId string, endpointId string, deliveryId string, reqEditors ...RequestEditorFn) (*EcommerceGetAnEcommerceWebhookDeliveryV1Response, error) {
+	rsp, err := c.EcommerceGetAnEcommerceWebhookDeliveryV1(ctx, storeId, endpointId, deliveryId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceGetAnEcommerceWebhookDeliveryV1Response(rsp)
+}
+
 // EcommerceRotateAnEcommerceWebhookSecretV1WithResponse Rotate an ecommerce webhook secret
 //
 // Explicitly rotate the signing secret of an enabled endpoint on an active store. Save the new secret
@@ -133477,6 +135034,50 @@ func (c *ClientWithResponses) EcommerceRotateAnEcommerceWebhookSecretV1WithRespo
 		return nil, err
 	}
 	return ParseEcommerceRotateAnEcommerceWebhookSecretV1Response(rsp)
+}
+
+// EcommerceSendATestEcommerceWebhookEventV1WithBodyWithResponse Send a test ecommerce webhook event
+//
+// Send one signed test event with static example content to the endpoint's saved URL and return the
+// receiver's answer with the exact payload sent. This is a real HTTP request that can trigger the
+// receiver's automation. Signed like real deliveries, with every live signing secret. Disabled
+// endpoints can be tested; testing never enables an endpoint, changes its health, retries, or adds
+// delivery history. A receiver failure or timeout is reported in `test.error` with status 200. 409
+// codes: webhook_endpoint_revoked, webhook_store_inactive. 429 webhook_test_rate_limited: ten tests
+// per endpoint per minute; retry after `Retry-After` seconds. 503 webhook_test_unavailable: retry
+// later. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test (the `EcommerceSendATestEcommerceWebhookEventV1` operationId).
+func (c *ClientWithResponses) EcommerceSendATestEcommerceWebhookEventV1WithBodyWithResponse(ctx context.Context, storeId string, endpointId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceSendATestEcommerceWebhookEventV1Response, error) {
+	rsp, err := c.EcommerceSendATestEcommerceWebhookEventV1WithBody(ctx, storeId, endpointId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceSendATestEcommerceWebhookEventV1Response(rsp)
+}
+
+// EcommerceSendATestEcommerceWebhookEventV1WithResponse Send a test ecommerce webhook event
+//
+// Send one signed test event with static example content to the endpoint's saved URL and return the
+// receiver's answer with the exact payload sent. This is a real HTTP request that can trigger the
+// receiver's automation. Signed like real deliveries, with every live signing secret. Disabled
+// endpoints can be tested; testing never enables an endpoint, changes its health, retries, or adds
+// delivery history. A receiver failure or timeout is reported in `test.error` with status 200. 409
+// codes: webhook_endpoint_revoked, webhook_store_inactive. 429 webhook_test_rate_limited: ten tests
+// per endpoint per minute; retry after `Retry-After` seconds. 503 webhook_test_unavailable: retry
+// later. Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test (the `EcommerceSendATestEcommerceWebhookEventV1` operationId).
+func (c *ClientWithResponses) EcommerceSendATestEcommerceWebhookEventV1WithResponse(ctx context.Context, storeId string, endpointId string, body EcommerceSendATestEcommerceWebhookEventV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceSendATestEcommerceWebhookEventV1Response, error) {
+	rsp, err := c.EcommerceSendATestEcommerceWebhookEventV1(ctx, storeId, endpointId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceSendATestEcommerceWebhookEventV1Response(rsp)
 }
 
 // GPUGetInstancesV1WithResponse Get instances
@@ -151980,6 +153581,100 @@ func ParseEcommerceCreateAnEcommerceWebhookV1Response(rsp *http.Response) (*Ecom
 	return response, nil
 }
 
+// ParseEcommerceGetAnEcommerceWebhookEventPayloadV1Response parses an HTTP response from a EcommerceGetAnEcommerceWebhookEventPayloadV1WithResponse call
+func ParseEcommerceGetAnEcommerceWebhookEventPayloadV1Response(rsp *http.Response) (*EcommerceGetAnEcommerceWebhookEventPayloadV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceGetAnEcommerceWebhookEventPayloadV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1WebhookWebhookEventPayloadResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceListEcommerceWebhookSamplesV1Response parses an HTTP response from a EcommerceListEcommerceWebhookSamplesV1WithResponse call
+func ParseEcommerceListEcommerceWebhookSamplesV1Response(rsp *http.Response) (*EcommerceListEcommerceWebhookSamplesV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceListEcommerceWebhookSamplesV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1WebhookWebhookSampleListResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseEcommerceDeleteAnEcommerceWebhookV1Response parses an HTTP response from a EcommerceDeleteAnEcommerceWebhookV1WithResponse call
 func ParseEcommerceDeleteAnEcommerceWebhookV1Response(rsp *http.Response) (*EcommerceDeleteAnEcommerceWebhookV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -152155,6 +153850,104 @@ func ParseEcommerceUpdateAnEcommerceWebhookV1Response(rsp *http.Response) (*Ecom
 	return response, nil
 }
 
+// ParseEcommerceListEcommerceWebhookDeliveriesV1Response parses an HTTP response from a EcommerceListEcommerceWebhookDeliveriesV1WithResponse call
+func ParseEcommerceListEcommerceWebhookDeliveriesV1Response(rsp *http.Response) (*EcommerceListEcommerceWebhookDeliveriesV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceListEcommerceWebhookDeliveriesV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Data Array of [`Ecommerce.V1.Webhook.WebhookDeliveryResource`](#model/ecommercev1webhookwebhookdeliveryresource)
+			Data *EcommerceV1WebhookWebhookDeliveryCollection `json:"data,omitempty"`
+			Meta *CommonSchemaPaginationMetaSchema            `json:"meta,omitempty"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceGetAnEcommerceWebhookDeliveryV1Response parses an HTTP response from a EcommerceGetAnEcommerceWebhookDeliveryV1WithResponse call
+func ParseEcommerceGetAnEcommerceWebhookDeliveryV1Response(rsp *http.Response) (*EcommerceGetAnEcommerceWebhookDeliveryV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceGetAnEcommerceWebhookDeliveryV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1WebhookWebhookDeliveryDetailResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseEcommerceRotateAnEcommerceWebhookSecretV1Response parses an HTTP response from a EcommerceRotateAnEcommerceWebhookSecretV1WithResponse call
 func ParseEcommerceRotateAnEcommerceWebhookSecretV1Response(rsp *http.Response) (*EcommerceRotateAnEcommerceWebhookSecretV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -152209,6 +154002,87 @@ func ParseEcommerceRotateAnEcommerceWebhookSecretV1Response(rsp *http.Response) 
 	switch {
 	case rsp.StatusCode == 409:
 		var headers EcommerceRotateAnEcommerceWebhookSecretV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceSendATestEcommerceWebhookEventV1Response parses an HTTP response from a EcommerceSendATestEcommerceWebhookEventV1WithResponse call
+func ParseEcommerceSendATestEcommerceWebhookEventV1Response(rsp *http.Response) (*EcommerceSendATestEcommerceWebhookEventV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceSendATestEcommerceWebhookEventV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1WebhookWebhookTestResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceSendATestEcommerceWebhookEventV1Response409Headers
 		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
 			var value int
 			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {

@@ -1079,6 +1079,16 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/fulfill"
   },
+  "ecommerce_getAnEcommerceWebhookDeliveryV1": {
+    "command": "hostinger ecommerce webhooks delivery",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries/{delivery_id}"
+  },
+  "ecommerce_getAnEcommerceWebhookEventPayloadV1": {
+    "command": "hostinger ecommerce webhooks event-payload",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/events/{event_id}/payload"
+  },
   "ecommerce_getAnEcommerceWebhookV1": {
     "command": "hostinger ecommerce webhooks get",
     "method": "GET",
@@ -1103,6 +1113,16 @@
     "command": "hostinger ecommerce discounts list",
     "method": "GET",
     "path": "/api/ecommerce/v1/stores/{store_id}/discounts"
+  },
+  "ecommerce_listEcommerceWebhookDeliveriesV1": {
+    "command": "hostinger ecommerce webhooks list-deliveries",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries"
+  },
+  "ecommerce_listEcommerceWebhookSamplesV1": {
+    "command": "hostinger ecommerce webhooks list-samples",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/samples"
   },
   "ecommerce_listEcommerceWebhooksV1": {
     "command": "hostinger ecommerce webhooks list",
@@ -1143,6 +1163,11 @@
     "command": "hostinger ecommerce webhooks rotate-secret",
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/rotate-secret"
+  },
+  "ecommerce_sendATestEcommerceWebhookEventV1": {
+    "command": "hostinger ecommerce webhooks send-test-event",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test"
   },
   "ecommerce_setStoreShippingV1": {
     "command": "hostinger ecommerce shipping set-store",
