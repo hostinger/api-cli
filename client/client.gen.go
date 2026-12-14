@@ -1214,18 +1214,39 @@ func (e EcommerceV1PrintfulPrintfulSyncResourceSyncStatus) Valid() bool {
 	}
 }
 
+// Defines values for EcommerceV1ProductChangeProductTypeRequestType.
+const (
+	EcommerceV1ProductChangeProductTypeRequestTypeDigital  EcommerceV1ProductChangeProductTypeRequestType = "digital"
+	EcommerceV1ProductChangeProductTypeRequestTypePhysical EcommerceV1ProductChangeProductTypeRequestType = "physical"
+	EcommerceV1ProductChangeProductTypeRequestTypeService  EcommerceV1ProductChangeProductTypeRequestType = "service"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1ProductChangeProductTypeRequestType enum.
+func (e EcommerceV1ProductChangeProductTypeRequestType) Valid() bool {
+	switch e {
+	case EcommerceV1ProductChangeProductTypeRequestTypeDigital:
+		return true
+	case EcommerceV1ProductChangeProductTypeRequestTypePhysical:
+		return true
+	case EcommerceV1ProductChangeProductTypeRequestTypeService:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EcommerceV1ProductProductCreationResourceProductType.
 const (
-	Digital  EcommerceV1ProductProductCreationResourceProductType = "digital"
-	Physical EcommerceV1ProductProductCreationResourceProductType = "physical"
+	EcommerceV1ProductProductCreationResourceProductTypeDigital  EcommerceV1ProductProductCreationResourceProductType = "digital"
+	EcommerceV1ProductProductCreationResourceProductTypePhysical EcommerceV1ProductProductCreationResourceProductType = "physical"
 )
 
 // Valid indicates whether the value is a known member of the EcommerceV1ProductProductCreationResourceProductType enum.
 func (e EcommerceV1ProductProductCreationResourceProductType) Valid() bool {
 	switch e {
-	case Digital:
+	case EcommerceV1ProductProductCreationResourceProductTypeDigital:
 		return true
-	case Physical:
+	case EcommerceV1ProductProductCreationResourceProductTypePhysical:
 		return true
 	default:
 		return false
@@ -1253,6 +1274,189 @@ func (e EcommerceV1ProductProductResourceStatus) Valid() bool {
 	case EcommerceV1ProductProductResourceStatusPublished:
 		return true
 	case EcommerceV1ProductProductResourceStatusRejected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1ProductProductTypeChangePreviewResourceProductsBlockedReasons.
+const (
+	FreePrice              EcommerceV1ProductProductTypeChangePreviewResourceProductsBlockedReasons = "free_price"
+	MultipleVariants       EcommerceV1ProductProductTypeChangePreviewResourceProductsBlockedReasons = "multiple_variants"
+	UnsupportedCurrentType EcommerceV1ProductProductTypeChangePreviewResourceProductsBlockedReasons = "unsupported_current_type"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1ProductProductTypeChangePreviewResourceProductsBlockedReasons enum.
+func (e EcommerceV1ProductProductTypeChangePreviewResourceProductsBlockedReasons) Valid() bool {
+	switch e {
+	case FreePrice:
+		return true
+	case MultipleVariants:
+		return true
+	case UnsupportedCurrentType:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcome.
+const (
+	EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcomeBlocked   EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcome = "blocked"
+	EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcomeConvert   EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcome = "convert"
+	EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcomeUnchanged EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcome = "unchanged"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcome enum.
+func (e EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcome) Valid() bool {
+	switch e {
+	case EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcomeBlocked:
+		return true
+	case EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcomeConvert:
+		return true
+	case EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcomeUnchanged:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1ProductProductTypeChangePreviewResourceProductsRetainedUnusedData.
+const (
+	DigitalFiles    EcommerceV1ProductProductTypeChangePreviewResourceProductsRetainedUnusedData = "digital_files"
+	ShippingDetails EcommerceV1ProductProductTypeChangePreviewResourceProductsRetainedUnusedData = "shipping_details"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1ProductProductTypeChangePreviewResourceProductsRetainedUnusedData enum.
+func (e EcommerceV1ProductProductTypeChangePreviewResourceProductsRetainedUnusedData) Valid() bool {
+	switch e {
+	case DigitalFiles:
+		return true
+	case ShippingDetails:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1ProductProductTypeChangePreviewResourceType.
+const (
+	EcommerceV1ProductProductTypeChangePreviewResourceTypeDigital  EcommerceV1ProductProductTypeChangePreviewResourceType = "digital"
+	EcommerceV1ProductProductTypeChangePreviewResourceTypePhysical EcommerceV1ProductProductTypeChangePreviewResourceType = "physical"
+	EcommerceV1ProductProductTypeChangePreviewResourceTypeService  EcommerceV1ProductProductTypeChangePreviewResourceType = "service"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1ProductProductTypeChangePreviewResourceType enum.
+func (e EcommerceV1ProductProductTypeChangePreviewResourceType) Valid() bool {
+	switch e {
+	case EcommerceV1ProductProductTypeChangePreviewResourceTypeDigital:
+		return true
+	case EcommerceV1ProductProductTypeChangePreviewResourceTypePhysical:
+		return true
+	case EcommerceV1ProductProductTypeChangePreviewResourceTypeService:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1ProductProductTypeChangeResourceType.
+const (
+	EcommerceV1ProductProductTypeChangeResourceTypeDigital  EcommerceV1ProductProductTypeChangeResourceType = "digital"
+	EcommerceV1ProductProductTypeChangeResourceTypePhysical EcommerceV1ProductProductTypeChangeResourceType = "physical"
+	EcommerceV1ProductProductTypeChangeResourceTypeService  EcommerceV1ProductProductTypeChangeResourceType = "service"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1ProductProductTypeChangeResourceType enum.
+func (e EcommerceV1ProductProductTypeChangeResourceType) Valid() bool {
+	switch e {
+	case EcommerceV1ProductProductTypeChangeResourceTypeDigital:
+		return true
+	case EcommerceV1ProductProductTypeChangeResourceTypePhysical:
+		return true
+	case EcommerceV1ProductProductTypeChangeResourceTypeService:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1ProductProductsSortResourceProductsSort.
+const (
+	EcommerceV1ProductProductsSortResourceProductsSortBestsellersDesc EcommerceV1ProductProductsSortResourceProductsSort = "bestsellers-desc"
+	EcommerceV1ProductProductsSortResourceProductsSortCreatedAsc      EcommerceV1ProductProductsSortResourceProductsSort = "created-asc"
+	EcommerceV1ProductProductsSortResourceProductsSortCreatedDesc     EcommerceV1ProductProductsSortResourceProductsSort = "created-desc"
+	EcommerceV1ProductProductsSortResourceProductsSortInventoryAsc    EcommerceV1ProductProductsSortResourceProductsSort = "inventory-asc"
+	EcommerceV1ProductProductsSortResourceProductsSortInventoryDesc   EcommerceV1ProductProductsSortResourceProductsSort = "inventory-desc"
+	EcommerceV1ProductProductsSortResourceProductsSortPriceAsc        EcommerceV1ProductProductsSortResourceProductsSort = "price-asc"
+	EcommerceV1ProductProductsSortResourceProductsSortPriceDesc       EcommerceV1ProductProductsSortResourceProductsSort = "price-desc"
+	EcommerceV1ProductProductsSortResourceProductsSortTitleAsc        EcommerceV1ProductProductsSortResourceProductsSort = "title-asc"
+	EcommerceV1ProductProductsSortResourceProductsSortTitleDesc       EcommerceV1ProductProductsSortResourceProductsSort = "title-desc"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1ProductProductsSortResourceProductsSort enum.
+func (e EcommerceV1ProductProductsSortResourceProductsSort) Valid() bool {
+	switch e {
+	case EcommerceV1ProductProductsSortResourceProductsSortBestsellersDesc:
+		return true
+	case EcommerceV1ProductProductsSortResourceProductsSortCreatedAsc:
+		return true
+	case EcommerceV1ProductProductsSortResourceProductsSortCreatedDesc:
+		return true
+	case EcommerceV1ProductProductsSortResourceProductsSortInventoryAsc:
+		return true
+	case EcommerceV1ProductProductsSortResourceProductsSortInventoryDesc:
+		return true
+	case EcommerceV1ProductProductsSortResourceProductsSortPriceAsc:
+		return true
+	case EcommerceV1ProductProductsSortResourceProductsSortPriceDesc:
+		return true
+	case EcommerceV1ProductProductsSortResourceProductsSortTitleAsc:
+		return true
+	case EcommerceV1ProductProductsSortResourceProductsSortTitleDesc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1ProductSortProductsRequestSort.
+const (
+	EcommerceV1ProductSortProductsRequestSortBestsellersDesc EcommerceV1ProductSortProductsRequestSort = "bestsellers-desc"
+	EcommerceV1ProductSortProductsRequestSortCreatedAsc      EcommerceV1ProductSortProductsRequestSort = "created-asc"
+	EcommerceV1ProductSortProductsRequestSortCreatedDesc     EcommerceV1ProductSortProductsRequestSort = "created-desc"
+	EcommerceV1ProductSortProductsRequestSortCustom          EcommerceV1ProductSortProductsRequestSort = "custom"
+	EcommerceV1ProductSortProductsRequestSortInventoryAsc    EcommerceV1ProductSortProductsRequestSort = "inventory-asc"
+	EcommerceV1ProductSortProductsRequestSortInventoryDesc   EcommerceV1ProductSortProductsRequestSort = "inventory-desc"
+	EcommerceV1ProductSortProductsRequestSortPriceAsc        EcommerceV1ProductSortProductsRequestSort = "price-asc"
+	EcommerceV1ProductSortProductsRequestSortPriceDesc       EcommerceV1ProductSortProductsRequestSort = "price-desc"
+	EcommerceV1ProductSortProductsRequestSortTitleAsc        EcommerceV1ProductSortProductsRequestSort = "title-asc"
+	EcommerceV1ProductSortProductsRequestSortTitleDesc       EcommerceV1ProductSortProductsRequestSort = "title-desc"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1ProductSortProductsRequestSort enum.
+func (e EcommerceV1ProductSortProductsRequestSort) Valid() bool {
+	switch e {
+	case EcommerceV1ProductSortProductsRequestSortBestsellersDesc:
+		return true
+	case EcommerceV1ProductSortProductsRequestSortCreatedAsc:
+		return true
+	case EcommerceV1ProductSortProductsRequestSortCreatedDesc:
+		return true
+	case EcommerceV1ProductSortProductsRequestSortCustom:
+		return true
+	case EcommerceV1ProductSortProductsRequestSortInventoryAsc:
+		return true
+	case EcommerceV1ProductSortProductsRequestSortInventoryDesc:
+		return true
+	case EcommerceV1ProductSortProductsRequestSortPriceAsc:
+		return true
+	case EcommerceV1ProductSortProductsRequestSortPriceDesc:
+		return true
+	case EcommerceV1ProductSortProductsRequestSortTitleAsc:
+		return true
+	case EcommerceV1ProductSortProductsRequestSortTitleDesc:
 		return true
 	default:
 		return false
@@ -13126,6 +13330,22 @@ type EcommerceV1PrintfulPrintfulSyncResource struct {
 // Example: in_progress
 type EcommerceV1PrintfulPrintfulSyncResourceSyncStatus string
 
+// EcommerceV1ProductChangeProductTypeRequest defines model for Ecommerce.V1.Product.ChangeProductTypeRequest.
+type EcommerceV1ProductChangeProductTypeRequest struct {
+	// ProductIds The products to change, up to 10000.
+	ProductIds []string `json:"product_ids"`
+
+	// Type The type to change the products to.
+	//
+	// Example: digital
+	Type EcommerceV1ProductChangeProductTypeRequestType `json:"type"`
+}
+
+// EcommerceV1ProductChangeProductTypeRequestType The type to change the products to.
+//
+// Example: digital
+type EcommerceV1ProductChangeProductTypeRequestType string
+
 // EcommerceV1ProductCreateDigitalProductRequest defines model for Ecommerce.V1.Product.CreateDigitalProductRequest.
 type EcommerceV1ProductCreateDigitalProductRequest struct {
 	// Currency ISO 4217 currency code. Defaults to the store's default currency when omitted.
@@ -13260,6 +13480,24 @@ type EcommerceV1ProductProductDeletedResource struct {
 		// Example: true
 		IsDeleted *bool `json:"is_deleted,omitempty"`
 	} `json:"data,omitempty"`
+}
+
+// EcommerceV1ProductProductExportUrlResource defines model for Ecommerce.V1.Product.ProductExportUrlResource.
+type EcommerceV1ProductProductExportUrlResource struct {
+	// DownloadUrl Downloads the CSV without signing in, until `expires_at` and at most 3 times.
+	//
+	// Example: https://example.com/public/products/export?token=eyJhbGciOiJIUzI1NiJ9.e30.abc
+	DownloadUrl *string `json:"download_url,omitempty"`
+
+	// ExpiresAt When `download_url` stops working, 15 minutes after it was created.
+	//
+	// Example: 2026-11-16T10:15:00Z
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// ProductCount How many products the file holds, counted when the link was created.
+	//
+	// Example: 42
+	ProductCount *int `json:"product_count,omitempty"`
 }
 
 // EcommerceV1ProductProductImageUploadResource defines model for Ecommerce.V1.Product.ProductImageUploadResource.
@@ -13431,6 +13669,124 @@ type EcommerceV1ProductProductResourceStatus string
 type EcommerceV1ProductProductResponseResource struct {
 	Data *EcommerceV1ProductProductResource `json:"data,omitempty"`
 }
+
+// EcommerceV1ProductProductTypeChangePreviewResource defines model for Ecommerce.V1.Product.ProductTypeChangePreviewResource.
+type EcommerceV1ProductProductTypeChangePreviewResource struct {
+	// Products What the change would do to each product.
+	Products *[]struct {
+		// BecomesDraft It becomes Inactive because it turns digital without a file.
+		BecomesDraft *bool `json:"becomes_draft,omitempty"`
+
+		// BlockedReasons `multiple_variants`: reduce it to one variant before it can be digital. `free_price`: give it a price before it can be physical or service. `unsupported_current_type`: its type cannot be changed.
+		BlockedReasons *[]EcommerceV1ProductProductTypeChangePreviewResourceProductsBlockedReasons `json:"blocked_reasons,omitempty"`
+
+		// CurrentType The type now.
+		CurrentType *string `json:"current_type,omitempty"`
+
+		// Id The product ID.
+		Id *string `json:"id,omitempty"`
+
+		// Outcome `convert` changes it, `unchanged` already has the type, `blocked` stops the whole change.
+		Outcome *EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcome `json:"outcome,omitempty"`
+
+		// RemovedSalesChannels Sales channels it leaves because they do not sell the new type.
+		RemovedSalesChannels *[]struct {
+			Id   *string `json:"id,omitempty"`
+			Name *string `json:"name"`
+			Type *string `json:"type,omitempty"`
+		} `json:"removed_sales_channels,omitempty"`
+
+		// RetainedUnusedData Data kept but no longer used: `shipping_details` (stock, weight, SKU) or `digital_files`.
+		RetainedUnusedData *[]EcommerceV1ProductProductTypeChangePreviewResourceProductsRetainedUnusedData `json:"retained_unused_data,omitempty"`
+
+		// Title The product name.
+		Title *string `json:"title,omitempty"`
+	} `json:"products,omitempty"`
+
+	// Type The requested type.
+	//
+	// Example: digital
+	Type *EcommerceV1ProductProductTypeChangePreviewResourceType `json:"type,omitempty"`
+}
+
+// EcommerceV1ProductProductTypeChangePreviewResourceProductsBlockedReasons defines model for EcommerceV1ProductProductTypeChangePreviewResource.Products.BlockedReasons.
+type EcommerceV1ProductProductTypeChangePreviewResourceProductsBlockedReasons string
+
+// EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcome `convert` changes it, `unchanged` already has the type, `blocked` stops the whole change.
+type EcommerceV1ProductProductTypeChangePreviewResourceProductsOutcome string
+
+// EcommerceV1ProductProductTypeChangePreviewResourceProductsRetainedUnusedData defines model for EcommerceV1ProductProductTypeChangePreviewResource.Products.RetainedUnusedData.
+type EcommerceV1ProductProductTypeChangePreviewResourceProductsRetainedUnusedData string
+
+// EcommerceV1ProductProductTypeChangePreviewResourceType The requested type.
+//
+// Example: digital
+type EcommerceV1ProductProductTypeChangePreviewResourceType string
+
+// EcommerceV1ProductProductTypeChangeResource defines model for Ecommerce.V1.Product.ProductTypeChangeResource.
+type EcommerceV1ProductProductTypeChangeResource struct {
+	// Products Each product after the change.
+	Products *[]struct {
+		// Changed False when it already had the type.
+		Changed *bool `json:"changed,omitempty"`
+
+		// Id The product ID.
+		Id *string `json:"id,omitempty"`
+
+		// Status The status now; `draft` means Inactive.
+		Status *string `json:"status,omitempty"`
+
+		// Type The type now.
+		Type *string `json:"type,omitempty"`
+	} `json:"products,omitempty"`
+
+	// Type The requested type.
+	//
+	// Example: digital
+	Type *EcommerceV1ProductProductTypeChangeResourceType `json:"type,omitempty"`
+}
+
+// EcommerceV1ProductProductTypeChangeResourceType The requested type.
+//
+// Example: digital
+type EcommerceV1ProductProductTypeChangeResourceType string
+
+// EcommerceV1ProductProductsSortResource defines model for Ecommerce.V1.Product.ProductsSortResource.
+type EcommerceV1ProductProductsSortResource struct {
+	// ProductsSort The sort now in effect; null means the hand-arranged (custom) order.
+	//
+	// Example: title-asc
+	ProductsSort *EcommerceV1ProductProductsSortResourceProductsSort `json:"products_sort"`
+}
+
+// EcommerceV1ProductProductsSortResourceProductsSort The sort now in effect; null means the hand-arranged (custom) order.
+//
+// Example: title-asc
+type EcommerceV1ProductProductsSortResourceProductsSort string
+
+// EcommerceV1ProductSortProductsRequest Send `sort`, `moves` or both.
+type EcommerceV1ProductSortProductsRequest struct {
+	// Moves Up to 1000 moves, applied in request order to the order currently shown. Moves save the result as the hand-arranged order and switch the list to `custom`. IDs not in the list are ignored.
+	Moves *[]struct {
+		// AfterId Product to place it right after; null moves it to the start, an ID not in the list to the end.
+		AfterId *string `json:"after_id"`
+
+		// Id Product to move.
+		//
+		// Example: prod_01K4A6J01SV40DT2NJM1H4CEV8
+		Id string `json:"id"`
+	} `json:"moves,omitempty"`
+
+	// Sort Sort as `<field>-<asc|desc>`; bestsellers counts units sold in the last 90 days. The hand-arranged order is kept, and `custom` shows it again.
+	//
+	// Example: title-asc
+	Sort *EcommerceV1ProductSortProductsRequestSort `json:"sort,omitempty"`
+}
+
+// EcommerceV1ProductSortProductsRequestSort Sort as `<field>-<asc|desc>`; bestsellers counts units sold in the last 90 days. The hand-arranged order is kept, and `custom` shows it again.
+//
+// Example: title-asc
+type EcommerceV1ProductSortProductsRequestSort string
 
 // EcommerceV1ProductUpdateRequest defines model for Ecommerce.V1.Product.UpdateRequest.
 type EcommerceV1ProductUpdateRequest struct {
@@ -26287,8 +26643,17 @@ type EcommerceFulfilAnOrderV1JSONRequestBody = EcommerceV1OrderFulfillRequest
 // EcommerceEnableManualPaymentMethodV1JSONRequestBody defines body for EcommerceEnableManualPaymentMethodV1 for application/json ContentType.
 type EcommerceEnableManualPaymentMethodV1JSONRequestBody = EcommerceV1PaymentEnableManualPaymentRequest
 
+// EcommerceChangeProductTypeV1JSONRequestBody defines body for EcommerceChangeProductTypeV1 for application/json ContentType.
+type EcommerceChangeProductTypeV1JSONRequestBody = EcommerceV1ProductChangeProductTypeRequest
+
+// EcommercePreviewProductTypeChangeV1JSONRequestBody defines body for EcommercePreviewProductTypeChangeV1 for application/json ContentType.
+type EcommercePreviewProductTypeChangeV1JSONRequestBody = EcommerceV1ProductChangeProductTypeRequest
+
 // EcommerceCreateDigitalProductV1JSONRequestBody defines body for EcommerceCreateDigitalProductV1 for application/json ContentType.
 type EcommerceCreateDigitalProductV1JSONRequestBody = EcommerceV1ProductCreateDigitalProductRequest
+
+// EcommerceSortAllProductsV1JSONRequestBody defines body for EcommerceSortAllProductsV1 for application/json ContentType.
+type EcommerceSortAllProductsV1JSONRequestBody = EcommerceV1ProductSortProductsRequest
 
 // EcommerceCreatePhysicalProductV1JSONRequestBody defines body for EcommerceCreatePhysicalProductV1 for application/json ContentType.
 type EcommerceCreatePhysicalProductV1JSONRequestBody = EcommerceV1ProductCreatePhysicalProductRequest
@@ -30939,6 +31304,68 @@ type ClientInterface interface {
 	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/products (the `EcommerceListProductsV1` operationId).
 	EcommerceListProductsV1(ctx context.Context, storeId string, params *EcommerceListProductsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// EcommerceChangeProductTypeV1WithBody Change product type
+	//
+	// Change existing products between physical, service and digital, keeping their ID, name, description,
+	// media, prices and links. Changes all listed products or none: if any is blocked (more than one
+	// variant to digital, a free price to physical or service) nothing changes and 400
+	// product_type_change_blocked is returned; preview the change first to see the reasons per product.
+	// Products leave sales channels that do not sell the new type, and a product turning digital without a
+	// file becomes Inactive. Booking, subscription, print on demand, gift card and donation products are
+	// not supported. 402 product_type_not_allowed: the store's plan does not allow the type. 409
+	// product_type_change_conflict: a product changed type at the same time; retry. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type (the `EcommerceChangeProductTypeV1` operationId).
+	EcommerceChangeProductTypeV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceChangeProductTypeV1 Change product type
+	//
+	// Change existing products between physical, service and digital, keeping their ID, name, description,
+	// media, prices and links. Changes all listed products or none: if any is blocked (more than one
+	// variant to digital, a free price to physical or service) nothing changes and 400
+	// product_type_change_blocked is returned; preview the change first to see the reasons per product.
+	// Products leave sales channels that do not sell the new type, and a product turning digital without a
+	// file becomes Inactive. Booking, subscription, print on demand, gift card and donation products are
+	// not supported. 402 product_type_not_allowed: the store's plan does not allow the type. 409
+	// product_type_change_conflict: a product changed type at the same time; retry. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type (the `EcommerceChangeProductTypeV1` operationId).
+	EcommerceChangeProductTypeV1(ctx context.Context, storeId string, body EcommerceChangeProductTypeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommercePreviewProductTypeChangeV1WithBody Preview product type change
+	//
+	// Show, without changing anything, what changing products between physical, service and digital would
+	// do: which are blocked and why, which become Inactive, which sales channels they leave and which data
+	// stays stored but unused. Call it before changing the type. Booking, subscription, print on demand,
+	// gift card and donation products are not supported. 402 product_type_not_allowed: the store's plan
+	// does not allow the type. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type/preview (the `EcommercePreviewProductTypeChangeV1` operationId).
+	EcommercePreviewProductTypeChangeV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommercePreviewProductTypeChangeV1 Preview product type change
+	//
+	// Show, without changing anything, what changing products between physical, service and digital would
+	// do: which are blocked and why, which become Inactive, which sales channels they leave and which data
+	// stays stored but unused. Call it before changing the type. Booking, subscription, print on demand,
+	// gift card and donation products are not supported. 402 product_type_not_allowed: the store's plan
+	// does not allow the type. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type/preview (the `EcommercePreviewProductTypeChangeV1` operationId).
+	EcommercePreviewProductTypeChangeV1(ctx context.Context, storeId string, body EcommercePreviewProductTypeChangeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EcommerceCreateDigitalProductV1WithBody Create digital product
 	//
 	// Create a published digital product with a single variant and an optional external download link.
@@ -30956,6 +31383,46 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/digital (the `EcommerceCreateDigitalProductV1` operationId).
 	EcommerceCreateDigitalProductV1(ctx context.Context, storeId string, body EcommerceCreateDigitalProductV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceCreateProductExportLinkV1 Create product export link
+	//
+	// Create a download link for a CSV of every product in the store, in any status or type, with one row
+	// per variant, for a backup, a spreadsheet copy or moving the catalogue elsewhere. The export always
+	// covers the whole store and cannot be filtered; editing the file changes nothing in the store. The
+	// link works for 15 minutes and at most 3 downloads. 429 product_export_cooldown: an export link was
+	// created moments ago or an export is downloading; try again later instead of retrying in a loop.
+	// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/export-url (the `EcommerceCreateProductExportLinkV1` operationId).
+	EcommerceCreateProductExportLinkV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceSortAllProductsV1WithBody Sort all products
+	//
+	// Set how the store's All products list (the whole catalogue, not one category) is ordered: `sort`
+	// picks a sort (title, price, inventory, date added or bestsellers) or `custom` for the hand-arranged
+	// order, and `moves` place products right after another one. Choosing a sort keeps the hand-arranged
+	// order, so `custom` brings it back. `moves` act on the order currently shown (the sent `sort`, else
+	// the store's sort, else the hand-arranged order), save the result as the new hand-arranged order and
+	// switch the list to `custom`. Returns the sort now in effect.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/orders/batch (the `EcommerceSortAllProductsV1` operationId).
+	EcommerceSortAllProductsV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceSortAllProductsV1 Sort all products
+	//
+	// Set how the store's All products list (the whole catalogue, not one category) is ordered: `sort`
+	// picks a sort (title, price, inventory, date added or bestsellers) or `custom` for the hand-arranged
+	// order, and `moves` place products right after another one. Choosing a sort keeps the hand-arranged
+	// order, so `custom` brings it back. `moves` act on the order currently shown (the sent `sort`, else
+	// the store's sort, else the hand-arranged order), save the result as the new hand-arranged order and
+	// switch the list to `custom`. Returns the sort now in effect.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/orders/batch (the `EcommerceSortAllProductsV1` operationId).
+	EcommerceSortAllProductsV1(ctx context.Context, storeId string, body EcommerceSortAllProductsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcommerceCreatePhysicalProductV1WithBody Create physical product
 	//
@@ -43926,6 +44393,108 @@ func (c *Client) EcommerceListProductsV1(ctx context.Context, storeId string, pa
 	return c.Client.Do(req)
 }
 
+// EcommerceChangeProductTypeV1WithBody Change product type
+//
+// Change existing products between physical, service and digital, keeping their ID, name, description,
+// media, prices and links. Changes all listed products or none: if any is blocked (more than one
+// variant to digital, a free price to physical or service) nothing changes and 400
+// product_type_change_blocked is returned; preview the change first to see the reasons per product.
+// Products leave sales channels that do not sell the new type, and a product turning digital without a
+// file becomes Inactive. Booking, subscription, print on demand, gift card and donation products are
+// not supported. 402 product_type_not_allowed: the store's plan does not allow the type. 409
+// product_type_change_conflict: a product changed type at the same time; retry. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type (the `EcommerceChangeProductTypeV1` operationId).
+func (c *Client) EcommerceChangeProductTypeV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceChangeProductTypeV1RequestWithBody(c.Server, storeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceChangeProductTypeV1 Change product type
+//
+// Change existing products between physical, service and digital, keeping their ID, name, description,
+// media, prices and links. Changes all listed products or none: if any is blocked (more than one
+// variant to digital, a free price to physical or service) nothing changes and 400
+// product_type_change_blocked is returned; preview the change first to see the reasons per product.
+// Products leave sales channels that do not sell the new type, and a product turning digital without a
+// file becomes Inactive. Booking, subscription, print on demand, gift card and donation products are
+// not supported. 402 product_type_not_allowed: the store's plan does not allow the type. 409
+// product_type_change_conflict: a product changed type at the same time; retry. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type (the `EcommerceChangeProductTypeV1` operationId).
+func (c *Client) EcommerceChangeProductTypeV1(ctx context.Context, storeId string, body EcommerceChangeProductTypeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceChangeProductTypeV1Request(c.Server, storeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommercePreviewProductTypeChangeV1WithBody Preview product type change
+//
+// Show, without changing anything, what changing products between physical, service and digital would
+// do: which are blocked and why, which become Inactive, which sales channels they leave and which data
+// stays stored but unused. Call it before changing the type. Booking, subscription, print on demand,
+// gift card and donation products are not supported. 402 product_type_not_allowed: the store's plan
+// does not allow the type. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type/preview (the `EcommercePreviewProductTypeChangeV1` operationId).
+func (c *Client) EcommercePreviewProductTypeChangeV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommercePreviewProductTypeChangeV1RequestWithBody(c.Server, storeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommercePreviewProductTypeChangeV1 Preview product type change
+//
+// Show, without changing anything, what changing products between physical, service and digital would
+// do: which are blocked and why, which become Inactive, which sales channels they leave and which data
+// stays stored but unused. Call it before changing the type. Booking, subscription, print on demand,
+// gift card and donation products are not supported. 402 product_type_not_allowed: the store's plan
+// does not allow the type. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type/preview (the `EcommercePreviewProductTypeChangeV1` operationId).
+func (c *Client) EcommercePreviewProductTypeChangeV1(ctx context.Context, storeId string, body EcommercePreviewProductTypeChangeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommercePreviewProductTypeChangeV1Request(c.Server, storeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // EcommerceCreateDigitalProductV1WithBody Create digital product
 //
 // Create a published digital product with a single variant and an optional external download link.
@@ -43954,6 +44523,76 @@ func (c *Client) EcommerceCreateDigitalProductV1WithBody(ctx context.Context, st
 // Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/digital (the `EcommerceCreateDigitalProductV1` operationId).
 func (c *Client) EcommerceCreateDigitalProductV1(ctx context.Context, storeId string, body EcommerceCreateDigitalProductV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcommerceCreateDigitalProductV1Request(c.Server, storeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceCreateProductExportLinkV1 Create product export link
+//
+// Create a download link for a CSV of every product in the store, in any status or type, with one row
+// per variant, for a backup, a spreadsheet copy or moving the catalogue elsewhere. The export always
+// covers the whole store and cannot be filtered; editing the file changes nothing in the store. The
+// link works for 15 minutes and at most 3 downloads. 429 product_export_cooldown: an export link was
+// created moments ago or an export is downloading; try again later instead of retrying in a loop.
+// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/export-url (the `EcommerceCreateProductExportLinkV1` operationId).
+func (c *Client) EcommerceCreateProductExportLinkV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceCreateProductExportLinkV1Request(c.Server, storeId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceSortAllProductsV1WithBody Sort all products
+//
+// Set how the store's All products list (the whole catalogue, not one category) is ordered: `sort`
+// picks a sort (title, price, inventory, date added or bestsellers) or `custom` for the hand-arranged
+// order, and `moves` place products right after another one. Choosing a sort keeps the hand-arranged
+// order, so `custom` brings it back. `moves` act on the order currently shown (the sent `sort`, else
+// the store's sort, else the hand-arranged order), save the result as the new hand-arranged order and
+// switch the list to `custom`. Returns the sort now in effect.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/orders/batch (the `EcommerceSortAllProductsV1` operationId).
+func (c *Client) EcommerceSortAllProductsV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceSortAllProductsV1RequestWithBody(c.Server, storeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceSortAllProductsV1 Sort all products
+//
+// Set how the store's All products list (the whole catalogue, not one category) is ordered: `sort`
+// picks a sort (title, price, inventory, date added or bestsellers) or `custom` for the hand-arranged
+// order, and `moves` place products right after another one. Choosing a sort keeps the hand-arranged
+// order, so `custom` brings it back. `moves` act on the order currently shown (the sent `sort`, else
+// the store's sort, else the hand-arranged order), save the result as the new hand-arranged order and
+// switch the list to `custom`. Returns the sort now in effect.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/orders/batch (the `EcommerceSortAllProductsV1` operationId).
+func (c *Client) EcommerceSortAllProductsV1(ctx context.Context, storeId string, body EcommerceSortAllProductsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceSortAllProductsV1Request(c.Server, storeId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -64238,6 +64877,100 @@ func NewEcommerceListProductsV1Request(server string, storeId string, params *Ec
 	return req, nil
 }
 
+// NewEcommerceChangeProductTypeV1Request calls the generic EcommerceChangeProductTypeV1 builder with application/json body
+func NewEcommerceChangeProductTypeV1Request(server string, storeId string, body EcommerceChangeProductTypeV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceChangeProductTypeV1RequestWithBody(server, storeId, "application/json", bodyReader)
+}
+
+// NewEcommerceChangeProductTypeV1RequestWithBody constructs an http.Request for the EcommerceChangeProductTypeV1 method, with any body, and a specified content type
+func NewEcommerceChangeProductTypeV1RequestWithBody(server string, storeId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/products/change-type"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommercePreviewProductTypeChangeV1Request calls the generic EcommercePreviewProductTypeChangeV1 builder with application/json body
+func NewEcommercePreviewProductTypeChangeV1Request(server string, storeId string, body EcommercePreviewProductTypeChangeV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommercePreviewProductTypeChangeV1RequestWithBody(server, storeId, "application/json", bodyReader)
+}
+
+// NewEcommercePreviewProductTypeChangeV1RequestWithBody constructs an http.Request for the EcommercePreviewProductTypeChangeV1 method, with any body, and a specified content type
+func NewEcommercePreviewProductTypeChangeV1RequestWithBody(server string, storeId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/products/change-type/preview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewEcommerceCreateDigitalProductV1Request calls the generic EcommerceCreateDigitalProductV1 builder with application/json body
 func NewEcommerceCreateDigitalProductV1Request(server string, storeId string, body EcommerceCreateDigitalProductV1JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -64266,6 +64999,87 @@ func NewEcommerceCreateDigitalProductV1RequestWithBody(server string, storeId st
 	}
 
 	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/products/digital"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceCreateProductExportLinkV1Request constructs an http.Request for the EcommerceCreateProductExportLinkV1 method
+func NewEcommerceCreateProductExportLinkV1Request(server string, storeId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/products/export-url"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceSortAllProductsV1Request calls the generic EcommerceSortAllProductsV1 builder with application/json body
+func NewEcommerceSortAllProductsV1Request(server string, storeId string, body EcommerceSortAllProductsV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceSortAllProductsV1RequestWithBody(server, storeId, "application/json", bodyReader)
+}
+
+// NewEcommerceSortAllProductsV1RequestWithBody constructs an http.Request for the EcommerceSortAllProductsV1 method, with any body, and a specified content type
+func NewEcommerceSortAllProductsV1RequestWithBody(server string, storeId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/products/orders/batch"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -88124,6 +88938,68 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/products (the `EcommerceListProductsV1` operationId).
 	EcommerceListProductsV1WithResponse(ctx context.Context, storeId string, params *EcommerceListProductsV1Params, reqEditors ...RequestEditorFn) (*EcommerceListProductsV1Response, error)
 
+	// EcommerceChangeProductTypeV1WithBodyWithResponse Change product type
+	//
+	// Change existing products between physical, service and digital, keeping their ID, name, description,
+	// media, prices and links. Changes all listed products or none: if any is blocked (more than one
+	// variant to digital, a free price to physical or service) nothing changes and 400
+	// product_type_change_blocked is returned; preview the change first to see the reasons per product.
+	// Products leave sales channels that do not sell the new type, and a product turning digital without a
+	// file becomes Inactive. Booking, subscription, print on demand, gift card and donation products are
+	// not supported. 402 product_type_not_allowed: the store's plan does not allow the type. 409
+	// product_type_change_conflict: a product changed type at the same time; retry. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type (the `EcommerceChangeProductTypeV1` operationId).
+	EcommerceChangeProductTypeV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceChangeProductTypeV1Response, error)
+
+	// EcommerceChangeProductTypeV1WithResponse Change product type
+	//
+	// Change existing products between physical, service and digital, keeping their ID, name, description,
+	// media, prices and links. Changes all listed products or none: if any is blocked (more than one
+	// variant to digital, a free price to physical or service) nothing changes and 400
+	// product_type_change_blocked is returned; preview the change first to see the reasons per product.
+	// Products leave sales channels that do not sell the new type, and a product turning digital without a
+	// file becomes Inactive. Booking, subscription, print on demand, gift card and donation products are
+	// not supported. 402 product_type_not_allowed: the store's plan does not allow the type. 409
+	// product_type_change_conflict: a product changed type at the same time; retry. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type (the `EcommerceChangeProductTypeV1` operationId).
+	EcommerceChangeProductTypeV1WithResponse(ctx context.Context, storeId string, body EcommerceChangeProductTypeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceChangeProductTypeV1Response, error)
+
+	// EcommercePreviewProductTypeChangeV1WithBodyWithResponse Preview product type change
+	//
+	// Show, without changing anything, what changing products between physical, service and digital would
+	// do: which are blocked and why, which become Inactive, which sales channels they leave and which data
+	// stays stored but unused. Call it before changing the type. Booking, subscription, print on demand,
+	// gift card and donation products are not supported. 402 product_type_not_allowed: the store's plan
+	// does not allow the type. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type/preview (the `EcommercePreviewProductTypeChangeV1` operationId).
+	EcommercePreviewProductTypeChangeV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommercePreviewProductTypeChangeV1Response, error)
+
+	// EcommercePreviewProductTypeChangeV1WithResponse Preview product type change
+	//
+	// Show, without changing anything, what changing products between physical, service and digital would
+	// do: which are blocked and why, which become Inactive, which sales channels they leave and which data
+	// stays stored but unused. Call it before changing the type. Booking, subscription, print on demand,
+	// gift card and donation products are not supported. 402 product_type_not_allowed: the store's plan
+	// does not allow the type. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type/preview (the `EcommercePreviewProductTypeChangeV1` operationId).
+	EcommercePreviewProductTypeChangeV1WithResponse(ctx context.Context, storeId string, body EcommercePreviewProductTypeChangeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommercePreviewProductTypeChangeV1Response, error)
+
 	// EcommerceCreateDigitalProductV1WithBodyWithResponse Create digital product
 	//
 	// Create a published digital product with a single variant and an optional external download link.
@@ -88141,6 +89017,48 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/digital (the `EcommerceCreateDigitalProductV1` operationId).
 	EcommerceCreateDigitalProductV1WithResponse(ctx context.Context, storeId string, body EcommerceCreateDigitalProductV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceCreateDigitalProductV1Response, error)
+
+	// EcommerceCreateProductExportLinkV1WithResponse Create product export link
+	//
+	// Create a download link for a CSV of every product in the store, in any status or type, with one row
+	// per variant, for a backup, a spreadsheet copy or moving the catalogue elsewhere. The export always
+	// covers the whole store and cannot be filtered; editing the file changes nothing in the store. The
+	// link works for 15 minutes and at most 3 downloads. 429 product_export_cooldown: an export link was
+	// created moments ago or an export is downloading; try again later instead of retrying in a loop.
+	// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/export-url (the `EcommerceCreateProductExportLinkV1` operationId).
+	EcommerceCreateProductExportLinkV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceCreateProductExportLinkV1Response, error)
+
+	// EcommerceSortAllProductsV1WithBodyWithResponse Sort all products
+	//
+	// Set how the store's All products list (the whole catalogue, not one category) is ordered: `sort`
+	// picks a sort (title, price, inventory, date added or bestsellers) or `custom` for the hand-arranged
+	// order, and `moves` place products right after another one. Choosing a sort keeps the hand-arranged
+	// order, so `custom` brings it back. `moves` act on the order currently shown (the sent `sort`, else
+	// the store's sort, else the hand-arranged order), save the result as the new hand-arranged order and
+	// switch the list to `custom`. Returns the sort now in effect.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/orders/batch (the `EcommerceSortAllProductsV1` operationId).
+	EcommerceSortAllProductsV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceSortAllProductsV1Response, error)
+
+	// EcommerceSortAllProductsV1WithResponse Sort all products
+	//
+	// Set how the store's All products list (the whole catalogue, not one category) is ordered: `sort`
+	// picks a sort (title, price, inventory, date added or bestsellers) or `custom` for the hand-arranged
+	// order, and `moves` place products right after another one. Choosing a sort keeps the hand-arranged
+	// order, so `custom` brings it back. `moves` act on the order currently shown (the sent `sort`, else
+	// the store's sort, else the hand-arranged order), save the result as the new hand-arranged order and
+	// switch the list to `custom`. Returns the sort now in effect.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/orders/batch (the `EcommerceSortAllProductsV1` operationId).
+	EcommerceSortAllProductsV1WithResponse(ctx context.Context, storeId string, body EcommerceSortAllProductsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceSortAllProductsV1Response, error)
 
 	// EcommerceCreatePhysicalProductV1WithBodyWithResponse Create physical product
 	//
@@ -105558,6 +106476,179 @@ func (r EcommerceListProductsV1Response) ContentType() string {
 	return ""
 }
 
+// EcommerceChangeProductTypeV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceChangeProductTypeV1
+type EcommerceChangeProductTypeV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceChangeProductTypeV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1ProductProductTypeChangeResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *CommonResponseErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceChangeProductTypeV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceChangeProductTypeV1Response) GetJSON200() *EcommerceV1ProductProductTypeChangeResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceChangeProductTypeV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceChangeProductTypeV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r EcommerceChangeProductTypeV1Response) GetJSON402() *CommonResponseErrorResponse {
+	return r.JSON402
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceChangeProductTypeV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceChangeProductTypeV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceChangeProductTypeV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceChangeProductTypeV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceChangeProductTypeV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceChangeProductTypeV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceChangeProductTypeV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceChangeProductTypeV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommercePreviewProductTypeChangeV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1ProductProductTypeChangePreviewResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommercePreviewProductTypeChangeV1Response) GetJSON200() *EcommerceV1ProductProductTypeChangePreviewResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommercePreviewProductTypeChangeV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommercePreviewProductTypeChangeV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r EcommercePreviewProductTypeChangeV1Response) GetJSON402() *CommonResponseErrorResponse {
+	return r.JSON402
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommercePreviewProductTypeChangeV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommercePreviewProductTypeChangeV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommercePreviewProductTypeChangeV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommercePreviewProductTypeChangeV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommercePreviewProductTypeChangeV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommercePreviewProductTypeChangeV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type EcommerceCreateDigitalProductV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -105614,6 +106705,137 @@ func (r EcommerceCreateDigitalProductV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcommerceCreateDigitalProductV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceCreateProductExportLinkV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1ProductProductExportUrlResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceCreateProductExportLinkV1Response) GetJSON200() *EcommerceV1ProductProductExportUrlResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceCreateProductExportLinkV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r EcommerceCreateProductExportLinkV1Response) GetJSON429() *CommonResponseErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceCreateProductExportLinkV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceCreateProductExportLinkV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceCreateProductExportLinkV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceCreateProductExportLinkV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceCreateProductExportLinkV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceSortAllProductsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1ProductProductsSortResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceSortAllProductsV1Response) GetJSON200() *EcommerceV1ProductProductsSortResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceSortAllProductsV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceSortAllProductsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceSortAllProductsV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceSortAllProductsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceSortAllProductsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceSortAllProductsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceSortAllProductsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceSortAllProductsV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -136476,6 +137698,92 @@ func (c *ClientWithResponses) EcommerceListProductsV1WithResponse(ctx context.Co
 	return ParseEcommerceListProductsV1Response(rsp)
 }
 
+// EcommerceChangeProductTypeV1WithBodyWithResponse Change product type
+//
+// Change existing products between physical, service and digital, keeping their ID, name, description,
+// media, prices and links. Changes all listed products or none: if any is blocked (more than one
+// variant to digital, a free price to physical or service) nothing changes and 400
+// product_type_change_blocked is returned; preview the change first to see the reasons per product.
+// Products leave sales channels that do not sell the new type, and a product turning digital without a
+// file becomes Inactive. Booking, subscription, print on demand, gift card and donation products are
+// not supported. 402 product_type_not_allowed: the store's plan does not allow the type. 409
+// product_type_change_conflict: a product changed type at the same time; retry. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type (the `EcommerceChangeProductTypeV1` operationId).
+func (c *ClientWithResponses) EcommerceChangeProductTypeV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceChangeProductTypeV1Response, error) {
+	rsp, err := c.EcommerceChangeProductTypeV1WithBody(ctx, storeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceChangeProductTypeV1Response(rsp)
+}
+
+// EcommerceChangeProductTypeV1WithResponse Change product type
+//
+// Change existing products between physical, service and digital, keeping their ID, name, description,
+// media, prices and links. Changes all listed products or none: if any is blocked (more than one
+// variant to digital, a free price to physical or service) nothing changes and 400
+// product_type_change_blocked is returned; preview the change first to see the reasons per product.
+// Products leave sales channels that do not sell the new type, and a product turning digital without a
+// file becomes Inactive. Booking, subscription, print on demand, gift card and donation products are
+// not supported. 402 product_type_not_allowed: the store's plan does not allow the type. 409
+// product_type_change_conflict: a product changed type at the same time; retry. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type (the `EcommerceChangeProductTypeV1` operationId).
+func (c *ClientWithResponses) EcommerceChangeProductTypeV1WithResponse(ctx context.Context, storeId string, body EcommerceChangeProductTypeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceChangeProductTypeV1Response, error) {
+	rsp, err := c.EcommerceChangeProductTypeV1(ctx, storeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceChangeProductTypeV1Response(rsp)
+}
+
+// EcommercePreviewProductTypeChangeV1WithBodyWithResponse Preview product type change
+//
+// Show, without changing anything, what changing products between physical, service and digital would
+// do: which are blocked and why, which become Inactive, which sales channels they leave and which data
+// stays stored but unused. Call it before changing the type. Booking, subscription, print on demand,
+// gift card and donation products are not supported. 402 product_type_not_allowed: the store's plan
+// does not allow the type. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type/preview (the `EcommercePreviewProductTypeChangeV1` operationId).
+func (c *ClientWithResponses) EcommercePreviewProductTypeChangeV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommercePreviewProductTypeChangeV1Response, error) {
+	rsp, err := c.EcommercePreviewProductTypeChangeV1WithBody(ctx, storeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommercePreviewProductTypeChangeV1Response(rsp)
+}
+
+// EcommercePreviewProductTypeChangeV1WithResponse Preview product type change
+//
+// Show, without changing anything, what changing products between physical, service and digital would
+// do: which are blocked and why, which become Inactive, which sales channels they leave and which data
+// stays stored but unused. Call it before changing the type. Booking, subscription, print on demand,
+// gift card and donation products are not supported. 402 product_type_not_allowed: the store's plan
+// does not allow the type. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/change-type/preview (the `EcommercePreviewProductTypeChangeV1` operationId).
+func (c *ClientWithResponses) EcommercePreviewProductTypeChangeV1WithResponse(ctx context.Context, storeId string, body EcommercePreviewProductTypeChangeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommercePreviewProductTypeChangeV1Response, error) {
+	rsp, err := c.EcommercePreviewProductTypeChangeV1(ctx, storeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommercePreviewProductTypeChangeV1Response(rsp)
+}
+
 // EcommerceCreateDigitalProductV1WithBodyWithResponse Create digital product
 //
 // Create a published digital product with a single variant and an optional external download link.
@@ -136504,6 +137812,66 @@ func (c *ClientWithResponses) EcommerceCreateDigitalProductV1WithResponse(ctx co
 		return nil, err
 	}
 	return ParseEcommerceCreateDigitalProductV1Response(rsp)
+}
+
+// EcommerceCreateProductExportLinkV1WithResponse Create product export link
+//
+// Create a download link for a CSV of every product in the store, in any status or type, with one row
+// per variant, for a backup, a spreadsheet copy or moving the catalogue elsewhere. The export always
+// covers the whole store and cannot be filtered; editing the file changes nothing in the store. The
+// link works for 15 minutes and at most 3 downloads. 429 product_export_cooldown: an export link was
+// created moments ago or an export is downloading; try again later instead of retrying in a loop.
+// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/export-url (the `EcommerceCreateProductExportLinkV1` operationId).
+func (c *ClientWithResponses) EcommerceCreateProductExportLinkV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceCreateProductExportLinkV1Response, error) {
+	rsp, err := c.EcommerceCreateProductExportLinkV1(ctx, storeId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceCreateProductExportLinkV1Response(rsp)
+}
+
+// EcommerceSortAllProductsV1WithBodyWithResponse Sort all products
+//
+// Set how the store's All products list (the whole catalogue, not one category) is ordered: `sort`
+// picks a sort (title, price, inventory, date added or bestsellers) or `custom` for the hand-arranged
+// order, and `moves` place products right after another one. Choosing a sort keeps the hand-arranged
+// order, so `custom` brings it back. `moves` act on the order currently shown (the sent `sort`, else
+// the store's sort, else the hand-arranged order), save the result as the new hand-arranged order and
+// switch the list to `custom`. Returns the sort now in effect.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/orders/batch (the `EcommerceSortAllProductsV1` operationId).
+func (c *ClientWithResponses) EcommerceSortAllProductsV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceSortAllProductsV1Response, error) {
+	rsp, err := c.EcommerceSortAllProductsV1WithBody(ctx, storeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceSortAllProductsV1Response(rsp)
+}
+
+// EcommerceSortAllProductsV1WithResponse Sort all products
+//
+// Set how the store's All products list (the whole catalogue, not one category) is ordered: `sort`
+// picks a sort (title, price, inventory, date added or bestsellers) or `custom` for the hand-arranged
+// order, and `moves` place products right after another one. Choosing a sort keeps the hand-arranged
+// order, so `custom` brings it back. `moves` act on the order currently shown (the sent `sort`, else
+// the store's sort, else the hand-arranged order), save the result as the new hand-arranged order and
+// switch the list to `custom`. Returns the sort now in effect.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/products/orders/batch (the `EcommerceSortAllProductsV1` operationId).
+func (c *ClientWithResponses) EcommerceSortAllProductsV1WithResponse(ctx context.Context, storeId string, body EcommerceSortAllProductsV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceSortAllProductsV1Response, error) {
+	rsp, err := c.EcommerceSortAllProductsV1(ctx, storeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceSortAllProductsV1Response(rsp)
 }
 
 // EcommerceCreatePhysicalProductV1WithBodyWithResponse Create physical product
@@ -155242,6 +156610,155 @@ func ParseEcommerceListProductsV1Response(rsp *http.Response) (*EcommerceListPro
 	return response, nil
 }
 
+// ParseEcommerceChangeProductTypeV1Response parses an HTTP response from a EcommerceChangeProductTypeV1WithResponse call
+func ParseEcommerceChangeProductTypeV1Response(rsp *http.Response) (*EcommerceChangeProductTypeV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceChangeProductTypeV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1ProductProductTypeChangeResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceChangeProductTypeV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcommercePreviewProductTypeChangeV1Response parses an HTTP response from a EcommercePreviewProductTypeChangeV1WithResponse call
+func ParseEcommercePreviewProductTypeChangeV1Response(rsp *http.Response) (*EcommercePreviewProductTypeChangeV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommercePreviewProductTypeChangeV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1ProductProductTypeChangePreviewResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseEcommerceCreateDigitalProductV1Response parses an HTTP response from a EcommerceCreateDigitalProductV1WithResponse call
 func ParseEcommerceCreateDigitalProductV1Response(rsp *http.Response) (*EcommerceCreateDigitalProductV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -155262,6 +156779,107 @@ func ParseEcommerceCreateDigitalProductV1Response(rsp *http.Response) (*Ecommerc
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceCreateProductExportLinkV1Response parses an HTTP response from a EcommerceCreateProductExportLinkV1WithResponse call
+func ParseEcommerceCreateProductExportLinkV1Response(rsp *http.Response) (*EcommerceCreateProductExportLinkV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceCreateProductExportLinkV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1ProductProductExportUrlResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceSortAllProductsV1Response parses an HTTP response from a EcommerceSortAllProductsV1WithResponse call
+func ParseEcommerceSortAllProductsV1Response(rsp *http.Response) (*EcommerceSortAllProductsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceSortAllProductsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1ProductProductsSortResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest CommonResponseUnauthorizedResponse

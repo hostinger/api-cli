@@ -29,11 +29,15 @@ hostinger ecommerce products [flags]
 ### SEE ALSO
 
 * [hostinger ecommerce](hostinger_ecommerce.md)	 - Ecommerce commands
+* [hostinger ecommerce products change-type](hostinger_ecommerce_products_change-type.md)	 - Change product type
 * [hostinger ecommerce products create-digital](hostinger_ecommerce_products_create-digital.md)	 - Create digital product
+* [hostinger ecommerce products create-export-link](hostinger_ecommerce_products_create-export-link.md)	 - Create product export link
 * [hostinger ecommerce products create-image-upload-url](hostinger_ecommerce_products_create-image-upload-url.md)	 - Create a product image upload URL
 * [hostinger ecommerce products create-physical](hostinger_ecommerce_products_create-physical.md)	 - Create physical product
 * [hostinger ecommerce products delete](hostinger_ecommerce_products_delete.md)	 - Delete a product
 * [hostinger ecommerce products list](hostinger_ecommerce_products_list.md)	 - List products
+* [hostinger ecommerce products preview-type-change](hostinger_ecommerce_products_preview-type-change.md)	 - Preview product type change
+* [hostinger ecommerce products sort-all](hostinger_ecommerce_products_sort-all.md)	 - Sort all products
 * [hostinger ecommerce products update](hostinger_ecommerce_products_update.md)	 - Update a product
 * [hostinger ecommerce products upload-and-attach-image](hostinger_ecommerce_products_upload-and-attach-image.md)	 - Upload and attach a product image
 

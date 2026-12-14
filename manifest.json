@@ -1004,6 +1004,11 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/cancel"
   },
+  "ecommerce_changeProductTypeV1": {
+    "command": "hostinger ecommerce products change-type",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/products/change-type"
+  },
   "ecommerce_createADiscountV1": {
     "command": "hostinger ecommerce discounts create",
     "method": "POST",
@@ -1048,6 +1053,11 @@
     "command": "hostinger ecommerce products create-physical",
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/physical"
+  },
+  "ecommerce_createProductExportLinkV1": {
+    "command": "hostinger ecommerce products create-export-link",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/products/export-url"
   },
   "ecommerce_createStoreV1": {
     "command": "hostinger ecommerce stores create",
@@ -1189,6 +1199,11 @@
     "method": "GET",
     "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions"
   },
+  "ecommerce_previewProductTypeChangeV1": {
+    "command": "hostinger ecommerce products preview-type-change",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/products/change-type/preview"
+  },
   "ecommerce_retrieveAnOrderV1": {
     "command": "hostinger ecommerce orders retrieve",
     "method": "GET",
@@ -1213,6 +1228,11 @@
     "command": "hostinger ecommerce shipping set-store",
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/shipping"
+  },
+  "ecommerce_sortAllProductsV1": {
+    "command": "hostinger ecommerce products sort-all",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/products/orders/batch"
   },
   "ecommerce_syncProductsFromPrintfulV1": {
     "command": "hostinger ecommerce integrations sync-products-from-printful",
