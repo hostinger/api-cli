@@ -14,7 +14,13 @@ var GroupCmd = &cobra.Command{
 
 func init() {
 	GroupCmd.AddCommand(CancelCmd)
+	GroupCmd.AddCommand(CreateDownloadsLinkCmd)
+	GroupCmd.AddCommand(EmailInvoiceArchiveCmd)
 	GroupCmd.AddCommand(FulfilCmd)
+	GroupCmd.AddCommand(ListInvoicesCmd)
 	GroupCmd.AddCommand(ListStoreCmd)
+	GroupCmd.AddCommand(MarkAsRefundedCmd)
+	GroupCmd.AddCommand(ResendDigitalProductsEmailCmd)
 	GroupCmd.AddCommand(RetrieveCmd)
+	GroupCmd.AddCommand(UpdateTrackingCmd)
 }

@@ -30,7 +30,13 @@ hostinger ecommerce orders [flags]
 
 * [hostinger ecommerce](hostinger_ecommerce.md)	 - Ecommerce commands
 * [hostinger ecommerce orders cancel](hostinger_ecommerce_orders_cancel.md)	 - Cancel an order
+* [hostinger ecommerce orders create-downloads-link](hostinger_ecommerce_orders_create-downloads-link.md)	 - Create order downloads link
+* [hostinger ecommerce orders email-invoice-archive](hostinger_ecommerce_orders_email-invoice-archive.md)	 - Email invoice archive
 * [hostinger ecommerce orders fulfil](hostinger_ecommerce_orders_fulfil.md)	 - Fulfil an order
+* [hostinger ecommerce orders list-invoices](hostinger_ecommerce_orders_list-invoices.md)	 - List order invoices
 * [hostinger ecommerce orders list-store](hostinger_ecommerce_orders_list-store.md)	 - List store orders
+* [hostinger ecommerce orders mark-as-refunded](hostinger_ecommerce_orders_mark-as-refunded.md)	 - Mark an order as refunded
+* [hostinger ecommerce orders resend-digital-products-email](hostinger_ecommerce_orders_resend-digital-products-email.md)	 - Resend order digital products email
 * [hostinger ecommerce orders retrieve](hostinger_ecommerce_orders_retrieve.md)	 - Retrieve an order
+* [hostinger ecommerce orders update-tracking](hostinger_ecommerce_orders_update-tracking.md)	 - Update order tracking
 

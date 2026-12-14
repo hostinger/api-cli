@@ -1133,6 +1133,42 @@ func (e EcommerceV1DiscountDiscountResourceType) Valid() bool {
 	}
 }
 
+// Defines values for EcommerceV1InvoiceInvoiceExportResourceStatus.
+const (
+	EcommerceV1InvoiceInvoiceExportResourceStatusAlreadyQueued EcommerceV1InvoiceInvoiceExportResourceStatus = "already_queued"
+	EcommerceV1InvoiceInvoiceExportResourceStatusQueued        EcommerceV1InvoiceInvoiceExportResourceStatus = "queued"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1InvoiceInvoiceExportResourceStatus enum.
+func (e EcommerceV1InvoiceInvoiceExportResourceStatus) Valid() bool {
+	switch e {
+	case EcommerceV1InvoiceInvoiceExportResourceStatusAlreadyQueued:
+		return true
+	case EcommerceV1InvoiceInvoiceExportResourceStatusQueued:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1OrderOrderInvoiceResourceType.
+const (
+	FullCancel EcommerceV1OrderOrderInvoiceResourceType = "full_cancel"
+	Sale       EcommerceV1OrderOrderInvoiceResourceType = "sale"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1OrderOrderInvoiceResourceType enum.
+func (e EcommerceV1OrderOrderInvoiceResourceType) Valid() bool {
+	switch e {
+	case FullCancel:
+		return true
+	case Sale:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedStatus.
 const (
 	EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedStatusConnected EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedStatus = "connected"
@@ -12817,6 +12853,67 @@ type EcommerceV1DiscountDiscountResponseResource struct {
 	Data *EcommerceV1DiscountDiscountResource `json:"data,omitempty"`
 }
 
+// EcommerceV1InvoiceExportRequest defines model for Ecommerce.V1.Invoice.ExportRequest.
+type EcommerceV1InvoiceExportRequest struct {
+	// From First day of the range, YYYY-MM-DD, inclusive. The range spans at most 366 days.
+	//
+	// Example: 2026-01-01
+	From string `json:"from"`
+
+	// TimeZone IANA time zone the days are counted in. Defaults to the store's time zone, then UTC.
+	//
+	// Example: Europe/Vilnius
+	TimeZone *string `json:"time_zone,omitempty"`
+
+	// To Last day of the range, YYYY-MM-DD, inclusive.
+	//
+	// Example: 2026-03-31
+	To string `json:"to"`
+}
+
+// EcommerceV1InvoiceInvoiceExportResource defines model for Ecommerce.V1.Invoice.InvoiceExportResource.
+type EcommerceV1InvoiceInvoiceExportResource struct {
+	// ArchiveId The archive ID.
+	//
+	// Example: invarc_01K4A6J01SV40DT2NJM1H4CEV8
+	ArchiveId *string `json:"archive_id,omitempty"`
+
+	// DocumentCount How many invoices the store issued in the range, including cancellation documents.
+	//
+	// Example: 128
+	DocumentCount *int `json:"document_count,omitempty"`
+
+	// From First day of the range.
+	//
+	// Example: 2026-01-01
+	From *string `json:"from,omitempty"`
+
+	// LinkValidHours How long the emailed download link works, in hours.
+	//
+	// Example: 48
+	LinkValidHours *int `json:"link_valid_hours,omitempty"`
+
+	// Status `queued`: the archive is being prepared. `already_queued`: the same range was requested recently and that archive is still on its way; nothing new was queued.
+	//
+	// Example: queued
+	Status *EcommerceV1InvoiceInvoiceExportResourceStatus `json:"status,omitempty"`
+
+	// TimeZone The time zone the days were counted in.
+	//
+	// Example: Europe/Vilnius
+	TimeZone *string `json:"time_zone,omitempty"`
+
+	// To Last day of the range.
+	//
+	// Example: 2026-03-31
+	To *string `json:"to,omitempty"`
+}
+
+// EcommerceV1InvoiceInvoiceExportResourceStatus `queued`: the archive is being prepared. `already_queued`: the same range was requested recently and that archive is still on its way; nothing new was queued.
+//
+// Example: queued
+type EcommerceV1InvoiceInvoiceExportResourceStatus string
+
 // EcommerceV1MiscellaneousCustomStorefrontInstructionsResource defines model for Ecommerce.V1.Miscellaneous.CustomStorefrontInstructionsResource.
 type EcommerceV1MiscellaneousCustomStorefrontInstructionsResource struct {
 	// Instructions Markdown setup instructions for connecting a custom sales channel to your store.
@@ -12864,6 +12961,14 @@ type EcommerceV1OrderFulfillRequest struct {
 	//
 	// Example: https://track.example.com/1Z999AA10123456784
 	TrackingUrl *string `json:"tracking_url,omitempty"`
+}
+
+// EcommerceV1OrderMarkRefundedRequest defines model for Ecommerce.V1.Order.MarkRefundedRequest.
+type EcommerceV1OrderMarkRefundedRequest struct {
+	// Amount Amount already refunded, in the smallest currency unit. Omit to refund the remaining balance (see the operation description for mixed orders).
+	//
+	// Example: 1500
+	Amount *int `json:"amount,omitempty"`
 }
 
 // EcommerceV1OrderOrderCollection Array of [`Ecommerce.V1.Order.OrderResource`](#model/ecommercev1orderorderresource)
@@ -13098,6 +13203,82 @@ type EcommerceV1OrderOrderDetailResponseResource struct {
 	Data *EcommerceV1OrderOrderDetailResource `json:"data,omitempty"`
 }
 
+// EcommerceV1OrderOrderDigitalEmailResource defines model for Ecommerce.V1.Order.OrderDigitalEmailResource.
+type EcommerceV1OrderOrderDigitalEmailResource struct {
+	// Email The address the email was sent to.
+	//
+	// Example: jane@example.com
+	Email *string `json:"email,omitempty"`
+}
+
+// EcommerceV1OrderOrderDigitalEmailResponseResource defines model for Ecommerce.V1.Order.OrderDigitalEmailResponseResource.
+type EcommerceV1OrderOrderDigitalEmailResponseResource struct {
+	Data *EcommerceV1OrderOrderDigitalEmailResource `json:"data,omitempty"`
+}
+
+// EcommerceV1OrderOrderDownloadsLinkResource defines model for Ecommerce.V1.Order.OrderDownloadsLinkResource.
+type EcommerceV1OrderOrderDownloadsLinkResource struct {
+	// ExpiresAt When the link stops working, one year after it was created.
+	//
+	// Example: 2027-12-03T13:00:00Z
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// Url The buyer's download page link. Anyone with it can download the order's files.
+	//
+	// Example: https://hostinger.store/downloads?order-token=eyJleHAiOjE3OTYyMDU2MDB9.4f1c
+	Url *string `json:"url,omitempty"`
+}
+
+// EcommerceV1OrderOrderDownloadsLinkResponseResource defines model for Ecommerce.V1.Order.OrderDownloadsLinkResponseResource.
+type EcommerceV1OrderOrderDownloadsLinkResponseResource struct {
+	Data *EcommerceV1OrderOrderDownloadsLinkResource `json:"data,omitempty"`
+}
+
+// EcommerceV1OrderOrderInvoiceListResource defines model for Ecommerce.V1.Order.OrderInvoiceListResource.
+type EcommerceV1OrderOrderInvoiceListResource struct {
+	// Data The order's invoices, oldest first. Empty when the order has no invoice yet.
+	Data []EcommerceV1OrderOrderInvoiceResource `json:"data"`
+}
+
+// EcommerceV1OrderOrderInvoiceResource defines model for Ecommerce.V1.Order.OrderInvoiceResource.
+type EcommerceV1OrderOrderInvoiceResource struct {
+	// CancelledAt When the invoice was cancelled, or null.
+	CancelledAt *time.Time `json:"cancelled_at"`
+
+	// DisplayNumber The invoice number as printed on the document.
+	//
+	// Example: INV-2026-00042
+	DisplayNumber *string `json:"display_number,omitempty"`
+
+	// Id The invoice ID.
+	//
+	// Example: inv_01K4A6J01SV40DT2NJM1H4CEV8
+	Id *string `json:"id,omitempty"`
+
+	// IssuedAt When the invoice was issued.
+	//
+	// Example: 2026-11-12T09:00:00Z
+	IssuedAt *time.Time `json:"issued_at,omitempty"`
+
+	// Number The invoice's position in the store's numbering series.
+	//
+	// Example: 42
+	Number *int `json:"number,omitempty"`
+
+	// OriginalInvoiceId The invoice a `full_cancel` document cancels; null for a sale.
+	OriginalInvoiceId *string `json:"original_invoice_id"`
+
+	// Type `sale`, or `full_cancel` for a document that cancels the invoice in `original_invoice_id`.
+	//
+	// Example: sale
+	Type *EcommerceV1OrderOrderInvoiceResourceType `json:"type,omitempty"`
+}
+
+// EcommerceV1OrderOrderInvoiceResourceType `sale`, or `full_cancel` for a document that cancels the invoice in `original_invoice_id`.
+//
+// Example: sale
+type EcommerceV1OrderOrderInvoiceResourceType string
+
 // EcommerceV1OrderOrderMetadataResource defines model for Ecommerce.V1.Order.OrderMetadataResource.
 type EcommerceV1OrderOrderMetadataResource struct {
 	// Attributes Custom attributes collected at checkout, keyed by attribute name, or null.
@@ -13182,6 +13363,32 @@ type EcommerceV1OrderOrderShippingMethodResource struct {
 	//
 	// Example: so_01J8Z5F8W9K8M4A7B3C2D1E0FG
 	ShippingOptionId *string `json:"shipping_option_id,omitempty"`
+}
+
+// EcommerceV1OrderUpdateTrackingRequest defines model for Ecommerce.V1.Order.UpdateTrackingRequest.
+type EcommerceV1OrderUpdateTrackingRequest struct {
+	// FulfillmentId The fulfilment to update, from the order detail `fulfillments[].id`. Omit when the order has exactly one fulfilment that is not canceled.
+	//
+	// Example: ful_01K4A6J01SV40DT2NJM1H4CEV8
+	FulfillmentId *string `json:"fulfillment_id,omitempty"`
+
+	// NotifyCustomer Whether to email the customer about the tracking change. Defaults to true.
+	//
+	// Example: true
+	NotifyCustomer *bool `json:"notify_customer,omitempty"`
+
+	// Tracking The fulfilment's complete tracking list. It replaces the current one.
+	Tracking []struct {
+		// TrackingNumber Carrier tracking number.
+		//
+		// Example: 1Z999AA10123456784
+		TrackingNumber string `json:"tracking_number"`
+
+		// Url Public tracking URL starting with http:// or https://. Omit it or send null when the carrier has none.
+		//
+		// Example: https://track.example.com/1Z999AA10123456784
+		Url *string `json:"url"`
+	} `json:"tracking"`
 }
 
 // EcommerceV1PaymentEnableManualPaymentRequest defines model for Ecommerce.V1.Payment.EnableManualPaymentRequest.
@@ -27159,11 +27366,20 @@ type EcommerceUpdateStoreSettingsV1JSONRequestBody = EcommerceV1StoreDetailsUpda
 // EcommerceCreateADiscountV1JSONRequestBody defines body for EcommerceCreateADiscountV1 for application/json ContentType.
 type EcommerceCreateADiscountV1JSONRequestBody = EcommerceV1DiscountCreateDiscountRequest
 
+// EcommerceEmailInvoiceArchiveV1JSONRequestBody defines body for EcommerceEmailInvoiceArchiveV1 for application/json ContentType.
+type EcommerceEmailInvoiceArchiveV1JSONRequestBody = EcommerceV1InvoiceExportRequest
+
 // EcommerceCancelAnOrderV1JSONRequestBody defines body for EcommerceCancelAnOrderV1 for application/json ContentType.
 type EcommerceCancelAnOrderV1JSONRequestBody = EcommerceV1OrderCancelRequest
 
 // EcommerceFulfilAnOrderV1JSONRequestBody defines body for EcommerceFulfilAnOrderV1 for application/json ContentType.
 type EcommerceFulfilAnOrderV1JSONRequestBody = EcommerceV1OrderFulfillRequest
+
+// EcommerceMarkAnOrderAsRefundedV1JSONRequestBody defines body for EcommerceMarkAnOrderAsRefundedV1 for application/json ContentType.
+type EcommerceMarkAnOrderAsRefundedV1JSONRequestBody = EcommerceV1OrderMarkRefundedRequest
+
+// EcommerceUpdateOrderTrackingV1JSONRequestBody defines body for EcommerceUpdateOrderTrackingV1 for application/json ContentType.
+type EcommerceUpdateOrderTrackingV1JSONRequestBody = EcommerceV1OrderUpdateTrackingRequest
 
 // EcommerceEnableManualPaymentMethodV1JSONRequestBody defines body for EcommerceEnableManualPaymentMethodV1 for application/json ContentType.
 type EcommerceEnableManualPaymentMethodV1JSONRequestBody = EcommerceV1PaymentEnableManualPaymentRequest
@@ -31793,6 +32009,36 @@ type ClientInterface interface {
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/integrations/printful/sync (the `EcommerceSyncProductsFromPrintfulV1` operationId).
 	EcommerceSyncProductsFromPrintfulV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// EcommerceEmailInvoiceArchiveV1WithBody Email invoice archive
+	//
+	// Email the store owner a link to a ZIP of the invoices the store issued from `from` to `to`
+	// (inclusive days): the stored PDFs, cancellation documents included, and a CSV register with each
+	// invoice's buyer and net, tax and gross per tax rate. Returns at once; the emailed link works for 48
+	// hours. It does not return the archive or the link and emails no one but the owner. A range spans at
+	// most 366 days and 10000 invoices. 400 codes: invoice_archive_range_too_long,
+	// invoice_archive_no_documents, invoice_archive_too_many_documents. 409 invoice_archive_no_owner_email.
+	// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/invoices/exports (the `EcommerceEmailInvoiceArchiveV1` operationId).
+	EcommerceEmailInvoiceArchiveV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceEmailInvoiceArchiveV1 Email invoice archive
+	//
+	// Email the store owner a link to a ZIP of the invoices the store issued from `from` to `to`
+	// (inclusive days): the stored PDFs, cancellation documents included, and a CSV register with each
+	// invoice's buyer and net, tax and gross per tax rate. Returns at once; the emailed link works for 48
+	// hours. It does not return the archive or the link and emails no one but the owner. A range spans at
+	// most 366 days and 10000 invoices. 400 codes: invoice_archive_range_too_long,
+	// invoice_archive_no_documents, invoice_archive_too_many_documents. 409 invoice_archive_no_owner_email.
+	// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/invoices/exports (the `EcommerceEmailInvoiceArchiveV1` operationId).
+	EcommerceEmailInvoiceArchiveV1(ctx context.Context, storeId string, body EcommerceEmailInvoiceArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EcommerceGetStoreMetadataV1 Get store metadata
 	//
 	// Get a store's readiness metadata: whether payment methods and shipping are configured,
@@ -31837,6 +32083,31 @@ type ClientInterface interface {
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/cancel (the `EcommerceCancelAnOrderV1` operationId).
 	EcommerceCancelAnOrderV1(ctx context.Context, storeId string, orderId string, body EcommerceCancelAnOrderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// EcommerceResendOrderDigitalProductsEmailV1 Resend order digital products email
+	//
+	// Email the customer of one paid order the download links of its digital products again, with fresh
+	// links, to the address on the order and in the language they checked out in. Sends only the digital
+	// products email, never the order confirmation, and cannot send to another address. An email cannot be
+	// unsent. 409 codes: order_email_missing, order_digital_items_missing, order_not_paid (unpaid,
+	// refunded or canceled). 429 order_digital_email_resend_rate_limited: at most 5 resends per order in
+	// 10 minutes; wait instead of retrying. Returns the address the email was sent to. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/digital-email/resend (the `EcommerceResendOrderDigitalProductsEmailV1` operationId).
+	EcommerceResendOrderDigitalProductsEmailV1(ctx context.Context, storeId string, orderId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceCreateOrderDownloadsLinkV1 Create order downloads link
+	//
+	// Return a link to the buyer's download page for one order with digital products, to see what the
+	// buyer sees or to paste into a reply to them. Sends nothing. The page shows the order's real state:
+	// its files when paid, otherwise that it is not paid, refunded or canceled. Each file's download
+	// period counts from when this link is created. The link works for one year and anyone with it can
+	// download the files. 409 order_digital_items_missing: the order has no digital products. Errors
+	// return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/downloads-link (the `EcommerceCreateOrderDownloadsLinkV1` operationId).
+	EcommerceCreateOrderDownloadsLinkV1(ctx context.Context, storeId string, orderId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EcommerceFulfilAnOrderV1WithBody Fulfil an order
 	//
 	// Create a fulfilment for the order and attach tracking in one call. Omit items to fulfil
@@ -31856,6 +32127,79 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/fulfill (the `EcommerceFulfilAnOrderV1` operationId).
 	EcommerceFulfilAnOrderV1(ctx context.Context, storeId string, orderId string, body EcommerceFulfilAnOrderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceListOrderInvoicesV1 List order invoices
+	//
+	// List the invoices issued for an order, oldest first, with each one's number, type, issue date and
+	// cancellation date. An empty list means the order has no invoice yet. Returns no PDF and issues,
+	// cancels or sends nothing.
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/invoices (the `EcommerceListOrderInvoicesV1` operationId).
+	EcommerceListOrderInvoicesV1(ctx context.Context, storeId string, orderId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceMarkAnOrderAsRefundedV1WithBody Mark an order as refunded
+	//
+	// Record a refund the store owner already made outside the store. No money moves and no email is sent.
+	// Only open manual-payment orders flagged with `metadata.manual_refund_required` and not already
+	// refunded are eligible (otherwise 409). Omitting `amount` refunds the remaining balance, or marks the
+	// order refunded if the balance is zero; on a mixed order with cancelled appointments and active
+	// lines, an appointment-cancellation flag refunds the cancelled totals less prior refunds, and any
+	// other flag leaves the order unchanged. A full refund restores stock, discounts and gift card usage.
+	// An amount above the refundable balance returns 400. Returns the order summary. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded (the `EcommerceMarkAnOrderAsRefundedV1` operationId).
+	EcommerceMarkAnOrderAsRefundedV1WithBody(ctx context.Context, storeId string, orderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceMarkAnOrderAsRefundedV1 Mark an order as refunded
+	//
+	// Record a refund the store owner already made outside the store. No money moves and no email is sent.
+	// Only open manual-payment orders flagged with `metadata.manual_refund_required` and not already
+	// refunded are eligible (otherwise 409). Omitting `amount` refunds the remaining balance, or marks the
+	// order refunded if the balance is zero; on a mixed order with cancelled appointments and active
+	// lines, an appointment-cancellation flag refunds the cancelled totals less prior refunds, and any
+	// other flag leaves the order unchanged. A full refund restores stock, discounts and gift card usage.
+	// An amount above the refundable balance returns 400. Returns the order summary. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded (the `EcommerceMarkAnOrderAsRefundedV1` operationId).
+	EcommerceMarkAnOrderAsRefundedV1(ctx context.Context, storeId string, orderId string, body EcommerceMarkAnOrderAsRefundedV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateOrderTrackingV1WithBody Update order tracking
+	//
+	// Replace the tracking numbers and URLs of one fulfilment of an order. Use it to add or correct
+	// tracking after fulfilment instead of cancelling and fulfilling again, which emails the customer a
+	// second shipping confirmation. `tracking` is the complete list: numbers left out are removed. The
+	// customer is emailed the new tracking unless `notify_customer` is false. Omit `fulfillment_id` unless
+	// the order has several fulfilments that are not canceled (otherwise 409); take the ID from the order
+	// detail `fulfillments`. Tracking that TikTok Shop, Shiprocket, Printful or a bought shipping label
+	// supplies cannot be edited (409). Returns the updated order detail. Errors return the upstream code
+	// in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking (the `EcommerceUpdateOrderTrackingV1` operationId).
+	EcommerceUpdateOrderTrackingV1WithBody(ctx context.Context, storeId string, orderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceUpdateOrderTrackingV1 Update order tracking
+	//
+	// Replace the tracking numbers and URLs of one fulfilment of an order. Use it to add or correct
+	// tracking after fulfilment instead of cancelling and fulfilling again, which emails the customer a
+	// second shipping confirmation. `tracking` is the complete list: numbers left out are removed. The
+	// customer is emailed the new tracking unless `notify_customer` is false. Omit `fulfillment_id` unless
+	// the order has several fulfilments that are not canceled (otherwise 409); take the ID from the order
+	// detail `fulfillments`. Tracking that TikTok Shop, Shiprocket, Printful or a bought shipping label
+	// supplies cannot be edited (409). Returns the updated order detail. Errors return the upstream code
+	// in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking (the `EcommerceUpdateOrderTrackingV1` operationId).
+	EcommerceUpdateOrderTrackingV1(ctx context.Context, storeId string, orderId string, body EcommerceUpdateOrderTrackingV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EcommerceEnableManualPaymentMethodV1WithBody Enable manual payment method
 	//
@@ -45078,6 +45422,56 @@ func (c *Client) EcommerceSyncProductsFromPrintfulV1(ctx context.Context, storeI
 	return c.Client.Do(req)
 }
 
+// EcommerceEmailInvoiceArchiveV1WithBody Email invoice archive
+//
+// Email the store owner a link to a ZIP of the invoices the store issued from `from` to `to`
+// (inclusive days): the stored PDFs, cancellation documents included, and a CSV register with each
+// invoice's buyer and net, tax and gross per tax rate. Returns at once; the emailed link works for 48
+// hours. It does not return the archive or the link and emails no one but the owner. A range spans at
+// most 366 days and 10000 invoices. 400 codes: invoice_archive_range_too_long,
+// invoice_archive_no_documents, invoice_archive_too_many_documents. 409 invoice_archive_no_owner_email.
+// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/invoices/exports (the `EcommerceEmailInvoiceArchiveV1` operationId).
+func (c *Client) EcommerceEmailInvoiceArchiveV1WithBody(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceEmailInvoiceArchiveV1RequestWithBody(c.Server, storeId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceEmailInvoiceArchiveV1 Email invoice archive
+//
+// Email the store owner a link to a ZIP of the invoices the store issued from `from` to `to`
+// (inclusive days): the stored PDFs, cancellation documents included, and a CSV register with each
+// invoice's buyer and net, tax and gross per tax rate. Returns at once; the emailed link works for 48
+// hours. It does not return the archive or the link and emails no one but the owner. A range spans at
+// most 366 days and 10000 invoices. 400 codes: invoice_archive_range_too_long,
+// invoice_archive_no_documents, invoice_archive_too_many_documents. 409 invoice_archive_no_owner_email.
+// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/invoices/exports (the `EcommerceEmailInvoiceArchiveV1` operationId).
+func (c *Client) EcommerceEmailInvoiceArchiveV1(ctx context.Context, storeId string, body EcommerceEmailInvoiceArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceEmailInvoiceArchiveV1Request(c.Server, storeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // EcommerceGetStoreMetadataV1 Get store metadata
 //
 // Get a store's readiness metadata: whether payment methods and shipping are configured,
@@ -45172,6 +45566,51 @@ func (c *Client) EcommerceCancelAnOrderV1(ctx context.Context, storeId string, o
 	return c.Client.Do(req)
 }
 
+// EcommerceResendOrderDigitalProductsEmailV1 Resend order digital products email
+//
+// Email the customer of one paid order the download links of its digital products again, with fresh
+// links, to the address on the order and in the language they checked out in. Sends only the digital
+// products email, never the order confirmation, and cannot send to another address. An email cannot be
+// unsent. 409 codes: order_email_missing, order_digital_items_missing, order_not_paid (unpaid,
+// refunded or canceled). 429 order_digital_email_resend_rate_limited: at most 5 resends per order in
+// 10 minutes; wait instead of retrying. Returns the address the email was sent to. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/digital-email/resend (the `EcommerceResendOrderDigitalProductsEmailV1` operationId).
+func (c *Client) EcommerceResendOrderDigitalProductsEmailV1(ctx context.Context, storeId string, orderId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceResendOrderDigitalProductsEmailV1Request(c.Server, storeId, orderId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceCreateOrderDownloadsLinkV1 Create order downloads link
+//
+// Return a link to the buyer's download page for one order with digital products, to see what the
+// buyer sees or to paste into a reply to them. Sends nothing. The page shows the order's real state:
+// its files when paid, otherwise that it is not paid, refunded or canceled. Each file's download
+// period counts from when this link is created. The link works for one year and anyone with it can
+// download the files. 409 order_digital_items_missing: the order has no digital products. Errors
+// return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/downloads-link (the `EcommerceCreateOrderDownloadsLinkV1` operationId).
+func (c *Client) EcommerceCreateOrderDownloadsLinkV1(ctx context.Context, storeId string, orderId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceCreateOrderDownloadsLinkV1Request(c.Server, storeId, orderId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // EcommerceFulfilAnOrderV1WithBody Fulfil an order
 //
 // Create a fulfilment for the order and attach tracking in one call. Omit items to fulfil
@@ -45202,6 +45641,129 @@ func (c *Client) EcommerceFulfilAnOrderV1WithBody(ctx context.Context, storeId s
 // Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/fulfill (the `EcommerceFulfilAnOrderV1` operationId).
 func (c *Client) EcommerceFulfilAnOrderV1(ctx context.Context, storeId string, orderId string, body EcommerceFulfilAnOrderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcommerceFulfilAnOrderV1Request(c.Server, storeId, orderId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceListOrderInvoicesV1 List order invoices
+//
+// List the invoices issued for an order, oldest first, with each one's number, type, issue date and
+// cancellation date. An empty list means the order has no invoice yet. Returns no PDF and issues,
+// cancels or sends nothing.
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/invoices (the `EcommerceListOrderInvoicesV1` operationId).
+func (c *Client) EcommerceListOrderInvoicesV1(ctx context.Context, storeId string, orderId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceListOrderInvoicesV1Request(c.Server, storeId, orderId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceMarkAnOrderAsRefundedV1WithBody Mark an order as refunded
+//
+// Record a refund the store owner already made outside the store. No money moves and no email is sent.
+// Only open manual-payment orders flagged with `metadata.manual_refund_required` and not already
+// refunded are eligible (otherwise 409). Omitting `amount` refunds the remaining balance, or marks the
+// order refunded if the balance is zero; on a mixed order with cancelled appointments and active
+// lines, an appointment-cancellation flag refunds the cancelled totals less prior refunds, and any
+// other flag leaves the order unchanged. A full refund restores stock, discounts and gift card usage.
+// An amount above the refundable balance returns 400. Returns the order summary. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded (the `EcommerceMarkAnOrderAsRefundedV1` operationId).
+func (c *Client) EcommerceMarkAnOrderAsRefundedV1WithBody(ctx context.Context, storeId string, orderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceMarkAnOrderAsRefundedV1RequestWithBody(c.Server, storeId, orderId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceMarkAnOrderAsRefundedV1 Mark an order as refunded
+//
+// Record a refund the store owner already made outside the store. No money moves and no email is sent.
+// Only open manual-payment orders flagged with `metadata.manual_refund_required` and not already
+// refunded are eligible (otherwise 409). Omitting `amount` refunds the remaining balance, or marks the
+// order refunded if the balance is zero; on a mixed order with cancelled appointments and active
+// lines, an appointment-cancellation flag refunds the cancelled totals less prior refunds, and any
+// other flag leaves the order unchanged. A full refund restores stock, discounts and gift card usage.
+// An amount above the refundable balance returns 400. Returns the order summary. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded (the `EcommerceMarkAnOrderAsRefundedV1` operationId).
+func (c *Client) EcommerceMarkAnOrderAsRefundedV1(ctx context.Context, storeId string, orderId string, body EcommerceMarkAnOrderAsRefundedV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceMarkAnOrderAsRefundedV1Request(c.Server, storeId, orderId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateOrderTrackingV1WithBody Update order tracking
+//
+// Replace the tracking numbers and URLs of one fulfilment of an order. Use it to add or correct
+// tracking after fulfilment instead of cancelling and fulfilling again, which emails the customer a
+// second shipping confirmation. `tracking` is the complete list: numbers left out are removed. The
+// customer is emailed the new tracking unless `notify_customer` is false. Omit `fulfillment_id` unless
+// the order has several fulfilments that are not canceled (otherwise 409); take the ID from the order
+// detail `fulfillments`. Tracking that TikTok Shop, Shiprocket, Printful or a bought shipping label
+// supplies cannot be edited (409). Returns the updated order detail. Errors return the upstream code
+// in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking (the `EcommerceUpdateOrderTrackingV1` operationId).
+func (c *Client) EcommerceUpdateOrderTrackingV1WithBody(ctx context.Context, storeId string, orderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateOrderTrackingV1RequestWithBody(c.Server, storeId, orderId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceUpdateOrderTrackingV1 Update order tracking
+//
+// Replace the tracking numbers and URLs of one fulfilment of an order. Use it to add or correct
+// tracking after fulfilment instead of cancelling and fulfilling again, which emails the customer a
+// second shipping confirmation. `tracking` is the complete list: numbers left out are removed. The
+// customer is emailed the new tracking unless `notify_customer` is false. Omit `fulfillment_id` unless
+// the order has several fulfilments that are not canceled (otherwise 409); take the ID from the order
+// detail `fulfillments`. Tracking that TikTok Shop, Shiprocket, Printful or a bought shipping label
+// supplies cannot be edited (409). Returns the updated order detail. Errors return the upstream code
+// in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking (the `EcommerceUpdateOrderTrackingV1` operationId).
+func (c *Client) EcommerceUpdateOrderTrackingV1(ctx context.Context, storeId string, orderId string, body EcommerceUpdateOrderTrackingV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceUpdateOrderTrackingV1Request(c.Server, storeId, orderId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -65678,6 +66240,53 @@ func NewEcommerceSyncProductsFromPrintfulV1Request(server string, storeId string
 	return req, nil
 }
 
+// NewEcommerceEmailInvoiceArchiveV1Request calls the generic EcommerceEmailInvoiceArchiveV1 builder with application/json body
+func NewEcommerceEmailInvoiceArchiveV1Request(server string, storeId string, body EcommerceEmailInvoiceArchiveV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceEmailInvoiceArchiveV1RequestWithBody(server, storeId, "application/json", bodyReader)
+}
+
+// NewEcommerceEmailInvoiceArchiveV1RequestWithBody constructs an http.Request for the EcommerceEmailInvoiceArchiveV1 method, with any body, and a specified content type
+func NewEcommerceEmailInvoiceArchiveV1RequestWithBody(server string, storeId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/invoices/exports"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewEcommerceGetStoreMetadataV1Request constructs an http.Request for the EcommerceGetStoreMetadataV1 method
 func NewEcommerceGetStoreMetadataV1Request(server string, storeId string) (*http.Request, error) {
 	var err error
@@ -65964,6 +66573,88 @@ func NewEcommerceCancelAnOrderV1RequestWithBody(server string, storeId string, o
 	return req, nil
 }
 
+// NewEcommerceResendOrderDigitalProductsEmailV1Request constructs an http.Request for the EcommerceResendOrderDigitalProductsEmailV1 method
+func NewEcommerceResendOrderDigitalProductsEmailV1Request(server string, storeId string, orderId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "order_id", orderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/orders/" + pathParam1 + "/digital-email/resend"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceCreateOrderDownloadsLinkV1Request constructs an http.Request for the EcommerceCreateOrderDownloadsLinkV1 method
+func NewEcommerceCreateOrderDownloadsLinkV1Request(server string, storeId string, orderId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "order_id", orderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/orders/" + pathParam1 + "/downloads-link"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewEcommerceFulfilAnOrderV1Request calls the generic EcommerceFulfilAnOrderV1 builder with application/json body
 func NewEcommerceFulfilAnOrderV1Request(server string, storeId string, orderId string, body EcommerceFulfilAnOrderV1JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -66009,6 +66700,155 @@ func NewEcommerceFulfilAnOrderV1RequestWithBody(server string, storeId string, o
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceListOrderInvoicesV1Request constructs an http.Request for the EcommerceListOrderInvoicesV1 method
+func NewEcommerceListOrderInvoicesV1Request(server string, storeId string, orderId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "order_id", orderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/orders/" + pathParam1 + "/invoices"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceMarkAnOrderAsRefundedV1Request calls the generic EcommerceMarkAnOrderAsRefundedV1 builder with application/json body
+func NewEcommerceMarkAnOrderAsRefundedV1Request(server string, storeId string, orderId string, body EcommerceMarkAnOrderAsRefundedV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceMarkAnOrderAsRefundedV1RequestWithBody(server, storeId, orderId, "application/json", bodyReader)
+}
+
+// NewEcommerceMarkAnOrderAsRefundedV1RequestWithBody constructs an http.Request for the EcommerceMarkAnOrderAsRefundedV1 method, with any body, and a specified content type
+func NewEcommerceMarkAnOrderAsRefundedV1RequestWithBody(server string, storeId string, orderId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "order_id", orderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/orders/" + pathParam1 + "/mark-refunded"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceUpdateOrderTrackingV1Request calls the generic EcommerceUpdateOrderTrackingV1 builder with application/json body
+func NewEcommerceUpdateOrderTrackingV1Request(server string, storeId string, orderId string, body EcommerceUpdateOrderTrackingV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEcommerceUpdateOrderTrackingV1RequestWithBody(server, storeId, orderId, "application/json", bodyReader)
+}
+
+// NewEcommerceUpdateOrderTrackingV1RequestWithBody constructs an http.Request for the EcommerceUpdateOrderTrackingV1 method, with any body, and a specified content type
+func NewEcommerceUpdateOrderTrackingV1RequestWithBody(server string, storeId string, orderId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "order_id", orderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/orders/" + pathParam1 + "/tracking"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -90799,6 +91639,36 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/integrations/printful/sync (the `EcommerceSyncProductsFromPrintfulV1` operationId).
 	EcommerceSyncProductsFromPrintfulV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceSyncProductsFromPrintfulV1Response, error)
 
+	// EcommerceEmailInvoiceArchiveV1WithBodyWithResponse Email invoice archive
+	//
+	// Email the store owner a link to a ZIP of the invoices the store issued from `from` to `to`
+	// (inclusive days): the stored PDFs, cancellation documents included, and a CSV register with each
+	// invoice's buyer and net, tax and gross per tax rate. Returns at once; the emailed link works for 48
+	// hours. It does not return the archive or the link and emails no one but the owner. A range spans at
+	// most 366 days and 10000 invoices. 400 codes: invoice_archive_range_too_long,
+	// invoice_archive_no_documents, invoice_archive_too_many_documents. 409 invoice_archive_no_owner_email.
+	// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/invoices/exports (the `EcommerceEmailInvoiceArchiveV1` operationId).
+	EcommerceEmailInvoiceArchiveV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceEmailInvoiceArchiveV1Response, error)
+
+	// EcommerceEmailInvoiceArchiveV1WithResponse Email invoice archive
+	//
+	// Email the store owner a link to a ZIP of the invoices the store issued from `from` to `to`
+	// (inclusive days): the stored PDFs, cancellation documents included, and a CSV register with each
+	// invoice's buyer and net, tax and gross per tax rate. Returns at once; the emailed link works for 48
+	// hours. It does not return the archive or the link and emails no one but the owner. A range spans at
+	// most 366 days and 10000 invoices. 400 codes: invoice_archive_range_too_long,
+	// invoice_archive_no_documents, invoice_archive_too_many_documents. 409 invoice_archive_no_owner_email.
+	// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/invoices/exports (the `EcommerceEmailInvoiceArchiveV1` operationId).
+	EcommerceEmailInvoiceArchiveV1WithResponse(ctx context.Context, storeId string, body EcommerceEmailInvoiceArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceEmailInvoiceArchiveV1Response, error)
+
 	// EcommerceGetStoreMetadataV1WithResponse Get store metadata
 	//
 	// Get a store's readiness metadata: whether payment methods and shipping are configured,
@@ -90849,6 +91719,35 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/cancel (the `EcommerceCancelAnOrderV1` operationId).
 	EcommerceCancelAnOrderV1WithResponse(ctx context.Context, storeId string, orderId string, body EcommerceCancelAnOrderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceCancelAnOrderV1Response, error)
 
+	// EcommerceResendOrderDigitalProductsEmailV1WithResponse Resend order digital products email
+	//
+	// Email the customer of one paid order the download links of its digital products again, with fresh
+	// links, to the address on the order and in the language they checked out in. Sends only the digital
+	// products email, never the order confirmation, and cannot send to another address. An email cannot be
+	// unsent. 409 codes: order_email_missing, order_digital_items_missing, order_not_paid (unpaid,
+	// refunded or canceled). 429 order_digital_email_resend_rate_limited: at most 5 resends per order in
+	// 10 minutes; wait instead of retrying. Returns the address the email was sent to. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/digital-email/resend (the `EcommerceResendOrderDigitalProductsEmailV1` operationId).
+	EcommerceResendOrderDigitalProductsEmailV1WithResponse(ctx context.Context, storeId string, orderId string, reqEditors ...RequestEditorFn) (*EcommerceResendOrderDigitalProductsEmailV1Response, error)
+
+	// EcommerceCreateOrderDownloadsLinkV1WithResponse Create order downloads link
+	//
+	// Return a link to the buyer's download page for one order with digital products, to see what the
+	// buyer sees or to paste into a reply to them. Sends nothing. The page shows the order's real state:
+	// its files when paid, otherwise that it is not paid, refunded or canceled. Each file's download
+	// period counts from when this link is created. The link works for one year and anyone with it can
+	// download the files. 409 order_digital_items_missing: the order has no digital products. Errors
+	// return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/downloads-link (the `EcommerceCreateOrderDownloadsLinkV1` operationId).
+	EcommerceCreateOrderDownloadsLinkV1WithResponse(ctx context.Context, storeId string, orderId string, reqEditors ...RequestEditorFn) (*EcommerceCreateOrderDownloadsLinkV1Response, error)
+
 	// EcommerceFulfilAnOrderV1WithBodyWithResponse Fulfil an order
 	//
 	// Create a fulfilment for the order and attach tracking in one call. Omit items to fulfil
@@ -90868,6 +91767,81 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/fulfill (the `EcommerceFulfilAnOrderV1` operationId).
 	EcommerceFulfilAnOrderV1WithResponse(ctx context.Context, storeId string, orderId string, body EcommerceFulfilAnOrderV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceFulfilAnOrderV1Response, error)
+
+	// EcommerceListOrderInvoicesV1WithResponse List order invoices
+	//
+	// List the invoices issued for an order, oldest first, with each one's number, type, issue date and
+	// cancellation date. An empty list means the order has no invoice yet. Returns no PDF and issues,
+	// cancels or sends nothing.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/invoices (the `EcommerceListOrderInvoicesV1` operationId).
+	EcommerceListOrderInvoicesV1WithResponse(ctx context.Context, storeId string, orderId string, reqEditors ...RequestEditorFn) (*EcommerceListOrderInvoicesV1Response, error)
+
+	// EcommerceMarkAnOrderAsRefundedV1WithBodyWithResponse Mark an order as refunded
+	//
+	// Record a refund the store owner already made outside the store. No money moves and no email is sent.
+	// Only open manual-payment orders flagged with `metadata.manual_refund_required` and not already
+	// refunded are eligible (otherwise 409). Omitting `amount` refunds the remaining balance, or marks the
+	// order refunded if the balance is zero; on a mixed order with cancelled appointments and active
+	// lines, an appointment-cancellation flag refunds the cancelled totals less prior refunds, and any
+	// other flag leaves the order unchanged. A full refund restores stock, discounts and gift card usage.
+	// An amount above the refundable balance returns 400. Returns the order summary. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded (the `EcommerceMarkAnOrderAsRefundedV1` operationId).
+	EcommerceMarkAnOrderAsRefundedV1WithBodyWithResponse(ctx context.Context, storeId string, orderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceMarkAnOrderAsRefundedV1Response, error)
+
+	// EcommerceMarkAnOrderAsRefundedV1WithResponse Mark an order as refunded
+	//
+	// Record a refund the store owner already made outside the store. No money moves and no email is sent.
+	// Only open manual-payment orders flagged with `metadata.manual_refund_required` and not already
+	// refunded are eligible (otherwise 409). Omitting `amount` refunds the remaining balance, or marks the
+	// order refunded if the balance is zero; on a mixed order with cancelled appointments and active
+	// lines, an appointment-cancellation flag refunds the cancelled totals less prior refunds, and any
+	// other flag leaves the order unchanged. A full refund restores stock, discounts and gift card usage.
+	// An amount above the refundable balance returns 400. Returns the order summary. Errors return the
+	// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded (the `EcommerceMarkAnOrderAsRefundedV1` operationId).
+	EcommerceMarkAnOrderAsRefundedV1WithResponse(ctx context.Context, storeId string, orderId string, body EcommerceMarkAnOrderAsRefundedV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceMarkAnOrderAsRefundedV1Response, error)
+
+	// EcommerceUpdateOrderTrackingV1WithBodyWithResponse Update order tracking
+	//
+	// Replace the tracking numbers and URLs of one fulfilment of an order. Use it to add or correct
+	// tracking after fulfilment instead of cancelling and fulfilling again, which emails the customer a
+	// second shipping confirmation. `tracking` is the complete list: numbers left out are removed. The
+	// customer is emailed the new tracking unless `notify_customer` is false. Omit `fulfillment_id` unless
+	// the order has several fulfilments that are not canceled (otherwise 409); take the ID from the order
+	// detail `fulfillments`. Tracking that TikTok Shop, Shiprocket, Printful or a bought shipping label
+	// supplies cannot be edited (409). Returns the updated order detail. Errors return the upstream code
+	// in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking (the `EcommerceUpdateOrderTrackingV1` operationId).
+	EcommerceUpdateOrderTrackingV1WithBodyWithResponse(ctx context.Context, storeId string, orderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateOrderTrackingV1Response, error)
+
+	// EcommerceUpdateOrderTrackingV1WithResponse Update order tracking
+	//
+	// Replace the tracking numbers and URLs of one fulfilment of an order. Use it to add or correct
+	// tracking after fulfilment instead of cancelling and fulfilling again, which emails the customer a
+	// second shipping confirmation. `tracking` is the complete list: numbers left out are removed. The
+	// customer is emailed the new tracking unless `notify_customer` is false. Omit `fulfillment_id` unless
+	// the order has several fulfilments that are not canceled (otherwise 409); take the ID from the order
+	// detail `fulfillments`. Tracking that TikTok Shop, Shiprocket, Printful or a bought shipping label
+	// supplies cannot be edited (409). Returns the updated order detail. Errors return the upstream code
+	// in `message`, as `[Ecommerce:<code>] <reason>`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking (the `EcommerceUpdateOrderTrackingV1` operationId).
+	EcommerceUpdateOrderTrackingV1WithResponse(ctx context.Context, storeId string, orderId string, body EcommerceUpdateOrderTrackingV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateOrderTrackingV1Response, error)
 
 	// EcommerceEnableManualPaymentMethodV1WithBodyWithResponse Enable manual payment method
 	//
@@ -108302,6 +109276,89 @@ func (r EcommerceSyncProductsFromPrintfulV1Response) ContentType() string {
 	return ""
 }
 
+// EcommerceEmailInvoiceArchiveV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceEmailInvoiceArchiveV1
+type EcommerceEmailInvoiceArchiveV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceEmailInvoiceArchiveV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *EcommerceV1InvoiceInvoiceExportResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceEmailInvoiceArchiveV1Response409Headers
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r EcommerceEmailInvoiceArchiveV1Response) GetJSON202() *EcommerceV1InvoiceInvoiceExportResource {
+	return r.JSON202
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceEmailInvoiceArchiveV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceEmailInvoiceArchiveV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceEmailInvoiceArchiveV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceEmailInvoiceArchiveV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceEmailInvoiceArchiveV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceEmailInvoiceArchiveV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceEmailInvoiceArchiveV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceEmailInvoiceArchiveV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceEmailInvoiceArchiveV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type EcommerceGetStoreMetadataV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -108537,6 +109594,165 @@ func (r EcommerceCancelAnOrderV1Response) ContentType() string {
 	return ""
 }
 
+// EcommerceResendOrderDigitalProductsEmailV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceResendOrderDigitalProductsEmailV1
+type EcommerceResendOrderDigitalProductsEmailV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceResendOrderDigitalProductsEmailV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1OrderOrderDigitalEmailResponseResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceResendOrderDigitalProductsEmailV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceResendOrderDigitalProductsEmailV1Response) GetJSON200() *EcommerceV1OrderOrderDigitalEmailResponseResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceResendOrderDigitalProductsEmailV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceResendOrderDigitalProductsEmailV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceResendOrderDigitalProductsEmailV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r EcommerceResendOrderDigitalProductsEmailV1Response) GetJSON429() *CommonResponseErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceResendOrderDigitalProductsEmailV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceResendOrderDigitalProductsEmailV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceResendOrderDigitalProductsEmailV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceResendOrderDigitalProductsEmailV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceResendOrderDigitalProductsEmailV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceCreateOrderDownloadsLinkV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceCreateOrderDownloadsLinkV1
+type EcommerceCreateOrderDownloadsLinkV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceCreateOrderDownloadsLinkV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1OrderOrderDownloadsLinkResponseResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceCreateOrderDownloadsLinkV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceCreateOrderDownloadsLinkV1Response) GetJSON200() *EcommerceV1OrderOrderDownloadsLinkResponseResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceCreateOrderDownloadsLinkV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceCreateOrderDownloadsLinkV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceCreateOrderDownloadsLinkV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceCreateOrderDownloadsLinkV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceCreateOrderDownloadsLinkV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceCreateOrderDownloadsLinkV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceCreateOrderDownloadsLinkV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceCreateOrderDownloadsLinkV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type EcommerceFulfilAnOrderV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -108593,6 +109809,255 @@ func (r EcommerceFulfilAnOrderV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcommerceFulfilAnOrderV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceListOrderInvoicesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1OrderOrderInvoiceListResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceListOrderInvoicesV1Response) GetJSON200() *EcommerceV1OrderOrderInvoiceListResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceListOrderInvoicesV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceListOrderInvoicesV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceListOrderInvoicesV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceListOrderInvoicesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceListOrderInvoicesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceListOrderInvoicesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceListOrderInvoicesV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceMarkAnOrderAsRefundedV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceMarkAnOrderAsRefundedV1
+type EcommerceMarkAnOrderAsRefundedV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceMarkAnOrderAsRefundedV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1OrderOrderResponseResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceMarkAnOrderAsRefundedV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceMarkAnOrderAsRefundedV1Response) GetJSON200() *EcommerceV1OrderOrderResponseResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceMarkAnOrderAsRefundedV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceMarkAnOrderAsRefundedV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceMarkAnOrderAsRefundedV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceMarkAnOrderAsRefundedV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceMarkAnOrderAsRefundedV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceMarkAnOrderAsRefundedV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceMarkAnOrderAsRefundedV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceMarkAnOrderAsRefundedV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceMarkAnOrderAsRefundedV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceMarkAnOrderAsRefundedV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceMarkAnOrderAsRefundedV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceUpdateOrderTrackingV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceUpdateOrderTrackingV1
+type EcommerceUpdateOrderTrackingV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceUpdateOrderTrackingV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1OrderOrderDetailResponseResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceUpdateOrderTrackingV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceUpdateOrderTrackingV1Response) GetJSON200() *EcommerceV1OrderOrderDetailResponseResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceUpdateOrderTrackingV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceUpdateOrderTrackingV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceUpdateOrderTrackingV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceUpdateOrderTrackingV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EcommerceUpdateOrderTrackingV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceUpdateOrderTrackingV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceUpdateOrderTrackingV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceUpdateOrderTrackingV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceUpdateOrderTrackingV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceUpdateOrderTrackingV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -140793,6 +142258,48 @@ func (c *ClientWithResponses) EcommerceSyncProductsFromPrintfulV1WithResponse(ct
 	return ParseEcommerceSyncProductsFromPrintfulV1Response(rsp)
 }
 
+// EcommerceEmailInvoiceArchiveV1WithBodyWithResponse Email invoice archive
+//
+// Email the store owner a link to a ZIP of the invoices the store issued from `from` to `to`
+// (inclusive days): the stored PDFs, cancellation documents included, and a CSV register with each
+// invoice's buyer and net, tax and gross per tax rate. Returns at once; the emailed link works for 48
+// hours. It does not return the archive or the link and emails no one but the owner. A range spans at
+// most 366 days and 10000 invoices. 400 codes: invoice_archive_range_too_long,
+// invoice_archive_no_documents, invoice_archive_too_many_documents. 409 invoice_archive_no_owner_email.
+// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/invoices/exports (the `EcommerceEmailInvoiceArchiveV1` operationId).
+func (c *ClientWithResponses) EcommerceEmailInvoiceArchiveV1WithBodyWithResponse(ctx context.Context, storeId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceEmailInvoiceArchiveV1Response, error) {
+	rsp, err := c.EcommerceEmailInvoiceArchiveV1WithBody(ctx, storeId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceEmailInvoiceArchiveV1Response(rsp)
+}
+
+// EcommerceEmailInvoiceArchiveV1WithResponse Email invoice archive
+//
+// Email the store owner a link to a ZIP of the invoices the store issued from `from` to `to`
+// (inclusive days): the stored PDFs, cancellation documents included, and a CSV register with each
+// invoice's buyer and net, tax and gross per tax rate. Returns at once; the emailed link works for 48
+// hours. It does not return the archive or the link and emails no one but the owner. A range spans at
+// most 366 days and 10000 invoices. 400 codes: invoice_archive_range_too_long,
+// invoice_archive_no_documents, invoice_archive_too_many_documents. 409 invoice_archive_no_owner_email.
+// Errors return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/invoices/exports (the `EcommerceEmailInvoiceArchiveV1` operationId).
+func (c *ClientWithResponses) EcommerceEmailInvoiceArchiveV1WithResponse(ctx context.Context, storeId string, body EcommerceEmailInvoiceArchiveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceEmailInvoiceArchiveV1Response, error) {
+	rsp, err := c.EcommerceEmailInvoiceArchiveV1(ctx, storeId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceEmailInvoiceArchiveV1Response(rsp)
+}
+
 // EcommerceGetStoreMetadataV1WithResponse Get store metadata
 //
 // Get a store's readiness metadata: whether payment methods and shipping are configured,
@@ -140873,6 +142380,47 @@ func (c *ClientWithResponses) EcommerceCancelAnOrderV1WithResponse(ctx context.C
 	return ParseEcommerceCancelAnOrderV1Response(rsp)
 }
 
+// EcommerceResendOrderDigitalProductsEmailV1WithResponse Resend order digital products email
+//
+// Email the customer of one paid order the download links of its digital products again, with fresh
+// links, to the address on the order and in the language they checked out in. Sends only the digital
+// products email, never the order confirmation, and cannot send to another address. An email cannot be
+// unsent. 409 codes: order_email_missing, order_digital_items_missing, order_not_paid (unpaid,
+// refunded or canceled). 429 order_digital_email_resend_rate_limited: at most 5 resends per order in
+// 10 minutes; wait instead of retrying. Returns the address the email was sent to. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/digital-email/resend (the `EcommerceResendOrderDigitalProductsEmailV1` operationId).
+func (c *ClientWithResponses) EcommerceResendOrderDigitalProductsEmailV1WithResponse(ctx context.Context, storeId string, orderId string, reqEditors ...RequestEditorFn) (*EcommerceResendOrderDigitalProductsEmailV1Response, error) {
+	rsp, err := c.EcommerceResendOrderDigitalProductsEmailV1(ctx, storeId, orderId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceResendOrderDigitalProductsEmailV1Response(rsp)
+}
+
+// EcommerceCreateOrderDownloadsLinkV1WithResponse Create order downloads link
+//
+// Return a link to the buyer's download page for one order with digital products, to see what the
+// buyer sees or to paste into a reply to them. Sends nothing. The page shows the order's real state:
+// its files when paid, otherwise that it is not paid, refunded or canceled. Each file's download
+// period counts from when this link is created. The link works for one year and anyone with it can
+// download the files. 409 order_digital_items_missing: the order has no digital products. Errors
+// return the upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/downloads-link (the `EcommerceCreateOrderDownloadsLinkV1` operationId).
+func (c *ClientWithResponses) EcommerceCreateOrderDownloadsLinkV1WithResponse(ctx context.Context, storeId string, orderId string, reqEditors ...RequestEditorFn) (*EcommerceCreateOrderDownloadsLinkV1Response, error) {
+	rsp, err := c.EcommerceCreateOrderDownloadsLinkV1(ctx, storeId, orderId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceCreateOrderDownloadsLinkV1Response(rsp)
+}
+
 // EcommerceFulfilAnOrderV1WithBodyWithResponse Fulfil an order
 //
 // Create a fulfilment for the order and attach tracking in one call. Omit items to fulfil
@@ -140903,6 +142451,111 @@ func (c *ClientWithResponses) EcommerceFulfilAnOrderV1WithResponse(ctx context.C
 		return nil, err
 	}
 	return ParseEcommerceFulfilAnOrderV1Response(rsp)
+}
+
+// EcommerceListOrderInvoicesV1WithResponse List order invoices
+//
+// List the invoices issued for an order, oldest first, with each one's number, type, issue date and
+// cancellation date. An empty list means the order has no invoice yet. Returns no PDF and issues,
+// cancels or sends nothing.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/invoices (the `EcommerceListOrderInvoicesV1` operationId).
+func (c *ClientWithResponses) EcommerceListOrderInvoicesV1WithResponse(ctx context.Context, storeId string, orderId string, reqEditors ...RequestEditorFn) (*EcommerceListOrderInvoicesV1Response, error) {
+	rsp, err := c.EcommerceListOrderInvoicesV1(ctx, storeId, orderId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceListOrderInvoicesV1Response(rsp)
+}
+
+// EcommerceMarkAnOrderAsRefundedV1WithBodyWithResponse Mark an order as refunded
+//
+// Record a refund the store owner already made outside the store. No money moves and no email is sent.
+// Only open manual-payment orders flagged with `metadata.manual_refund_required` and not already
+// refunded are eligible (otherwise 409). Omitting `amount` refunds the remaining balance, or marks the
+// order refunded if the balance is zero; on a mixed order with cancelled appointments and active
+// lines, an appointment-cancellation flag refunds the cancelled totals less prior refunds, and any
+// other flag leaves the order unchanged. A full refund restores stock, discounts and gift card usage.
+// An amount above the refundable balance returns 400. Returns the order summary. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded (the `EcommerceMarkAnOrderAsRefundedV1` operationId).
+func (c *ClientWithResponses) EcommerceMarkAnOrderAsRefundedV1WithBodyWithResponse(ctx context.Context, storeId string, orderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceMarkAnOrderAsRefundedV1Response, error) {
+	rsp, err := c.EcommerceMarkAnOrderAsRefundedV1WithBody(ctx, storeId, orderId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceMarkAnOrderAsRefundedV1Response(rsp)
+}
+
+// EcommerceMarkAnOrderAsRefundedV1WithResponse Mark an order as refunded
+//
+// Record a refund the store owner already made outside the store. No money moves and no email is sent.
+// Only open manual-payment orders flagged with `metadata.manual_refund_required` and not already
+// refunded are eligible (otherwise 409). Omitting `amount` refunds the remaining balance, or marks the
+// order refunded if the balance is zero; on a mixed order with cancelled appointments and active
+// lines, an appointment-cancellation flag refunds the cancelled totals less prior refunds, and any
+// other flag leaves the order unchanged. A full refund restores stock, discounts and gift card usage.
+// An amount above the refundable balance returns 400. Returns the order summary. Errors return the
+// upstream code in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded (the `EcommerceMarkAnOrderAsRefundedV1` operationId).
+func (c *ClientWithResponses) EcommerceMarkAnOrderAsRefundedV1WithResponse(ctx context.Context, storeId string, orderId string, body EcommerceMarkAnOrderAsRefundedV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceMarkAnOrderAsRefundedV1Response, error) {
+	rsp, err := c.EcommerceMarkAnOrderAsRefundedV1(ctx, storeId, orderId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceMarkAnOrderAsRefundedV1Response(rsp)
+}
+
+// EcommerceUpdateOrderTrackingV1WithBodyWithResponse Update order tracking
+//
+// Replace the tracking numbers and URLs of one fulfilment of an order. Use it to add or correct
+// tracking after fulfilment instead of cancelling and fulfilling again, which emails the customer a
+// second shipping confirmation. `tracking` is the complete list: numbers left out are removed. The
+// customer is emailed the new tracking unless `notify_customer` is false. Omit `fulfillment_id` unless
+// the order has several fulfilments that are not canceled (otherwise 409); take the ID from the order
+// detail `fulfillments`. Tracking that TikTok Shop, Shiprocket, Printful or a bought shipping label
+// supplies cannot be edited (409). Returns the updated order detail. Errors return the upstream code
+// in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking (the `EcommerceUpdateOrderTrackingV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateOrderTrackingV1WithBodyWithResponse(ctx context.Context, storeId string, orderId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EcommerceUpdateOrderTrackingV1Response, error) {
+	rsp, err := c.EcommerceUpdateOrderTrackingV1WithBody(ctx, storeId, orderId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateOrderTrackingV1Response(rsp)
+}
+
+// EcommerceUpdateOrderTrackingV1WithResponse Update order tracking
+//
+// Replace the tracking numbers and URLs of one fulfilment of an order. Use it to add or correct
+// tracking after fulfilment instead of cancelling and fulfilling again, which emails the customer a
+// second shipping confirmation. `tracking` is the complete list: numbers left out are removed. The
+// customer is emailed the new tracking unless `notify_customer` is false. Omit `fulfillment_id` unless
+// the order has several fulfilments that are not canceled (otherwise 409); take the ID from the order
+// detail `fulfillments`. Tracking that TikTok Shop, Shiprocket, Printful or a bought shipping label
+// supplies cannot be edited (409). Returns the updated order detail. Errors return the upstream code
+// in `message`, as `[Ecommerce:<code>] <reason>`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking (the `EcommerceUpdateOrderTrackingV1` operationId).
+func (c *ClientWithResponses) EcommerceUpdateOrderTrackingV1WithResponse(ctx context.Context, storeId string, orderId string, body EcommerceUpdateOrderTrackingV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceUpdateOrderTrackingV1Response, error) {
+	rsp, err := c.EcommerceUpdateOrderTrackingV1(ctx, storeId, orderId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceUpdateOrderTrackingV1Response(rsp)
 }
 
 // EcommerceEnableManualPaymentMethodV1WithBodyWithResponse Enable manual payment method
@@ -159957,6 +161610,80 @@ func ParseEcommerceSyncProductsFromPrintfulV1Response(rsp *http.Response) (*Ecom
 	return response, nil
 }
 
+// ParseEcommerceEmailInvoiceArchiveV1Response parses an HTTP response from a EcommerceEmailInvoiceArchiveV1WithResponse call
+func ParseEcommerceEmailInvoiceArchiveV1Response(rsp *http.Response) (*EcommerceEmailInvoiceArchiveV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceEmailInvoiceArchiveV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest EcommerceV1InvoiceInvoiceExportResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceEmailInvoiceArchiveV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseEcommerceGetStoreMetadataV1Response parses an HTTP response from a EcommerceGetStoreMetadataV1WithResponse call
 func ParseEcommerceGetStoreMetadataV1Response(rsp *http.Response) (*EcommerceGetStoreMetadataV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -160128,6 +161855,147 @@ func ParseEcommerceCancelAnOrderV1Response(rsp *http.Response) (*EcommerceCancel
 	return response, nil
 }
 
+// ParseEcommerceResendOrderDigitalProductsEmailV1Response parses an HTTP response from a EcommerceResendOrderDigitalProductsEmailV1WithResponse call
+func ParseEcommerceResendOrderDigitalProductsEmailV1Response(rsp *http.Response) (*EcommerceResendOrderDigitalProductsEmailV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceResendOrderDigitalProductsEmailV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1OrderOrderDigitalEmailResponseResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceResendOrderDigitalProductsEmailV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceCreateOrderDownloadsLinkV1Response parses an HTTP response from a EcommerceCreateOrderDownloadsLinkV1WithResponse call
+func ParseEcommerceCreateOrderDownloadsLinkV1Response(rsp *http.Response) (*EcommerceCreateOrderDownloadsLinkV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceCreateOrderDownloadsLinkV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1OrderOrderDownloadsLinkResponseResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceCreateOrderDownloadsLinkV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseEcommerceFulfilAnOrderV1Response parses an HTTP response from a EcommerceFulfilAnOrderV1WithResponse call
 func ParseEcommerceFulfilAnOrderV1Response(rsp *http.Response) (*EcommerceFulfilAnOrderV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -160170,6 +162038,222 @@ func ParseEcommerceFulfilAnOrderV1Response(rsp *http.Response) (*EcommerceFulfil
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceListOrderInvoicesV1Response parses an HTTP response from a EcommerceListOrderInvoicesV1WithResponse call
+func ParseEcommerceListOrderInvoicesV1Response(rsp *http.Response) (*EcommerceListOrderInvoicesV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceListOrderInvoicesV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1OrderOrderInvoiceListResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceMarkAnOrderAsRefundedV1Response parses an HTTP response from a EcommerceMarkAnOrderAsRefundedV1WithResponse call
+func ParseEcommerceMarkAnOrderAsRefundedV1Response(rsp *http.Response) (*EcommerceMarkAnOrderAsRefundedV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceMarkAnOrderAsRefundedV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1OrderOrderResponseResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceMarkAnOrderAsRefundedV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceUpdateOrderTrackingV1Response parses an HTTP response from a EcommerceUpdateOrderTrackingV1WithResponse call
+func ParseEcommerceUpdateOrderTrackingV1Response(rsp *http.Response) (*EcommerceUpdateOrderTrackingV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceUpdateOrderTrackingV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1OrderOrderDetailResponseResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceUpdateOrderTrackingV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil

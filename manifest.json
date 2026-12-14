@@ -1059,6 +1059,11 @@
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/digital"
   },
+  "ecommerce_createOrderDownloadsLinkV1": {
+    "command": "hostinger ecommerce orders create-downloads-link",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/downloads-link"
+  },
   "ecommerce_createPhysicalProductV1": {
     "command": "hostinger ecommerce products create-physical",
     "method": "POST",
@@ -1113,6 +1118,11 @@
     "command": "hostinger ecommerce integrations disconnect-printful",
     "method": "DELETE",
     "path": "/api/ecommerce/v1/stores/{store_id}/integrations/printful/connection"
+  },
+  "ecommerce_emailInvoiceArchiveV1": {
+    "command": "hostinger ecommerce orders email-invoice-archive",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/invoices/exports"
   },
   "ecommerce_enableManualPaymentMethodV1": {
     "command": "hostinger ecommerce payments enable-manual-method",
@@ -1184,6 +1194,11 @@
     "method": "GET",
     "path": "/api/ecommerce/v1/stores/{store_id}/webhooks"
   },
+  "ecommerce_listOrderInvoicesV1": {
+    "command": "hostinger ecommerce orders list-invoices",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/invoices"
+  },
   "ecommerce_listPrintfulProductSuggestionsV1": {
     "command": "hostinger ecommerce integrations list-printful-product-suggestions",
     "method": "GET",
@@ -1234,10 +1249,20 @@
     "method": "GET",
     "path": "/api/ecommerce/v1/stores/{store_id}/tax-regions"
   },
+  "ecommerce_markAnOrderAsRefundedV1": {
+    "command": "hostinger ecommerce orders mark-as-refunded",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded"
+  },
   "ecommerce_previewProductTypeChangeV1": {
     "command": "hostinger ecommerce products preview-type-change",
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/products/change-type/preview"
+  },
+  "ecommerce_resendOrderDigitalProductsEmailV1": {
+    "command": "hostinger ecommerce orders resend-digital-products-email",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/digital-email/resend"
   },
   "ecommerce_retrieveAnOrderV1": {
     "command": "hostinger ecommerce orders retrieve",
@@ -1303,6 +1328,11 @@
     "command": "hostinger ecommerce webhooks update",
     "method": "PATCH",
     "path": "/api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}"
+  },
+  "ecommerce_updateOrderTrackingV1": {
+    "command": "hostinger ecommerce orders update-tracking",
+    "method": "PUT",
+    "path": "/api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking"
   },
   "ecommerce_updateProductVariantsInBatchV1": {
     "command": "hostinger ecommerce product-variants update-in-batch",
