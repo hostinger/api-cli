@@ -22,10 +22,16 @@ website, including a headless website that already has WordPress or a PocketBase
 backend, is rejected with 422. To replace a PocketBase backend with WordPress, delete
 it first with `Delete PocketBase backend`.
 
-Call GET /api/hosting/v1/wordpress/installations (`wordpress_installations_list`)
-filtered by username and domain before proceeding to check whether WordPress is
-already installed on the target domain/path. If WordPress already exists and
-`overwrite` is false (the default), the async job will fail.
+When `overwrite` is false (the default), the target directory (the document root,
+`directory` inside it, or `cms` for `type: headless`) must be empty: a directory
+holding any file other than Hostinger's placeholder `default.php` is rejected with
+422, with the error under `errors.directory`. A directory that does not exist yet
+counts as empty and is created by the install.
+
+WARNING: `overwrite: true` replaces the directory's existing files, including an
+existing WordPress site, and cannot be undone. Before sending it, check
+GET /api/hosting/v1/wordpress/installations (`wordpress_installations_list`)
+filtered by username and domain to make sure nothing there needs to be kept.
 
 This operation is asynchronous: a successful response only means the install
 job has been queued, not that WordPress is ready. Installation typically
@@ -73,7 +79,7 @@ hostinger wordpress installations install [username] [flags]
       --domain string              Domain of the existing website where WordPress will be installed
   -h, --help[=true|false]          help for install
       --language string            WordPress locale. Defaults to en_US when omitted.
-      --overwrite[=true|false]     When false (default), does not replace an existing installation. If WordPress is already installed on the domain/path, the async install job fails unless true.
+      --overwrite[=true|false]     When false (default), installing into a directory that is not empty is rejected with 422. When true, replaces the directory contents, including an existing WordPress site; this cannot be undone.
       --site-title string          Title of the WordPress site
       --type default               Installation kind; default when omitted. `headless` installs WordPress into the `cms` directory with the Hostinger headless MU plugin and marks the website as a headless WordPress website. Accepted only for an empty headless website, e.g. one created by `POST /api/hosting/v1/orders/{order_id}/onboardings` (`hosting_websites_create`) with `type: headless_empty`; any other website, including a headless website that already has WordPress or a PocketBase backend, is rejected with 422. (one of: default, headless)
       --version string             WordPress core version to install. If omitted, the latest core version compatible with the account vhost PHP version is selected.
