@@ -24579,7 +24579,8 @@ type HostingGetNodeJSBuildLogsV1Params struct {
 
 // HostingGetNodeJsRuntimeLogsV1Params defines parameters for HostingGetNodeJsRuntimeLogsV1.
 type HostingGetNodeJsRuntimeLogsV1Params struct {
-	// Period Time window for the first fetch. Required when `from_line` is not sent.
+	// Period Time window for the first fetch: `1h`, `1d`, `1w` or `1m`. Optional: when neither `period`
+	// nor `from_line` is sent, `1d` is used. Cannot be combined with `from_line`.
 	Period *HostingGetNodeJsRuntimeLogsV1ParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
 
 	// FromLine 1-based line of the log file to start from. For polling send `total_lines + 1` from the
@@ -24590,8 +24591,8 @@ type HostingGetNodeJsRuntimeLogsV1Params struct {
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Levels Return only entries with these log levels, sent as a comma-separated list, e.g. ERROR,WARN.
-	// Matching runs on the raw log line, so entries written with numeric levels (for example by
-	// pino) are excluded while this filter is set.
+	// Level names are case-insensitive. Matching runs on the raw log line, so entries written with
+	// numeric levels (for example by pino) are excluded while this filter is set.
 	Levels *[]HostingGetNodeJsRuntimeLogsV1ParamsLevels `form:"levels,omitempty" json:"levels,omitempty"`
 }
 
@@ -31946,9 +31947,9 @@ type ClientInterface interface {
 	// HostingGetNodeJsRuntimeLogsV1 Get Node.js runtime logs
 	//
 	// Returns the Node.js application's runtime console log entries, oldest first, each with
-	// timestamp, level and message. On the first call send `period` (`1h`, `1d`, `1w` or `1m`)
-	// and optionally `levels` and `limit` (1-5000, default 1000); when more entries match than
-	// `limit`, the newest are kept.
+	// timestamp, level and message. On the first call optionally send `period` (`1h`, `1d`, `1w`
+	// or `1m`; the last day is returned when it is omitted), `levels` and `limit` (1-5000, default
+	// 1000); when more entries match than `limit`, the newest are kept.
 	//
 	// To poll for new entries send `total_lines + 1` from the previous response as `from_line`
 	// and omit `period`; `period` and `from_line` cannot be combined. Lines that are not JSON
@@ -45910,9 +45911,9 @@ func (c *Client) HostingClearNodeJsRuntimeLogsV1(ctx context.Context, username U
 // HostingGetNodeJsRuntimeLogsV1 Get Node.js runtime logs
 //
 // Returns the Node.js application's runtime console log entries, oldest first, each with
-// timestamp, level and message. On the first call send `period` (`1h`, `1d`, `1w` or `1m`)
-// and optionally `levels` and `limit` (1-5000, default 1000); when more entries match than
-// `limit`, the newest are kept.
+// timestamp, level and message. On the first call optionally send `period` (`1h`, `1d`, `1w`
+// or `1m`; the last day is returned when it is omitted), `levels` and `limit` (1-5000, default
+// 1000); when more entries match than `limit`, the newest are kept.
 //
 // To poll for new entries send `total_lines + 1` from the previous response as `from_line`
 // and omit `period`; `period` and `from_line` cannot be combined. Lines that are not JSON
@@ -87713,9 +87714,9 @@ type ClientWithResponsesInterface interface {
 	// HostingGetNodeJsRuntimeLogsV1WithResponse Get Node.js runtime logs
 	//
 	// Returns the Node.js application's runtime console log entries, oldest first, each with
-	// timestamp, level and message. On the first call send `period` (`1h`, `1d`, `1w` or `1m`)
-	// and optionally `levels` and `limit` (1-5000, default 1000); when more entries match than
-	// `limit`, the newest are kept.
+	// timestamp, level and message. On the first call optionally send `period` (`1h`, `1d`, `1w`
+	// or `1m`; the last day is returned when it is omitted), `levels` and `limit` (1-5000, default
+	// 1000); when more entries match than `limit`, the newest are kept.
 	//
 	// To poll for new entries send `total_lines + 1` from the previous response as `from_line`
 	// and omit `period`; `period` and `from_line` cannot be combined. Lines that are not JSON
@@ -135286,9 +135287,9 @@ func (c *ClientWithResponses) HostingClearNodeJsRuntimeLogsV1WithResponse(ctx co
 // HostingGetNodeJsRuntimeLogsV1WithResponse Get Node.js runtime logs
 //
 // Returns the Node.js application's runtime console log entries, oldest first, each with
-// timestamp, level and message. On the first call send `period` (`1h`, `1d`, `1w` or `1m`)
-// and optionally `levels` and `limit` (1-5000, default 1000); when more entries match than
-// `limit`, the newest are kept.
+// timestamp, level and message. On the first call optionally send `period` (`1h`, `1d`, `1w`
+// or `1m`; the last day is returned when it is omitted), `levels` and `limit` (1-5000, default
+// 1000); when more entries match than `limit`, the newest are kept.
 //
 // To poll for new entries send `total_lines + 1` from the previous response as `from_line`
 // and omit `period`; `period` and `from_line` cannot be combined. Lines that are not JSON
