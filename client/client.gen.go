@@ -17452,6 +17452,14 @@ type HostingV1ServiceNoticesServiceNoticeResourceScope string
 // Example: recaptcha
 type HostingV1ServiceNoticesServiceNoticeResourceType string
 
+// HostingV1SshSshStatusResource defines model for Hosting.V1.Ssh.SshStatusResource.
+type HostingV1SshSshStatusResource struct {
+	// IsEnabled Whether SSH access is turned on for the hosting account
+	//
+	// Example: true
+	IsEnabled bool `json:"is_enabled"`
+}
+
 // HostingV1SslSslStatusResource defines model for Hosting.V1.Ssl.SslStatusResource.
 type HostingV1SslSslStatusResource struct {
 	// ExpiresAt End of the assigned certificate validity period; null when no certificate details are
@@ -31193,6 +31201,52 @@ type ClientInterface interface {
 	// Corresponds with GET /api/hosting/v1/accounts/{username}/pocketbase (the `HostingListAccountPocketBaseBackendsV1` operationId).
 	HostingListAccountPocketBaseBackendsV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// HostingDisableSSHAccessV1 Disable SSH access
+	//
+	// Turns off SSH access for the hosting account. SSH and SFTP logins to the account and
+	// running commands on it stop working until SSH is turned on again. Confirm with the user
+	// before calling it, because their own SSH and SFTP connections stop working too.
+	//
+	// Check `Get SSH access status` first and skip the call when SSH is already off: a repeated
+	// call succeeds and applies the setting again. Turning SSH off closes an open terminal in
+	// hPanel.
+	//
+	// Returns 422 on free trial plans and for demo accounts. Returns 404 when the hosting account
+	// does not exist or does not belong to the customer. Enabling and disabling share one limit
+	// of 10 calls per minute per API client (429 above that).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/disable (the `HostingDisableSSHAccessV1` operationId).
+	HostingDisableSSHAccessV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingEnableSSHAccessV1 Enable SSH access
+	//
+	// Turns on SSH access for the hosting account. It allows SSH and SFTP logins to the account
+	// from the internet and running commands on it, and it stays on until it is turned off with
+	// `Disable SSH access` or in hPanel. Confirm with the user before calling it.
+	//
+	// Check `Get SSH access status` first and skip the call when SSH is already on: a repeated
+	// call succeeds and applies the setting again. Turning SSH on closes an open terminal in
+	// hPanel.
+	//
+	// Returns 422 when the hosting plan has no SSH access, on free trial plans, when the account
+	// is disabled and for demo accounts. Returns 404 when the hosting account does not exist or
+	// does not belong to the customer. Enabling and disabling share one limit of 10 calls per
+	// minute per API client (429 above that).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/enable (the `HostingEnableSSHAccessV1` operationId).
+	HostingEnableSSHAccessV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingGetSSHAccessStatusV1 Get SSH access status
+	//
+	// Returns whether SSH access is turned on for the hosting account. While it is off, SSH and
+	// SFTP logins to the account and running commands on it do not work.
+	//
+	// Use `Enable SSH access` and `Disable SSH access` to change it. Returns 404 when the hosting
+	// account does not exist or does not belong to the customer.
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/ssh/status (the `HostingGetSSHAccessStatusV1` operationId).
+	HostingGetSSHAccessStatusV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// HostingClearWebsiteCacheV1 Clear website cache
 	//
 	// Permanently clears all server-side cache for the website at once. Use it when content was
@@ -44729,6 +44783,82 @@ func (c *Client) HostingShowMalwareScanOverviewV1(ctx context.Context, username 
 // Corresponds with GET /api/hosting/v1/accounts/{username}/pocketbase (the `HostingListAccountPocketBaseBackendsV1` operationId).
 func (c *Client) HostingListAccountPocketBaseBackendsV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingListAccountPocketBaseBackendsV1Request(c.Server, username)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingDisableSSHAccessV1 Disable SSH access
+//
+// Turns off SSH access for the hosting account. SSH and SFTP logins to the account and
+// running commands on it stop working until SSH is turned on again. Confirm with the user
+// before calling it, because their own SSH and SFTP connections stop working too.
+//
+// Check `Get SSH access status` first and skip the call when SSH is already off: a repeated
+// call succeeds and applies the setting again. Turning SSH off closes an open terminal in
+// hPanel.
+//
+// Returns 422 on free trial plans and for demo accounts. Returns 404 when the hosting account
+// does not exist or does not belong to the customer. Enabling and disabling share one limit
+// of 10 calls per minute per API client (429 above that).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/disable (the `HostingDisableSSHAccessV1` operationId).
+func (c *Client) HostingDisableSSHAccessV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingDisableSSHAccessV1Request(c.Server, username)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingEnableSSHAccessV1 Enable SSH access
+//
+// Turns on SSH access for the hosting account. It allows SSH and SFTP logins to the account
+// from the internet and running commands on it, and it stays on until it is turned off with
+// `Disable SSH access` or in hPanel. Confirm with the user before calling it.
+//
+// Check `Get SSH access status` first and skip the call when SSH is already on: a repeated
+// call succeeds and applies the setting again. Turning SSH on closes an open terminal in
+// hPanel.
+//
+// Returns 422 when the hosting plan has no SSH access, on free trial plans, when the account
+// is disabled and for demo accounts. Returns 404 when the hosting account does not exist or
+// does not belong to the customer. Enabling and disabling share one limit of 10 calls per
+// minute per API client (429 above that).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/enable (the `HostingEnableSSHAccessV1` operationId).
+func (c *Client) HostingEnableSSHAccessV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingEnableSSHAccessV1Request(c.Server, username)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingGetSSHAccessStatusV1 Get SSH access status
+//
+// Returns whether SSH access is turned on for the hosting account. While it is off, SSH and
+// SFTP logins to the account and running commands on it do not work.
+//
+// Use `Enable SSH access` and `Disable SSH access` to change it. Returns 404 when the hosting
+// account does not exist or does not belong to the customer.
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/ssh/status (the `HostingGetSSHAccessStatusV1` operationId).
+func (c *Client) HostingGetSSHAccessStatusV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingGetSSHAccessStatusV1Request(c.Server, username)
 	if err != nil {
 		return nil, err
 	}
@@ -65535,6 +65665,108 @@ func NewHostingListAccountPocketBaseBackendsV1Request(server string, username Us
 	}
 
 	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/pocketbase"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHostingDisableSSHAccessV1Request constructs an http.Request for the HostingDisableSSHAccessV1 method
+func NewHostingDisableSSHAccessV1Request(server string, username UsernamePath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/ssh/disable"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHostingEnableSSHAccessV1Request constructs an http.Request for the HostingEnableSSHAccessV1 method
+func NewHostingEnableSSHAccessV1Request(server string, username UsernamePath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/ssh/enable"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHostingGetSSHAccessStatusV1Request constructs an http.Request for the HostingGetSSHAccessStatusV1 method
+func NewHostingGetSSHAccessStatusV1Request(server string, username UsernamePath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/ssh/status"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -86916,6 +87148,58 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/hosting/v1/accounts/{username}/pocketbase (the `HostingListAccountPocketBaseBackendsV1` operationId).
 	HostingListAccountPocketBaseBackendsV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingListAccountPocketBaseBackendsV1Response, error)
 
+	// HostingDisableSSHAccessV1WithResponse Disable SSH access
+	//
+	// Turns off SSH access for the hosting account. SSH and SFTP logins to the account and
+	// running commands on it stop working until SSH is turned on again. Confirm with the user
+	// before calling it, because their own SSH and SFTP connections stop working too.
+	//
+	// Check `Get SSH access status` first and skip the call when SSH is already off: a repeated
+	// call succeeds and applies the setting again. Turning SSH off closes an open terminal in
+	// hPanel.
+	//
+	// Returns 422 on free trial plans and for demo accounts. Returns 404 when the hosting account
+	// does not exist or does not belong to the customer. Enabling and disabling share one limit
+	// of 10 calls per minute per API client (429 above that).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/disable (the `HostingDisableSSHAccessV1` operationId).
+	HostingDisableSSHAccessV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingDisableSSHAccessV1Response, error)
+
+	// HostingEnableSSHAccessV1WithResponse Enable SSH access
+	//
+	// Turns on SSH access for the hosting account. It allows SSH and SFTP logins to the account
+	// from the internet and running commands on it, and it stays on until it is turned off with
+	// `Disable SSH access` or in hPanel. Confirm with the user before calling it.
+	//
+	// Check `Get SSH access status` first and skip the call when SSH is already on: a repeated
+	// call succeeds and applies the setting again. Turning SSH on closes an open terminal in
+	// hPanel.
+	//
+	// Returns 422 when the hosting plan has no SSH access, on free trial plans, when the account
+	// is disabled and for demo accounts. Returns 404 when the hosting account does not exist or
+	// does not belong to the customer. Enabling and disabling share one limit of 10 calls per
+	// minute per API client (429 above that).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/enable (the `HostingEnableSSHAccessV1` operationId).
+	HostingEnableSSHAccessV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingEnableSSHAccessV1Response, error)
+
+	// HostingGetSSHAccessStatusV1WithResponse Get SSH access status
+	//
+	// Returns whether SSH access is turned on for the hosting account. While it is off, SSH and
+	// SFTP logins to the account and running commands on it do not work.
+	//
+	// Use `Enable SSH access` and `Disable SSH access` to change it. Returns 404 when the hosting
+	// account does not exist or does not belong to the customer.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/ssh/status (the `HostingGetSSHAccessStatusV1` operationId).
+	HostingGetSSHAccessStatusV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingGetSSHAccessStatusV1Response, error)
+
 	// HostingClearWebsiteCacheV1WithResponse Clear website cache
 	//
 	// Permanently clears all server-side cache for the website at once. Use it when content was
@@ -106745,6 +107029,206 @@ func (r HostingListAccountPocketBaseBackendsV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HostingListAccountPocketBaseBackendsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingDisableSSHAccessV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingDisableSSHAccessV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingDisableSSHAccessV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingDisableSSHAccessV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingDisableSSHAccessV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingDisableSSHAccessV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingDisableSSHAccessV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingDisableSSHAccessV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingDisableSSHAccessV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingDisableSSHAccessV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingEnableSSHAccessV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingEnableSSHAccessV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingEnableSSHAccessV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingEnableSSHAccessV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingEnableSSHAccessV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingEnableSSHAccessV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingEnableSSHAccessV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingEnableSSHAccessV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingEnableSSHAccessV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingEnableSSHAccessV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingGetSSHAccessStatusV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostingV1SshSshStatusResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingGetSSHAccessStatusV1Response) GetJSON200() *HostingV1SshSshStatusResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingGetSSHAccessStatusV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingGetSSHAccessStatusV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingGetSSHAccessStatusV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingGetSSHAccessStatusV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingGetSSHAccessStatusV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingGetSSHAccessStatusV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingGetSSHAccessStatusV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -134238,6 +134722,76 @@ func (c *ClientWithResponses) HostingListAccountPocketBaseBackendsV1WithResponse
 	return ParseHostingListAccountPocketBaseBackendsV1Response(rsp)
 }
 
+// HostingDisableSSHAccessV1WithResponse Disable SSH access
+//
+// Turns off SSH access for the hosting account. SSH and SFTP logins to the account and
+// running commands on it stop working until SSH is turned on again. Confirm with the user
+// before calling it, because their own SSH and SFTP connections stop working too.
+//
+// Check `Get SSH access status` first and skip the call when SSH is already off: a repeated
+// call succeeds and applies the setting again. Turning SSH off closes an open terminal in
+// hPanel.
+//
+// Returns 422 on free trial plans and for demo accounts. Returns 404 when the hosting account
+// does not exist or does not belong to the customer. Enabling and disabling share one limit
+// of 10 calls per minute per API client (429 above that).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/disable (the `HostingDisableSSHAccessV1` operationId).
+func (c *ClientWithResponses) HostingDisableSSHAccessV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingDisableSSHAccessV1Response, error) {
+	rsp, err := c.HostingDisableSSHAccessV1(ctx, username, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingDisableSSHAccessV1Response(rsp)
+}
+
+// HostingEnableSSHAccessV1WithResponse Enable SSH access
+//
+// Turns on SSH access for the hosting account. It allows SSH and SFTP logins to the account
+// from the internet and running commands on it, and it stays on until it is turned off with
+// `Disable SSH access` or in hPanel. Confirm with the user before calling it.
+//
+// Check `Get SSH access status` first and skip the call when SSH is already on: a repeated
+// call succeeds and applies the setting again. Turning SSH on closes an open terminal in
+// hPanel.
+//
+// Returns 422 when the hosting plan has no SSH access, on free trial plans, when the account
+// is disabled and for demo accounts. Returns 404 when the hosting account does not exist or
+// does not belong to the customer. Enabling and disabling share one limit of 10 calls per
+// minute per API client (429 above that).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/enable (the `HostingEnableSSHAccessV1` operationId).
+func (c *ClientWithResponses) HostingEnableSSHAccessV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingEnableSSHAccessV1Response, error) {
+	rsp, err := c.HostingEnableSSHAccessV1(ctx, username, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingEnableSSHAccessV1Response(rsp)
+}
+
+// HostingGetSSHAccessStatusV1WithResponse Get SSH access status
+//
+// Returns whether SSH access is turned on for the hosting account. While it is off, SSH and
+// SFTP logins to the account and running commands on it do not work.
+//
+// Use `Enable SSH access` and `Disable SSH access` to change it. Returns 404 when the hosting
+// account does not exist or does not belong to the customer.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/ssh/status (the `HostingGetSSHAccessStatusV1` operationId).
+func (c *ClientWithResponses) HostingGetSSHAccessStatusV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingGetSSHAccessStatusV1Response, error) {
+	rsp, err := c.HostingGetSSHAccessStatusV1(ctx, username, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingGetSSHAccessStatusV1Response(rsp)
+}
+
 // HostingClearWebsiteCacheV1WithResponse Clear website cache
 //
 // Permanently clears all server-side cache for the website at once. Use it when content was
@@ -153850,6 +154404,161 @@ func ParseHostingListAccountPocketBaseBackendsV1Response(rsp *http.Response) (*H
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingDisableSSHAccessV1Response parses an HTTP response from a HostingDisableSSHAccessV1WithResponse call
+func ParseHostingDisableSSHAccessV1Response(rsp *http.Response) (*HostingDisableSSHAccessV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingDisableSSHAccessV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingEnableSSHAccessV1Response parses an HTTP response from a HostingEnableSSHAccessV1WithResponse call
+func ParseHostingEnableSSHAccessV1Response(rsp *http.Response) (*HostingEnableSSHAccessV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingEnableSSHAccessV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingGetSSHAccessStatusV1Response parses an HTTP response from a HostingGetSSHAccessStatusV1WithResponse call
+func ParseHostingGetSSHAccessStatusV1Response(rsp *http.Response) (*HostingGetSSHAccessStatusV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingGetSSHAccessStatusV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostingV1SshSshStatusResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

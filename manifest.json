@@ -1429,10 +1429,20 @@
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/cdn/disable"
   },
+  "hosting_disableSSHAccessV1": {
+    "command": "hostinger hosting ssh disable",
+    "method": "POST",
+    "path": "/api/hosting/v1/accounts/{username}/ssh/disable"
+  },
   "hosting_enableCDNV1": {
     "command": "hostinger hosting cdn enable",
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/cdn/enable"
+  },
+  "hosting_enableSSHAccessV1": {
+    "command": "hostinger hosting ssh enable",
+    "method": "POST",
+    "path": "/api/hosting/v1/accounts/{username}/ssh/enable"
   },
   "hosting_generateAFreeSubdomainV1": {
     "command": "hostinger hosting domains generate-free-subdomain",
@@ -1553,6 +1563,11 @@
     "command": "hostinger hosting pocketbase backend",
     "method": "GET",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/pocketbase"
+  },
+  "hosting_getSSHAccessStatusV1": {
+    "command": "hostinger hosting ssh status",
+    "method": "GET",
+    "path": "/api/hosting/v1/accounts/{username}/ssh/status"
   },
   "hosting_getSSLStatusV1": {
     "command": "hostinger hosting ssl status",

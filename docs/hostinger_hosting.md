@@ -47,6 +47,7 @@ hostinger hosting [flags]
 * [hostinger hosting pocketbase](hostinger_hosting_pocketbase.md)	 - PocketBase commands
 * [hostinger hosting redirects](hostinger_hosting_redirects.md)	 - Redirects commands
 * [hostinger hosting service-notices](hostinger_hosting_service-notices.md)	 - Service Notices commands
+* [hostinger hosting ssh](hostinger_hosting_ssh.md)	 - SSH commands
 * [hostinger hosting ssl](hostinger_hosting_ssl.md)	 - SSL commands
 * [hostinger hosting websites](hostinger_hosting_websites.md)	 - Websites commands
 
