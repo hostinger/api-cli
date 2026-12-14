@@ -734,6 +734,11 @@
     "method": "PATCH",
     "path": "/api/billing/v1/subscriptions/{subscriptionId}/auto-renewal/enable"
   },
+  "billing_estimateSubscriptionUpgradeV1": {
+    "command": "hostinger billing subscriptions estimate-upgrade",
+    "method": "POST",
+    "path": "/api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate"
+  },
   "billing_getCatalogItemListV1": {
     "command": "hostinger billing catalog list",
     "method": "GET",
@@ -763,6 +768,11 @@
     "command": "hostinger billing payment-methods set-default",
     "method": "POST",
     "path": "/api/billing/v1/payment-methods/{paymentMethodId}"
+  },
+  "billing_upgradeSubscriptionV1": {
+    "command": "hostinger billing subscriptions upgrade",
+    "method": "POST",
+    "path": "/api/billing/v1/subscriptions/{subscriptionId}/upgrade"
   },
   "domains_acceptIncomingDomainMoveV1": {
     "command": "hostinger domains move accept-incoming",

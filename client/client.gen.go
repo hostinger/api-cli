@@ -11437,10 +11437,29 @@ type BillingV1SubscriptionSubscriptionResource struct {
 	//
 	// Example: 1799
 	TotalPrice *int `json:"total_price,omitempty"`
+
+	// UpgradePrices Plans the subscription can be upgraded to, with their upgrade prices. Empty when there is nothing to upgrade to. A cancelled subscription may still list plans, but upgrading it is rejected.
+	UpgradePrices *BillingV1SubscriptionSubscriptionUpgradePriceCollection `json:"upgrade_prices,omitempty"`
 }
 
 // BillingV1SubscriptionSubscriptionResourceStatus Example: active
 type BillingV1SubscriptionSubscriptionResourceStatus string
+
+// BillingV1SubscriptionSubscriptionUpgradePriceCollection Plans the subscription can be upgraded to, with their upgrade prices. Empty when there is nothing to upgrade to. A cancelled subscription may still list plans, but upgrading it is rejected.
+type BillingV1SubscriptionSubscriptionUpgradePriceCollection = []BillingV1SubscriptionSubscriptionUpgradePriceResource
+
+// BillingV1SubscriptionSubscriptionUpgradePriceResource defines model for Billing.V1.Subscription.SubscriptionUpgradePriceResource.
+type BillingV1SubscriptionSubscriptionUpgradePriceResource struct {
+	// ItemPriceId Price item ID of the plan the subscription can be upgraded to
+	//
+	// Example: hostingercom-vps-kvm4-usd-1m
+	ItemPriceId *string `json:"item_price_id,omitempty"`
+
+	// Price Upgrade price in cents, before tax. `null` when it is not available; the upgrade estimate endpoint gives the exact amount charged.
+	//
+	// Example: 2599
+	Price *int `json:"price"`
+}
 
 // BillingV1SubscriptionTrialSubscriptionResource defines model for Billing.V1.Subscription.TrialSubscriptionResource.
 type BillingV1SubscriptionTrialSubscriptionResource struct {
@@ -11485,6 +11504,81 @@ type BillingV1SubscriptionTrialSubscriptionResource struct {
 
 // BillingV1SubscriptionTrialSubscriptionResourceStatus Example: in_trial
 type BillingV1SubscriptionTrialSubscriptionResourceStatus string
+
+// BillingV1SubscriptionUpgradeEstimateRequest defines model for Billing.V1.Subscription.Upgrade.EstimateRequest.
+type BillingV1SubscriptionUpgradeEstimateRequest struct {
+	// Coupons Discount coupon codes. At most one, and it must be valid for upgrades
+	Coupons *[]any `json:"coupons,omitempty"`
+
+	// ItemPriceId Price item ID of the target plan, one of the subscription's `upgrade_prices`
+	//
+	// Example: hostingercom-vps-kvm4-usd-1m
+	ItemPriceId string `json:"item_price_id"`
+
+	// Quantity Quantity of the target plan. Defaults to 1; it cannot be lower than the current quantity
+	//
+	// Example: 1
+	Quantity *int `json:"quantity,omitempty"`
+}
+
+// BillingV1SubscriptionUpgradeUpgradeEstimateResource defines model for Billing.V1.Subscription.Upgrade.UpgradeEstimateResource.
+type BillingV1SubscriptionUpgradeUpgradeEstimateResource struct {
+	// AmountDue `total` minus `credits_applied`: the amount charged to the payment method when the upgrade is ordered, in cents
+	//
+	// Example: 5829
+	AmountDue *int `json:"amount_due,omitempty"`
+
+	// CreditsApplied Credits deducted from `total`, in cents: the credit for the unused time of the current plan on most plans, plus any credit balance on the account
+	//
+	// Example: 2868
+	CreditsApplied *int `json:"credits_applied,omitempty"`
+
+	// Currency Currency code
+	//
+	// Example: USD
+	Currency *string `json:"currency,omitempty"`
+
+	// Discount Discounts, in cents: the upgrade discount, coupons and, for some plans, the credit for the unused time of the current plan
+	//
+	// Example: 13200
+	Discount *int `json:"discount,omitempty"`
+
+	// Subtotal Price of the target plan (exc. VAT), in cents
+	//
+	// Example: 7188
+	Subtotal *int `json:"subtotal,omitempty"`
+
+	// Tax Tax in cents
+	//
+	// Example: 1509
+	Tax *int `json:"tax,omitempty"`
+
+	// Total Amount after all discounts, including tax, before credits, in cents
+	//
+	// Example: 8697
+	Total *int `json:"total,omitempty"`
+}
+
+// BillingV1SubscriptionUpgradeUpgradeRequest defines model for Billing.V1.Subscription.Upgrade.UpgradeRequest.
+type BillingV1SubscriptionUpgradeUpgradeRequest struct {
+	// Coupons Discount coupon codes. At most one, and it must be valid for upgrades
+	Coupons *[]any `json:"coupons,omitempty"`
+
+	// ItemPriceId Price item ID of the target plan, one of the subscription's `upgrade_prices`
+	//
+	// Example: hostingercom-vps-kvm4-usd-1m
+	ItemPriceId string `json:"item_price_id"`
+
+	// PaymentMethodId Payment method ID, default will be used if not provided
+	//
+	// Example: 1327362
+	PaymentMethodId *int `json:"payment_method_id,omitempty"`
+
+	// Quantity Quantity of the target plan. Defaults to 1; it cannot be lower than the current quantity
+	//
+	// Example: 1
+	Quantity *int `json:"quantity,omitempty"`
+}
 
 // CommonSchemaPaginationMetaSchema defines model for Common.Schema.PaginationMetaSchema.
 type CommonSchemaPaginationMetaSchema struct {
@@ -27597,6 +27691,12 @@ type BillingCreatePurchaseOrderV1JSONRequestBody = BillingV1OrderPurchaseRequest
 // BillingRenewSubscriptionV1JSONRequestBody defines body for BillingRenewSubscriptionV1 for application/json ContentType.
 type BillingRenewSubscriptionV1JSONRequestBody = BillingV1SubscriptionRenewalRenewRequest
 
+// BillingUpgradeSubscriptionV1JSONRequestBody defines body for BillingUpgradeSubscriptionV1 for application/json ContentType.
+type BillingUpgradeSubscriptionV1JSONRequestBody = BillingV1SubscriptionUpgradeUpgradeRequest
+
+// BillingEstimateSubscriptionUpgradeV1JSONRequestBody defines body for BillingEstimateSubscriptionUpgradeV1 for application/json ContentType.
+type BillingEstimateSubscriptionUpgradeV1JSONRequestBody = BillingV1SubscriptionUpgradeEstimateRequest
+
 // DNSDeleteDNSRecordsV1JSONRequestBody defines body for DNSDeleteDNSRecordsV1 for application/json ContentType.
 type DNSDeleteDNSRecordsV1JSONRequestBody = DNSV1ZoneDestroyRequest
 
@@ -30766,6 +30866,112 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/renew (the `BillingRenewSubscriptionV1` operationId).
 	BillingRenewSubscriptionV1(ctx context.Context, subscriptionId SubscriptionId, body BillingRenewSubscriptionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BillingUpgradeSubscriptionV1WithBody Upgrade subscription
+	//
+	// Upgrade a subscription to another plan and charge the difference.
+	// This places a real order and charges the payment method. First call the
+	// [upgrade estimate endpoint](#tag/billing-subscriptions) with the same
+	// request, show the customer its `amount_due`, and get their confirmation
+	// before calling.
+	//
+	// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+	// [subscription list endpoint](#tag/billing-subscriptions).
+	//
+	// If no payment method is provided, your default payment method will be used automatically.
+	//
+	// The order uses the plan's standard upgrade price. Personal offers shown
+	// in hPanel do not apply to upgrades made through the API.
+	//
+	// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+	// unpaid invoices, or an invalid coupon is rejected with `422`.
+	//
+	// If the response is `202 Accepted`, the payment is still being processed and the upgrade will
+	// complete asynchronously once the payment is confirmed.
+	//
+	// Use this endpoint to move a subscription to a higher plan.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade (the `BillingUpgradeSubscriptionV1` operationId).
+	BillingUpgradeSubscriptionV1WithBody(ctx context.Context, subscriptionId SubscriptionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BillingUpgradeSubscriptionV1 Upgrade subscription
+	//
+	// Upgrade a subscription to another plan and charge the difference.
+	// This places a real order and charges the payment method. First call the
+	// [upgrade estimate endpoint](#tag/billing-subscriptions) with the same
+	// request, show the customer its `amount_due`, and get their confirmation
+	// before calling.
+	//
+	// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+	// [subscription list endpoint](#tag/billing-subscriptions).
+	//
+	// If no payment method is provided, your default payment method will be used automatically.
+	//
+	// The order uses the plan's standard upgrade price. Personal offers shown
+	// in hPanel do not apply to upgrades made through the API.
+	//
+	// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+	// unpaid invoices, or an invalid coupon is rejected with `422`.
+	//
+	// If the response is `202 Accepted`, the payment is still being processed and the upgrade will
+	// complete asynchronously once the payment is confirmed.
+	//
+	// Use this endpoint to move a subscription to a higher plan.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade (the `BillingUpgradeSubscriptionV1` operationId).
+	BillingUpgradeSubscriptionV1(ctx context.Context, subscriptionId SubscriptionId, body BillingUpgradeSubscriptionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BillingEstimateSubscriptionUpgradeV1WithBody Estimate subscription upgrade
+	//
+	// Estimate the price of upgrading a subscription to another plan.
+	//
+	// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+	// [subscription list endpoint](#tag/billing-subscriptions). The estimate
+	// includes discounts, the coupon and tax. The credit for the unused time of
+	// the current plan is in `credits_applied` for most plans and in `discount`
+	// for others; `amount_due` already accounts for it and is what the
+	// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+	//
+	// The estimate uses the plan's standard upgrade price. Personal offers shown
+	// in hPanel do not apply to upgrades made through the API.
+	//
+	// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+	// unpaid invoices, or an invalid coupon is rejected with `422`.
+	//
+	// Use this endpoint to show the customer the price before upgrading.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate (the `BillingEstimateSubscriptionUpgradeV1` operationId).
+	BillingEstimateSubscriptionUpgradeV1WithBody(ctx context.Context, subscriptionId SubscriptionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BillingEstimateSubscriptionUpgradeV1 Estimate subscription upgrade
+	//
+	// Estimate the price of upgrading a subscription to another plan.
+	//
+	// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+	// [subscription list endpoint](#tag/billing-subscriptions). The estimate
+	// includes discounts, the coupon and tax. The credit for the unused time of
+	// the current plan is in `credits_applied` for most plans and in `discount`
+	// for others; `amount_due` already accounts for it and is what the
+	// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+	//
+	// The estimate uses the plan's standard upgrade price. Personal offers shown
+	// in hPanel do not apply to upgrades made through the API.
+	//
+	// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+	// unpaid invoices, or an invalid coupon is rejected with `422`.
+	//
+	// Use this endpoint to show the customer the price before upgrading.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate (the `BillingEstimateSubscriptionUpgradeV1` operationId).
+	BillingEstimateSubscriptionUpgradeV1(ctx context.Context, subscriptionId SubscriptionId, body BillingEstimateSubscriptionUpgradeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DNSCheckDNSRecordPropagationV1 Check DNS record propagation
 	//
@@ -43249,6 +43455,152 @@ func (c *Client) BillingRenewSubscriptionV1WithBody(ctx context.Context, subscri
 // Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/renew (the `BillingRenewSubscriptionV1` operationId).
 func (c *Client) BillingRenewSubscriptionV1(ctx context.Context, subscriptionId SubscriptionId, body BillingRenewSubscriptionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewBillingRenewSubscriptionV1Request(c.Server, subscriptionId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BillingUpgradeSubscriptionV1WithBody Upgrade subscription
+//
+// Upgrade a subscription to another plan and charge the difference.
+// This places a real order and charges the payment method. First call the
+// [upgrade estimate endpoint](#tag/billing-subscriptions) with the same
+// request, show the customer its `amount_due`, and get their confirmation
+// before calling.
+//
+// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+// [subscription list endpoint](#tag/billing-subscriptions).
+//
+// If no payment method is provided, your default payment method will be used automatically.
+//
+// The order uses the plan's standard upgrade price. Personal offers shown
+// in hPanel do not apply to upgrades made through the API.
+//
+// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+// unpaid invoices, or an invalid coupon is rejected with `422`.
+//
+// If the response is `202 Accepted`, the payment is still being processed and the upgrade will
+// complete asynchronously once the payment is confirmed.
+//
+// Use this endpoint to move a subscription to a higher plan.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade (the `BillingUpgradeSubscriptionV1` operationId).
+func (c *Client) BillingUpgradeSubscriptionV1WithBody(ctx context.Context, subscriptionId SubscriptionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBillingUpgradeSubscriptionV1RequestWithBody(c.Server, subscriptionId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BillingUpgradeSubscriptionV1 Upgrade subscription
+//
+// Upgrade a subscription to another plan and charge the difference.
+// This places a real order and charges the payment method. First call the
+// [upgrade estimate endpoint](#tag/billing-subscriptions) with the same
+// request, show the customer its `amount_due`, and get their confirmation
+// before calling.
+//
+// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+// [subscription list endpoint](#tag/billing-subscriptions).
+//
+// If no payment method is provided, your default payment method will be used automatically.
+//
+// The order uses the plan's standard upgrade price. Personal offers shown
+// in hPanel do not apply to upgrades made through the API.
+//
+// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+// unpaid invoices, or an invalid coupon is rejected with `422`.
+//
+// If the response is `202 Accepted`, the payment is still being processed and the upgrade will
+// complete asynchronously once the payment is confirmed.
+//
+// Use this endpoint to move a subscription to a higher plan.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade (the `BillingUpgradeSubscriptionV1` operationId).
+func (c *Client) BillingUpgradeSubscriptionV1(ctx context.Context, subscriptionId SubscriptionId, body BillingUpgradeSubscriptionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBillingUpgradeSubscriptionV1Request(c.Server, subscriptionId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BillingEstimateSubscriptionUpgradeV1WithBody Estimate subscription upgrade
+//
+// Estimate the price of upgrading a subscription to another plan.
+//
+// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+// [subscription list endpoint](#tag/billing-subscriptions). The estimate
+// includes discounts, the coupon and tax. The credit for the unused time of
+// the current plan is in `credits_applied` for most plans and in `discount`
+// for others; `amount_due` already accounts for it and is what the
+// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+//
+// The estimate uses the plan's standard upgrade price. Personal offers shown
+// in hPanel do not apply to upgrades made through the API.
+//
+// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+// unpaid invoices, or an invalid coupon is rejected with `422`.
+//
+// Use this endpoint to show the customer the price before upgrading.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate (the `BillingEstimateSubscriptionUpgradeV1` operationId).
+func (c *Client) BillingEstimateSubscriptionUpgradeV1WithBody(ctx context.Context, subscriptionId SubscriptionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBillingEstimateSubscriptionUpgradeV1RequestWithBody(c.Server, subscriptionId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BillingEstimateSubscriptionUpgradeV1 Estimate subscription upgrade
+//
+// Estimate the price of upgrading a subscription to another plan.
+//
+// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+// [subscription list endpoint](#tag/billing-subscriptions). The estimate
+// includes discounts, the coupon and tax. The credit for the unused time of
+// the current plan is in `credits_applied` for most plans and in `discount`
+// for others; `amount_due` already accounts for it and is what the
+// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+//
+// The estimate uses the plan's standard upgrade price. Personal offers shown
+// in hPanel do not apply to upgrades made through the API.
+//
+// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+// unpaid invoices, or an invalid coupon is rejected with `422`.
+//
+// Use this endpoint to show the customer the price before upgrading.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate (the `BillingEstimateSubscriptionUpgradeV1` operationId).
+func (c *Client) BillingEstimateSubscriptionUpgradeV1(ctx context.Context, subscriptionId SubscriptionId, body BillingEstimateSubscriptionUpgradeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBillingEstimateSubscriptionUpgradeV1Request(c.Server, subscriptionId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -63948,6 +64300,100 @@ func NewBillingRenewSubscriptionV1RequestWithBody(server string, subscriptionId 
 	}
 
 	operationPath := "/api/billing/v1/subscriptions/" + pathParam0 + "/renew"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewBillingUpgradeSubscriptionV1Request calls the generic BillingUpgradeSubscriptionV1 builder with application/json body
+func NewBillingUpgradeSubscriptionV1Request(server string, subscriptionId SubscriptionId, body BillingUpgradeSubscriptionV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewBillingUpgradeSubscriptionV1RequestWithBody(server, subscriptionId, "application/json", bodyReader)
+}
+
+// NewBillingUpgradeSubscriptionV1RequestWithBody constructs an http.Request for the BillingUpgradeSubscriptionV1 method, with any body, and a specified content type
+func NewBillingUpgradeSubscriptionV1RequestWithBody(server string, subscriptionId SubscriptionId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "subscriptionId", subscriptionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/billing/v1/subscriptions/" + pathParam0 + "/upgrade"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewBillingEstimateSubscriptionUpgradeV1Request calls the generic BillingEstimateSubscriptionUpgradeV1 builder with application/json body
+func NewBillingEstimateSubscriptionUpgradeV1Request(server string, subscriptionId SubscriptionId, body BillingEstimateSubscriptionUpgradeV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewBillingEstimateSubscriptionUpgradeV1RequestWithBody(server, subscriptionId, "application/json", bodyReader)
+}
+
+// NewBillingEstimateSubscriptionUpgradeV1RequestWithBody constructs an http.Request for the BillingEstimateSubscriptionUpgradeV1 method, with any body, and a specified content type
+func NewBillingEstimateSubscriptionUpgradeV1RequestWithBody(server string, subscriptionId SubscriptionId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "subscriptionId", subscriptionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/billing/v1/subscriptions/" + pathParam0 + "/upgrade/estimate"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -90618,6 +91064,112 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/renew (the `BillingRenewSubscriptionV1` operationId).
 	BillingRenewSubscriptionV1WithResponse(ctx context.Context, subscriptionId SubscriptionId, body BillingRenewSubscriptionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*BillingRenewSubscriptionV1Response, error)
 
+	// BillingUpgradeSubscriptionV1WithBodyWithResponse Upgrade subscription
+	//
+	// Upgrade a subscription to another plan and charge the difference.
+	// This places a real order and charges the payment method. First call the
+	// [upgrade estimate endpoint](#tag/billing-subscriptions) with the same
+	// request, show the customer its `amount_due`, and get their confirmation
+	// before calling.
+	//
+	// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+	// [subscription list endpoint](#tag/billing-subscriptions).
+	//
+	// If no payment method is provided, your default payment method will be used automatically.
+	//
+	// The order uses the plan's standard upgrade price. Personal offers shown
+	// in hPanel do not apply to upgrades made through the API.
+	//
+	// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+	// unpaid invoices, or an invalid coupon is rejected with `422`.
+	//
+	// If the response is `202 Accepted`, the payment is still being processed and the upgrade will
+	// complete asynchronously once the payment is confirmed.
+	//
+	// Use this endpoint to move a subscription to a higher plan.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade (the `BillingUpgradeSubscriptionV1` operationId).
+	BillingUpgradeSubscriptionV1WithBodyWithResponse(ctx context.Context, subscriptionId SubscriptionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BillingUpgradeSubscriptionV1Response, error)
+
+	// BillingUpgradeSubscriptionV1WithResponse Upgrade subscription
+	//
+	// Upgrade a subscription to another plan and charge the difference.
+	// This places a real order and charges the payment method. First call the
+	// [upgrade estimate endpoint](#tag/billing-subscriptions) with the same
+	// request, show the customer its `amount_due`, and get their confirmation
+	// before calling.
+	//
+	// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+	// [subscription list endpoint](#tag/billing-subscriptions).
+	//
+	// If no payment method is provided, your default payment method will be used automatically.
+	//
+	// The order uses the plan's standard upgrade price. Personal offers shown
+	// in hPanel do not apply to upgrades made through the API.
+	//
+	// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+	// unpaid invoices, or an invalid coupon is rejected with `422`.
+	//
+	// If the response is `202 Accepted`, the payment is still being processed and the upgrade will
+	// complete asynchronously once the payment is confirmed.
+	//
+	// Use this endpoint to move a subscription to a higher plan.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade (the `BillingUpgradeSubscriptionV1` operationId).
+	BillingUpgradeSubscriptionV1WithResponse(ctx context.Context, subscriptionId SubscriptionId, body BillingUpgradeSubscriptionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*BillingUpgradeSubscriptionV1Response, error)
+
+	// BillingEstimateSubscriptionUpgradeV1WithBodyWithResponse Estimate subscription upgrade
+	//
+	// Estimate the price of upgrading a subscription to another plan.
+	//
+	// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+	// [subscription list endpoint](#tag/billing-subscriptions). The estimate
+	// includes discounts, the coupon and tax. The credit for the unused time of
+	// the current plan is in `credits_applied` for most plans and in `discount`
+	// for others; `amount_due` already accounts for it and is what the
+	// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+	//
+	// The estimate uses the plan's standard upgrade price. Personal offers shown
+	// in hPanel do not apply to upgrades made through the API.
+	//
+	// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+	// unpaid invoices, or an invalid coupon is rejected with `422`.
+	//
+	// Use this endpoint to show the customer the price before upgrading.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate (the `BillingEstimateSubscriptionUpgradeV1` operationId).
+	BillingEstimateSubscriptionUpgradeV1WithBodyWithResponse(ctx context.Context, subscriptionId SubscriptionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BillingEstimateSubscriptionUpgradeV1Response, error)
+
+	// BillingEstimateSubscriptionUpgradeV1WithResponse Estimate subscription upgrade
+	//
+	// Estimate the price of upgrading a subscription to another plan.
+	//
+	// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+	// [subscription list endpoint](#tag/billing-subscriptions). The estimate
+	// includes discounts, the coupon and tax. The credit for the unused time of
+	// the current plan is in `credits_applied` for most plans and in `discount`
+	// for others; `amount_due` already accounts for it and is what the
+	// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+	//
+	// The estimate uses the plan's standard upgrade price. Personal offers shown
+	// in hPanel do not apply to upgrades made through the API.
+	//
+	// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+	// unpaid invoices, or an invalid coupon is rejected with `422`.
+	//
+	// Use this endpoint to show the customer the price before upgrading.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate (the `BillingEstimateSubscriptionUpgradeV1` operationId).
+	BillingEstimateSubscriptionUpgradeV1WithResponse(ctx context.Context, subscriptionId SubscriptionId, body BillingEstimateSubscriptionUpgradeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*BillingEstimateSubscriptionUpgradeV1Response, error)
+
 	// DNSCheckDNSRecordPropagationV1WithResponse Check DNS record propagation
 	//
 	// Check whether a DNS record of a domain or host name has propagated to public resolvers around the world.
@@ -105765,6 +106317,137 @@ func (r BillingRenewSubscriptionV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r BillingRenewSubscriptionV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type BillingUpgradeSubscriptionV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BillingV1OrderOrderResource
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *BillingV1OrderPaymentProcessingResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r BillingUpgradeSubscriptionV1Response) GetJSON200() *BillingV1OrderOrderResource {
+	return r.JSON200
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r BillingUpgradeSubscriptionV1Response) GetJSON202() *BillingV1OrderPaymentProcessingResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r BillingUpgradeSubscriptionV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r BillingUpgradeSubscriptionV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r BillingUpgradeSubscriptionV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r BillingUpgradeSubscriptionV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r BillingUpgradeSubscriptionV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BillingUpgradeSubscriptionV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r BillingUpgradeSubscriptionV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type BillingEstimateSubscriptionUpgradeV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BillingV1SubscriptionUpgradeUpgradeEstimateResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r BillingEstimateSubscriptionUpgradeV1Response) GetJSON200() *BillingV1SubscriptionUpgradeUpgradeEstimateResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r BillingEstimateSubscriptionUpgradeV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r BillingEstimateSubscriptionUpgradeV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r BillingEstimateSubscriptionUpgradeV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r BillingEstimateSubscriptionUpgradeV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r BillingEstimateSubscriptionUpgradeV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BillingEstimateSubscriptionUpgradeV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r BillingEstimateSubscriptionUpgradeV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -140950,6 +141633,136 @@ func (c *ClientWithResponses) BillingRenewSubscriptionV1WithResponse(ctx context
 	return ParseBillingRenewSubscriptionV1Response(rsp)
 }
 
+// BillingUpgradeSubscriptionV1WithBodyWithResponse Upgrade subscription
+//
+// Upgrade a subscription to another plan and charge the difference.
+// This places a real order and charges the payment method. First call the
+// [upgrade estimate endpoint](#tag/billing-subscriptions) with the same
+// request, show the customer its `amount_due`, and get their confirmation
+// before calling.
+//
+// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+// [subscription list endpoint](#tag/billing-subscriptions).
+//
+// If no payment method is provided, your default payment method will be used automatically.
+//
+// The order uses the plan's standard upgrade price. Personal offers shown
+// in hPanel do not apply to upgrades made through the API.
+//
+// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+// unpaid invoices, or an invalid coupon is rejected with `422`.
+//
+// If the response is `202 Accepted`, the payment is still being processed and the upgrade will
+// complete asynchronously once the payment is confirmed.
+//
+// Use this endpoint to move a subscription to a higher plan.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade (the `BillingUpgradeSubscriptionV1` operationId).
+func (c *ClientWithResponses) BillingUpgradeSubscriptionV1WithBodyWithResponse(ctx context.Context, subscriptionId SubscriptionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BillingUpgradeSubscriptionV1Response, error) {
+	rsp, err := c.BillingUpgradeSubscriptionV1WithBody(ctx, subscriptionId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBillingUpgradeSubscriptionV1Response(rsp)
+}
+
+// BillingUpgradeSubscriptionV1WithResponse Upgrade subscription
+//
+// Upgrade a subscription to another plan and charge the difference.
+// This places a real order and charges the payment method. First call the
+// [upgrade estimate endpoint](#tag/billing-subscriptions) with the same
+// request, show the customer its `amount_due`, and get their confirmation
+// before calling.
+//
+// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+// [subscription list endpoint](#tag/billing-subscriptions).
+//
+// If no payment method is provided, your default payment method will be used automatically.
+//
+// The order uses the plan's standard upgrade price. Personal offers shown
+// in hPanel do not apply to upgrades made through the API.
+//
+// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+// unpaid invoices, or an invalid coupon is rejected with `422`.
+//
+// If the response is `202 Accepted`, the payment is still being processed and the upgrade will
+// complete asynchronously once the payment is confirmed.
+//
+// Use this endpoint to move a subscription to a higher plan.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade (the `BillingUpgradeSubscriptionV1` operationId).
+func (c *ClientWithResponses) BillingUpgradeSubscriptionV1WithResponse(ctx context.Context, subscriptionId SubscriptionId, body BillingUpgradeSubscriptionV1JSONRequestBody, reqEditors ...RequestEditorFn) (*BillingUpgradeSubscriptionV1Response, error) {
+	rsp, err := c.BillingUpgradeSubscriptionV1(ctx, subscriptionId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBillingUpgradeSubscriptionV1Response(rsp)
+}
+
+// BillingEstimateSubscriptionUpgradeV1WithBodyWithResponse Estimate subscription upgrade
+//
+// Estimate the price of upgrading a subscription to another plan.
+//
+// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+// [subscription list endpoint](#tag/billing-subscriptions). The estimate
+// includes discounts, the coupon and tax. The credit for the unused time of
+// the current plan is in `credits_applied` for most plans and in `discount`
+// for others; `amount_due` already accounts for it and is what the
+// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+//
+// The estimate uses the plan's standard upgrade price. Personal offers shown
+// in hPanel do not apply to upgrades made through the API.
+//
+// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+// unpaid invoices, or an invalid coupon is rejected with `422`.
+//
+// Use this endpoint to show the customer the price before upgrading.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate (the `BillingEstimateSubscriptionUpgradeV1` operationId).
+func (c *ClientWithResponses) BillingEstimateSubscriptionUpgradeV1WithBodyWithResponse(ctx context.Context, subscriptionId SubscriptionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BillingEstimateSubscriptionUpgradeV1Response, error) {
+	rsp, err := c.BillingEstimateSubscriptionUpgradeV1WithBody(ctx, subscriptionId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBillingEstimateSubscriptionUpgradeV1Response(rsp)
+}
+
+// BillingEstimateSubscriptionUpgradeV1WithResponse Estimate subscription upgrade
+//
+// Estimate the price of upgrading a subscription to another plan.
+//
+// Use an `item_price_id` from the subscription's `upgrade_prices` in the
+// [subscription list endpoint](#tag/billing-subscriptions). The estimate
+// includes discounts, the coupon and tax. The credit for the unused time of
+// the current plan is in `credits_applied` for most plans and in `discount`
+// for others; `amount_due` already accounts for it and is what the
+// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+//
+// The estimate uses the plan's standard upgrade price. Personal offers shown
+// in hPanel do not apply to upgrades made through the API.
+//
+// A target plan outside `upgrade_prices`, a cancelled subscription, one with
+// unpaid invoices, or an invalid coupon is rejected with `422`.
+//
+// Use this endpoint to show the customer the price before upgrading.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate (the `BillingEstimateSubscriptionUpgradeV1` operationId).
+func (c *ClientWithResponses) BillingEstimateSubscriptionUpgradeV1WithResponse(ctx context.Context, subscriptionId SubscriptionId, body BillingEstimateSubscriptionUpgradeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*BillingEstimateSubscriptionUpgradeV1Response, error) {
+	rsp, err := c.BillingEstimateSubscriptionUpgradeV1(ctx, subscriptionId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBillingEstimateSubscriptionUpgradeV1Response(rsp)
+}
+
 // DNSCheckDNSRecordPropagationV1WithResponse Check DNS record propagation
 //
 // Check whether a DNS record of a domain or host name has propagated to public resolvers around the world.
@@ -159448,6 +160261,107 @@ func ParseBillingRenewSubscriptionV1Response(rsp *http.Response) (*BillingRenewS
 			return nil, err
 		}
 		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseBillingUpgradeSubscriptionV1Response parses an HTTP response from a BillingUpgradeSubscriptionV1WithResponse call
+func ParseBillingUpgradeSubscriptionV1Response(rsp *http.Response) (*BillingUpgradeSubscriptionV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BillingUpgradeSubscriptionV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingV1OrderOrderResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest BillingV1OrderPaymentProcessingResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseBillingEstimateSubscriptionUpgradeV1Response parses an HTTP response from a BillingEstimateSubscriptionUpgradeV1WithResponse call
+func ParseBillingEstimateSubscriptionUpgradeV1Response(rsp *http.Response) (*BillingEstimateSubscriptionUpgradeV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BillingEstimateSubscriptionUpgradeV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BillingV1SubscriptionUpgradeUpgradeEstimateResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest CommonResponseUnauthorizedResponse

@@ -31,6 +31,8 @@ hostinger billing subscriptions [flags]
 * [hostinger billing](hostinger_billing.md)	 - Billing commands
 * [hostinger billing subscriptions disable-auto-renewal](hostinger_billing_subscriptions_disable-auto-renewal.md)	 - Disable auto-renewal
 * [hostinger billing subscriptions enable-auto-renewal](hostinger_billing_subscriptions_enable-auto-renewal.md)	 - Enable auto-renewal
+* [hostinger billing subscriptions estimate-upgrade](hostinger_billing_subscriptions_estimate-upgrade.md)	 - Estimate subscription upgrade
 * [hostinger billing subscriptions list](hostinger_billing_subscriptions_list.md)	 - Get subscription list
 * [hostinger billing subscriptions renew](hostinger_billing_subscriptions_renew.md)	 - Renew subscription
+* [hostinger billing subscriptions upgrade](hostinger_billing_subscriptions_upgrade.md)	 - Upgrade subscription
 

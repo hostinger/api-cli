@@ -15,6 +15,8 @@ var GroupCmd = &cobra.Command{
 func init() {
 	GroupCmd.AddCommand(DisableAutoRenewalCmd)
 	GroupCmd.AddCommand(EnableAutoRenewalCmd)
+	GroupCmd.AddCommand(EstimateUpgradeCmd)
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(RenewCmd)
+	GroupCmd.AddCommand(UpgradeCmd)
 }
