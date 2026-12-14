@@ -1157,6 +1157,63 @@ func (e EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedStatus
 	}
 }
 
+// Defines values for EcommerceV1PrintfulPrintfulConnectionResourceConnectionsReauthReason.
+const (
+	RefreshTokenInvalid EcommerceV1PrintfulPrintfulConnectionResourceConnectionsReauthReason = "refresh_token_invalid"
+	StoreNotFound       EcommerceV1PrintfulPrintfulConnectionResourceConnectionsReauthReason = "store_not_found"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1PrintfulPrintfulConnectionResourceConnectionsReauthReason enum.
+func (e EcommerceV1PrintfulPrintfulConnectionResourceConnectionsReauthReason) Valid() bool {
+	switch e {
+	case RefreshTokenInvalid:
+		return true
+	case StoreNotFound:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatus.
+const (
+	EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatusFailed     EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatus = "failed"
+	EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatusIdle       EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatus = "idle"
+	EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatusInProgress EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatus = "in_progress"
+	EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatusSynced     EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatus = "synced"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatus enum.
+func (e EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatus) Valid() bool {
+	switch e {
+	case EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatusFailed:
+		return true
+	case EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatusIdle:
+		return true
+	case EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatusInProgress:
+		return true
+	case EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatusSynced:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EcommerceV1PrintfulPrintfulSyncResourceSyncStatus.
+const (
+	EcommerceV1PrintfulPrintfulSyncResourceSyncStatusInProgress EcommerceV1PrintfulPrintfulSyncResourceSyncStatus = "in_progress"
+)
+
+// Valid indicates whether the value is a known member of the EcommerceV1PrintfulPrintfulSyncResourceSyncStatus enum.
+func (e EcommerceV1PrintfulPrintfulSyncResourceSyncStatus) Valid() bool {
+	switch e {
+	case EcommerceV1PrintfulPrintfulSyncResourceSyncStatusInProgress:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EcommerceV1ProductProductCreationResourceProductType.
 const (
 	Digital  EcommerceV1ProductProductCreationResourceProductType = "digital"
@@ -12953,6 +13010,121 @@ type EcommerceV1PaymentProviderPaymentProviderListResource struct {
 //
 // Example: connected
 type EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedStatus string
+
+// EcommerceV1PrintfulPrintfulConnectionResource defines model for Ecommerce.V1.Printful.PrintfulConnectionResource.
+type EcommerceV1PrintfulPrintfulConnectionResource struct {
+	// AdminUrl The store's Printful page in the store admin, where the owner connects or disconnects Printful. Relay it as a link to open.
+	//
+	// Example: https://example.com/admin/store/store_01K4A6J01SV40DT2NJM1H4CEV8/integrations/print-on-demand
+	AdminUrl *string `json:"admin_url,omitempty"`
+
+	// Connected Whether the store has at least one Printful connection.
+	//
+	// Example: true
+	Connected *bool `json:"connected,omitempty"`
+
+	// Connections The store's Printful connections; empty when not connected.
+	Connections *[]struct {
+		// Id The Printful connection ID.
+		//
+		// Example: pfconn_01K4A6J01SV40DT2NJM1H4CEV8
+		Id *string `json:"id,omitempty"`
+
+		// LastSyncedAt When the last sync finished; null if it never finished.
+		//
+		// Example: 2026-11-04T09:00:00.000Z
+		LastSyncedAt *time.Time `json:"last_synced_at"`
+
+		// PrintfulStoreName The name of the connected store in Printful.
+		//
+		// Example: My Print Shop
+		PrintfulStoreName *string `json:"printful_store_name,omitempty"`
+
+		// ReauthReason Why Printful rejected the connection; null unless `requires_reauth` is true. `refresh_token_invalid`: Printful revoked the authorization. `store_not_found`: the Printful store was removed or is no longer valid.
+		ReauthReason *EcommerceV1PrintfulPrintfulConnectionResourceConnectionsReauthReason `json:"reauth_reason"`
+
+		// RequiresReauth Whether Printful rejected the connection: product syncs and new Printful orders fail until the owner reconnects Printful at `admin_url`. Products and orders are kept meanwhile.
+		//
+		// Example: false
+		RequiresReauth *bool `json:"requires_reauth,omitempty"`
+
+		// SyncStatus `idle`: never synced. `in_progress`: a sync is running. `synced`: the last sync finished. `failed`: the last sync stopped; start a sync again.
+		//
+		// Example: synced
+		SyncStatus *EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatus `json:"sync_status,omitempty"`
+	} `json:"connections,omitempty"`
+}
+
+// EcommerceV1PrintfulPrintfulConnectionResourceConnectionsReauthReason Why Printful rejected the connection; null unless `requires_reauth` is true. `refresh_token_invalid`: Printful revoked the authorization. `store_not_found`: the Printful store was removed or is no longer valid.
+type EcommerceV1PrintfulPrintfulConnectionResourceConnectionsReauthReason string
+
+// EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatus `idle`: never synced. `in_progress`: a sync is running. `synced`: the last sync finished. `failed`: the last sync stopped; start a sync again.
+//
+// Example: synced
+type EcommerceV1PrintfulPrintfulConnectionResourceConnectionsSyncStatus string
+
+// EcommerceV1PrintfulPrintfulDisconnectResource defines model for Ecommerce.V1.Printful.PrintfulDisconnectResource.
+type EcommerceV1PrintfulPrintfulDisconnectResource struct {
+	// Connected Always false after the call.
+	//
+	// Example: false
+	Connected *bool `json:"connected,omitempty"`
+}
+
+// EcommerceV1PrintfulPrintfulProductSuggestionListResource defines model for Ecommerce.V1.Printful.PrintfulProductSuggestionListResource.
+type EcommerceV1PrintfulPrintfulProductSuggestionListResource struct {
+	// Products The suggested Printful catalog products.
+	Products *[]struct {
+		// Colors The colors the product comes in.
+		Colors *[]struct {
+			// Code Hex code.
+			//
+			// Example: #ffffff
+			Code *string `json:"code,omitempty"`
+
+			// Name Color name.
+			//
+			// Example: White
+			Name *string `json:"name,omitempty"`
+		} `json:"colors,omitempty"`
+
+		// Id The Printful catalog product ID.
+		//
+		// Example: 360
+		Id *int `json:"id,omitempty"`
+
+		// Image The product image URL.
+		//
+		// Example: https://files.cdn.printful.com/o/upload/product-catalog-img/example.jpg
+		Image *string `json:"image,omitempty"`
+
+		// Sizes The sizes the product comes in.
+		//
+		// Example: ["S","M","L"]
+		Sizes *[]string `json:"sizes,omitempty"`
+
+		// Title The product title in Printful.
+		//
+		// Example: Women's Relaxed T-Shirt | Bella + Canvas 6400
+		Title *string `json:"title,omitempty"`
+
+		// Url Where the owner designs this product in Printful; null when no link is known.
+		Url *string `json:"url"`
+	} `json:"products,omitempty"`
+}
+
+// EcommerceV1PrintfulPrintfulSyncResource defines model for Ecommerce.V1.Printful.PrintfulSyncResource.
+type EcommerceV1PrintfulPrintfulSyncResource struct {
+	// SyncStatus The sync status right after starting.
+	//
+	// Example: in_progress
+	SyncStatus *EcommerceV1PrintfulPrintfulSyncResourceSyncStatus `json:"sync_status,omitempty"`
+}
+
+// EcommerceV1PrintfulPrintfulSyncResourceSyncStatus The sync status right after starting.
+//
+// Example: in_progress
+type EcommerceV1PrintfulPrintfulSyncResourceSyncStatus string
 
 // EcommerceV1ProductCreateDigitalProductRequest defines model for Ecommerce.V1.Product.CreateDigitalProductRequest.
 type EcommerceV1ProductCreateDigitalProductRequest struct {
@@ -30613,6 +30785,52 @@ type ClientInterface interface {
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/discounts (the `EcommerceCreateADiscountV1` operationId).
 	EcommerceCreateADiscountV1(ctx context.Context, storeId string, body EcommerceCreateADiscountV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// EcommerceDisconnectPrintfulV1 Disconnect Printful
+	//
+	// Disconnect Printful from the store and permanently delete the store's Printful products, so shoppers
+	// can no longer buy them. Orders already placed are kept. Reconnecting in the store admin and syncing
+	// brings back only the products that still exist in Printful. Succeeds with `connected: false` also
+	// when the store was not connected. 403: delegated access cannot disconnect Printful.
+	//
+	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/integrations/printful/connection (the `EcommerceDisconnectPrintfulV1` operationId).
+	EcommerceDisconnectPrintfulV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceGetPrintfulConnectionV1 Get Printful connection
+	//
+	// Report whether the store is connected to Printful (print on demand) and the product sync status of
+	// each connection. Printful cannot be connected through the API: when `connected` is false, or a
+	// connection has `requires_reauth` true, send the owner `admin_url` to connect or reconnect it in the
+	// store admin, then call this again to confirm. Call it after starting a Printful product sync to see
+	// when the sync finished.
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/integrations/printful/connection (the `EcommerceGetPrintfulConnectionV1` operationId).
+	EcommerceGetPrintfulConnectionV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceListPrintfulProductSuggestionsV1 List Printful product suggestions
+	//
+	// List up to three of Printful's bestselling catalog products, one per category, with their image,
+	// colors and sizes. The list is empty when the store has not connected Printful or Printful cannot be
+	// reached. Products cannot be designed or added through the API: the owner designs them in Printful,
+	// then a Printful product sync brings them into the store.
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/integrations/printful/product-suggestions (the `EcommerceListPrintfulProductSuggestionsV1` operationId).
+	EcommerceListPrintfulProductSuggestionsV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EcommerceSyncProductsFromPrintfulV1 Sync products from Printful
+	//
+	// Start a background sync of the products Printful still lists for the store. New products are added
+	// as active until the store reaches its plan's product limit (the rest are skipped), and are skipped
+	// altogether when the plan does not allow print-on-demand products. Changed products are updated, and
+	// variants removed from a listed product are deleted (the product too once no variants are left). It
+	// returns at once; get the Printful connection to see when it finished. 400 `printful_not_connected`:
+	// Printful is not connected. 400 `printful_reauth_required`: Printful rejected the connection; send
+	// the owner `admin_url` from the Printful connection to reconnect it. 409 `printful_sync_in_progress`:
+	// a sync is already running. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/integrations/printful/sync (the `EcommerceSyncProductsFromPrintfulV1` operationId).
+	EcommerceSyncProductsFromPrintfulV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EcommerceGetStoreMetadataV1 Get store metadata
 	//
 	// Get a store's readiness metadata: whether payment methods and shipping are configured,
@@ -43384,6 +43602,92 @@ func (c *Client) EcommerceCreateADiscountV1WithBody(ctx context.Context, storeId
 // Corresponds with POST /api/ecommerce/v1/stores/{store_id}/discounts (the `EcommerceCreateADiscountV1` operationId).
 func (c *Client) EcommerceCreateADiscountV1(ctx context.Context, storeId string, body EcommerceCreateADiscountV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewEcommerceCreateADiscountV1Request(c.Server, storeId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceDisconnectPrintfulV1 Disconnect Printful
+//
+// Disconnect Printful from the store and permanently delete the store's Printful products, so shoppers
+// can no longer buy them. Orders already placed are kept. Reconnecting in the store admin and syncing
+// brings back only the products that still exist in Printful. Succeeds with `connected: false` also
+// when the store was not connected. 403: delegated access cannot disconnect Printful.
+//
+// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/integrations/printful/connection (the `EcommerceDisconnectPrintfulV1` operationId).
+func (c *Client) EcommerceDisconnectPrintfulV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceDisconnectPrintfulV1Request(c.Server, storeId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceGetPrintfulConnectionV1 Get Printful connection
+//
+// Report whether the store is connected to Printful (print on demand) and the product sync status of
+// each connection. Printful cannot be connected through the API: when `connected` is false, or a
+// connection has `requires_reauth` true, send the owner `admin_url` to connect or reconnect it in the
+// store admin, then call this again to confirm. Call it after starting a Printful product sync to see
+// when the sync finished.
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/integrations/printful/connection (the `EcommerceGetPrintfulConnectionV1` operationId).
+func (c *Client) EcommerceGetPrintfulConnectionV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceGetPrintfulConnectionV1Request(c.Server, storeId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceListPrintfulProductSuggestionsV1 List Printful product suggestions
+//
+// List up to three of Printful's bestselling catalog products, one per category, with their image,
+// colors and sizes. The list is empty when the store has not connected Printful or Printful cannot be
+// reached. Products cannot be designed or added through the API: the owner designs them in Printful,
+// then a Printful product sync brings them into the store.
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/integrations/printful/product-suggestions (the `EcommerceListPrintfulProductSuggestionsV1` operationId).
+func (c *Client) EcommerceListPrintfulProductSuggestionsV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceListPrintfulProductSuggestionsV1Request(c.Server, storeId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EcommerceSyncProductsFromPrintfulV1 Sync products from Printful
+//
+// Start a background sync of the products Printful still lists for the store. New products are added
+// as active until the store reaches its plan's product limit (the rest are skipped), and are skipped
+// altogether when the plan does not allow print-on-demand products. Changed products are updated, and
+// variants removed from a listed product are deleted (the product too once no variants are left). It
+// returns at once; get the Printful connection to see when it finished. 400 `printful_not_connected`:
+// Printful is not connected. 400 `printful_reauth_required`: Printful rejected the connection; send
+// the owner `admin_url` from the Printful connection to reconnect it. 409 `printful_sync_in_progress`:
+// a sync is already running. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/integrations/printful/sync (the `EcommerceSyncProductsFromPrintfulV1` operationId).
+func (c *Client) EcommerceSyncProductsFromPrintfulV1(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEcommerceSyncProductsFromPrintfulV1Request(c.Server, storeId)
 	if err != nil {
 		return nil, err
 	}
@@ -63196,6 +63500,142 @@ func NewEcommerceCreateADiscountV1RequestWithBody(server string, storeId string,
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEcommerceDisconnectPrintfulV1Request constructs an http.Request for the EcommerceDisconnectPrintfulV1 method
+func NewEcommerceDisconnectPrintfulV1Request(server string, storeId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/integrations/printful/connection"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceGetPrintfulConnectionV1Request constructs an http.Request for the EcommerceGetPrintfulConnectionV1 method
+func NewEcommerceGetPrintfulConnectionV1Request(server string, storeId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/integrations/printful/connection"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceListPrintfulProductSuggestionsV1Request constructs an http.Request for the EcommerceListPrintfulProductSuggestionsV1 method
+func NewEcommerceListPrintfulProductSuggestionsV1Request(server string, storeId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/integrations/printful/product-suggestions"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEcommerceSyncProductsFromPrintfulV1Request constructs an http.Request for the EcommerceSyncProductsFromPrintfulV1 method
+func NewEcommerceSyncProductsFromPrintfulV1Request(server string, storeId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "store_id", storeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/ecommerce/v1/stores/" + pathParam0 + "/integrations/printful/sync"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -87510,6 +87950,60 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/discounts (the `EcommerceCreateADiscountV1` operationId).
 	EcommerceCreateADiscountV1WithResponse(ctx context.Context, storeId string, body EcommerceCreateADiscountV1JSONRequestBody, reqEditors ...RequestEditorFn) (*EcommerceCreateADiscountV1Response, error)
 
+	// EcommerceDisconnectPrintfulV1WithResponse Disconnect Printful
+	//
+	// Disconnect Printful from the store and permanently delete the store's Printful products, so shoppers
+	// can no longer buy them. Orders already placed are kept. Reconnecting in the store admin and syncing
+	// brings back only the products that still exist in Printful. Succeeds with `connected: false` also
+	// when the store was not connected. 403: delegated access cannot disconnect Printful.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/integrations/printful/connection (the `EcommerceDisconnectPrintfulV1` operationId).
+	EcommerceDisconnectPrintfulV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceDisconnectPrintfulV1Response, error)
+
+	// EcommerceGetPrintfulConnectionV1WithResponse Get Printful connection
+	//
+	// Report whether the store is connected to Printful (print on demand) and the product sync status of
+	// each connection. Printful cannot be connected through the API: when `connected` is false, or a
+	// connection has `requires_reauth` true, send the owner `admin_url` to connect or reconnect it in the
+	// store admin, then call this again to confirm. Call it after starting a Printful product sync to see
+	// when the sync finished.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/integrations/printful/connection (the `EcommerceGetPrintfulConnectionV1` operationId).
+	EcommerceGetPrintfulConnectionV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceGetPrintfulConnectionV1Response, error)
+
+	// EcommerceListPrintfulProductSuggestionsV1WithResponse List Printful product suggestions
+	//
+	// List up to three of Printful's bestselling catalog products, one per category, with their image,
+	// colors and sizes. The list is empty when the store has not connected Printful or Printful cannot be
+	// reached. Products cannot be designed or added through the API: the owner designs them in Printful,
+	// then a Printful product sync brings them into the store.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/integrations/printful/product-suggestions (the `EcommerceListPrintfulProductSuggestionsV1` operationId).
+	EcommerceListPrintfulProductSuggestionsV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceListPrintfulProductSuggestionsV1Response, error)
+
+	// EcommerceSyncProductsFromPrintfulV1WithResponse Sync products from Printful
+	//
+	// Start a background sync of the products Printful still lists for the store. New products are added
+	// as active until the store reaches its plan's product limit (the rest are skipped), and are skipped
+	// altogether when the plan does not allow print-on-demand products. Changed products are updated, and
+	// variants removed from a listed product are deleted (the product too once no variants are left). It
+	// returns at once; get the Printful connection to see when it finished. 400 `printful_not_connected`:
+	// Printful is not connected. 400 `printful_reauth_required`: Printful rejected the connection; send
+	// the owner `admin_url` from the Printful connection to reconnect it. 409 `printful_sync_in_progress`:
+	// a sync is already running. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+	// <reason>`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/integrations/printful/sync (the `EcommerceSyncProductsFromPrintfulV1` operationId).
+	EcommerceSyncProductsFromPrintfulV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceSyncProductsFromPrintfulV1Response, error)
+
 	// EcommerceGetStoreMetadataV1WithResponse Get store metadata
 	//
 	// Get a store's readiness metadata: whether payment methods and shipping are configured,
@@ -104278,6 +104772,254 @@ func (r EcommerceCreateADiscountV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r EcommerceCreateADiscountV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceDisconnectPrintfulV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1PrintfulPrintfulDisconnectResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceDisconnectPrintfulV1Response) GetJSON200() *EcommerceV1PrintfulPrintfulDisconnectResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceDisconnectPrintfulV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EcommerceDisconnectPrintfulV1Response) GetJSON403() *CommonResponseErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceDisconnectPrintfulV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceDisconnectPrintfulV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceDisconnectPrintfulV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceDisconnectPrintfulV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceDisconnectPrintfulV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceGetPrintfulConnectionV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1PrintfulPrintfulConnectionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceGetPrintfulConnectionV1Response) GetJSON200() *EcommerceV1PrintfulPrintfulConnectionResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceGetPrintfulConnectionV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceGetPrintfulConnectionV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceGetPrintfulConnectionV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceGetPrintfulConnectionV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceGetPrintfulConnectionV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceGetPrintfulConnectionV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EcommerceListPrintfulProductSuggestionsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EcommerceV1PrintfulPrintfulProductSuggestionListResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EcommerceListPrintfulProductSuggestionsV1Response) GetJSON200() *EcommerceV1PrintfulPrintfulProductSuggestionListResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceListPrintfulProductSuggestionsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceListPrintfulProductSuggestionsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceListPrintfulProductSuggestionsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceListPrintfulProductSuggestionsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceListPrintfulProductSuggestionsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceListPrintfulProductSuggestionsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// EcommerceSyncProductsFromPrintfulV1Response409Headers the declared response headers of an HTTP 409 response for EcommerceSyncProductsFromPrintfulV1
+type EcommerceSyncProductsFromPrintfulV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type EcommerceSyncProductsFromPrintfulV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *EcommerceV1PrintfulPrintfulSyncResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *EcommerceSyncProductsFromPrintfulV1Response409Headers
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r EcommerceSyncProductsFromPrintfulV1Response) GetJSON202() *EcommerceV1PrintfulPrintfulSyncResource {
+	return r.JSON202
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EcommerceSyncProductsFromPrintfulV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EcommerceSyncProductsFromPrintfulV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EcommerceSyncProductsFromPrintfulV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EcommerceSyncProductsFromPrintfulV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EcommerceSyncProductsFromPrintfulV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EcommerceSyncProductsFromPrintfulV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EcommerceSyncProductsFromPrintfulV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EcommerceSyncProductsFromPrintfulV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -135464,6 +136206,84 @@ func (c *ClientWithResponses) EcommerceCreateADiscountV1WithResponse(ctx context
 	return ParseEcommerceCreateADiscountV1Response(rsp)
 }
 
+// EcommerceDisconnectPrintfulV1WithResponse Disconnect Printful
+//
+// Disconnect Printful from the store and permanently delete the store's Printful products, so shoppers
+// can no longer buy them. Orders already placed are kept. Reconnecting in the store admin and syncing
+// brings back only the products that still exist in Printful. Succeeds with `connected: false` also
+// when the store was not connected. 403: delegated access cannot disconnect Printful.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/ecommerce/v1/stores/{store_id}/integrations/printful/connection (the `EcommerceDisconnectPrintfulV1` operationId).
+func (c *ClientWithResponses) EcommerceDisconnectPrintfulV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceDisconnectPrintfulV1Response, error) {
+	rsp, err := c.EcommerceDisconnectPrintfulV1(ctx, storeId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceDisconnectPrintfulV1Response(rsp)
+}
+
+// EcommerceGetPrintfulConnectionV1WithResponse Get Printful connection
+//
+// Report whether the store is connected to Printful (print on demand) and the product sync status of
+// each connection. Printful cannot be connected through the API: when `connected` is false, or a
+// connection has `requires_reauth` true, send the owner `admin_url` to connect or reconnect it in the
+// store admin, then call this again to confirm. Call it after starting a Printful product sync to see
+// when the sync finished.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/integrations/printful/connection (the `EcommerceGetPrintfulConnectionV1` operationId).
+func (c *ClientWithResponses) EcommerceGetPrintfulConnectionV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceGetPrintfulConnectionV1Response, error) {
+	rsp, err := c.EcommerceGetPrintfulConnectionV1(ctx, storeId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceGetPrintfulConnectionV1Response(rsp)
+}
+
+// EcommerceListPrintfulProductSuggestionsV1WithResponse List Printful product suggestions
+//
+// List up to three of Printful's bestselling catalog products, one per category, with their image,
+// colors and sizes. The list is empty when the store has not connected Printful or Printful cannot be
+// reached. Products cannot be designed or added through the API: the owner designs them in Printful,
+// then a Printful product sync brings them into the store.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/ecommerce/v1/stores/{store_id}/integrations/printful/product-suggestions (the `EcommerceListPrintfulProductSuggestionsV1` operationId).
+func (c *ClientWithResponses) EcommerceListPrintfulProductSuggestionsV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceListPrintfulProductSuggestionsV1Response, error) {
+	rsp, err := c.EcommerceListPrintfulProductSuggestionsV1(ctx, storeId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceListPrintfulProductSuggestionsV1Response(rsp)
+}
+
+// EcommerceSyncProductsFromPrintfulV1WithResponse Sync products from Printful
+//
+// Start a background sync of the products Printful still lists for the store. New products are added
+// as active until the store reaches its plan's product limit (the rest are skipped), and are skipped
+// altogether when the plan does not allow print-on-demand products. Changed products are updated, and
+// variants removed from a listed product are deleted (the product too once no variants are left). It
+// returns at once; get the Printful connection to see when it finished. 400 `printful_not_connected`:
+// Printful is not connected. 400 `printful_reauth_required`: Printful rejected the connection; send
+// the owner `admin_url` from the Printful connection to reconnect it. 409 `printful_sync_in_progress`:
+// a sync is already running. Errors return the upstream code in `message`, as `[Ecommerce:<code>]
+// <reason>`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/ecommerce/v1/stores/{store_id}/integrations/printful/sync (the `EcommerceSyncProductsFromPrintfulV1` operationId).
+func (c *ClientWithResponses) EcommerceSyncProductsFromPrintfulV1WithResponse(ctx context.Context, storeId string, reqEditors ...RequestEditorFn) (*EcommerceSyncProductsFromPrintfulV1Response, error) {
+	rsp, err := c.EcommerceSyncProductsFromPrintfulV1(ctx, storeId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEcommerceSyncProductsFromPrintfulV1Response(rsp)
+}
+
 // EcommerceGetStoreMetadataV1WithResponse Get store metadata
 //
 // Get a store's readiness metadata: whether payment methods and shipping are configured,
@@ -153834,6 +154654,200 @@ func ParseEcommerceCreateADiscountV1Response(rsp *http.Response) (*EcommerceCrea
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceDisconnectPrintfulV1Response parses an HTTP response from a EcommerceDisconnectPrintfulV1WithResponse call
+func ParseEcommerceDisconnectPrintfulV1Response(rsp *http.Response) (*EcommerceDisconnectPrintfulV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceDisconnectPrintfulV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1PrintfulPrintfulDisconnectResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceGetPrintfulConnectionV1Response parses an HTTP response from a EcommerceGetPrintfulConnectionV1WithResponse call
+func ParseEcommerceGetPrintfulConnectionV1Response(rsp *http.Response) (*EcommerceGetPrintfulConnectionV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceGetPrintfulConnectionV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1PrintfulPrintfulConnectionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceListPrintfulProductSuggestionsV1Response parses an HTTP response from a EcommerceListPrintfulProductSuggestionsV1WithResponse call
+func ParseEcommerceListPrintfulProductSuggestionsV1Response(rsp *http.Response) (*EcommerceListPrintfulProductSuggestionsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceListPrintfulProductSuggestionsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EcommerceV1PrintfulPrintfulProductSuggestionListResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEcommerceSyncProductsFromPrintfulV1Response parses an HTTP response from a EcommerceSyncProductsFromPrintfulV1WithResponse call
+func ParseEcommerceSyncProductsFromPrintfulV1Response(rsp *http.Response) (*EcommerceSyncProductsFromPrintfulV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EcommerceSyncProductsFromPrintfulV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest EcommerceV1PrintfulPrintfulSyncResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers EcommerceSyncProductsFromPrintfulV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil

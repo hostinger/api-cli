@@ -1079,6 +1079,11 @@
     "method": "DELETE",
     "path": "/api/ecommerce/v1/stores/{store_id}"
   },
+  "ecommerce_disconnectPrintfulV1": {
+    "command": "hostinger ecommerce integrations disconnect-printful",
+    "method": "DELETE",
+    "path": "/api/ecommerce/v1/stores/{store_id}/integrations/printful/connection"
+  },
   "ecommerce_enableManualPaymentMethodV1": {
     "command": "hostinger ecommerce payments enable-manual-method",
     "method": "POST",
@@ -1109,6 +1114,11 @@
     "method": "GET",
     "path": "/api/ecommerce/v1/miscellaneous/custom-storefront-instructions"
   },
+  "ecommerce_getPrintfulConnectionV1": {
+    "command": "hostinger ecommerce integrations printful-connection",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/integrations/printful/connection"
+  },
   "ecommerce_getStoreMetadataV1": {
     "command": "hostinger ecommerce stores metadata",
     "method": "GET",
@@ -1138,6 +1148,11 @@
     "command": "hostinger ecommerce webhooks list",
     "method": "GET",
     "path": "/api/ecommerce/v1/stores/{store_id}/webhooks"
+  },
+  "ecommerce_listPrintfulProductSuggestionsV1": {
+    "command": "hostinger ecommerce integrations list-printful-product-suggestions",
+    "method": "GET",
+    "path": "/api/ecommerce/v1/stores/{store_id}/integrations/printful/product-suggestions"
   },
   "ecommerce_listProductVariantsV1": {
     "command": "hostinger ecommerce product-variants list",
@@ -1198,6 +1213,11 @@
     "command": "hostinger ecommerce shipping set-store",
     "method": "POST",
     "path": "/api/ecommerce/v1/stores/{store_id}/shipping"
+  },
+  "ecommerce_syncProductsFromPrintfulV1": {
+    "command": "hostinger ecommerce integrations sync-products-from-printful",
+    "method": "POST",
+    "path": "/api/ecommerce/v1/stores/{store_id}/integrations/printful/sync"
   },
   "ecommerce_updateAProductV1": {
     "command": "hostinger ecommerce products update",

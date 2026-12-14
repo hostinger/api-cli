@@ -2,6 +2,7 @@ package ecommerce
 
 import (
 	"github.com/hostinger/api-cli/cmd/ecommerce/discounts"
+	"github.com/hostinger/api-cli/cmd/ecommerce/integrations"
 	"github.com/hostinger/api-cli/cmd/ecommerce/miscellaneous"
 	"github.com/hostinger/api-cli/cmd/ecommerce/orders"
 	"github.com/hostinger/api-cli/cmd/ecommerce/payments"
@@ -26,6 +27,7 @@ var GroupCmd = &cobra.Command{
 
 func init() {
 	GroupCmd.AddCommand(discounts.GroupCmd)
+	GroupCmd.AddCommand(integrations.GroupCmd)
 	GroupCmd.AddCommand(miscellaneous.GroupCmd)
 	GroupCmd.AddCommand(orders.GroupCmd)
 	GroupCmd.AddCommand(payments.GroupCmd)
