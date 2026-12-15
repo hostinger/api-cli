@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [github-public-c2-m8, macos-latest, windows-latest]
+        os: [github-public-c2-m8, macos-latest, github-windows-c4-m16]
     runs-on: ${{ matrix.os }}
     env:
       BINARY: hostinger
