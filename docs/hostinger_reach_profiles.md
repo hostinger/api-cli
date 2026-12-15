@@ -38,6 +38,9 @@ hostinger reach profiles [flags]
 * [hostinger reach profiles list-plan-feature-access](hostinger_reach_profiles_list-plan-feature-access.md)	 - List plan feature access
 * [hostinger reach profiles remaining-plan-limits](hostinger_reach_profiles_remaining-plan-limits.md)	 - Get remaining plan limits
 * [hostinger reach profiles rename](hostinger_reach_profiles_rename.md)	 - Rename profile
+* [hostinger reach profiles sending-domain-spf-status](hostinger_reach_profiles_sending-domain-spf-status.md)	 - Get sending domain SPF status
+* [hostinger reach profiles sending-domain-verifications](hostinger_reach_profiles_sending-domain-verifications.md)	 - Get sending domain verifications
 * [hostinger reach profiles settings](hostinger_reach_profiles_settings.md)	 - Get profile settings
+* [hostinger reach profiles update-sending-domain](hostinger_reach_profiles_update-sending-domain.md)	 - Update sending domain
 * [hostinger reach profiles update-settings](hostinger_reach_profiles_update-settings.md)	 - Update profile settings
 

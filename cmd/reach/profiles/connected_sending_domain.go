@@ -12,7 +12,7 @@ import (
 var ConnectedSendingDomainCmd = &cobra.Command{
 	Use:               "connected-sending-domain <profile-uuid>",
 	Short:             "Get connected sending domain",
-	Long:              "Get the sending domain connected to the profile, its verification status and any suspended\nsender addresses.\n\nCampaigns only go out once a domain is connected and active, so this is the cheapest way to\ncheck that precondition before building one. A profile with no domain connected returns the\nsame shape with every field set to `null`. For the individual MX, SPF, DKIM and DMARC records\nbehind the status, use the DNS status endpoint.",
+	Long:              "Get the sending domain connected to the profile, its verification status and any suspended\nsender addresses.\n\nCampaigns only go out once a domain is connected and active, so this is the cheapest way to\ncheck that precondition before building one. A profile with no domain connected returns the\nsame shape with every field set to `null`. For the individual MX, SPF, DKIM and DMARC records\nbehind the status, use the DNS status endpoint. A domain still waiting for ownership\nverification is not connected yet; the domain verifications endpoint lists its TXT record.",
 	Example:           "  hostinger reach profiles connected-sending-domain 550e8400-e09b-41d4-a716-400055000000",
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {

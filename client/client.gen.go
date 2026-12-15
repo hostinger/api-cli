@@ -23481,6 +23481,23 @@ type ReachV1ProfilesDomainsDnsStatusResource struct {
 	Spf    *ReachV1ProfilesDomainsDnsRecordStatus `json:"spf,omitempty"`
 }
 
+// ReachV1ProfilesDomainsDomainVerificationResource defines model for Reach.V1.Profiles.Domains.DomainVerificationResource.
+type ReachV1ProfilesDomainsDomainVerificationResource struct {
+	// Domain Registrable domain being verified.
+	//
+	// Example: example.com
+	Domain        *string `json:"domain,omitempty"`
+	Verifications *[]struct {
+		// Records For `TXT`, the value of the TXT record to add at the root of the domain.
+		Records *[]string `json:"records,omitempty"`
+
+		// Type Verification type. Only `TXT` needs action from the customer.
+		//
+		// Example: TXT
+		Type *string `json:"type,omitempty"`
+	} `json:"verifications,omitempty"`
+}
+
 // ReachV1ProfilesDomainsSendingDomainResource The sending domain connected to the profile.
 //
 // When no domain is connected every field is `null` and `suspended_sender_emails` is empty,
@@ -23517,6 +23534,78 @@ type ReachV1ProfilesDomainsSendingDomainResource struct {
 // Example: active
 type ReachV1ProfilesDomainsSendingDomainResourceStatus string
 
+// ReachV1ProfilesDomainsSpfFindingResource defines model for Reach.V1.Profiles.Domains.SpfFindingResource.
+type ReachV1ProfilesDomainsSpfFindingResource struct {
+	// Code Machine code of the problem, such as `spf.multiple_records` or `spf.lookup_limit_exceeded`.
+	//
+	// Example: spf.multiple_records
+	Code *string `json:"code,omitempty"`
+
+	// Params Values that explain the problem, such as the offending `domain`.
+	Params *map[string]any `json:"params,omitempty"`
+}
+
+// ReachV1ProfilesDomainsSpfStatusResource SPF record of the connected sending domain and what is wrong with it.
+type ReachV1ProfilesDomainsSpfStatusResource struct {
+	// Domain Example: example.com
+	Domain *string `json:"domain,omitempty"`
+
+	// Errors Problems that make SPF fail.
+	Errors *[]ReachV1ProfilesDomainsSpfFindingResource `json:"errors,omitempty"`
+
+	// IsValid `false` whenever `errors` is not empty.
+	//
+	// Example: true
+	IsValid *bool `json:"is_valid,omitempty"`
+
+	// LookupLimit Most DNS lookups SPF allows.
+	//
+	// Example: 10
+	LookupLimit *int `json:"lookup_limit,omitempty"`
+
+	// Record SPF record found on the domain, `null` when there is none.
+	//
+	// Example: v=spf1 include:_spf.google.com ~all
+	Record *string `json:"record"`
+
+	// TotalLookups DNS lookups the record needs.
+	//
+	// Example: 3
+	TotalLookups *int `json:"total_lookups,omitempty"`
+
+	// Tree An SPF record with every `include` and `redirect` expanded.
+	Tree *ReachV1ProfilesDomainsSpfTreeNodeResource `json:"tree,omitempty"`
+
+	// Warnings Problems that do not make SPF fail yet.
+	Warnings *[]ReachV1ProfilesDomainsSpfFindingResource `json:"warnings,omitempty"`
+}
+
+// ReachV1ProfilesDomainsSpfTreeNodeResource An SPF record with every `include` and `redirect` expanded.
+type ReachV1ProfilesDomainsSpfTreeNodeResource struct {
+	// Children Expanded records of the includes and the redirect.
+	Children *[]ReachV1ProfilesDomainsSpfTreeNodeResource `json:"children,omitempty"`
+
+	// Domain Example: example.com
+	Domain     *string `json:"domain,omitempty"`
+	Mechanisms *[]struct {
+		// IsDnsLookup Whether the mechanism counts toward `lookup_limit`.
+		IsDnsLookup *bool `json:"is_dns_lookup,omitempty"`
+		IsMacro     *bool `json:"is_macro,omitempty"`
+
+		// Qualifier Example: ~
+		Qualifier *string `json:"qualifier,omitempty"`
+
+		// Type Example: include
+		Type  *string `json:"type,omitempty"`
+		Value *string `json:"value"`
+	} `json:"mechanisms,omitempty"`
+
+	// Record SPF record found on the domain, `null` when there is none.
+	//
+	// Example: v=spf1 include:_spf.google.com ~all
+	Record *string `json:"record"`
+}
+
 // ReachV1ProfilesDomainsSuspendedSenderEmailResource A sender address on the connected domain that is no longer allowed to send.
 type ReachV1ProfilesDomainsSuspendedSenderEmailResource struct {
 	// Email Example: newsletter@example.com
@@ -23529,6 +23618,23 @@ type ReachV1ProfilesDomainsSuspendedSenderEmailResource struct {
 
 	// SuspendedAt Example: 2025-01-15T10:30:00Z
 	SuspendedAt *time.Time `json:"suspended_at,omitempty"`
+}
+
+// ReachV1ProfilesDomainsUpdateRequest Host to send campaigns from, within the connected domain
+type ReachV1ProfilesDomainsUpdateRequest struct {
+	// Domain The connected domain itself, or one of its subdomains
+	//
+	// Example: mail.example.com
+	Domain string `json:"domain"`
+}
+
+// ReachV1ProfilesDomainsVerificationsResource Domain ownership verifications of the account, grouped by status.
+type ReachV1ProfilesDomainsVerificationsResource struct {
+	// Pending Domains waiting for the customer to add the verification record.
+	Pending *[]ReachV1ProfilesDomainsDomainVerificationResource `json:"pending,omitempty"`
+
+	// Verified Domains whose ownership is verified. Connect them again to finish connecting.
+	Verified *[]ReachV1ProfilesDomainsDomainVerificationResource `json:"verified,omitempty"`
 }
 
 // ReachV1ProfilesFeaturesPlanFeatureCollection Array of [`Reach.V1.Profiles.Features.PlanFeatureResource`](#model/reachv1profilesfeaturesplanfeatureresource)
@@ -28230,6 +28336,9 @@ type ReachUpdateAContactV1JSONRequestBody = ReachV1ContactsUpdateRequest
 
 // ReachDeleteSendingDomainV1JSONRequestBody defines body for ReachDeleteSendingDomainV1 for application/json ContentType.
 type ReachDeleteSendingDomainV1JSONRequestBody = ReachV1ProfilesDomainsDisconnectRequest
+
+// ReachUpdateSendingDomainV1JSONRequestBody defines body for ReachUpdateSendingDomainV1 for application/json ContentType.
+type ReachUpdateSendingDomainV1JSONRequestBody = ReachV1ProfilesDomainsUpdateRequest
 
 // ReachConnectSendingDomainV1JSONRequestBody defines body for ReachConnectSendingDomainV1 for application/json ContentType.
 type ReachConnectSendingDomainV1JSONRequestBody = ReachV1ProfilesDomainsConnectRequest
@@ -39593,7 +39702,8 @@ type ClientInterface interface {
 	// campaigns, automations and settings are left untouched and keep pointing at the removed
 	// domain. A domain that is not connected to the profile also succeeds, so success is not proof
 	// that anything was deleted. DNS records at the DNS provider are not removed. To switch
-	// domains, delete this one and connect the new one. Confirm the domain with the customer
+	// domains, delete this one and connect the new one; to send from a subdomain of the same domain,
+	// update the sending domain instead. Confirm the domain with the customer
 	// before calling.
 	//
 	// Takes any type of body and a specified content type.
@@ -39610,7 +39720,8 @@ type ClientInterface interface {
 	// campaigns, automations and settings are left untouched and keep pointing at the removed
 	// domain. A domain that is not connected to the profile also succeeds, so success is not proof
 	// that anything was deleted. DNS records at the DNS provider are not removed. To switch
-	// domains, delete this one and connect the new one. Confirm the domain with the customer
+	// domains, delete this one and connect the new one; to send from a subdomain of the same domain,
+	// update the sending domain instead. Confirm the domain with the customer
 	// before calling.
 	//
 	// Takes a body of the `application/json` content type.
@@ -39626,10 +39737,61 @@ type ClientInterface interface {
 	// Campaigns only go out once a domain is connected and active, so this is the cheapest way to
 	// check that precondition before building one. A profile with no domain connected returns the
 	// same shape with every field set to `null`. For the individual MX, SPF, DKIM and DMARC records
-	// behind the status, use the DNS status endpoint.
+	// behind the status, use the DNS status endpoint. A domain still waiting for ownership
+	// verification is not connected yet; the domain verifications endpoint lists its TXT record.
 	//
 	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains (the `ReachGetConnectedSendingDomainV1` operationId).
 	ReachGetConnectedSendingDomainV1(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachUpdateSendingDomainV1WithBody Update sending domain
+	//
+	// Change which host campaigns are sent from, within the domain already connected to the profile.
+	//
+	// `domain` must be the connected domain itself or one of its subdomains, for example from
+	// `example.com` to `mail.example.com`, or back. Sending the current value changes nothing. It
+	// cannot switch to a different domain: disconnect the domain, then connect the new one.
+	//
+	// The change applies at once to everything that sends: the sender address of draft and scheduled
+	// campaigns, and of published automation and double opt-in emails, moves onto the new host in
+	// the background, keeping the part before the `@`, and new DNS records are set up for it. Until
+	// the customer adds the records the new host needs, scheduled campaigns and running automations
+	// can fail the sending checks. Confirm the new host with the customer before calling, then check
+	// the DNS status endpoint for the records to add. Calling it again with the previous host moves
+	// everything back.
+	//
+	// Returns `422` when no domain is connected (`DOMAIN_NOT_FOUND`), the connected domain is not
+	// active (`DOMAIN_BLOCKED`), the new host is already connected elsewhere
+	// (`DOMAIN_ALREADY_EXISTS`), or it is outside the connected domain.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/domains (the `ReachUpdateSendingDomainV1` operationId).
+	ReachUpdateSendingDomainV1WithBody(ctx context.Context, profileUuid ProfileUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachUpdateSendingDomainV1 Update sending domain
+	//
+	// Change which host campaigns are sent from, within the domain already connected to the profile.
+	//
+	// `domain` must be the connected domain itself or one of its subdomains, for example from
+	// `example.com` to `mail.example.com`, or back. Sending the current value changes nothing. It
+	// cannot switch to a different domain: disconnect the domain, then connect the new one.
+	//
+	// The change applies at once to everything that sends: the sender address of draft and scheduled
+	// campaigns, and of published automation and double opt-in emails, moves onto the new host in
+	// the background, keeping the part before the `@`, and new DNS records are set up for it. Until
+	// the customer adds the records the new host needs, scheduled campaigns and running automations
+	// can fail the sending checks. Confirm the new host with the customer before calling, then check
+	// the DNS status endpoint for the records to add. Calling it again with the previous host moves
+	// everything back.
+	//
+	// Returns `422` when no domain is connected (`DOMAIN_NOT_FOUND`), the connected domain is not
+	// active (`DOMAIN_BLOCKED`), the new host is already connected elsewhere
+	// (`DOMAIN_ALREADY_EXISTS`), or it is outside the connected domain.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/domains (the `ReachUpdateSendingDomainV1` operationId).
+	ReachUpdateSendingDomainV1(ctx context.Context, profileUuid ProfileUuid, body ReachUpdateSendingDomainV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachConnectSendingDomainV1WithBody Connect sending domain
 	//
@@ -39637,12 +39799,14 @@ type ClientInterface interface {
 	//
 	// Connecting does not make the domain ready to send: check the DNS status endpoint next for
 	// records that are still missing. A domain the account owns or has already verified connects
-	// immediately. Any other domain starts a TXT ownership verification and returns `409`;
-	// complete the verification in Reach, then retry. Returns `409`
+	// immediately. Any other domain starts a TXT ownership verification and returns `409`; the
+	// domain verifications endpoint lists the TXT record to add, and once the domain is listed there
+	// as verified, retry. Returns `409`
 	// (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
 	// move it, delete it from that profile first. Returns `422` when this profile already has a
 	// domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
-	// An already connected domain is never replaced.
+	// An already connected domain is never replaced; to send from one of its subdomains, update the
+	// sending domain instead.
 	//
 	// On success the sender address of draft and scheduled campaigns, and of published automation
 	// and double opt-in emails, moves onto the new domain in the background, keeping the part
@@ -39659,12 +39823,14 @@ type ClientInterface interface {
 	//
 	// Connecting does not make the domain ready to send: check the DNS status endpoint next for
 	// records that are still missing. A domain the account owns or has already verified connects
-	// immediately. Any other domain starts a TXT ownership verification and returns `409`;
-	// complete the verification in Reach, then retry. Returns `409`
+	// immediately. Any other domain starts a TXT ownership verification and returns `409`; the
+	// domain verifications endpoint lists the TXT record to add, and once the domain is listed there
+	// as verified, retry. Returns `409`
 	// (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
 	// move it, delete it from that profile first. Returns `422` when this profile already has a
 	// domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
-	// An already connected domain is never replaced.
+	// An already connected domain is never replaced; to send from one of its subdomains, update the
+	// sending domain instead.
 	//
 	// On success the sender address of draft and scheduled campaigns, and of published automation
 	// and double opt-in emails, moves onto the new domain in the background, keeping the part
@@ -39684,6 +39850,47 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains/dns-status (the `ReachGetProfileDomainDNSStatusV1` operationId).
 	ReachGetProfileDomainDNSStatusV1(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachGetSendingDomainSPFStatusV1 Get sending domain SPF status
+	//
+	// Look up the live SPF record of the profile's connected sending domain and explain what is
+	// wrong with it.
+	//
+	// Every `include` and `redirect` is followed. `is_valid` is `false` whenever `errors` is not
+	// empty; each error and warning is a machine `code` (for example `spf.multiple_records`,
+	// `spf.lookup_limit_exceeded`, `spf.include_no_record`) with the `params` needed to explain it,
+	// such as the offending domain. `total_lookups` counts the DNS lookups the record needs against
+	// the SPF limit in `lookup_limit`, and `tree` is the expanded record, for pointing at the include
+	// that causes a problem.
+	//
+	// Use it when the DNS status endpoint reports SPF as not valid, to explain why. The fix itself
+	// is the suggested SPF value from the DNS status, which replaces the current record. Returns
+	// `422` (`DOMAIN_NOT_FOUND`) when no domain is connected. Read-only: it changes no DNS record
+	// and does not check MX, DKIM or DMARC.
+	//
+	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains/spf (the `ReachGetSendingDomainSPFStatusV1` operationId).
+	ReachGetSendingDomainSPFStatusV1(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachGetSendingDomainVerificationsV1 Get sending domain verifications
+	//
+	// List the domain ownership verifications of the customer's account, grouped into `pending` and
+	// `verified`.
+	//
+	// Use it after connecting a sending domain returned `409` because its ownership is not verified
+	// yet. For a pending domain, the customer adds a TXT record at the root of the domain (name `@`)
+	// whose value is the `records` entry of the verification with `type` `TXT`; other verification
+	// types can be ignored. Once the domain is listed under `verified`, connect it again with the
+	// same domain. DNS changes can take a while to propagate, so a domain still pending right after
+	// the record was added may only need another check later. Verification works on the registrable
+	// domain, so `mail.example.com` is listed as `example.com`.
+	//
+	// The list covers the whole account, not only this profile, and is empty when the token's
+	// access is limited to some of the account's services. It does not start a verification
+	// (connecting the domain does) and does not check the sending records; use the DNS status
+	// endpoint for those.
+	//
+	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains/verifications (the `ReachGetSendingDomainVerificationsV1` operationId).
+	ReachGetSendingDomainVerificationsV1(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachListEcommerceStoresV1 List Ecommerce stores
 	//
@@ -57987,7 +58194,8 @@ func (c *Client) ReachUpdateAContactV1(ctx context.Context, profileUuid ProfileU
 // campaigns, automations and settings are left untouched and keep pointing at the removed
 // domain. A domain that is not connected to the profile also succeeds, so success is not proof
 // that anything was deleted. DNS records at the DNS provider are not removed. To switch
-// domains, delete this one and connect the new one. Confirm the domain with the customer
+// domains, delete this one and connect the new one; to send from a subdomain of the same domain,
+// update the sending domain instead. Confirm the domain with the customer
 // before calling.
 //
 // Takes any type of body and a specified content type.
@@ -58014,7 +58222,8 @@ func (c *Client) ReachDeleteSendingDomainV1WithBody(ctx context.Context, profile
 // campaigns, automations and settings are left untouched and keep pointing at the removed
 // domain. A domain that is not connected to the profile also succeeds, so success is not proof
 // that anything was deleted. DNS records at the DNS provider are not removed. To switch
-// domains, delete this one and connect the new one. Confirm the domain with the customer
+// domains, delete this one and connect the new one; to send from a subdomain of the same domain,
+// update the sending domain instead. Confirm the domain with the customer
 // before calling.
 //
 // Takes a body of the `application/json` content type.
@@ -58040,11 +58249,82 @@ func (c *Client) ReachDeleteSendingDomainV1(ctx context.Context, profileUuid Pro
 // Campaigns only go out once a domain is connected and active, so this is the cheapest way to
 // check that precondition before building one. A profile with no domain connected returns the
 // same shape with every field set to `null`. For the individual MX, SPF, DKIM and DMARC records
-// behind the status, use the DNS status endpoint.
+// behind the status, use the DNS status endpoint. A domain still waiting for ownership
+// verification is not connected yet; the domain verifications endpoint lists its TXT record.
 //
 // Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains (the `ReachGetConnectedSendingDomainV1` operationId).
 func (c *Client) ReachGetConnectedSendingDomainV1(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReachGetConnectedSendingDomainV1Request(c.Server, profileUuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachUpdateSendingDomainV1WithBody Update sending domain
+//
+// Change which host campaigns are sent from, within the domain already connected to the profile.
+//
+// `domain` must be the connected domain itself or one of its subdomains, for example from
+// `example.com` to `mail.example.com`, or back. Sending the current value changes nothing. It
+// cannot switch to a different domain: disconnect the domain, then connect the new one.
+//
+// The change applies at once to everything that sends: the sender address of draft and scheduled
+// campaigns, and of published automation and double opt-in emails, moves onto the new host in
+// the background, keeping the part before the `@`, and new DNS records are set up for it. Until
+// the customer adds the records the new host needs, scheduled campaigns and running automations
+// can fail the sending checks. Confirm the new host with the customer before calling, then check
+// the DNS status endpoint for the records to add. Calling it again with the previous host moves
+// everything back.
+//
+// Returns `422` when no domain is connected (`DOMAIN_NOT_FOUND`), the connected domain is not
+// active (`DOMAIN_BLOCKED`), the new host is already connected elsewhere
+// (`DOMAIN_ALREADY_EXISTS`), or it is outside the connected domain.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/domains (the `ReachUpdateSendingDomainV1` operationId).
+func (c *Client) ReachUpdateSendingDomainV1WithBody(ctx context.Context, profileUuid ProfileUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachUpdateSendingDomainV1RequestWithBody(c.Server, profileUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachUpdateSendingDomainV1 Update sending domain
+//
+// Change which host campaigns are sent from, within the domain already connected to the profile.
+//
+// `domain` must be the connected domain itself or one of its subdomains, for example from
+// `example.com` to `mail.example.com`, or back. Sending the current value changes nothing. It
+// cannot switch to a different domain: disconnect the domain, then connect the new one.
+//
+// The change applies at once to everything that sends: the sender address of draft and scheduled
+// campaigns, and of published automation and double opt-in emails, moves onto the new host in
+// the background, keeping the part before the `@`, and new DNS records are set up for it. Until
+// the customer adds the records the new host needs, scheduled campaigns and running automations
+// can fail the sending checks. Confirm the new host with the customer before calling, then check
+// the DNS status endpoint for the records to add. Calling it again with the previous host moves
+// everything back.
+//
+// Returns `422` when no domain is connected (`DOMAIN_NOT_FOUND`), the connected domain is not
+// active (`DOMAIN_BLOCKED`), the new host is already connected elsewhere
+// (`DOMAIN_ALREADY_EXISTS`), or it is outside the connected domain.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/domains (the `ReachUpdateSendingDomainV1` operationId).
+func (c *Client) ReachUpdateSendingDomainV1(ctx context.Context, profileUuid ProfileUuid, body ReachUpdateSendingDomainV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachUpdateSendingDomainV1Request(c.Server, profileUuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -58061,12 +58341,14 @@ func (c *Client) ReachGetConnectedSendingDomainV1(ctx context.Context, profileUu
 //
 // Connecting does not make the domain ready to send: check the DNS status endpoint next for
 // records that are still missing. A domain the account owns or has already verified connects
-// immediately. Any other domain starts a TXT ownership verification and returns `409`;
-// complete the verification in Reach, then retry. Returns `409`
+// immediately. Any other domain starts a TXT ownership verification and returns `409`; the
+// domain verifications endpoint lists the TXT record to add, and once the domain is listed there
+// as verified, retry. Returns `409`
 // (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
 // move it, delete it from that profile first. Returns `422` when this profile already has a
 // domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
-// An already connected domain is never replaced.
+// An already connected domain is never replaced; to send from one of its subdomains, update the
+// sending domain instead.
 //
 // On success the sender address of draft and scheduled campaigns, and of published automation
 // and double opt-in emails, moves onto the new domain in the background, keeping the part
@@ -58093,12 +58375,14 @@ func (c *Client) ReachConnectSendingDomainV1WithBody(ctx context.Context, profil
 //
 // Connecting does not make the domain ready to send: check the DNS status endpoint next for
 // records that are still missing. A domain the account owns or has already verified connects
-// immediately. Any other domain starts a TXT ownership verification and returns `409`;
-// complete the verification in Reach, then retry. Returns `409`
+// immediately. Any other domain starts a TXT ownership verification and returns `409`; the
+// domain verifications endpoint lists the TXT record to add, and once the domain is listed there
+// as verified, retry. Returns `409`
 // (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
 // move it, delete it from that profile first. Returns `422` when this profile already has a
 // domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
-// An already connected domain is never replaced.
+// An already connected domain is never replaced; to send from one of its subdomains, update the
+// sending domain instead.
 //
 // On success the sender address of draft and scheduled campaigns, and of published automation
 // and double opt-in emails, moves onto the new domain in the background, keeping the part
@@ -58129,6 +58413,67 @@ func (c *Client) ReachConnectSendingDomainV1(ctx context.Context, profileUuid Pr
 // Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains/dns-status (the `ReachGetProfileDomainDNSStatusV1` operationId).
 func (c *Client) ReachGetProfileDomainDNSStatusV1(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReachGetProfileDomainDNSStatusV1Request(c.Server, profileUuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachGetSendingDomainSPFStatusV1 Get sending domain SPF status
+//
+// Look up the live SPF record of the profile's connected sending domain and explain what is
+// wrong with it.
+//
+// Every `include` and `redirect` is followed. `is_valid` is `false` whenever `errors` is not
+// empty; each error and warning is a machine `code` (for example `spf.multiple_records`,
+// `spf.lookup_limit_exceeded`, `spf.include_no_record`) with the `params` needed to explain it,
+// such as the offending domain. `total_lookups` counts the DNS lookups the record needs against
+// the SPF limit in `lookup_limit`, and `tree` is the expanded record, for pointing at the include
+// that causes a problem.
+//
+// Use it when the DNS status endpoint reports SPF as not valid, to explain why. The fix itself
+// is the suggested SPF value from the DNS status, which replaces the current record. Returns
+// `422` (`DOMAIN_NOT_FOUND`) when no domain is connected. Read-only: it changes no DNS record
+// and does not check MX, DKIM or DMARC.
+//
+// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains/spf (the `ReachGetSendingDomainSPFStatusV1` operationId).
+func (c *Client) ReachGetSendingDomainSPFStatusV1(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachGetSendingDomainSPFStatusV1Request(c.Server, profileUuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachGetSendingDomainVerificationsV1 Get sending domain verifications
+//
+// List the domain ownership verifications of the customer's account, grouped into `pending` and
+// `verified`.
+//
+// Use it after connecting a sending domain returned `409` because its ownership is not verified
+// yet. For a pending domain, the customer adds a TXT record at the root of the domain (name `@`)
+// whose value is the `records` entry of the verification with `type` `TXT`; other verification
+// types can be ignored. Once the domain is listed under `verified`, connect it again with the
+// same domain. DNS changes can take a while to propagate, so a domain still pending right after
+// the record was added may only need another check later. Verification works on the registrable
+// domain, so `mail.example.com` is listed as `example.com`.
+//
+// The list covers the whole account, not only this profile, and is empty when the token's
+// access is limited to some of the account's services. It does not start a verification
+// (connecting the domain does) and does not check the sending records; use the DNS status
+// endpoint for those.
+//
+// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains/verifications (the `ReachGetSendingDomainVerificationsV1` operationId).
+func (c *Client) ReachGetSendingDomainVerificationsV1(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachGetSendingDomainVerificationsV1Request(c.Server, profileUuid)
 	if err != nil {
 		return nil, err
 	}
@@ -85115,6 +85460,53 @@ func NewReachGetConnectedSendingDomainV1Request(server string, profileUuid Profi
 	return req, nil
 }
 
+// NewReachUpdateSendingDomainV1Request calls the generic ReachUpdateSendingDomainV1 builder with application/json body
+func NewReachUpdateSendingDomainV1Request(server string, profileUuid ProfileUuid, body ReachUpdateSendingDomainV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReachUpdateSendingDomainV1RequestWithBody(server, profileUuid, "application/json", bodyReader)
+}
+
+// NewReachUpdateSendingDomainV1RequestWithBody constructs an http.Request for the ReachUpdateSendingDomainV1 method, with any body, and a specified content type
+func NewReachUpdateSendingDomainV1RequestWithBody(server string, profileUuid ProfileUuid, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "profileUuid", profileUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/reach/v1/profiles/" + pathParam0 + "/domains"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewReachConnectSendingDomainV1Request calls the generic ReachConnectSendingDomainV1 builder with application/json body
 func NewReachConnectSendingDomainV1Request(server string, profileUuid ProfileUuid, body ReachConnectSendingDomainV1JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -85179,6 +85571,74 @@ func NewReachGetProfileDomainDNSStatusV1Request(server string, profileUuid Profi
 	}
 
 	operationPath := "/api/reach/v1/profiles/" + pathParam0 + "/domains/dns-status"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReachGetSendingDomainSPFStatusV1Request constructs an http.Request for the ReachGetSendingDomainSPFStatusV1 method
+func NewReachGetSendingDomainSPFStatusV1Request(server string, profileUuid ProfileUuid) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "profileUuid", profileUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/reach/v1/profiles/" + pathParam0 + "/domains/spf"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReachGetSendingDomainVerificationsV1Request constructs an http.Request for the ReachGetSendingDomainVerificationsV1 method
+func NewReachGetSendingDomainVerificationsV1Request(server string, profileUuid ProfileUuid) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "profileUuid", profileUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/reach/v1/profiles/" + pathParam0 + "/domains/verifications"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -100354,7 +100814,8 @@ type ClientWithResponsesInterface interface {
 	// campaigns, automations and settings are left untouched and keep pointing at the removed
 	// domain. A domain that is not connected to the profile also succeeds, so success is not proof
 	// that anything was deleted. DNS records at the DNS provider are not removed. To switch
-	// domains, delete this one and connect the new one. Confirm the domain with the customer
+	// domains, delete this one and connect the new one; to send from a subdomain of the same domain,
+	// update the sending domain instead. Confirm the domain with the customer
 	// before calling.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -100371,7 +100832,8 @@ type ClientWithResponsesInterface interface {
 	// campaigns, automations and settings are left untouched and keep pointing at the removed
 	// domain. A domain that is not connected to the profile also succeeds, so success is not proof
 	// that anything was deleted. DNS records at the DNS provider are not removed. To switch
-	// domains, delete this one and connect the new one. Confirm the domain with the customer
+	// domains, delete this one and connect the new one; to send from a subdomain of the same domain,
+	// update the sending domain instead. Confirm the domain with the customer
 	// before calling.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -100387,12 +100849,63 @@ type ClientWithResponsesInterface interface {
 	// Campaigns only go out once a domain is connected and active, so this is the cheapest way to
 	// check that precondition before building one. A profile with no domain connected returns the
 	// same shape with every field set to `null`. For the individual MX, SPF, DKIM and DMARC records
-	// behind the status, use the DNS status endpoint.
+	// behind the status, use the DNS status endpoint. A domain still waiting for ownership
+	// verification is not connected yet; the domain verifications endpoint lists its TXT record.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains (the `ReachGetConnectedSendingDomainV1` operationId).
 	ReachGetConnectedSendingDomainV1WithResponse(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*ReachGetConnectedSendingDomainV1Response, error)
+
+	// ReachUpdateSendingDomainV1WithBodyWithResponse Update sending domain
+	//
+	// Change which host campaigns are sent from, within the domain already connected to the profile.
+	//
+	// `domain` must be the connected domain itself or one of its subdomains, for example from
+	// `example.com` to `mail.example.com`, or back. Sending the current value changes nothing. It
+	// cannot switch to a different domain: disconnect the domain, then connect the new one.
+	//
+	// The change applies at once to everything that sends: the sender address of draft and scheduled
+	// campaigns, and of published automation and double opt-in emails, moves onto the new host in
+	// the background, keeping the part before the `@`, and new DNS records are set up for it. Until
+	// the customer adds the records the new host needs, scheduled campaigns and running automations
+	// can fail the sending checks. Confirm the new host with the customer before calling, then check
+	// the DNS status endpoint for the records to add. Calling it again with the previous host moves
+	// everything back.
+	//
+	// Returns `422` when no domain is connected (`DOMAIN_NOT_FOUND`), the connected domain is not
+	// active (`DOMAIN_BLOCKED`), the new host is already connected elsewhere
+	// (`DOMAIN_ALREADY_EXISTS`), or it is outside the connected domain.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/domains (the `ReachUpdateSendingDomainV1` operationId).
+	ReachUpdateSendingDomainV1WithBodyWithResponse(ctx context.Context, profileUuid ProfileUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachUpdateSendingDomainV1Response, error)
+
+	// ReachUpdateSendingDomainV1WithResponse Update sending domain
+	//
+	// Change which host campaigns are sent from, within the domain already connected to the profile.
+	//
+	// `domain` must be the connected domain itself or one of its subdomains, for example from
+	// `example.com` to `mail.example.com`, or back. Sending the current value changes nothing. It
+	// cannot switch to a different domain: disconnect the domain, then connect the new one.
+	//
+	// The change applies at once to everything that sends: the sender address of draft and scheduled
+	// campaigns, and of published automation and double opt-in emails, moves onto the new host in
+	// the background, keeping the part before the `@`, and new DNS records are set up for it. Until
+	// the customer adds the records the new host needs, scheduled campaigns and running automations
+	// can fail the sending checks. Confirm the new host with the customer before calling, then check
+	// the DNS status endpoint for the records to add. Calling it again with the previous host moves
+	// everything back.
+	//
+	// Returns `422` when no domain is connected (`DOMAIN_NOT_FOUND`), the connected domain is not
+	// active (`DOMAIN_BLOCKED`), the new host is already connected elsewhere
+	// (`DOMAIN_ALREADY_EXISTS`), or it is outside the connected domain.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/domains (the `ReachUpdateSendingDomainV1` operationId).
+	ReachUpdateSendingDomainV1WithResponse(ctx context.Context, profileUuid ProfileUuid, body ReachUpdateSendingDomainV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachUpdateSendingDomainV1Response, error)
 
 	// ReachConnectSendingDomainV1WithBodyWithResponse Connect sending domain
 	//
@@ -100400,12 +100913,14 @@ type ClientWithResponsesInterface interface {
 	//
 	// Connecting does not make the domain ready to send: check the DNS status endpoint next for
 	// records that are still missing. A domain the account owns or has already verified connects
-	// immediately. Any other domain starts a TXT ownership verification and returns `409`;
-	// complete the verification in Reach, then retry. Returns `409`
+	// immediately. Any other domain starts a TXT ownership verification and returns `409`; the
+	// domain verifications endpoint lists the TXT record to add, and once the domain is listed there
+	// as verified, retry. Returns `409`
 	// (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
 	// move it, delete it from that profile first. Returns `422` when this profile already has a
 	// domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
-	// An already connected domain is never replaced.
+	// An already connected domain is never replaced; to send from one of its subdomains, update the
+	// sending domain instead.
 	//
 	// On success the sender address of draft and scheduled campaigns, and of published automation
 	// and double opt-in emails, moves onto the new domain in the background, keeping the part
@@ -100422,12 +100937,14 @@ type ClientWithResponsesInterface interface {
 	//
 	// Connecting does not make the domain ready to send: check the DNS status endpoint next for
 	// records that are still missing. A domain the account owns or has already verified connects
-	// immediately. Any other domain starts a TXT ownership verification and returns `409`;
-	// complete the verification in Reach, then retry. Returns `409`
+	// immediately. Any other domain starts a TXT ownership verification and returns `409`; the
+	// domain verifications endpoint lists the TXT record to add, and once the domain is listed there
+	// as verified, retry. Returns `409`
 	// (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
 	// move it, delete it from that profile first. Returns `422` when this profile already has a
 	// domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
-	// An already connected domain is never replaced.
+	// An already connected domain is never replaced; to send from one of its subdomains, update the
+	// sending domain instead.
 	//
 	// On success the sender address of draft and scheduled campaigns, and of published automation
 	// and double opt-in emails, moves onto the new domain in the background, keeping the part
@@ -100449,6 +100966,51 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains/dns-status (the `ReachGetProfileDomainDNSStatusV1` operationId).
 	ReachGetProfileDomainDNSStatusV1WithResponse(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*ReachGetProfileDomainDNSStatusV1Response, error)
+
+	// ReachGetSendingDomainSPFStatusV1WithResponse Get sending domain SPF status
+	//
+	// Look up the live SPF record of the profile's connected sending domain and explain what is
+	// wrong with it.
+	//
+	// Every `include` and `redirect` is followed. `is_valid` is `false` whenever `errors` is not
+	// empty; each error and warning is a machine `code` (for example `spf.multiple_records`,
+	// `spf.lookup_limit_exceeded`, `spf.include_no_record`) with the `params` needed to explain it,
+	// such as the offending domain. `total_lookups` counts the DNS lookups the record needs against
+	// the SPF limit in `lookup_limit`, and `tree` is the expanded record, for pointing at the include
+	// that causes a problem.
+	//
+	// Use it when the DNS status endpoint reports SPF as not valid, to explain why. The fix itself
+	// is the suggested SPF value from the DNS status, which replaces the current record. Returns
+	// `422` (`DOMAIN_NOT_FOUND`) when no domain is connected. Read-only: it changes no DNS record
+	// and does not check MX, DKIM or DMARC.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains/spf (the `ReachGetSendingDomainSPFStatusV1` operationId).
+	ReachGetSendingDomainSPFStatusV1WithResponse(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*ReachGetSendingDomainSPFStatusV1Response, error)
+
+	// ReachGetSendingDomainVerificationsV1WithResponse Get sending domain verifications
+	//
+	// List the domain ownership verifications of the customer's account, grouped into `pending` and
+	// `verified`.
+	//
+	// Use it after connecting a sending domain returned `409` because its ownership is not verified
+	// yet. For a pending domain, the customer adds a TXT record at the root of the domain (name `@`)
+	// whose value is the `records` entry of the verification with `type` `TXT`; other verification
+	// types can be ignored. Once the domain is listed under `verified`, connect it again with the
+	// same domain. DNS changes can take a while to propagate, so a domain still pending right after
+	// the record was added may only need another check later. Verification works on the registrable
+	// domain, so `mail.example.com` is listed as `example.com`.
+	//
+	// The list covers the whole account, not only this profile, and is empty when the token's
+	// access is limited to some of the account's services. It does not start a verification
+	// (connecting the domain does) and does not check the sending records; use the DNS status
+	// endpoint for those.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains/verifications (the `ReachGetSendingDomainVerificationsV1` operationId).
+	ReachGetSendingDomainVerificationsV1WithResponse(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*ReachGetSendingDomainVerificationsV1Response, error)
 
 	// ReachListEcommerceStoresV1WithResponse List Ecommerce stores
 	//
@@ -133404,6 +133966,68 @@ func (r ReachGetConnectedSendingDomainV1Response) ContentType() string {
 	return ""
 }
 
+type ReachUpdateSendingDomainV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReachV1ProfilesDomainsSendingDomainResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReachUpdateSendingDomainV1Response) GetJSON200() *ReachV1ProfilesDomainsSendingDomainResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReachUpdateSendingDomainV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReachUpdateSendingDomainV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReachUpdateSendingDomainV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReachUpdateSendingDomainV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReachUpdateSendingDomainV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReachUpdateSendingDomainV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReachUpdateSendingDomainV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ReachConnectSendingDomainV1Response409Headers the declared response headers of an HTTP 409 response for ReachConnectSendingDomainV1
 type ReachConnectSendingDomainV1Response409Headers struct {
 	RetryAfter *int
@@ -133529,6 +134153,123 @@ func (r ReachGetProfileDomainDNSStatusV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ReachGetProfileDomainDNSStatusV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReachGetSendingDomainSPFStatusV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReachV1ProfilesDomainsSpfStatusResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReachGetSendingDomainSPFStatusV1Response) GetJSON200() *ReachV1ProfilesDomainsSpfStatusResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReachGetSendingDomainSPFStatusV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReachGetSendingDomainSPFStatusV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReachGetSendingDomainSPFStatusV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReachGetSendingDomainSPFStatusV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReachGetSendingDomainSPFStatusV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReachGetSendingDomainSPFStatusV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReachGetSendingDomainSPFStatusV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReachGetSendingDomainVerificationsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReachV1ProfilesDomainsVerificationsResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReachGetSendingDomainVerificationsV1Response) GetJSON200() *ReachV1ProfilesDomainsVerificationsResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReachGetSendingDomainVerificationsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReachGetSendingDomainVerificationsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReachGetSendingDomainVerificationsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReachGetSendingDomainVerificationsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReachGetSendingDomainVerificationsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReachGetSendingDomainVerificationsV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -154417,7 +155158,8 @@ func (c *ClientWithResponses) ReachUpdateAContactV1WithResponse(ctx context.Cont
 // campaigns, automations and settings are left untouched and keep pointing at the removed
 // domain. A domain that is not connected to the profile also succeeds, so success is not proof
 // that anything was deleted. DNS records at the DNS provider are not removed. To switch
-// domains, delete this one and connect the new one. Confirm the domain with the customer
+// domains, delete this one and connect the new one; to send from a subdomain of the same domain,
+// update the sending domain instead. Confirm the domain with the customer
 // before calling.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -154440,7 +155182,8 @@ func (c *ClientWithResponses) ReachDeleteSendingDomainV1WithBodyWithResponse(ctx
 // campaigns, automations and settings are left untouched and keep pointing at the removed
 // domain. A domain that is not connected to the profile also succeeds, so success is not proof
 // that anything was deleted. DNS records at the DNS provider are not removed. To switch
-// domains, delete this one and connect the new one. Confirm the domain with the customer
+// domains, delete this one and connect the new one; to send from a subdomain of the same domain,
+// update the sending domain instead. Confirm the domain with the customer
 // before calling.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -154462,7 +155205,8 @@ func (c *ClientWithResponses) ReachDeleteSendingDomainV1WithResponse(ctx context
 // Campaigns only go out once a domain is connected and active, so this is the cheapest way to
 // check that precondition before building one. A profile with no domain connected returns the
 // same shape with every field set to `null`. For the individual MX, SPF, DKIM and DMARC records
-// behind the status, use the DNS status endpoint.
+// behind the status, use the DNS status endpoint. A domain still waiting for ownership
+// verification is not connected yet; the domain verifications endpoint lists its TXT record.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -154475,18 +155219,82 @@ func (c *ClientWithResponses) ReachGetConnectedSendingDomainV1WithResponse(ctx c
 	return ParseReachGetConnectedSendingDomainV1Response(rsp)
 }
 
+// ReachUpdateSendingDomainV1WithBodyWithResponse Update sending domain
+//
+// Change which host campaigns are sent from, within the domain already connected to the profile.
+//
+// `domain` must be the connected domain itself or one of its subdomains, for example from
+// `example.com` to `mail.example.com`, or back. Sending the current value changes nothing. It
+// cannot switch to a different domain: disconnect the domain, then connect the new one.
+//
+// The change applies at once to everything that sends: the sender address of draft and scheduled
+// campaigns, and of published automation and double opt-in emails, moves onto the new host in
+// the background, keeping the part before the `@`, and new DNS records are set up for it. Until
+// the customer adds the records the new host needs, scheduled campaigns and running automations
+// can fail the sending checks. Confirm the new host with the customer before calling, then check
+// the DNS status endpoint for the records to add. Calling it again with the previous host moves
+// everything back.
+//
+// Returns `422` when no domain is connected (`DOMAIN_NOT_FOUND`), the connected domain is not
+// active (`DOMAIN_BLOCKED`), the new host is already connected elsewhere
+// (`DOMAIN_ALREADY_EXISTS`), or it is outside the connected domain.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/domains (the `ReachUpdateSendingDomainV1` operationId).
+func (c *ClientWithResponses) ReachUpdateSendingDomainV1WithBodyWithResponse(ctx context.Context, profileUuid ProfileUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachUpdateSendingDomainV1Response, error) {
+	rsp, err := c.ReachUpdateSendingDomainV1WithBody(ctx, profileUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachUpdateSendingDomainV1Response(rsp)
+}
+
+// ReachUpdateSendingDomainV1WithResponse Update sending domain
+//
+// Change which host campaigns are sent from, within the domain already connected to the profile.
+//
+// `domain` must be the connected domain itself or one of its subdomains, for example from
+// `example.com` to `mail.example.com`, or back. Sending the current value changes nothing. It
+// cannot switch to a different domain: disconnect the domain, then connect the new one.
+//
+// The change applies at once to everything that sends: the sender address of draft and scheduled
+// campaigns, and of published automation and double opt-in emails, moves onto the new host in
+// the background, keeping the part before the `@`, and new DNS records are set up for it. Until
+// the customer adds the records the new host needs, scheduled campaigns and running automations
+// can fail the sending checks. Confirm the new host with the customer before calling, then check
+// the DNS status endpoint for the records to add. Calling it again with the previous host moves
+// everything back.
+//
+// Returns `422` when no domain is connected (`DOMAIN_NOT_FOUND`), the connected domain is not
+// active (`DOMAIN_BLOCKED`), the new host is already connected elsewhere
+// (`DOMAIN_ALREADY_EXISTS`), or it is outside the connected domain.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/domains (the `ReachUpdateSendingDomainV1` operationId).
+func (c *ClientWithResponses) ReachUpdateSendingDomainV1WithResponse(ctx context.Context, profileUuid ProfileUuid, body ReachUpdateSendingDomainV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachUpdateSendingDomainV1Response, error) {
+	rsp, err := c.ReachUpdateSendingDomainV1(ctx, profileUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachUpdateSendingDomainV1Response(rsp)
+}
+
 // ReachConnectSendingDomainV1WithBodyWithResponse Connect sending domain
 //
 // Connect a sending domain to the profile so emails can be sent from addresses on it.
 //
 // Connecting does not make the domain ready to send: check the DNS status endpoint next for
 // records that are still missing. A domain the account owns or has already verified connects
-// immediately. Any other domain starts a TXT ownership verification and returns `409`;
-// complete the verification in Reach, then retry. Returns `409`
+// immediately. Any other domain starts a TXT ownership verification and returns `409`; the
+// domain verifications endpoint lists the TXT record to add, and once the domain is listed there
+// as verified, retry. Returns `409`
 // (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
 // move it, delete it from that profile first. Returns `422` when this profile already has a
 // domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
-// An already connected domain is never replaced.
+// An already connected domain is never replaced; to send from one of its subdomains, update the
+// sending domain instead.
 //
 // On success the sender address of draft and scheduled campaigns, and of published automation
 // and double opt-in emails, moves onto the new domain in the background, keeping the part
@@ -154509,12 +155317,14 @@ func (c *ClientWithResponses) ReachConnectSendingDomainV1WithBodyWithResponse(ct
 //
 // Connecting does not make the domain ready to send: check the DNS status endpoint next for
 // records that are still missing. A domain the account owns or has already verified connects
-// immediately. Any other domain starts a TXT ownership verification and returns `409`;
-// complete the verification in Reach, then retry. Returns `409`
+// immediately. Any other domain starts a TXT ownership verification and returns `409`; the
+// domain verifications endpoint lists the TXT record to add, and once the domain is listed there
+// as verified, retry. Returns `409`
 // (`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
 // move it, delete it from that profile first. Returns `422` when this profile already has a
 // domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
-// An already connected domain is never replaced.
+// An already connected domain is never replaced; to send from one of its subdomains, update the
+// sending domain instead.
 //
 // On success the sender address of draft and scheduled campaigns, and of published automation
 // and double opt-in emails, moves onto the new domain in the background, keeping the part
@@ -154547,6 +155357,63 @@ func (c *ClientWithResponses) ReachGetProfileDomainDNSStatusV1WithResponse(ctx c
 		return nil, err
 	}
 	return ParseReachGetProfileDomainDNSStatusV1Response(rsp)
+}
+
+// ReachGetSendingDomainSPFStatusV1WithResponse Get sending domain SPF status
+//
+// Look up the live SPF record of the profile's connected sending domain and explain what is
+// wrong with it.
+//
+// Every `include` and `redirect` is followed. `is_valid` is `false` whenever `errors` is not
+// empty; each error and warning is a machine `code` (for example `spf.multiple_records`,
+// `spf.lookup_limit_exceeded`, `spf.include_no_record`) with the `params` needed to explain it,
+// such as the offending domain. `total_lookups` counts the DNS lookups the record needs against
+// the SPF limit in `lookup_limit`, and `tree` is the expanded record, for pointing at the include
+// that causes a problem.
+//
+// Use it when the DNS status endpoint reports SPF as not valid, to explain why. The fix itself
+// is the suggested SPF value from the DNS status, which replaces the current record. Returns
+// `422` (`DOMAIN_NOT_FOUND`) when no domain is connected. Read-only: it changes no DNS record
+// and does not check MX, DKIM or DMARC.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains/spf (the `ReachGetSendingDomainSPFStatusV1` operationId).
+func (c *ClientWithResponses) ReachGetSendingDomainSPFStatusV1WithResponse(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*ReachGetSendingDomainSPFStatusV1Response, error) {
+	rsp, err := c.ReachGetSendingDomainSPFStatusV1(ctx, profileUuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachGetSendingDomainSPFStatusV1Response(rsp)
+}
+
+// ReachGetSendingDomainVerificationsV1WithResponse Get sending domain verifications
+//
+// List the domain ownership verifications of the customer's account, grouped into `pending` and
+// `verified`.
+//
+// Use it after connecting a sending domain returned `409` because its ownership is not verified
+// yet. For a pending domain, the customer adds a TXT record at the root of the domain (name `@`)
+// whose value is the `records` entry of the verification with `type` `TXT`; other verification
+// types can be ignored. Once the domain is listed under `verified`, connect it again with the
+// same domain. DNS changes can take a while to propagate, so a domain still pending right after
+// the record was added may only need another check later. Verification works on the registrable
+// domain, so `mail.example.com` is listed as `example.com`.
+//
+// The list covers the whole account, not only this profile, and is empty when the token's
+// access is limited to some of the account's services. It does not start a verification
+// (connecting the domain does) and does not check the sending records; use the DNS status
+// endpoint for those.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/domains/verifications (the `ReachGetSendingDomainVerificationsV1` operationId).
+func (c *ClientWithResponses) ReachGetSendingDomainVerificationsV1WithResponse(ctx context.Context, profileUuid ProfileUuid, reqEditors ...RequestEditorFn) (*ReachGetSendingDomainVerificationsV1Response, error) {
+	rsp, err := c.ReachGetSendingDomainVerificationsV1(ctx, profileUuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachGetSendingDomainVerificationsV1Response(rsp)
 }
 
 // ReachListEcommerceStoresV1WithResponse List Ecommerce stores
@@ -181128,6 +181995,53 @@ func ParseReachGetConnectedSendingDomainV1Response(rsp *http.Response) (*ReachGe
 	return response, nil
 }
 
+// ParseReachUpdateSendingDomainV1Response parses an HTTP response from a ReachUpdateSendingDomainV1WithResponse call
+func ParseReachUpdateSendingDomainV1Response(rsp *http.Response) (*ReachUpdateSendingDomainV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReachUpdateSendingDomainV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReachV1ProfilesDomainsSendingDomainResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseReachConnectSendingDomainV1Response parses an HTTP response from a ReachConnectSendingDomainV1WithResponse call
 func ParseReachConnectSendingDomainV1Response(rsp *http.Response) (*ReachConnectSendingDomainV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -181211,6 +182125,93 @@ func ParseReachGetProfileDomainDNSStatusV1Response(rsp *http.Response) (*ReachGe
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ReachV1ProfilesDomainsDnsStatusResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReachGetSendingDomainSPFStatusV1Response parses an HTTP response from a ReachGetSendingDomainSPFStatusV1WithResponse call
+func ParseReachGetSendingDomainSPFStatusV1Response(rsp *http.Response) (*ReachGetSendingDomainSPFStatusV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReachGetSendingDomainSPFStatusV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReachV1ProfilesDomainsSpfStatusResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReachGetSendingDomainVerificationsV1Response parses an HTTP response from a ReachGetSendingDomainVerificationsV1WithResponse call
+func ParseReachGetSendingDomainVerificationsV1Response(rsp *http.Response) (*ReachGetSendingDomainVerificationsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReachGetSendingDomainVerificationsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReachV1ProfilesDomainsVerificationsResource
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

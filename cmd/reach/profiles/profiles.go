@@ -22,6 +22,9 @@ func init() {
 	GroupCmd.AddCommand(ListPlanFeatureAccessCmd)
 	GroupCmd.AddCommand(RemainingPlanLimitsCmd)
 	GroupCmd.AddCommand(RenameCmd)
+	GroupCmd.AddCommand(SendingDomainSpfStatusCmd)
+	GroupCmd.AddCommand(SendingDomainVerificationsCmd)
 	GroupCmd.AddCommand(SettingsCmd)
+	GroupCmd.AddCommand(UpdateSendingDomainCmd)
 	GroupCmd.AddCommand(UpdateSettingsCmd)
 }

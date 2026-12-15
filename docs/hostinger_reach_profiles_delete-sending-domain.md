@@ -11,7 +11,8 @@ cannot be sent until a domain is connected again. Sender addresses already store
 campaigns, automations and settings are left untouched and keep pointing at the removed
 domain. A domain that is not connected to the profile also succeeds, so success is not proof
 that anything was deleted. DNS records at the DNS provider are not removed. To switch
-domains, delete this one and connect the new one. Confirm the domain with the customer
+domains, delete this one and connect the new one; to send from a subdomain of the same domain,
+update the sending domain instead. Confirm the domain with the customer
 before calling.
 
 ```

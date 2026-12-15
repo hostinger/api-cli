@@ -10,7 +10,8 @@ sender addresses.
 Campaigns only go out once a domain is connected and active, so this is the cheapest way to
 check that precondition before building one. A profile with no domain connected returns the
 same shape with every field set to `null`. For the individual MX, SPF, DKIM and DMARC records
-behind the status, use the DNS status endpoint.
+behind the status, use the DNS status endpoint. A domain still waiting for ownership
+verification is not connected yet; the domain verifications endpoint lists its TXT record.
 
 ```
 hostinger reach profiles connected-sending-domain <profile-uuid> [flags]

@@ -2819,6 +2819,16 @@
     "method": "GET",
     "path": "/api/reach/v1/segmentation/segments/{segmentUuid}"
   },
+  "reach_getSendingDomainSPFStatusV1": {
+    "command": "hostinger reach profiles sending-domain-spf-status",
+    "method": "GET",
+    "path": "/api/reach/v1/profiles/{profileUuid}/domains/spf"
+  },
+  "reach_getSendingDomainVerificationsV1": {
+    "command": "hostinger reach profiles sending-domain-verifications",
+    "method": "GET",
+    "path": "/api/reach/v1/profiles/{profileUuid}/domains/verifications"
+  },
   "reach_listAutomationStepsV1": {
     "command": "hostinger reach automations list-steps",
     "method": "GET",
@@ -2983,6 +2993,11 @@
     "command": "hostinger reach profiles update-settings",
     "method": "PATCH",
     "path": "/api/reach/v1/profiles/{profileUuid}/settings"
+  },
+  "reach_updateSendingDomainV1": {
+    "command": "hostinger reach profiles update-sending-domain",
+    "method": "PATCH",
+    "path": "/api/reach/v1/profiles/{profileUuid}/domains"
   },
   "v2_getDomainVerificationsDIRECT": {
     "command": "hostinger domains verifications direct",
