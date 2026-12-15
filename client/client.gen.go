@@ -37195,6 +37195,12 @@ type ClientInterface interface {
 	// client, and 409 with a `Retry-After` header while a setup for the same domain is still
 	// running.
 	//
+	// Returns 422 `Website limit reached` when every website slot of the order's plan is taken,
+	// setups in progress included; the message names the plan, its limit and how many are in
+	// use. List the websites (`GET /api/hosting/v1/websites`, `hosting_websites_list`) and ask
+	// the user whether to delete one they no longer need or to upgrade the plan. Never delete a
+	// website without the user's explicit consent.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/hosting/v1/orders/{order_id}/onboardings (the `HostingStartWebsiteSetupV1` operationId).
@@ -37233,6 +37239,12 @@ type ClientInterface interface {
 	// Returns 404 when the order does not exist or is not accessible to the authenticated
 	// client, and 409 with a `Retry-After` header while a setup for the same domain is still
 	// running.
+	//
+	// Returns 422 `Website limit reached` when every website slot of the order's plan is taken,
+	// setups in progress included; the message names the plan, its limit and how many are in
+	// use. List the websites (`GET /api/hosting/v1/websites`, `hosting_websites_list`) and ask
+	// the user whether to delete one they no longer need or to upgrade the plan. Never delete a
+	// website without the user's explicit consent.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -53842,6 +53854,12 @@ func (c *Client) HostingListOrdersV1(ctx context.Context, params *HostingListOrd
 // client, and 409 with a `Retry-After` header while a setup for the same domain is still
 // running.
 //
+// Returns 422 `Website limit reached` when every website slot of the order's plan is taken,
+// setups in progress included; the message names the plan, its limit and how many are in
+// use. List the websites (`GET /api/hosting/v1/websites`, `hosting_websites_list`) and ask
+// the user whether to delete one they no longer need or to upgrade the plan. Never delete a
+// website without the user's explicit consent.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/hosting/v1/orders/{order_id}/onboardings (the `HostingStartWebsiteSetupV1` operationId).
@@ -53890,6 +53908,12 @@ func (c *Client) HostingStartWebsiteSetupV1WithBody(ctx context.Context, orderId
 // Returns 404 when the order does not exist or is not accessible to the authenticated
 // client, and 409 with a `Retry-After` header while a setup for the same domain is still
 // running.
+//
+// Returns 422 `Website limit reached` when every website slot of the order's plan is taken,
+// setups in progress included; the message names the plan, its limit and how many are in
+// use. List the websites (`GET /api/hosting/v1/websites`, `hosting_websites_list`) and ask
+// the user whether to delete one they no longer need or to upgrade the plan. Never delete a
+// website without the user's explicit consent.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -97742,6 +97766,12 @@ type ClientWithResponsesInterface interface {
 	// client, and 409 with a `Retry-After` header while a setup for the same domain is still
 	// running.
 	//
+	// Returns 422 `Website limit reached` when every website slot of the order's plan is taken,
+	// setups in progress included; the message names the plan, its limit and how many are in
+	// use. List the websites (`GET /api/hosting/v1/websites`, `hosting_websites_list`) and ask
+	// the user whether to delete one they no longer need or to upgrade the plan. Never delete a
+	// website without the user's explicit consent.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/hosting/v1/orders/{order_id}/onboardings (the `HostingStartWebsiteSetupV1` operationId).
@@ -97780,6 +97810,12 @@ type ClientWithResponsesInterface interface {
 	// Returns 404 when the order does not exist or is not accessible to the authenticated
 	// client, and 409 with a `Retry-After` header while a setup for the same domain is still
 	// running.
+	//
+	// Returns 422 `Website limit reached` when every website slot of the order's plan is taken,
+	// setups in progress included; the message names the plan, its limit and how many are in
+	// use. List the websites (`GET /api/hosting/v1/websites`, `hosting_websites_list`) and ask
+	// the user whether to delete one they no longer need or to upgrade the plan. Never delete a
+	// website without the user's explicit consent.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -150745,6 +150781,12 @@ func (c *ClientWithResponses) HostingListOrdersV1WithResponse(ctx context.Contex
 // client, and 409 with a `Retry-After` header while a setup for the same domain is still
 // running.
 //
+// Returns 422 `Website limit reached` when every website slot of the order's plan is taken,
+// setups in progress included; the message names the plan, its limit and how many are in
+// use. List the websites (`GET /api/hosting/v1/websites`, `hosting_websites_list`) and ask
+// the user whether to delete one they no longer need or to upgrade the plan. Never delete a
+// website without the user's explicit consent.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/hosting/v1/orders/{order_id}/onboardings (the `HostingStartWebsiteSetupV1` operationId).
@@ -150789,6 +150831,12 @@ func (c *ClientWithResponses) HostingStartWebsiteSetupV1WithBodyWithResponse(ctx
 // Returns 404 when the order does not exist or is not accessible to the authenticated
 // client, and 409 with a `Retry-After` header while a setup for the same domain is still
 // running.
+//
+// Returns 422 `Website limit reached` when every website slot of the order's plan is taken,
+// setups in progress included; the message names the plan, its limit and how many are in
+// use. List the websites (`GET /api/hosting/v1/websites`, `hosting_websites_list`) and ask
+// the user whether to delete one they no longer need or to upgrade the plan. Never delete a
+// website without the user's explicit consent.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

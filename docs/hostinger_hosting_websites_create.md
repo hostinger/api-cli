@@ -36,6 +36,12 @@ Returns 404 when the order does not exist or is not accessible to the authentica
 client, and 409 with a `Retry-After` header while a setup for the same domain is still
 running.
 
+Returns 422 `Website limit reached` when every website slot of the order's plan is taken,
+setups in progress included; the message names the plan, its limit and how many are in
+use. List the websites (`GET /api/hosting/v1/websites`, `hosting_websites_list`) and ask
+the user whether to delete one they no longer need or to upgrade the plan. Never delete a
+website without the user's explicit consent.
+
 The order can be given as [order-id] or left out, in which case it comes from --order-id, HOSTINGER_ORDER_ID, the .hostinger/site.json written by `hostinger up` or `hostinger link` (hosting orders), or a prompt when run in a terminal (the only order is used without asking).
 
 JSON flags take inline JSON, @file.json, or - to read stdin. Example values:
