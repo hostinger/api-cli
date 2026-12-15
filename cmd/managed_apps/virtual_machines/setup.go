@@ -15,8 +15,8 @@ import (
 var SetupCmd = &cobra.Command{
 	Use:     "setup <virtual-machine-id>",
 	Short:   "Setup virtual machine",
-	Long:    "Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.\nThe virtual machine is created first and the app is deployed once it is running; settings the catalog\ngenerates are filled in, and the time zone comes from the data center.\n\nReturns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy\nruns as a second action after it, listed in the virtual machine's actions.",
-	Example: "  hostinger managed-apps virtual-machines setup 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f --catalog-application-id 6 --data-center-id 11",
+	Long:    "Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center. With a catalog\napp, the app is deployed once the virtual machine is running, settings the catalog generates are filled in,\nand the time zone comes from the data center.\n\nLeave `catalog_application_id` out to get a virtual machine running Debian 13 with Docker and no app, to use\nover SSH; `environment` is refused without it. A catalog app can be deployed onto it later.\n\nReturns the create action. Follow it with its ID until it reaches `success` or `error`; when an app is\ngiven, the app deploy runs as a second action after it, listed in the virtual machine's actions.",
+	Example: "  hostinger managed-apps virtual-machines setup 0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f --data-center-id 11",
 	ValidArgsFunction: utils.CompleteArgs(
 		&utils.ArgSource{
 			Value: "id",
@@ -77,10 +77,9 @@ var SetupCmd = &cobra.Command{
 
 func init() {
 	utils.RegisterArgs(SetupCmd, utils.UUIDArg("virtual-machine-id"))
-	SetupCmd.Flags().IntP("catalog-application-id", "", 0, "Catalog app to deploy once the virtual machine is running")
+	SetupCmd.Flags().IntP("catalog-application-id", "", 0, "Catalog app to deploy once the virtual machine is running. Leave it out for a virtual machine running Debian 13 with Docker and no app; a catalog app can be deployed onto it later")
 	SetupCmd.Flags().IntP("data-center-id", "", 0, "Data center to create the virtual machine in")
-	SetupCmd.Flags().StringP("environment", "", "", ".env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a hidden secret copied from Get application settings, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs")
-	SetupCmd.MarkFlagRequired("catalog-application-id")
+	SetupCmd.Flags().StringP("environment", "", "", ".env of the app, one KEY=value per line. A setting the catalog generates, such as an access key or the time zone, gets a value when it is left out; a required setting without a value, or a hidden secret copied from Get application settings, is refused. For n8n, N8N_INSTANCE_OWNER_EMAIL and N8N_INSTANCE_OWNER_PASSWORD create the owner account: the password is stored only as a hash, and both settings are removed once the app runs. Only with catalog_application_id")
 	SetupCmd.MarkFlagRequired("data-center-id")
 	SetupCmd.RegisterFlagCompletionFunc("catalog-application-id", cobra.NoFileCompletions)
 	SetupCmd.RegisterFlagCompletionFunc("data-center-id", cobra.NoFileCompletions)
@@ -90,8 +89,10 @@ func init() {
 
 func setupBody(cmd *cobra.Command) (map[string]any, error) {
 	body := map[string]any{}
-	catalogApplicationIdVal, _ := cmd.Flags().GetInt("catalog-application-id")
-	body["catalog_application_id"] = catalogApplicationIdVal
+	if cmd.Flags().Changed("catalog-application-id") {
+		v, _ := cmd.Flags().GetInt("catalog-application-id")
+		body["catalog_application_id"] = v
+	}
 	dataCenterIdVal, _ := cmd.Flags().GetInt("data-center-id")
 	body["data_center_id"] = dataCenterIdVal
 	if cmd.Flags().Changed("environment") {
