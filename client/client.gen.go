@@ -11266,6 +11266,14 @@ type BillingV1OrderPurchaseRequest struct {
 		// Example: hostingercom-vps-kvm2-usd-1m
 		ItemId string `json:"item_id"`
 
+		// Metadata Item details the product needs to be ordered
+		Metadata *struct {
+			// Domain Domain name, required for domain registration items
+			//
+			// Example: my-new-domain.tld
+			Domain *string `json:"domain,omitempty"`
+		} `json:"metadata,omitempty"`
+
 		// Quantity Quantity to purchase
 		//
 		// Example: 1
@@ -30713,6 +30721,9 @@ type ClientInterface interface {
 	// infrastructure. Use the [catalog endpoint](#tag/billing-catalog) to look
 	// up the `item_id` values available for purchase.
 	//
+	// Domain registration items need the domain name in `metadata.domain`. Once the order
+	// completes, register the domain with `Complete domain setup`.
+	//
 	// If no payment method is provided, your default payment method will be used automatically.
 	//
 	// If the response is `202 Accepted`, the payment is still being processed and the order will
@@ -30738,6 +30749,9 @@ type ClientInterface interface {
 	// works across all Hostinger products, leveraging the existing billing
 	// infrastructure. Use the [catalog endpoint](#tag/billing-catalog) to look
 	// up the `item_id` values available for purchase.
+	//
+	// Domain registration items need the domain name in `metadata.domain`. Once the order
+	// completes, register the domain with `Complete domain setup`.
 	//
 	// If no payment method is provided, your default payment method will be used automatically.
 	//
@@ -43209,6 +43223,9 @@ func (c *Client) BillingGetCatalogItemListV1(ctx context.Context, params *Billin
 // infrastructure. Use the [catalog endpoint](#tag/billing-catalog) to look
 // up the `item_id` values available for purchase.
 //
+// Domain registration items need the domain name in `metadata.domain`. Once the order
+// completes, register the domain with `Complete domain setup`.
+//
 // If no payment method is provided, your default payment method will be used automatically.
 //
 // If the response is `202 Accepted`, the payment is still being processed and the order will
@@ -43244,6 +43261,9 @@ func (c *Client) BillingCreatePurchaseOrderV1WithBody(ctx context.Context, conte
 // works across all Hostinger products, leveraging the existing billing
 // infrastructure. Use the [catalog endpoint](#tag/billing-catalog) to look
 // up the `item_id` values available for purchase.
+//
+// Domain registration items need the domain name in `metadata.domain`. Once the order
+// completes, register the domain with `Complete domain setup`.
 //
 // If no payment method is provided, your default payment method will be used automatically.
 //
@@ -90930,6 +90950,9 @@ type ClientWithResponsesInterface interface {
 	// infrastructure. Use the [catalog endpoint](#tag/billing-catalog) to look
 	// up the `item_id` values available for purchase.
 	//
+	// Domain registration items need the domain name in `metadata.domain`. Once the order
+	// completes, register the domain with `Complete domain setup`.
+	//
 	// If no payment method is provided, your default payment method will be used automatically.
 	//
 	// If the response is `202 Accepted`, the payment is still being processed and the order will
@@ -90955,6 +90978,9 @@ type ClientWithResponsesInterface interface {
 	// works across all Hostinger products, leveraging the existing billing
 	// infrastructure. Use the [catalog endpoint](#tag/billing-catalog) to look
 	// up the `item_id` values available for purchase.
+	//
+	// Domain registration items need the domain name in `metadata.domain`. Once the order
+	// completes, register the domain with `Complete domain setup`.
 	//
 	// If no payment method is provided, your default payment method will be used automatically.
 	//
@@ -141445,6 +141471,9 @@ func (c *ClientWithResponses) BillingGetCatalogItemListV1WithResponse(ctx contex
 // infrastructure. Use the [catalog endpoint](#tag/billing-catalog) to look
 // up the `item_id` values available for purchase.
 //
+// Domain registration items need the domain name in `metadata.domain`. Once the order
+// completes, register the domain with `Complete domain setup`.
+//
 // If no payment method is provided, your default payment method will be used automatically.
 //
 // If the response is `202 Accepted`, the payment is still being processed and the order will
@@ -141476,6 +141505,9 @@ func (c *ClientWithResponses) BillingCreatePurchaseOrderV1WithBodyWithResponse(c
 // works across all Hostinger products, leveraging the existing billing
 // infrastructure. Use the [catalog endpoint](#tag/billing-catalog) to look
 // up the `item_id` values available for purchase.
+//
+// Domain registration items need the domain name in `metadata.domain`. Once the order
+// completes, register the domain with `Complete domain setup`.
 //
 // If no payment method is provided, your default payment method will be used automatically.
 //
