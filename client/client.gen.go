@@ -8476,15 +8476,20 @@ func (e HostingListNodeJSBuildsV1ParamsStates) Valid() bool {
 
 // Defines values for HostingGetNodeJsRuntimeLogsV1ParamsPeriod.
 const (
-	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1d HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1d"
-	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1h HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1h"
-	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1m HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1m"
-	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1w HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1w"
+	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN12h HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "12h"
+	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1d  HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1d"
+	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1h  HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1h"
+	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1m  HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1m"
+	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1w  HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "1w"
+	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN3h  HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "3h"
+	HostingGetNodeJsRuntimeLogsV1ParamsPeriodN6h  HostingGetNodeJsRuntimeLogsV1ParamsPeriod = "6h"
 )
 
 // Valid indicates whether the value is a known member of the HostingGetNodeJsRuntimeLogsV1ParamsPeriod enum.
 func (e HostingGetNodeJsRuntimeLogsV1ParamsPeriod) Valid() bool {
 	switch e {
+	case HostingGetNodeJsRuntimeLogsV1ParamsPeriodN12h:
+		return true
 	case HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1d:
 		return true
 	case HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1h:
@@ -8492,6 +8497,10 @@ func (e HostingGetNodeJsRuntimeLogsV1ParamsPeriod) Valid() bool {
 	case HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1m:
 		return true
 	case HostingGetNodeJsRuntimeLogsV1ParamsPeriodN1w:
+		return true
+	case HostingGetNodeJsRuntimeLogsV1ParamsPeriodN3h:
+		return true
+	case HostingGetNodeJsRuntimeLogsV1ParamsPeriodN6h:
 		return true
 	default:
 		return false
@@ -26945,8 +26954,8 @@ type HostingGetNodeJSBuildLogsV1Params struct {
 
 // HostingGetNodeJsRuntimeLogsV1Params defines parameters for HostingGetNodeJsRuntimeLogsV1.
 type HostingGetNodeJsRuntimeLogsV1Params struct {
-	// Period Time window for the first fetch: `1h`, `1d`, `1w` or `1m`. Optional: when neither `period`
-	// nor `from_line` is sent, `1d` is used. Cannot be combined with `from_line`.
+	// Period Time window for the first fetch: `1h`, `3h`, `6h`, `12h`, `1d`, `1w` or `1m`. Optional: when
+	// neither `period` nor `from_line` is sent, `1d` is used. Cannot be combined with `from_line`.
 	Period *HostingGetNodeJsRuntimeLogsV1ParamsPeriod `form:"period,omitempty" json:"period,omitempty"`
 
 	// FromLine 1-based line of the log file to start from. For polling send `total_lines + 1` from the
@@ -35315,9 +35324,9 @@ type ClientInterface interface {
 	// HostingGetNodeJsRuntimeLogsV1 Get Node.js runtime logs
 	//
 	// Returns the Node.js application's runtime console log entries, oldest first, each with
-	// timestamp, level and message. On the first call optionally send `period` (`1h`, `1d`, `1w`
-	// or `1m`; the last day is returned when it is omitted), `levels` and `limit` (1-5000, default
-	// 1000); when more entries match than `limit`, the newest are kept.
+	// timestamp, level and message. On the first call optionally send `period` (`1h`, `3h`, `6h`,
+	// `12h`, `1d`, `1w` or `1m`; the last day is returned when it is omitted), `levels` and `limit`
+	// (1-5000, default 1000); when more entries match than `limit`, the newest are kept.
 	//
 	// To poll for new entries send `total_lines + 1` from the previous response as `from_line`
 	// and omit `period`; `period` and `from_line` cannot be combined. Lines that are not JSON
@@ -50899,9 +50908,9 @@ func (c *Client) HostingClearNodeJsRuntimeLogsV1(ctx context.Context, username U
 // HostingGetNodeJsRuntimeLogsV1 Get Node.js runtime logs
 //
 // Returns the Node.js application's runtime console log entries, oldest first, each with
-// timestamp, level and message. On the first call optionally send `period` (`1h`, `1d`, `1w`
-// or `1m`; the last day is returned when it is omitted), `levels` and `limit` (1-5000, default
-// 1000); when more entries match than `limit`, the newest are kept.
+// timestamp, level and message. On the first call optionally send `period` (`1h`, `3h`, `6h`,
+// `12h`, `1d`, `1w` or `1m`; the last day is returned when it is omitted), `levels` and `limit`
+// (1-5000, default 1000); when more entries match than `limit`, the newest are kept.
 //
 // To poll for new entries send `total_lines + 1` from the previous response as `from_line`
 // and omit `period`; `period` and `from_line` cannot be combined. Lines that are not JSON
@@ -95782,9 +95791,9 @@ type ClientWithResponsesInterface interface {
 	// HostingGetNodeJsRuntimeLogsV1WithResponse Get Node.js runtime logs
 	//
 	// Returns the Node.js application's runtime console log entries, oldest first, each with
-	// timestamp, level and message. On the first call optionally send `period` (`1h`, `1d`, `1w`
-	// or `1m`; the last day is returned when it is omitted), `levels` and `limit` (1-5000, default
-	// 1000); when more entries match than `limit`, the newest are kept.
+	// timestamp, level and message. On the first call optionally send `period` (`1h`, `3h`, `6h`,
+	// `12h`, `1d`, `1w` or `1m`; the last day is returned when it is omitted), `levels` and `limit`
+	// (1-5000, default 1000); when more entries match than `limit`, the newest are kept.
 	//
 	// To poll for new entries send `total_lines + 1` from the previous response as `from_line`
 	// and omit `period`; `period` and `from_line` cannot be combined. Lines that are not JSON
@@ -148143,9 +148152,9 @@ func (c *ClientWithResponses) HostingClearNodeJsRuntimeLogsV1WithResponse(ctx co
 // HostingGetNodeJsRuntimeLogsV1WithResponse Get Node.js runtime logs
 //
 // Returns the Node.js application's runtime console log entries, oldest first, each with
-// timestamp, level and message. On the first call optionally send `period` (`1h`, `1d`, `1w`
-// or `1m`; the last day is returned when it is omitted), `levels` and `limit` (1-5000, default
-// 1000); when more entries match than `limit`, the newest are kept.
+// timestamp, level and message. On the first call optionally send `period` (`1h`, `3h`, `6h`,
+// `12h`, `1d`, `1w` or `1m`; the last day is returned when it is omitted), `levels` and `limit`
+// (1-5000, default 1000); when more entries match than `limit`, the newest are kept.
 //
 // To poll for new entries send `total_lines + 1` from the previous response as `from_line`
 // and omit `period`; `period` and `from_line` cannot be combined. Lines that are not JSON
