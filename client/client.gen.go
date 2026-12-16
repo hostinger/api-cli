@@ -32393,6 +32393,10 @@ type ClientInterface interface {
 	// number or contact name before a deadline, after which the domain is suspended. The
 	// `contact_verification` field shows what needs verifying, its state and the deadline.
 	//
+	// Only domains registered at Hostinger are found here. A domain registered elsewhere, even one used
+	// by a Hostinger website or DNS zone, returns 404 `Domain is not registered at Hostinger`. Call
+	// `Get domain list` first to see which domains are in the portfolio.
+	//
 	// Use this endpoint to view comprehensive domain configuration and status.
 	//
 	// Corresponds with GET /api/domains/v1/portfolio/{domain} (the `DomainsGetDomainDetailsV1` operationId).
@@ -32486,6 +32490,10 @@ type ClientInterface interface {
 	// Retrieve renewal information for a specified domain, including its status, current
 	// expiration date, whether it can be renewed, whether it is in its grace or redemption period,
 	// and when each of those periods ends.
+	//
+	// Only domains registered at Hostinger have renewal information. A domain registered elsewhere,
+	// even one used by a Hostinger website or DNS zone, returns 404 `Domain is not registered at
+	// Hostinger`. Call `Get domain list` first to see which domains are in the portfolio.
 	//
 	// Use this endpoint to build renewal automation and expiry monitoring for a single domain.
 	//
@@ -45890,6 +45898,10 @@ func (c *Client) DomainsClaimFreeDomainV1(ctx context.Context, body DomainsClaim
 // number or contact name before a deadline, after which the domain is suspended. The
 // `contact_verification` field shows what needs verifying, its state and the deadline.
 //
+// Only domains registered at Hostinger are found here. A domain registered elsewhere, even one used
+// by a Hostinger website or DNS zone, returns 404 `Domain is not registered at Hostinger`. Call
+// `Get domain list` first to see which domains are in the portfolio.
+//
 // Use this endpoint to view comprehensive domain configuration and status.
 //
 // Corresponds with GET /api/domains/v1/portfolio/{domain} (the `DomainsGetDomainDetailsV1` operationId).
@@ -46063,6 +46075,10 @@ func (c *Client) DomainsEnablePrivacyProtectionV1(ctx context.Context, domain Do
 // Retrieve renewal information for a specified domain, including its status, current
 // expiration date, whether it can be renewed, whether it is in its grace or redemption period,
 // and when each of those periods ends.
+//
+// Only domains registered at Hostinger have renewal information. A domain registered elsewhere,
+// even one used by a Hostinger website or DNS zone, returns 404 `Domain is not registered at
+// Hostinger`. Call `Get domain list` first to see which domains are in the portfolio.
 //
 // Use this endpoint to build renewal automation and expiry monitoring for a single domain.
 //
@@ -93699,6 +93715,10 @@ type ClientWithResponsesInterface interface {
 	// number or contact name before a deadline, after which the domain is suspended. The
 	// `contact_verification` field shows what needs verifying, its state and the deadline.
 	//
+	// Only domains registered at Hostinger are found here. A domain registered elsewhere, even one used
+	// by a Hostinger website or DNS zone, returns 404 `Domain is not registered at Hostinger`. Call
+	// `Get domain list` first to see which domains are in the portfolio.
+	//
 	// Use this endpoint to view comprehensive domain configuration and status.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -93804,6 +93824,10 @@ type ClientWithResponsesInterface interface {
 	// Retrieve renewal information for a specified domain, including its status, current
 	// expiration date, whether it can be renewed, whether it is in its grace or redemption period,
 	// and when each of those periods ends.
+	//
+	// Only domains registered at Hostinger have renewal information. A domain registered elsewhere,
+	// even one used by a Hostinger website or DNS zone, returns 404 `Domain is not registered at
+	// Hostinger`. Call `Get domain list` first to see which domains are in the portfolio.
 	//
 	// Use this endpoint to build renewal automation and expiry monitoring for a single domain.
 	//
@@ -110546,6 +110570,8 @@ type DomainsGetDomainDetailsV1Response struct {
 	JSON200 *DomainsV1DomainDomainExtendedResource
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *CommonResponseErrorResponse
 }
@@ -110558,6 +110584,11 @@ func (r DomainsGetDomainDetailsV1Response) GetJSON200() *DomainsV1DomainDomainEx
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DomainsGetDomainDetailsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DomainsGetDomainDetailsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -110938,6 +110969,8 @@ type DomainsGetDomainRenewalInformationV1Response struct {
 	JSON200 *DomainsV1PortfolioRenewalRenewalInformationResource
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *CommonResponseErrorResponse
 }
@@ -110950,6 +110983,11 @@ func (r DomainsGetDomainRenewalInformationV1Response) GetJSON200() *DomainsV1Por
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DomainsGetDomainRenewalInformationV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DomainsGetDomainRenewalInformationV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
@@ -145467,6 +145505,10 @@ func (c *ClientWithResponses) DomainsClaimFreeDomainV1WithResponse(ctx context.C
 // number or contact name before a deadline, after which the domain is suspended. The
 // `contact_verification` field shows what needs verifying, its state and the deadline.
 //
+// Only domains registered at Hostinger are found here. A domain registered elsewhere, even one used
+// by a Hostinger website or DNS zone, returns 404 `Domain is not registered at Hostinger`. Call
+// `Get domain list` first to see which domains are in the portfolio.
+//
 // Use this endpoint to view comprehensive domain configuration and status.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -145620,6 +145662,10 @@ func (c *ClientWithResponses) DomainsEnablePrivacyProtectionV1WithResponse(ctx c
 // Retrieve renewal information for a specified domain, including its status, current
 // expiration date, whether it can be renewed, whether it is in its grace or redemption period,
 // and when each of those periods ends.
+//
+// Only domains registered at Hostinger have renewal information. A domain registered elsewhere,
+// even one used by a Hostinger website or DNS zone, returns 404 `Domain is not registered at
+// Hostinger`. Call `Get domain list` first to see which domains are in the portfolio.
 //
 // Use this endpoint to build renewal automation and expiry monitoring for a single domain.
 //
@@ -164871,6 +164917,13 @@ func ParseDomainsGetDomainDetailsV1Response(rsp *http.Response) (*DomainsGetDoma
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
@@ -165157,6 +165210,13 @@ func ParseDomainsGetDomainRenewalInformationV1Response(rsp *http.Response) (*Dom
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

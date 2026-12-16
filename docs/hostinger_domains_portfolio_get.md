@@ -14,6 +14,10 @@ After registration, the registry may require the owner contact to be verified by
 number or contact name before a deadline, after which the domain is suspended. The
 `contact_verification` field shows what needs verifying, its state and the deadline.
 
+Only domains registered at Hostinger are found here. A domain registered elsewhere, even one used
+by a Hostinger website or DNS zone, returns 404 `Domain is not registered at Hostinger`. Call
+`Get domain list` first to see which domains are in the portfolio.
+
 Use this endpoint to view comprehensive domain configuration and status.
 
 The domain can be given as [domain] or left out, in which case it comes from --domain, HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link` when that website's domain belongs to the account, default_domain in the config file, or a prompt when run in a terminal.

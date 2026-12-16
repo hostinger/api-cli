@@ -8,6 +8,10 @@ Retrieve renewal information for a specified domain, including its status, curre
 expiration date, whether it can be renewed, whether it is in its grace or redemption period,
 and when each of those periods ends.
 
+Only domains registered at Hostinger have renewal information. A domain registered elsewhere,
+even one used by a Hostinger website or DNS zone, returns 404 `Domain is not registered at
+Hostinger`. Call `Get domain list` first to see which domains are in the portfolio.
+
 Use this endpoint to build renewal automation and expiry monitoring for a single domain.
 
 The domain can be given as [domain] or left out, in which case it comes from --domain, HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link` when that website's domain belongs to the account, default_domain in the config file, or a prompt when run in a terminal.
