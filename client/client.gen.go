@@ -17899,6 +17899,11 @@ type HostingV1GitGitAutoDeploymentDetailsResource struct {
 	//
 	// Example: my-site
 	Repository string `json:"repository"`
+
+	// SourceDirectory Folder of the repository that was deployed; empty for the repository root
+	//
+	// Example: apps/site
+	SourceDirectory *string `json:"source_directory,omitempty"`
 }
 
 // HostingV1GitGitAutoDeploymentDetailsResource_Commit Pushed commit that triggered the deployment; null when saving the auto-deployment settings started it
@@ -17993,6 +17998,11 @@ type HostingV1GitGitAutoDeploymentSettingsResource struct {
 	//
 	// Example: my-site
 	Repository *string `json:"repository"`
+
+	// SourceDirectory Folder of the repository that is deployed. Empty means the repository root.
+	//
+	// Example: apps/site
+	SourceDirectory *string `json:"source_directory"`
 }
 
 // HostingV1GitGitCommitAuthorResource defines model for Hosting.V1.Git.GitCommitAuthorResource.
@@ -18195,6 +18205,13 @@ type HostingV1GitUpdateGitAutoDeploymentSettingsRequest struct {
 	//
 	// Example: my-site
 	Repository string `json:"repository"`
+
+	// SourceDirectory Folder of the repository to deploy instead of the whole repository. Empty or null deploys the
+	// repository root. When omitted, the current value is kept (the repository root for new
+	// settings). Not used for Node.js websites.
+	//
+	// Example: apps/site
+	SourceDirectory *string `json:"source_directory"`
 }
 
 // HostingV1GitWebsiteGitRepositoryCollection Array of [`Hosting.V1.Git.WebsiteGitRepositoryResource`](#model/hostingv1gitwebsitegitrepositoryresource)

@@ -64,6 +64,7 @@ func init() {
 	UpdateAutoDeploymentSettingsCmd.Flags().BoolP("is-enabled", "", true, "Whether pushes to the branch deploy automatically")
 	UpdateAutoDeploymentSettingsCmd.Flags().StringP("owner", "", "", "Repository owner login, as returned by `List Git installation repositories`. GitLab group paths use slashes.")
 	UpdateAutoDeploymentSettingsCmd.Flags().StringP("repository", "", "", "Repository name without the .git suffix")
+	UpdateAutoDeploymentSettingsCmd.Flags().StringP("source-directory", "", "", "Folder of the repository to deploy instead of the whole repository. Empty or null deploys the repository root. When omitted, the current value is kept (the repository root for new settings). Not used for Node.js websites.")
 	UpdateAutoDeploymentSettingsCmd.MarkFlagRequired("branch")
 	UpdateAutoDeploymentSettingsCmd.MarkFlagRequired("installation-uuid")
 	UpdateAutoDeploymentSettingsCmd.MarkFlagRequired("owner")
@@ -74,6 +75,7 @@ func init() {
 	UpdateAutoDeploymentSettingsCmd.RegisterFlagCompletionFunc("is-enabled", cobra.FixedCompletions([]cobra.Completion{"true", "false"}, cobra.ShellCompDirectiveNoFileComp))
 	UpdateAutoDeploymentSettingsCmd.RegisterFlagCompletionFunc("owner", cobra.NoFileCompletions)
 	UpdateAutoDeploymentSettingsCmd.RegisterFlagCompletionFunc("repository", cobra.NoFileCompletions)
+	UpdateAutoDeploymentSettingsCmd.RegisterFlagCompletionFunc("source-directory", cobra.NoFileCompletions)
 }
 
 func updateAutoDeploymentSettingsBody(cmd *cobra.Command) (map[string]any, error) {
@@ -94,5 +96,9 @@ func updateAutoDeploymentSettingsBody(cmd *cobra.Command) (map[string]any, error
 	body["owner"] = ownerVal
 	repositoryVal, _ := cmd.Flags().GetString("repository")
 	body["repository"] = repositoryVal
+	if cmd.Flags().Changed("source-directory") {
+		v, _ := cmd.Flags().GetString("source-directory")
+		body["source_directory"] = v
+	}
 	return body, nil
 }

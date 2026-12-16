@@ -39,6 +39,7 @@ hostinger hosting git update-auto-deployment-settings [domain] [flags]
       --is-enabled[=true|false]                    Whether pushes to the branch deploy automatically (default true)
       --owner List Git installation repositories   Repository owner login, as returned by List Git installation repositories. GitLab group paths use slashes.
       --repository string                          Repository name without the .git suffix
+      --source-directory string                    Folder of the repository to deploy instead of the whole repository. Empty or null deploys the repository root. When omitted, the current value is kept (the repository root for new settings). Not used for Node.js websites.
 ```
 
 ### Options inherited from parent commands
