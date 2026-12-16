@@ -31,4 +31,5 @@ hostinger mail orders [flags]
 * [hostinger mail](hostinger_mail.md)	 - Mail commands
 * [hostinger mail orders list](hostinger_mail_orders_list.md)	 - List orders
 * [hostinger mail orders plan](hostinger_mail_orders_plan.md)	 - Get order plan
+* [hostinger mail orders set-up-domain](hostinger_mail_orders_set-up-domain.md)	 - Set up order domain
 

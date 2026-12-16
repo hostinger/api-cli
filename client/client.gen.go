@@ -20210,6 +20210,48 @@ type MailV1CatchallsCatchallResource struct {
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
 
+// MailV1DomainsDomainOwnershipResource defines model for Mail.V1.Domains.DomainOwnershipResource.
+type MailV1DomainsDomainOwnershipResource struct {
+	// Domain Registrable domain the ownership check applies to. DNS records must be added to this domain.
+	//
+	// Example: example.com
+	Domain *string `json:"domain,omitempty"`
+
+	// IsVerified Whether the domain is in your account or its ownership has been proven
+	//
+	// Example: false
+	IsVerified *bool `json:"is_verified,omitempty"`
+
+	// Nameservers Nameservers that prove ownership when the domain is pointed to them, as an alternative to the TXT record. Empty when the domain is verified.
+	Nameservers *[]string `json:"nameservers,omitempty"`
+
+	// TxtRecord TXT record that proves ownership once added to the domain. Null when the domain is verified.
+	TxtRecord *MailV1DomainsDomainOwnershipResource_TxtRecord `json:"txt_record"`
+}
+
+// MailV1DomainsDomainOwnershipResource_TxtRecord TXT record that proves ownership once added to the domain. Null when the domain is verified.
+type MailV1DomainsDomainOwnershipResource_TxtRecord struct {
+	union json.RawMessage
+}
+
+// MailV1DomainsDomainOwnershipTxtRecordResource defines model for Mail.V1.Domains.DomainOwnershipTxtRecordResource.
+type MailV1DomainsDomainOwnershipTxtRecordResource struct {
+	// Name Record name (host)
+	//
+	// Example: @
+	Name *string `json:"name,omitempty"`
+
+	// Ttl Record TTL in seconds
+	//
+	// Example: 3600
+	Ttl *int `json:"ttl,omitempty"`
+
+	// Value Record value
+	//
+	// Example: 9be04b01e7c8cbd32713e5f91d4026d6
+	Value *string `json:"value,omitempty"`
+}
+
 // MailV1ForwardersForwarderCollection Array of [`Mail.V1.Forwarders.ForwarderResource`](#model/mailv1forwardersforwarderresource)
 type MailV1ForwardersForwarderCollection = []MailV1ForwardersForwarderResource
 
@@ -20826,6 +20868,14 @@ type MailV1SchemaCreateWebhookRequestSchemaEvents string
 // Example: active
 type MailV1SchemaCreateWebhookRequestSchemaStatus string
 
+// MailV1SchemaSetupOrderRequestSchema defines model for Mail.V1.Schema.SetupOrderRequestSchema.
+type MailV1SchemaSetupOrderRequestSchema struct {
+	// Domain Domain to attach to the order. Mailboxes of the order get addresses on this domain.
+	//
+	// Example: example.com
+	Domain string `json:"domain"`
+}
+
 // MailV1SchemaUpdateForwarderKeepCopyRequestSchema defines model for Mail.V1.Schema.UpdateForwarderKeepCopyRequestSchema.
 type MailV1SchemaUpdateForwarderKeepCopyRequestSchema struct {
 	// IsKeepCopyEnabled Whether to keep a copy of forwarded messages in the mailbox
@@ -20894,6 +20944,14 @@ type MailV1SchemaUpsertAutoreplyRequestSchema struct {
 	//
 	// Example: Out of office
 	Subject string `json:"subject"`
+}
+
+// MailV1SchemaVerifyDomainOwnershipRequestSchema defines model for Mail.V1.Schema.VerifyDomainOwnershipRequestSchema.
+type MailV1SchemaVerifyDomainOwnershipRequestSchema struct {
+	// Domain Domain to verify ownership of. A subdomain is resolved to its registrable domain.
+	//
+	// Example: example.com
+	Domain string `json:"domain"`
 }
 
 // MailV1WebhooksWebhookCollection Array of [`Mail.V1.Webhooks.WebhookResource`](#model/mailv1webhookswebhookresource)
@@ -28257,6 +28315,9 @@ type HostingUninstallWordPressThemesV2JSONRequestBody = WordPressV1ThemesUninsta
 // MailUpdateAutoreplyV1JSONRequestBody defines body for MailUpdateAutoreplyV1 for application/json ContentType.
 type MailUpdateAutoreplyV1JSONRequestBody = MailV1SchemaUpsertAutoreplyRequestSchema
 
+// MailVerifyMailDomainOwnershipV1JSONRequestBody defines body for MailVerifyMailDomainOwnershipV1 for application/json ContentType.
+type MailVerifyMailDomainOwnershipV1JSONRequestBody = MailV1SchemaVerifyDomainOwnershipRequestSchema
+
 // MailUpdateForwarderKeepCopySettingV1JSONRequestBody defines body for MailUpdateForwarderKeepCopySettingV1 for application/json ContentType.
 type MailUpdateForwarderKeepCopySettingV1JSONRequestBody = MailV1SchemaUpdateForwarderKeepCopyRequestSchema
 
@@ -28280,6 +28341,9 @@ type MailCreateAPITokenV1JSONRequestBody = MailV1SchemaCreateApiTokenRequestSche
 
 // MailCreateMailboxV1JSONRequestBody defines body for MailCreateMailboxV1 for application/json ContentType.
 type MailCreateMailboxV1JSONRequestBody = MailV1SchemaCreateMailboxRequestSchema
+
+// MailSetUpOrderDomainV1JSONRequestBody defines body for MailSetUpOrderDomainV1 for application/json ContentType.
+type MailSetUpOrderDomainV1JSONRequestBody = MailV1SchemaSetupOrderRequestSchema
 
 // MailUpdateWebhookV1JSONRequestBody defines body for MailUpdateWebhookV1 for application/json ContentType.
 type MailUpdateWebhookV1JSONRequestBody = MailV1SchemaUpdateWebhookRequestSchema
@@ -29517,6 +29581,42 @@ func (t HostingV1PhpUpdatePhpOptionsRequest_Options_AdditionalProperties) Marsha
 }
 
 func (t *HostingV1PhpUpdatePhpOptionsRequest_Options_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMailV1DomainsDomainOwnershipTxtRecordResource returns the union data inside the MailV1DomainsDomainOwnershipResource_TxtRecord as a MailV1DomainsDomainOwnershipTxtRecordResource
+func (t MailV1DomainsDomainOwnershipResource_TxtRecord) AsMailV1DomainsDomainOwnershipTxtRecordResource() (MailV1DomainsDomainOwnershipTxtRecordResource, error) {
+	var body MailV1DomainsDomainOwnershipTxtRecordResource
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMailV1DomainsDomainOwnershipTxtRecordResource overwrites any union data inside the MailV1DomainsDomainOwnershipResource_TxtRecord as the provided MailV1DomainsDomainOwnershipTxtRecordResource
+func (t *MailV1DomainsDomainOwnershipResource_TxtRecord) FromMailV1DomainsDomainOwnershipTxtRecordResource(v MailV1DomainsDomainOwnershipTxtRecordResource) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMailV1DomainsDomainOwnershipTxtRecordResource performs a merge with any union data inside the MailV1DomainsDomainOwnershipResource_TxtRecord, using the provided MailV1DomainsDomainOwnershipTxtRecordResource
+func (t *MailV1DomainsDomainOwnershipResource_TxtRecord) MergeMailV1DomainsDomainOwnershipTxtRecordResource(v MailV1DomainsDomainOwnershipTxtRecordResource) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t MailV1DomainsDomainOwnershipResource_TxtRecord) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *MailV1DomainsDomainOwnershipResource_TxtRecord) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -38178,6 +38278,46 @@ type ClientInterface interface {
 	// Corresponds with POST /api/mail/v1/catchalls/{catchallId}/confirmation/resend (the `MailResendCatchAllConfirmationV1` operationId).
 	MailResendCatchAllConfirmationV1(ctx context.Context, catchallId MailCatchallIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MailVerifyMailDomainOwnershipV1WithBody Verify mail domain ownership
+	//
+	// Check whether you own a domain before attaching it to a mail order, and get the
+	// DNS records that prove ownership when you do not own it yet.
+	//
+	// A domain registered in your Hostinger account, or one whose ownership was proven
+	// before, returns `is_verified: true` and needs nothing else. For any other domain
+	// the response has `is_verified: false` together with a TXT record and a list of
+	// nameservers: add the TXT record to the domain's DNS zone, or point the domain to
+	// the nameservers, then call this endpoint again. Each call re-checks the domain.
+	// DNS changes take time to propagate, so wait about a minute between calls.
+	//
+	// Once the domain is verified, attach it to the order with the set up order domain
+	// endpoint (`POST /api/mail/v1/orders/{orderId}/setup`).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/mail/v1/domains/verify-ownership (the `MailVerifyMailDomainOwnershipV1` operationId).
+	MailVerifyMailDomainOwnershipV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MailVerifyMailDomainOwnershipV1 Verify mail domain ownership
+	//
+	// Check whether you own a domain before attaching it to a mail order, and get the
+	// DNS records that prove ownership when you do not own it yet.
+	//
+	// A domain registered in your Hostinger account, or one whose ownership was proven
+	// before, returns `is_verified: true` and needs nothing else. For any other domain
+	// the response has `is_verified: false` together with a TXT record and a list of
+	// nameservers: add the TXT record to the domain's DNS zone, or point the domain to
+	// the nameservers, then call this endpoint again. Each call re-checks the domain.
+	// DNS changes take time to propagate, so wait about a minute between calls.
+	//
+	// Once the domain is verified, attach it to the order with the set up order domain
+	// endpoint (`POST /api/mail/v1/orders/{orderId}/setup`).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/mail/v1/domains/verify-ownership (the `MailVerifyMailDomainOwnershipV1` operationId).
+	MailVerifyMailDomainOwnershipV1(ctx context.Context, body MailVerifyMailDomainOwnershipV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// MailDeleteForwarderV1 Delete forwarder
 	//
 	// Delete a forwarder. The mailbox stops forwarding messages to the
@@ -38511,6 +38651,62 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/mail/v1/orders/{orderId}/plan (the `MailGetOrderPlanV1` operationId).
 	MailGetOrderPlanV1(ctx context.Context, orderId MailOrderIdPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MailSetUpOrderDomainV1WithBody Set up order domain
+	//
+	// Attach a domain to a mail order that is waiting for setup, which activates the
+	// order. A mail plan bought through the billing endpoints starts in the
+	// `pending_setup` status without a domain, and mailboxes cannot be created until
+	// this step is done.
+	//
+	// Find the order with the list orders endpoint (`GET /api/mail/v1/orders`) filtered
+	// by `status=pending_setup`; a newly purchased order can take a short while to
+	// appear. Once this call succeeds the order is `active` and mailboxes can be created
+	// with the create mailbox endpoint (`POST /api/mail/v1/orders/{orderId}/mailboxes`).
+	// The domain of an order cannot be changed through the API afterwards, so confirm
+	// the order and the domain with the user before calling this endpoint.
+	//
+	// The domain must be in your Hostinger account or have its ownership proven. A
+	// domain that is neither returns 422 with `ERR_DOMAIN_PENDING_VERIFICATION`: use
+	// the verify domain ownership endpoint (`POST /api/mail/v1/domains/verify-ownership`)
+	// to get the DNS records to add, then retry once the domain is verified.
+	//
+	// Returns 404 when the order does not exist or is not accessible to you, and 409
+	// when the order already has a domain (`ERR_ORDER_SETUP_ALREADY_COMPLETED`) or the
+	// domain is already used by another active email service (`ERR_ORDER_EXISTS`).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/mail/v1/orders/{orderId}/setup (the `MailSetUpOrderDomainV1` operationId).
+	MailSetUpOrderDomainV1WithBody(ctx context.Context, orderId MailOrderIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MailSetUpOrderDomainV1 Set up order domain
+	//
+	// Attach a domain to a mail order that is waiting for setup, which activates the
+	// order. A mail plan bought through the billing endpoints starts in the
+	// `pending_setup` status without a domain, and mailboxes cannot be created until
+	// this step is done.
+	//
+	// Find the order with the list orders endpoint (`GET /api/mail/v1/orders`) filtered
+	// by `status=pending_setup`; a newly purchased order can take a short while to
+	// appear. Once this call succeeds the order is `active` and mailboxes can be created
+	// with the create mailbox endpoint (`POST /api/mail/v1/orders/{orderId}/mailboxes`).
+	// The domain of an order cannot be changed through the API afterwards, so confirm
+	// the order and the domain with the user before calling this endpoint.
+	//
+	// The domain must be in your Hostinger account or have its ownership proven. A
+	// domain that is neither returns 422 with `ERR_DOMAIN_PENDING_VERIFICATION`: use
+	// the verify domain ownership endpoint (`POST /api/mail/v1/domains/verify-ownership`)
+	// to get the DNS records to add, then retry once the domain is verified.
+	//
+	// Returns 404 when the order does not exist or is not accessible to you, and 409
+	// when the order already has a domain (`ERR_ORDER_SETUP_ALREADY_COMPLETED`) or the
+	// domain is already used by another active email service (`ERR_ORDER_EXISTS`).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/mail/v1/orders/{orderId}/setup (the `MailSetUpOrderDomainV1` operationId).
+	MailSetUpOrderDomainV1(ctx context.Context, orderId MailOrderIdPath, body MailSetUpOrderDomainV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailListWebhooksV1 List webhooks
 	//
@@ -55387,6 +55583,66 @@ func (c *Client) MailResendCatchAllConfirmationV1(ctx context.Context, catchallI
 	return c.Client.Do(req)
 }
 
+// MailVerifyMailDomainOwnershipV1WithBody Verify mail domain ownership
+//
+// Check whether you own a domain before attaching it to a mail order, and get the
+// DNS records that prove ownership when you do not own it yet.
+//
+// A domain registered in your Hostinger account, or one whose ownership was proven
+// before, returns `is_verified: true` and needs nothing else. For any other domain
+// the response has `is_verified: false` together with a TXT record and a list of
+// nameservers: add the TXT record to the domain's DNS zone, or point the domain to
+// the nameservers, then call this endpoint again. Each call re-checks the domain.
+// DNS changes take time to propagate, so wait about a minute between calls.
+//
+// Once the domain is verified, attach it to the order with the set up order domain
+// endpoint (`POST /api/mail/v1/orders/{orderId}/setup`).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/mail/v1/domains/verify-ownership (the `MailVerifyMailDomainOwnershipV1` operationId).
+func (c *Client) MailVerifyMailDomainOwnershipV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMailVerifyMailDomainOwnershipV1RequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MailVerifyMailDomainOwnershipV1 Verify mail domain ownership
+//
+// Check whether you own a domain before attaching it to a mail order, and get the
+// DNS records that prove ownership when you do not own it yet.
+//
+// A domain registered in your Hostinger account, or one whose ownership was proven
+// before, returns `is_verified: true` and needs nothing else. For any other domain
+// the response has `is_verified: false` together with a TXT record and a list of
+// nameservers: add the TXT record to the domain's DNS zone, or point the domain to
+// the nameservers, then call this endpoint again. Each call re-checks the domain.
+// DNS changes take time to propagate, so wait about a minute between calls.
+//
+// Once the domain is verified, attach it to the order with the set up order domain
+// endpoint (`POST /api/mail/v1/orders/{orderId}/setup`).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/mail/v1/domains/verify-ownership (the `MailVerifyMailDomainOwnershipV1` operationId).
+func (c *Client) MailVerifyMailDomainOwnershipV1(ctx context.Context, body MailVerifyMailDomainOwnershipV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMailVerifyMailDomainOwnershipV1Request(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // MailDeleteForwarderV1 Delete forwarder
 //
 // Delete a forwarder. The mailbox stops forwarding messages to the
@@ -56031,6 +56287,82 @@ func (c *Client) MailCreateMailboxV1(ctx context.Context, orderId MailOrderIdPat
 // Corresponds with GET /api/mail/v1/orders/{orderId}/plan (the `MailGetOrderPlanV1` operationId).
 func (c *Client) MailGetOrderPlanV1(ctx context.Context, orderId MailOrderIdPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailGetOrderPlanV1Request(c.Server, orderId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MailSetUpOrderDomainV1WithBody Set up order domain
+//
+// Attach a domain to a mail order that is waiting for setup, which activates the
+// order. A mail plan bought through the billing endpoints starts in the
+// `pending_setup` status without a domain, and mailboxes cannot be created until
+// this step is done.
+//
+// Find the order with the list orders endpoint (`GET /api/mail/v1/orders`) filtered
+// by `status=pending_setup`; a newly purchased order can take a short while to
+// appear. Once this call succeeds the order is `active` and mailboxes can be created
+// with the create mailbox endpoint (`POST /api/mail/v1/orders/{orderId}/mailboxes`).
+// The domain of an order cannot be changed through the API afterwards, so confirm
+// the order and the domain with the user before calling this endpoint.
+//
+// The domain must be in your Hostinger account or have its ownership proven. A
+// domain that is neither returns 422 with `ERR_DOMAIN_PENDING_VERIFICATION`: use
+// the verify domain ownership endpoint (`POST /api/mail/v1/domains/verify-ownership`)
+// to get the DNS records to add, then retry once the domain is verified.
+//
+// Returns 404 when the order does not exist or is not accessible to you, and 409
+// when the order already has a domain (`ERR_ORDER_SETUP_ALREADY_COMPLETED`) or the
+// domain is already used by another active email service (`ERR_ORDER_EXISTS`).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/mail/v1/orders/{orderId}/setup (the `MailSetUpOrderDomainV1` operationId).
+func (c *Client) MailSetUpOrderDomainV1WithBody(ctx context.Context, orderId MailOrderIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMailSetUpOrderDomainV1RequestWithBody(c.Server, orderId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MailSetUpOrderDomainV1 Set up order domain
+//
+// Attach a domain to a mail order that is waiting for setup, which activates the
+// order. A mail plan bought through the billing endpoints starts in the
+// `pending_setup` status without a domain, and mailboxes cannot be created until
+// this step is done.
+//
+// Find the order with the list orders endpoint (`GET /api/mail/v1/orders`) filtered
+// by `status=pending_setup`; a newly purchased order can take a short while to
+// appear. Once this call succeeds the order is `active` and mailboxes can be created
+// with the create mailbox endpoint (`POST /api/mail/v1/orders/{orderId}/mailboxes`).
+// The domain of an order cannot be changed through the API afterwards, so confirm
+// the order and the domain with the user before calling this endpoint.
+//
+// The domain must be in your Hostinger account or have its ownership proven. A
+// domain that is neither returns 422 with `ERR_DOMAIN_PENDING_VERIFICATION`: use
+// the verify domain ownership endpoint (`POST /api/mail/v1/domains/verify-ownership`)
+// to get the DNS records to add, then retry once the domain is verified.
+//
+// Returns 404 when the order does not exist or is not accessible to you, and 409
+// when the order already has a domain (`ERR_ORDER_SETUP_ALREADY_COMPLETED`) or the
+// domain is already used by another active email service (`ERR_ORDER_EXISTS`).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/mail/v1/orders/{orderId}/setup (the `MailSetUpOrderDomainV1` operationId).
+func (c *Client) MailSetUpOrderDomainV1(ctx context.Context, orderId MailOrderIdPath, body MailSetUpOrderDomainV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMailSetUpOrderDomainV1Request(c.Server, orderId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -80173,6 +80505,46 @@ func NewMailResendCatchAllConfirmationV1Request(server string, catchallId MailCa
 	return req, nil
 }
 
+// NewMailVerifyMailDomainOwnershipV1Request calls the generic MailVerifyMailDomainOwnershipV1 builder with application/json body
+func NewMailVerifyMailDomainOwnershipV1Request(server string, body MailVerifyMailDomainOwnershipV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMailVerifyMailDomainOwnershipV1RequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewMailVerifyMailDomainOwnershipV1RequestWithBody constructs an http.Request for the MailVerifyMailDomainOwnershipV1 method, with any body, and a specified content type
+func NewMailVerifyMailDomainOwnershipV1RequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/mail/v1/domains/verify-ownership"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewMailDeleteForwarderV1Request constructs an http.Request for the MailDeleteForwarderV1 method
 func NewMailDeleteForwarderV1Request(server string, forwarderId MailForwarderIdPath) (*http.Request, error) {
 	var err error
@@ -81951,6 +82323,53 @@ func NewMailGetOrderPlanV1Request(server string, orderId MailOrderIdPath) (*http
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewMailSetUpOrderDomainV1Request calls the generic MailSetUpOrderDomainV1 builder with application/json body
+func NewMailSetUpOrderDomainV1Request(server string, orderId MailOrderIdPath, body MailSetUpOrderDomainV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMailSetUpOrderDomainV1RequestWithBody(server, orderId, "application/json", bodyReader)
+}
+
+// NewMailSetUpOrderDomainV1RequestWithBody constructs an http.Request for the MailSetUpOrderDomainV1 method, with any body, and a specified content type
+func NewMailSetUpOrderDomainV1RequestWithBody(server string, orderId MailOrderIdPath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "orderId", orderId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/mail/v1/orders/" + pathParam0 + "/setup"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -99178,6 +99597,46 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/mail/v1/catchalls/{catchallId}/confirmation/resend (the `MailResendCatchAllConfirmationV1` operationId).
 	MailResendCatchAllConfirmationV1WithResponse(ctx context.Context, catchallId MailCatchallIdPath, reqEditors ...RequestEditorFn) (*MailResendCatchAllConfirmationV1Response, error)
 
+	// MailVerifyMailDomainOwnershipV1WithBodyWithResponse Verify mail domain ownership
+	//
+	// Check whether you own a domain before attaching it to a mail order, and get the
+	// DNS records that prove ownership when you do not own it yet.
+	//
+	// A domain registered in your Hostinger account, or one whose ownership was proven
+	// before, returns `is_verified: true` and needs nothing else. For any other domain
+	// the response has `is_verified: false` together with a TXT record and a list of
+	// nameservers: add the TXT record to the domain's DNS zone, or point the domain to
+	// the nameservers, then call this endpoint again. Each call re-checks the domain.
+	// DNS changes take time to propagate, so wait about a minute between calls.
+	//
+	// Once the domain is verified, attach it to the order with the set up order domain
+	// endpoint (`POST /api/mail/v1/orders/{orderId}/setup`).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/mail/v1/domains/verify-ownership (the `MailVerifyMailDomainOwnershipV1` operationId).
+	MailVerifyMailDomainOwnershipV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailVerifyMailDomainOwnershipV1Response, error)
+
+	// MailVerifyMailDomainOwnershipV1WithResponse Verify mail domain ownership
+	//
+	// Check whether you own a domain before attaching it to a mail order, and get the
+	// DNS records that prove ownership when you do not own it yet.
+	//
+	// A domain registered in your Hostinger account, or one whose ownership was proven
+	// before, returns `is_verified: true` and needs nothing else. For any other domain
+	// the response has `is_verified: false` together with a TXT record and a list of
+	// nameservers: add the TXT record to the domain's DNS zone, or point the domain to
+	// the nameservers, then call this endpoint again. Each call re-checks the domain.
+	// DNS changes take time to propagate, so wait about a minute between calls.
+	//
+	// Once the domain is verified, attach it to the order with the set up order domain
+	// endpoint (`POST /api/mail/v1/orders/{orderId}/setup`).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/mail/v1/domains/verify-ownership (the `MailVerifyMailDomainOwnershipV1` operationId).
+	MailVerifyMailDomainOwnershipV1WithResponse(ctx context.Context, body MailVerifyMailDomainOwnershipV1JSONRequestBody, reqEditors ...RequestEditorFn) (*MailVerifyMailDomainOwnershipV1Response, error)
+
 	// MailDeleteForwarderV1WithResponse Delete forwarder
 	//
 	// Delete a forwarder. The mailbox stops forwarding messages to the
@@ -99543,6 +100002,62 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/mail/v1/orders/{orderId}/plan (the `MailGetOrderPlanV1` operationId).
 	MailGetOrderPlanV1WithResponse(ctx context.Context, orderId MailOrderIdPath, reqEditors ...RequestEditorFn) (*MailGetOrderPlanV1Response, error)
+
+	// MailSetUpOrderDomainV1WithBodyWithResponse Set up order domain
+	//
+	// Attach a domain to a mail order that is waiting for setup, which activates the
+	// order. A mail plan bought through the billing endpoints starts in the
+	// `pending_setup` status without a domain, and mailboxes cannot be created until
+	// this step is done.
+	//
+	// Find the order with the list orders endpoint (`GET /api/mail/v1/orders`) filtered
+	// by `status=pending_setup`; a newly purchased order can take a short while to
+	// appear. Once this call succeeds the order is `active` and mailboxes can be created
+	// with the create mailbox endpoint (`POST /api/mail/v1/orders/{orderId}/mailboxes`).
+	// The domain of an order cannot be changed through the API afterwards, so confirm
+	// the order and the domain with the user before calling this endpoint.
+	//
+	// The domain must be in your Hostinger account or have its ownership proven. A
+	// domain that is neither returns 422 with `ERR_DOMAIN_PENDING_VERIFICATION`: use
+	// the verify domain ownership endpoint (`POST /api/mail/v1/domains/verify-ownership`)
+	// to get the DNS records to add, then retry once the domain is verified.
+	//
+	// Returns 404 when the order does not exist or is not accessible to you, and 409
+	// when the order already has a domain (`ERR_ORDER_SETUP_ALREADY_COMPLETED`) or the
+	// domain is already used by another active email service (`ERR_ORDER_EXISTS`).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/mail/v1/orders/{orderId}/setup (the `MailSetUpOrderDomainV1` operationId).
+	MailSetUpOrderDomainV1WithBodyWithResponse(ctx context.Context, orderId MailOrderIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailSetUpOrderDomainV1Response, error)
+
+	// MailSetUpOrderDomainV1WithResponse Set up order domain
+	//
+	// Attach a domain to a mail order that is waiting for setup, which activates the
+	// order. A mail plan bought through the billing endpoints starts in the
+	// `pending_setup` status without a domain, and mailboxes cannot be created until
+	// this step is done.
+	//
+	// Find the order with the list orders endpoint (`GET /api/mail/v1/orders`) filtered
+	// by `status=pending_setup`; a newly purchased order can take a short while to
+	// appear. Once this call succeeds the order is `active` and mailboxes can be created
+	// with the create mailbox endpoint (`POST /api/mail/v1/orders/{orderId}/mailboxes`).
+	// The domain of an order cannot be changed through the API afterwards, so confirm
+	// the order and the domain with the user before calling this endpoint.
+	//
+	// The domain must be in your Hostinger account or have its ownership proven. A
+	// domain that is neither returns 422 with `ERR_DOMAIN_PENDING_VERIFICATION`: use
+	// the verify domain ownership endpoint (`POST /api/mail/v1/domains/verify-ownership`)
+	// to get the DNS records to add, then retry once the domain is verified.
+	//
+	// Returns 404 when the order does not exist or is not accessible to you, and 409
+	// when the order already has a domain (`ERR_ORDER_SETUP_ALREADY_COMPLETED`) or the
+	// domain is already used by another active email service (`ERR_ORDER_EXISTS`).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/mail/v1/orders/{orderId}/setup (the `MailSetUpOrderDomainV1` operationId).
+	MailSetUpOrderDomainV1WithResponse(ctx context.Context, orderId MailOrderIdPath, body MailSetUpOrderDomainV1JSONRequestBody, reqEditors ...RequestEditorFn) (*MailSetUpOrderDomainV1Response, error)
 
 	// MailListWebhooksV1WithResponse List webhooks
 	//
@@ -127362,6 +127877,75 @@ func (r MailResendCatchAllConfirmationV1Response) ContentType() string {
 	return ""
 }
 
+type MailVerifyMailDomainOwnershipV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MailV1DomainsDomainOwnershipResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MailVerifyMailDomainOwnershipV1Response) GetJSON200() *MailV1DomainsDomainOwnershipResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r MailVerifyMailDomainOwnershipV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r MailVerifyMailDomainOwnershipV1Response) GetJSON422() *CommonResponseErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r MailVerifyMailDomainOwnershipV1Response) GetJSON429() *CommonResponseErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r MailVerifyMailDomainOwnershipV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r MailVerifyMailDomainOwnershipV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MailVerifyMailDomainOwnershipV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MailVerifyMailDomainOwnershipV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MailVerifyMailDomainOwnershipV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type MailDeleteForwarderV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -129163,6 +129747,89 @@ func (r MailGetOrderPlanV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r MailGetOrderPlanV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MailSetUpOrderDomainV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MailSetUpOrderDomainV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r MailSetUpOrderDomainV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r MailSetUpOrderDomainV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r MailSetUpOrderDomainV1Response) GetJSON409() *CommonResponseErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r MailSetUpOrderDomainV1Response) GetJSON422() *CommonResponseErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r MailSetUpOrderDomainV1Response) GetJSON429() *CommonResponseErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r MailSetUpOrderDomainV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r MailSetUpOrderDomainV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MailSetUpOrderDomainV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MailSetUpOrderDomainV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MailSetUpOrderDomainV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -152755,6 +153422,58 @@ func (c *ClientWithResponses) MailResendCatchAllConfirmationV1WithResponse(ctx c
 	return ParseMailResendCatchAllConfirmationV1Response(rsp)
 }
 
+// MailVerifyMailDomainOwnershipV1WithBodyWithResponse Verify mail domain ownership
+//
+// Check whether you own a domain before attaching it to a mail order, and get the
+// DNS records that prove ownership when you do not own it yet.
+//
+// A domain registered in your Hostinger account, or one whose ownership was proven
+// before, returns `is_verified: true` and needs nothing else. For any other domain
+// the response has `is_verified: false` together with a TXT record and a list of
+// nameservers: add the TXT record to the domain's DNS zone, or point the domain to
+// the nameservers, then call this endpoint again. Each call re-checks the domain.
+// DNS changes take time to propagate, so wait about a minute between calls.
+//
+// Once the domain is verified, attach it to the order with the set up order domain
+// endpoint (`POST /api/mail/v1/orders/{orderId}/setup`).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/mail/v1/domains/verify-ownership (the `MailVerifyMailDomainOwnershipV1` operationId).
+func (c *ClientWithResponses) MailVerifyMailDomainOwnershipV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailVerifyMailDomainOwnershipV1Response, error) {
+	rsp, err := c.MailVerifyMailDomainOwnershipV1WithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMailVerifyMailDomainOwnershipV1Response(rsp)
+}
+
+// MailVerifyMailDomainOwnershipV1WithResponse Verify mail domain ownership
+//
+// Check whether you own a domain before attaching it to a mail order, and get the
+// DNS records that prove ownership when you do not own it yet.
+//
+// A domain registered in your Hostinger account, or one whose ownership was proven
+// before, returns `is_verified: true` and needs nothing else. For any other domain
+// the response has `is_verified: false` together with a TXT record and a list of
+// nameservers: add the TXT record to the domain's DNS zone, or point the domain to
+// the nameservers, then call this endpoint again. Each call re-checks the domain.
+// DNS changes take time to propagate, so wait about a minute between calls.
+//
+// Once the domain is verified, attach it to the order with the set up order domain
+// endpoint (`POST /api/mail/v1/orders/{orderId}/setup`).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/mail/v1/domains/verify-ownership (the `MailVerifyMailDomainOwnershipV1` operationId).
+func (c *ClientWithResponses) MailVerifyMailDomainOwnershipV1WithResponse(ctx context.Context, body MailVerifyMailDomainOwnershipV1JSONRequestBody, reqEditors ...RequestEditorFn) (*MailVerifyMailDomainOwnershipV1Response, error) {
+	rsp, err := c.MailVerifyMailDomainOwnershipV1(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMailVerifyMailDomainOwnershipV1Response(rsp)
+}
+
 // MailDeleteForwarderV1WithResponse Delete forwarder
 //
 // Delete a forwarder. The mailbox stops forwarding messages to the
@@ -153311,6 +154030,74 @@ func (c *ClientWithResponses) MailGetOrderPlanV1WithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseMailGetOrderPlanV1Response(rsp)
+}
+
+// MailSetUpOrderDomainV1WithBodyWithResponse Set up order domain
+//
+// Attach a domain to a mail order that is waiting for setup, which activates the
+// order. A mail plan bought through the billing endpoints starts in the
+// `pending_setup` status without a domain, and mailboxes cannot be created until
+// this step is done.
+//
+// Find the order with the list orders endpoint (`GET /api/mail/v1/orders`) filtered
+// by `status=pending_setup`; a newly purchased order can take a short while to
+// appear. Once this call succeeds the order is `active` and mailboxes can be created
+// with the create mailbox endpoint (`POST /api/mail/v1/orders/{orderId}/mailboxes`).
+// The domain of an order cannot be changed through the API afterwards, so confirm
+// the order and the domain with the user before calling this endpoint.
+//
+// The domain must be in your Hostinger account or have its ownership proven. A
+// domain that is neither returns 422 with `ERR_DOMAIN_PENDING_VERIFICATION`: use
+// the verify domain ownership endpoint (`POST /api/mail/v1/domains/verify-ownership`)
+// to get the DNS records to add, then retry once the domain is verified.
+//
+// Returns 404 when the order does not exist or is not accessible to you, and 409
+// when the order already has a domain (`ERR_ORDER_SETUP_ALREADY_COMPLETED`) or the
+// domain is already used by another active email service (`ERR_ORDER_EXISTS`).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/mail/v1/orders/{orderId}/setup (the `MailSetUpOrderDomainV1` operationId).
+func (c *ClientWithResponses) MailSetUpOrderDomainV1WithBodyWithResponse(ctx context.Context, orderId MailOrderIdPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailSetUpOrderDomainV1Response, error) {
+	rsp, err := c.MailSetUpOrderDomainV1WithBody(ctx, orderId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMailSetUpOrderDomainV1Response(rsp)
+}
+
+// MailSetUpOrderDomainV1WithResponse Set up order domain
+//
+// Attach a domain to a mail order that is waiting for setup, which activates the
+// order. A mail plan bought through the billing endpoints starts in the
+// `pending_setup` status without a domain, and mailboxes cannot be created until
+// this step is done.
+//
+// Find the order with the list orders endpoint (`GET /api/mail/v1/orders`) filtered
+// by `status=pending_setup`; a newly purchased order can take a short while to
+// appear. Once this call succeeds the order is `active` and mailboxes can be created
+// with the create mailbox endpoint (`POST /api/mail/v1/orders/{orderId}/mailboxes`).
+// The domain of an order cannot be changed through the API afterwards, so confirm
+// the order and the domain with the user before calling this endpoint.
+//
+// The domain must be in your Hostinger account or have its ownership proven. A
+// domain that is neither returns 422 with `ERR_DOMAIN_PENDING_VERIFICATION`: use
+// the verify domain ownership endpoint (`POST /api/mail/v1/domains/verify-ownership`)
+// to get the DNS records to add, then retry once the domain is verified.
+//
+// Returns 404 when the order does not exist or is not accessible to you, and 409
+// when the order already has a domain (`ERR_ORDER_SETUP_ALREADY_COMPLETED`) or the
+// domain is already used by another active email service (`ERR_ORDER_EXISTS`).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/mail/v1/orders/{orderId}/setup (the `MailSetUpOrderDomainV1` operationId).
+func (c *ClientWithResponses) MailSetUpOrderDomainV1WithResponse(ctx context.Context, orderId MailOrderIdPath, body MailSetUpOrderDomainV1JSONRequestBody, reqEditors ...RequestEditorFn) (*MailSetUpOrderDomainV1Response, error) {
+	rsp, err := c.MailSetUpOrderDomainV1(ctx, orderId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMailSetUpOrderDomainV1Response(rsp)
 }
 
 // MailListWebhooksV1WithResponse List webhooks
@@ -176990,6 +177777,60 @@ func ParseMailResendCatchAllConfirmationV1Response(rsp *http.Response) (*MailRes
 	return response, nil
 }
 
+// ParseMailVerifyMailDomainOwnershipV1Response parses an HTTP response from a MailVerifyMailDomainOwnershipV1WithResponse call
+func ParseMailVerifyMailDomainOwnershipV1Response(rsp *http.Response) (*MailVerifyMailDomainOwnershipV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MailVerifyMailDomainOwnershipV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MailV1DomainsDomainOwnershipResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseMailDeleteForwarderV1Response parses an HTTP response from a MailDeleteForwarderV1WithResponse call
 func ParseMailDeleteForwarderV1Response(rsp *http.Response) (*MailDeleteForwarderV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -178380,6 +179221,74 @@ func ParseMailGetOrderPlanV1Response(rsp *http.Response) (*MailGetOrderPlanV1Res
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMailSetUpOrderDomainV1Response parses an HTTP response from a MailSetUpOrderDomainV1WithResponse call
+func ParseMailSetUpOrderDomainV1Response(rsp *http.Response) (*MailSetUpOrderDomainV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MailSetUpOrderDomainV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

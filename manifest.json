@@ -2384,6 +2384,11 @@
     "method": "DELETE",
     "path": "/api/mail/v1/api-tokens/{tokenId}"
   },
+  "mail_setUpOrderDomainV1": {
+    "command": "hostinger mail orders set-up-domain",
+    "method": "POST",
+    "path": "/api/mail/v1/orders/{orderId}/setup"
+  },
   "mail_testWebhookV1": {
     "command": "hostinger mail webhooks test",
     "method": "POST",
@@ -2403,6 +2408,11 @@
     "command": "hostinger mail webhooks update",
     "method": "PATCH",
     "path": "/api/mail/v1/webhooks/{webhookId}"
+  },
+  "mail_verifyMailDomainOwnershipV1": {
+    "command": "hostinger mail domains verify-ownership",
+    "method": "POST",
+    "path": "/api/mail/v1/domains/verify-ownership"
   },
   "managed-apps_activateFirewallOnVirtualMachineV1": {
     "command": "hostinger managed-apps firewalls activate-on-virtual-machine",

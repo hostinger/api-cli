@@ -33,6 +33,7 @@ hostinger mail [flags]
 * [hostinger mail api-tokens](hostinger_mail_api-tokens.md)	 - API Tokens commands
 * [hostinger mail autoreplies](hostinger_mail_autoreplies.md)	 - Autoreplies commands
 * [hostinger mail catchalls](hostinger_mail_catchalls.md)	 - Catchalls commands
+* [hostinger mail domains](hostinger_mail_domains.md)	 - Domains commands
 * [hostinger mail forwarders](hostinger_mail_forwarders.md)	 - Forwarders commands
 * [hostinger mail logs](hostinger_mail_logs.md)	 - Logs commands
 * [hostinger mail mailboxes](hostinger_mail_mailboxes.md)	 - Mailboxes commands

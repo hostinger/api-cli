@@ -5,6 +5,7 @@ import (
 	"github.com/hostinger/api-cli/cmd/mail/api_tokens"
 	"github.com/hostinger/api-cli/cmd/mail/autoreplies"
 	"github.com/hostinger/api-cli/cmd/mail/catchalls"
+	"github.com/hostinger/api-cli/cmd/mail/domains"
 	"github.com/hostinger/api-cli/cmd/mail/forwarders"
 	"github.com/hostinger/api-cli/cmd/mail/logs"
 	"github.com/hostinger/api-cli/cmd/mail/mailboxes"
@@ -27,6 +28,7 @@ func init() {
 	GroupCmd.AddCommand(api_tokens.GroupCmd)
 	GroupCmd.AddCommand(autoreplies.GroupCmd)
 	GroupCmd.AddCommand(catchalls.GroupCmd)
+	GroupCmd.AddCommand(domains.GroupCmd)
 	GroupCmd.AddCommand(forwarders.GroupCmd)
 	GroupCmd.AddCommand(logs.GroupCmd)
 	GroupCmd.AddCommand(mailboxes.GroupCmd)
