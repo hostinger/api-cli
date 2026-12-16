@@ -12051,12 +12051,6 @@ type DomainAccessVerifierV2VerificationsActiveVerificationsCollection struct {
 	} `json:"data,omitempty"`
 }
 
-// DomainAccessVerifierV2VerificationsListRequest defines model for DomainAccessVerifier.V2.Verifications.ListRequest.
-type DomainAccessVerifierV2VerificationsListRequest struct {
-	// Domains The list of domains for which to get verification details for.
-	Domains []string `json:"domains"`
-}
-
 // DomainsV1AvailabilityAlternativeCollection Suggested domain names
 type DomainsV1AvailabilityAlternativeCollection = []string
 
@@ -27972,6 +27966,12 @@ type ReachListSegmentContactsV1Params struct {
 	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
 }
 
+// V2GetDomainVerificationsDIRECTParams defines parameters for V2GetDomainVerificationsDIRECT.
+type V2GetDomainVerificationsDIRECTParams struct {
+	// Domains Domains to get verification details for, e.g. `domains[]=example.com`.
+	Domains []string `form:"domains" json:"domains"`
+}
+
 // VPSGetFirewallListV1Params defines parameters for VPSGetFirewallListV1.
 type VPSGetFirewallListV1Params struct {
 	// Page Page number
@@ -28649,9 +28649,6 @@ type ReachDisconnectWordPressSiteV1JSONRequestBody = ReachV1WebsitesWordPressDis
 //
 // Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type ReachCreateANewContactSegmentV1JSONRequestBody = ReachV1ContactsSegmentsStoreRequest
-
-// V2GetDomainVerificationsDIRECTJSONRequestBody defines body for V2GetDomainVerificationsDIRECT for application/json ContentType.
-type V2GetDomainVerificationsDIRECTJSONRequestBody = DomainAccessVerifierV2VerificationsListRequest
 
 // VPSCreateNewFirewallV1JSONRequestBody defines body for VPSCreateNewFirewallV1 for application/json ContentType.
 type VPSCreateNewFirewallV1JSONRequestBody = VPSV1FirewallStoreRequest
@@ -41243,23 +41240,12 @@ type ClientInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ReachListSegmentContactsV1(ctx context.Context, segmentUuid SegmentUuid, params *ReachListSegmentContactsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// V2GetDomainVerificationsDIRECTWithBody Get domain verifications
-	//
-	// Retrieve a list of pending and completed domain verifications.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with GET /api/v2/direct/verifications/active (the `V2GetDomainVerificationsDIRECT` operationId).
-	V2GetDomainVerificationsDIRECTWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// V2GetDomainVerificationsDIRECT Get domain verifications
 	//
 	// Retrieve a list of pending and completed domain verifications.
 	//
-	// Takes a body of the `application/json` content type.
-	//
 	// Corresponds with GET /api/v2/direct/verifications/active (the `V2GetDomainVerificationsDIRECT` operationId).
-	V2GetDomainVerificationsDIRECT(ctx context.Context, body V2GetDomainVerificationsDIRECTJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	V2GetDomainVerificationsDIRECT(ctx context.Context, params *V2GetDomainVerificationsDIRECTParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// VPSGetDataCenterListV1 Get data center list
 	//
@@ -60723,34 +60709,13 @@ func (c *Client) ReachListSegmentContactsV1(ctx context.Context, segmentUuid Seg
 	return c.Client.Do(req)
 }
 
-// V2GetDomainVerificationsDIRECTWithBody Get domain verifications
-//
-// Retrieve a list of pending and completed domain verifications.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with GET /api/v2/direct/verifications/active (the `V2GetDomainVerificationsDIRECT` operationId).
-func (c *Client) V2GetDomainVerificationsDIRECTWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewV2GetDomainVerificationsDIRECTRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // V2GetDomainVerificationsDIRECT Get domain verifications
 //
 // Retrieve a list of pending and completed domain verifications.
 //
-// Takes a body of the `application/json` content type.
-//
 // Corresponds with GET /api/v2/direct/verifications/active (the `V2GetDomainVerificationsDIRECT` operationId).
-func (c *Client) V2GetDomainVerificationsDIRECT(ctx context.Context, body V2GetDomainVerificationsDIRECTJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewV2GetDomainVerificationsDIRECTRequest(c.Server, body)
+func (c *Client) V2GetDomainVerificationsDIRECT(ctx context.Context, params *V2GetDomainVerificationsDIRECTParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewV2GetDomainVerificationsDIRECTRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -88750,19 +88715,8 @@ func NewReachListSegmentContactsV1Request(server string, segmentUuid SegmentUuid
 	return req, nil
 }
 
-// NewV2GetDomainVerificationsDIRECTRequest calls the generic V2GetDomainVerificationsDIRECT builder with application/json body
-func NewV2GetDomainVerificationsDIRECTRequest(server string, body V2GetDomainVerificationsDIRECTJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewV2GetDomainVerificationsDIRECTRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewV2GetDomainVerificationsDIRECTRequestWithBody constructs an http.Request for the V2GetDomainVerificationsDIRECT method, with any body, and a specified content type
-func NewV2GetDomainVerificationsDIRECTRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+// NewV2GetDomainVerificationsDIRECTRequest constructs an http.Request for the V2GetDomainVerificationsDIRECT method
+func NewV2GetDomainVerificationsDIRECTRequest(server string, params *V2GetDomainVerificationsDIRECTParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -88780,12 +88734,37 @@ func NewV2GetDomainVerificationsDIRECTRequestWithBody(server string, contentType
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), body)
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Domains != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "domains", params.Domains, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -103121,23 +103100,14 @@ type ClientWithResponsesInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ReachListSegmentContactsV1WithResponse(ctx context.Context, segmentUuid SegmentUuid, params *ReachListSegmentContactsV1Params, reqEditors ...RequestEditorFn) (*ReachListSegmentContactsV1Response, error)
 
-	// V2GetDomainVerificationsDIRECTWithBodyWithResponse Get domain verifications
-	//
-	// Retrieve a list of pending and completed domain verifications.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/v2/direct/verifications/active (the `V2GetDomainVerificationsDIRECT` operationId).
-	V2GetDomainVerificationsDIRECTWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*V2GetDomainVerificationsDIRECTResponse, error)
-
 	// V2GetDomainVerificationsDIRECTWithResponse Get domain verifications
 	//
 	// Retrieve a list of pending and completed domain verifications.
 	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/v2/direct/verifications/active (the `V2GetDomainVerificationsDIRECT` operationId).
-	V2GetDomainVerificationsDIRECTWithResponse(ctx context.Context, body V2GetDomainVerificationsDIRECTJSONRequestBody, reqEditors ...RequestEditorFn) (*V2GetDomainVerificationsDIRECTResponse, error)
+	V2GetDomainVerificationsDIRECTWithResponse(ctx context.Context, params *V2GetDomainVerificationsDIRECTParams, reqEditors ...RequestEditorFn) (*V2GetDomainVerificationsDIRECTResponse, error)
 
 	// VPSGetDataCenterListV1WithResponse Get data center list
 	//
@@ -158514,30 +158484,15 @@ func (c *ClientWithResponses) ReachListSegmentContactsV1WithResponse(ctx context
 	return ParseReachListSegmentContactsV1Response(rsp)
 }
 
-// V2GetDomainVerificationsDIRECTWithBodyWithResponse Get domain verifications
-//
-// Retrieve a list of pending and completed domain verifications.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/v2/direct/verifications/active (the `V2GetDomainVerificationsDIRECT` operationId).
-func (c *ClientWithResponses) V2GetDomainVerificationsDIRECTWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*V2GetDomainVerificationsDIRECTResponse, error) {
-	rsp, err := c.V2GetDomainVerificationsDIRECTWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseV2GetDomainVerificationsDIRECTResponse(rsp)
-}
-
 // V2GetDomainVerificationsDIRECTWithResponse Get domain verifications
 //
 // Retrieve a list of pending and completed domain verifications.
 //
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+// Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/v2/direct/verifications/active (the `V2GetDomainVerificationsDIRECT` operationId).
-func (c *ClientWithResponses) V2GetDomainVerificationsDIRECTWithResponse(ctx context.Context, body V2GetDomainVerificationsDIRECTJSONRequestBody, reqEditors ...RequestEditorFn) (*V2GetDomainVerificationsDIRECTResponse, error) {
-	rsp, err := c.V2GetDomainVerificationsDIRECT(ctx, body, reqEditors...)
+func (c *ClientWithResponses) V2GetDomainVerificationsDIRECTWithResponse(ctx context.Context, params *V2GetDomainVerificationsDIRECTParams, reqEditors ...RequestEditorFn) (*V2GetDomainVerificationsDIRECTResponse, error) {
+	rsp, err := c.V2GetDomainVerificationsDIRECT(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}

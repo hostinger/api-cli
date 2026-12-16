@@ -19,8 +19,8 @@ hostinger domains verifications direct [flags]
 ### Options
 
 ```
-      --domains strings     The list of domains for which to get verification details for.
-  -h, --help[=true|false]   help for direct
+      --domains domains[]=example.com   Domains to get verification details for, e.g. domains[]=example.com.
+  -h, --help[=true|false]               help for direct
 ```
 
 ### Options inherited from parent commands
