@@ -31643,6 +31643,9 @@ type ClientInterface interface {
 	// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 	// and DMARC), because they would block the new mail setup.
 	//
+	// The domain must have a DNS zone at Hostinger. If it has none, for example because its DNS is hosted
+	// by another provider, the response is `404` and nothing changes.
+	//
 	// To change one existing value, use the update one DNS record endpoint. To remove one, use the
 	// delete DNS records endpoint with `content`.
 	//
@@ -31667,6 +31670,9 @@ type ClientInterface interface {
 	// Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
 	// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 	// and DMARC), because they would block the new mail setup.
+	//
+	// The domain must have a DNS zone at Hostinger. If it has none, for example because its DNS is hosted
+	// by another provider, the response is `404` and nothing changes.
 	//
 	// To change one existing value, use the update one DNS record endpoint. To remove one, use the
 	// delete DNS records endpoint with `content`.
@@ -44698,6 +44704,9 @@ func (c *Client) DNSUpdateOneDNSRecordV1(ctx context.Context, domain Domain, bod
 // the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 // and DMARC), because they would block the new mail setup.
 //
+// The domain must have a DNS zone at Hostinger. If it has none, for example because its DNS is hosted
+// by another provider, the response is `404` and nothing changes.
+//
 // To change one existing value, use the update one DNS record endpoint. To remove one, use the
 // delete DNS records endpoint with `content`.
 //
@@ -44732,6 +44741,9 @@ func (c *Client) DNSAddDNSRecordV1WithBody(ctx context.Context, domain Domain, c
 // Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
 // the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 // and DMARC), because they would block the new mail setup.
+//
+// The domain must have a DNS zone at Hostinger. If it has none, for example because its DNS is hosted
+// by another provider, the response is `404` and nothing changes.
 //
 // To change one existing value, use the update one DNS record endpoint. To remove one, use the
 // delete DNS records endpoint with `content`.
@@ -92939,6 +92951,9 @@ type ClientWithResponsesInterface interface {
 	// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 	// and DMARC), because they would block the new mail setup.
 	//
+	// The domain must have a DNS zone at Hostinger. If it has none, for example because its DNS is hosted
+	// by another provider, the response is `404` and nothing changes.
+	//
 	// To change one existing value, use the update one DNS record endpoint. To remove one, use the
 	// delete DNS records endpoint with `content`.
 	//
@@ -92963,6 +92978,9 @@ type ClientWithResponsesInterface interface {
 	// Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
 	// the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 	// and DMARC), because they would block the new mail setup.
+	//
+	// The domain must have a DNS zone at Hostinger. If it has none, for example because its DNS is hosted
+	// by another provider, the response is `404` and nothing changes.
 	//
 	// To change one existing value, use the update one DNS record endpoint. To remove one, use the
 	// delete DNS records endpoint with `content`.
@@ -108842,6 +108860,8 @@ type DNSAddDNSRecordV1Response struct {
 	JSON200 *CommonSuccessEmptyResource
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *CommonResponseUnprocessableContentResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -108856,6 +108876,11 @@ func (r DNSAddDNSRecordV1Response) GetJSON200() *CommonSuccessEmptyResource {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r DNSAddDNSRecordV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DNSAddDNSRecordV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -144459,6 +144484,9 @@ func (c *ClientWithResponses) DNSUpdateOneDNSRecordV1WithResponse(ctx context.Co
 // the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 // and DMARC), because they would block the new mail setup.
 //
+// The domain must have a DNS zone at Hostinger. If it has none, for example because its DNS is hosted
+// by another provider, the response is `404` and nothing changes.
+//
 // To change one existing value, use the update one DNS record endpoint. To remove one, use the
 // delete DNS records endpoint with `content`.
 //
@@ -144489,6 +144517,9 @@ func (c *ClientWithResponses) DNSAddDNSRecordV1WithBodyWithResponse(ctx context.
 // Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
 // the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 // and DMARC), because they would block the new mail setup.
+//
+// The domain must have a DNS zone at Hostinger. If it has none, for example because its DNS is hosted
+// by another provider, the response is `404` and nothing changes.
 //
 // To change one existing value, use the update one DNS record endpoint. To remove one, use the
 // delete DNS records endpoint with `content`.
@@ -163623,6 +163654,13 @@ func ParseDNSAddDNSRecordV1Response(rsp *http.Response) (*DNSAddDNSRecordV1Respo
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest CommonResponseUnprocessableContentResponse
