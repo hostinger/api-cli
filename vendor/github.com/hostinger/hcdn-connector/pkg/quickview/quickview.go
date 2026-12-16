@@ -3,7 +3,8 @@
 // link in a box, and a status line with a pulsing dot while it is live.
 //
 // The view redraws the lines below the logo in place. Anything else printed
-// while it runs must go through [View.LogWriter], which prints above them.
+// while it runs must go through [View.LogWriter], which prints above them;
+// check a tall block, such as a QR code, against [View.Room] first.
 // Use it only when [Supported] reports true; pipes, logs and JSON output
 // should keep plain lines.
 //
@@ -100,7 +101,7 @@ type View struct {
 }
 
 // New returns a view that writes to out. The terminal size comes from out
-// when it is an *os.File; otherwise the view assumes 80 columns.
+// when it is an *os.File; otherwise the view assumes 80x24.
 func New(out io.Writer, o Options) *View {
 	size := func() (int, int) { return 80, 24 }
 	if f, ok := out.(*os.File); ok {
@@ -227,6 +228,32 @@ func (v *View) LogWriter(w io.Writer) io.Writer {
 	})
 }
 
+// Room is the space above the view for a block printed through LogWriter,
+// such as a QR code: the terminal's width, of which a block should leave
+// the last column free as the view does, and the rows it can take while it
+// and the whole view below it stay on the screen. That holds until more is
+// printed through LogWriter, or the terminal gets shorter or narrower.
+//
+// Before Ready, which grows the view, rows is the most it can be once the
+// link shows, so a caller can skip asking for a block that can never fit.
+func (v *View) Room() (cols, rows int) {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+	cols, rows = v.size()
+	now := v.now()
+	view := v
+	if v.tunnel == nil {
+		// The smallest view Ready can draw: no account line.
+		view = &View{size: v.size, now: v.now, loc: v.loc,
+			steps: v.steps, tunnel: &connector.QuickTunnel{}, reachable: true}
+	}
+	// Count the box and the status at their tallest: a wider terminal
+	// brings the full box back, and a pause adds a status row. The cursor
+	// waits on the line below the view, which takes a row too.
+	n := len(view.lines(now)) + boxRows - len(view.box()) + statusRows - len(view.status(now, 0)) + 1
+	return cols, max(0, rows-n)
+}
+
 type writerFunc func([]byte) (int, error)
 
 func (f writerFunc) Write(p []byte) (int, error) { return f(p) }
@@ -309,6 +336,9 @@ const (
 	titleEnded = " Link closed "
 )
 
+// boxRows is the rows box takes when the link fits in the frame.
+const boxRows = 5
+
 // box is the link in a frame, crossed out once the tunnel ends.
 func (v *View) box() []line {
 	url := termsafe.String(v.tunnel.URL)
@@ -367,6 +397,9 @@ func pulse(t time.Duration) float64 {
 	const period = 1600 * time.Millisecond
 	return (1 - math.Cos(2*math.Pi*float64(t%period)/float64(period))) / 2
 }
+
+// statusRows is the most rows status takes.
+const statusRows = 2
 
 func (v *View) status(now time.Time, t time.Duration) []line {
 	gray := v.pal.fg(colGray)

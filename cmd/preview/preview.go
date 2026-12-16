@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"math"
 	"net"
 	"net/url"
 	"os"
@@ -62,6 +63,12 @@ the URL is printed early with a note that it may answer 530 for a few seconds, a
 steps and redraws in place. Piped output, --json, --no-input, CI, AI agents (AI_AGENT or
 CLAUDECODE set) and NO_COLOR keep plain lines.
 
+At a terminal, a QR code of the Preview's short link shows once it answers, for a
+phone camera to open it. --no-qr, --json, piped output, --no-input, CI, AI agents,
+TERM=dumb and terminals too narrow for it leave it out, as do terminals too short
+to show it above the live view (80x24 among them), and so does a Preview the
+service gives no short link; with NO_COLOR it is drawn in the terminal's own colours.
+
 hPanel's Previews page can deploy the folder a Preview runs in, as ` + "`hostinger up`" + ` would:
 a folder linked to a website (by an earlier up or ` + "`hostinger link`" + `) goes to that website,
 and a Node.js project not linked to one goes to the website picked in hPanel, and is
@@ -111,6 +118,7 @@ type options struct {
 	noOwner      bool
 	ttl          string
 	noRemote     bool
+	noQR         bool
 }
 
 var flags options
@@ -122,6 +130,7 @@ func init() {
 	f.BoolVar(&flags.json, "json", false, "Print one JSON object per event on stdout")
 	f.StringVar(&flags.ttl, "ttl", "24h", "How long the Preview lasts, from 1h to 7d (e.g. 90m, 12h, 3d)")
 	f.BoolVar(&flags.noRemote, "no-remote-deploy", false, "Never deploy this folder when asked from hPanel")
+	f.BoolVar(&flags.noQR, "no-qr", false, "Do not print a QR code of the Preview's short link")
 
 	f.StringSliceVar(&flags.bootstrap, "bootstrap", nil, "Tunnel endpoints to connect to (comma separated)")
 	f.StringVar(&flags.serverCAFile, "server-ca-file", "", "CA bundle that signs the tunnel endpoints' certificates")
@@ -222,8 +231,9 @@ func runPreview(cmd *cobra.Command, args []string) error {
 	// A person at a terminal gets the live view. CI, --no-input and AI agents
 	// keep plain lines: agents often have a pseudo-terminal, and a view that
 	// redraws for the whole Preview only fills their transcript.
+	person := !jsonOut && interactive(cmd) && !brand.AgentShell()
 	var view *quickview.View
-	if !jsonOut && interactive(cmd) && !brand.AgentShell() {
+	if person {
 		view = newView(cmd.OutOrStdout(), quickview.Options{Target: target, Detected: detected})
 	}
 	if detected && !jsonOut && view == nil {
@@ -235,6 +245,12 @@ func runPreview(cmd *cobra.Command, args []string) error {
 	}
 	if view == nil {
 		warn(stderr)
+	}
+	// The same people get the QR code, in plain lines too, as long as stdout
+	// is a terminal other than TERM=dumb: NO_COLOR keeps it, in the
+	// terminal's own colours.
+	if person && !o.noQR {
+		p.qrRoom = qrRoomFor(cmd.OutOrStdout(), view)
 	}
 
 	// A Preview needs an account. Sign in first: the connector's owner ticket
@@ -257,7 +273,7 @@ func runPreview(cmd *cobra.Command, args []string) error {
 		// --verbose request lines print above the view too.
 		api.SetDiagnostics(logOut)
 		defer api.SetDiagnostics(nil)
-		// Below the logo, where the view cannot push them off screen.
+		// Below the logo and above the view, which never draws over them.
 		warn(logOut)
 	}
 	qo := connector.QuickOptions{
@@ -273,6 +289,10 @@ func runPreview(cmd *cobra.Command, args []string) error {
 		OnReady:      p.ready,
 		OnReachable:  p.reachable,
 		OnPause:      p.paused,
+	}
+	// A short link is asked for only when a QR code of it can fit.
+	if p.qrRoom != nil {
+		qo.OnShortURL = p.shortLink
 	}
 	if rd != nil {
 		rd.attach(&qo, DefaultOwnerOptions(o.noOwner))
@@ -390,6 +410,49 @@ func parseTTL(raw string) (time.Duration, error) {
 	}
 	return d, nil
 }
+
+// newQR returns the width of w when w is a terminal that can draw a QR
+// code, or nil; tests replace it. Above the live view, the view's own room
+// gives the width instead.
+var newQR = func(w io.Writer) func() int {
+	f, ok := w.(*os.File)
+	if !ok || !term.IsTerminal(int(f.Fd())) || os.Getenv("TERM") == "dumb" {
+		return nil
+	}
+	return func() int { return brand.Width(f) }
+}
+
+// qrRoomFor returns the room for the QR code of the short link on w: above
+// view when it runs, else in plain lines of any height. It returns nil when
+// w is no terminal that can draw one, or when not even the smallest code
+// can fit there, so that no short link is asked for.
+func qrRoomFor(w io.Writer, view *quickview.View) func() (cols, rows int) {
+	width := newQR(w)
+	if width == nil {
+		return nil
+	}
+	if view == nil {
+		if !qrMayFit(width(), math.MaxInt) {
+			return nil
+		}
+		return func() (int, int) { return width(), math.MaxInt }
+	}
+	room := func() (int, int) { return viewRoom(view) }
+	// A short link comes only to a Preview with an owner, and the view
+	// shows its account line once ready: the room reported before then
+	// does not count that row.
+	if cols, rows := room(); !qrMayFit(cols, rows-accountRows) {
+		return nil
+	}
+	return room
+}
+
+// viewRoom is the room above the live view for the QR code, as
+// quickview.View.Room reports it; tests replace it.
+var viewRoom = (*quickview.View).Room
+
+// accountRows is the row the live view's account line takes once ready.
+const accountRows = 1
 
 // formatJSON reports an explicit --format json, which selects JSON lines as
 // --json does. A configured default format does not: it is for API output.

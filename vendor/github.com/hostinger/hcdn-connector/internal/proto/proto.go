@@ -55,6 +55,7 @@ const (
 	HdrEdgeFeatures   = "Hcdn-Edge-Features"
 	HdrVisibleScope   = "Hcdn-Visible-Scope"
 	HdrAppMeta        = "Hcdn-App-Meta"
+	HdrShortURL       = "Hcdn-Short-Url"
 	HdrControlPrefix  = "Hcdn-"
 	HdrXControlPrefix = "X-Hcdn-"
 
@@ -130,6 +131,16 @@ const (
 
 	// ErrRefused is the hcdn-error of a refusal without a valid reason.
 	ErrRefused = "refused"
+)
+
+// Short link (docs/protocol.md section 10).
+const (
+	// FeatureShort in hcdn-features: the connector reads hcdn-short-url on
+	// the visible request. Only a connector whose caller asks sends it.
+	FeatureShort = "short"
+
+	// ShortCodeLen is the length of the code in hcdn-short-url.
+	ShortCodeLen = 8
 )
 
 // Owner ticket (docs/protocol.md section 9). The whoami owner.mode values that

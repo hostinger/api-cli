@@ -168,6 +168,11 @@ public https URL until you press Ctrl+C or its time runs out. Without a port it 
 for a dev server on the usual ports (5173, 3000, 4321, 8080, 8000, 5000, 4200, 8888).
 In a terminal it shows a live view that redraws in place. Piped output, `--json`,
 `--no-input`, `CI`, AI agents (`AI_AGENT` set, or a shell of Claude Code, Cursor, Gemini CLI or Codex) and `NO_COLOR` keep plain lines.
+Once the Preview answers, a terminal also shows a QR code of its short link for a phone
+camera to open (with `NO_COLOR`, in the terminal's own colours). `--no-qr`, `--json`, piped
+output, `--no-input`, `CI`, AI agents, `TERM=dumb`, a terminal too narrow for it, one too
+short to show it above the live view (80x24 among them) and a Preview with no short link
+leave it out.
 
 ```
 hostinger preview                                  # find the dev server and share it

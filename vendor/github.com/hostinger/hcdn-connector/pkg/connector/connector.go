@@ -154,6 +154,9 @@ type Options struct {
 	// OnCommand handles the commands the edge relays and adds command to
 	// hcdn-features. nil: no command feature, so the edge sends none.
 	OnCommand CommandFunc
+	// shortLink asks the edge for a short link (QuickOptions.OnShortURL);
+	// the edge gives one to quick tunnels only.
+	shortLink bool
 }
 
 // MaxAppMetaBytes caps Options.AppMeta and QuickOptions.AppMeta.
@@ -281,7 +284,8 @@ func New(o Options) (*Connector, error) {
 		Config: cfg, Creds: cs, Dialer: d, Discovery: disc, Handler: ingress.NewHandler(table, cfg.TunnelID, log, m),
 		Metrics: m, Log: log, Version: version, ConnectorID: o.ConnectorID, Errors: ring,
 		DrainTimeout: o.DrainTimeout, RevokedHint: revokedHint,
-		Caller: h2srv.Caller{OwnerTicket: o.Owner.Ticket, OwnerAbsent: o.Owner.Absent, AppMeta: o.AppMeta, OnCommand: o.OnCommand},
+		Caller: h2srv.Caller{OwnerTicket: o.Owner.Ticket, OwnerAbsent: o.Owner.Absent, AppMeta: o.AppMeta, OnCommand: o.OnCommand,
+			Short: o.shortLink},
 		Exit: func(code int) {
 			log.Error("exiting", "code", code)
 			if o.OnExit != nil {

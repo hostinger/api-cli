@@ -36,6 +36,7 @@ type reachLatch struct {
 	visible  *Reach        // first visible signal
 	plain    *Reach        // first ready session on an edge without the feature
 	featured *Reach        // first ready session on an edge with the feature
+	short    string        // first valid short link, from any session's visible
 	changed  chan struct{} // closed and replaced on every first event
 }
 
@@ -48,6 +49,21 @@ func (l *reachLatch) set(slot **Reach, r Reach) {
 		return
 	}
 	*slot = &r
+	l.wakeLocked()
+}
+
+// setShort keeps the first short link ("": none).
+func (l *reachLatch) setShort(short string) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if short == "" || l.short != "" {
+		return
+	}
+	l.short = short
+	l.wakeLocked()
+}
+
+func (l *reachLatch) wakeLocked() {
 	close(l.changed)
 	l.changed = make(chan struct{})
 }
@@ -62,9 +78,31 @@ func (m *Manager) noteHello(pop string, h h2srv.Hello) {
 	}
 }
 
-// noteVisible records an edge's visible signal.
+// noteVisible records an edge's visible signal and its short link.
 func (m *Manager) noteVisible(pop string, v h2srv.Visible) {
+	m.reach.setShort(v.ShortURL)
 	m.reach.set(&m.reach.visible, Reach{Scope: v.Scope, Pop: pop, EdgeNode: v.EdgeNode, At: v.At})
+}
+
+// WaitShortURL returns the first valid short link any session's edge sent
+// (h2srv.Caller.Short), at once when it has one, or blocks until one comes;
+// it returns ctx.Err() when ctx ends first. It works before Run.
+func (m *Manager) WaitShortURL(ctx context.Context) (string, error) {
+	m.Init()
+	l := m.reach
+	for {
+		l.mu.Lock()
+		short, ch := l.short, l.changed
+		l.mu.Unlock()
+		if short != "" {
+			return short, nil
+		}
+		select {
+		case <-ch:
+		case <-ctx.Done():
+			return "", ctx.Err()
+		}
+	}
 }
 
 // WaitReachable blocks until the tunnel is reachable, at the first of: a

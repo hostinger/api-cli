@@ -175,9 +175,11 @@ type printer struct {
 	stdout    io.Writer
 	stderr    io.Writer
 	json      bool
-	view      *quickview.View // set once the live view runs; nil: plain lines
-	log       io.Writer       // lines besides the Preview's own: stderr, or above the live view
-	bold      bool            // emphasise the URL (a terminal with styling on)
+	view      *quickview.View         // set once the live view runs; nil: plain lines
+	log       io.Writer               // lines besides the Preview's own: stderr, or above the live view
+	bold      bool                    // emphasise the URL and colour the QR code (a terminal with styling on)
+	qrRoom    func() (cols, rows int) // the room for the QR code of the short link; nil: no QR code
+	qrDone    bool                    // the QR code is out, or was left out
 	target    string
 	now       func() time.Time
 	loc       *time.Location
@@ -273,6 +275,30 @@ func (p *printer) reachable(connector.QuickTunnel) {
 		return
 	}
 	fmt.Fprintln(p.stdout, "Preview ready.")
+}
+
+// shortLink prints the QR code of the Preview's short link once, for a
+// phone camera to open the Preview. The connector passes the link only once
+// the Preview answers, after the details: a phone that opened it earlier
+// could get the 530 page. Without a short link there is no QR code. It is
+// black on white with styling on, and in the terminal's own colours without.
+// Above the live view its heading is left out when only the code fits, and
+// the code too when the view would push it off the top of the screen.
+func (p *printer) shortLink(shortURL string) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if p.qrRoom == nil || p.qrDone {
+		return
+	}
+	p.qrDone = true
+	w := p.stdout
+	if p.view != nil {
+		w = p.view.LogWriter(w)
+	}
+	cols, rows := p.qrRoom()
+	if b := qrBlock(shortURL, p.bold, cols, rows); b != "" {
+		_, _ = io.WriteString(w, b)
+	}
 }
 
 func (p *printer) paused(q connector.QuickPause) {

@@ -37,6 +37,12 @@ the URL is printed early with a note that it may answer 530 for a few seconds, a
 steps and redraws in place. Piped output, --json, --no-input, CI, AI agents (AI_AGENT or
 CLAUDECODE set) and NO_COLOR keep plain lines.
 
+At a terminal, a QR code of the Preview's short link shows once it answers, for a
+phone camera to open it. --no-qr, --json, piped output, --no-input, CI, AI agents,
+TERM=dumb and terminals too narrow for it leave it out, as do terminals too short
+to show it above the live view (80x24 among them), and so does a Preview the
+service gives no short link; with NO_COLOR it is drawn in the terminal's own colours.
+
 hPanel's Previews page can deploy the folder a Preview runs in, as `hostinger up` would:
 a folder linked to a website (by an earlier up or `hostinger link`) goes to that website,
 and a Node.js project not linked to one goes to the website picked in hPanel, and is
@@ -78,6 +84,7 @@ hostinger preview [port] [flags]
   -h, --help[=true|false]               help for preview
       --host-header string              Host header sent to the server (default: the Preview's host name; prefer allowing .hostingerpreview.com in the dev server)
       --json[=true|false]               Print one JSON object per event on stdout
+      --no-qr[=true|false]              Do not print a QR code of the Preview's short link
       --no-remote-deploy[=true|false]   Never deploy this folder when asked from hPanel
       --ttl string                      How long the Preview lasts, from 1h to 7d (e.g. 90m, 12h, 3d) (default "24h")
       --url string                      Share this origin instead of a local port, e.g. http://192.168.1.20:8080 (http or https)
