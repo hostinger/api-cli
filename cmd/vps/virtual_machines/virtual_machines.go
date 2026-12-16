@@ -14,11 +14,13 @@ var GroupCmd = &cobra.Command{
 }
 
 func init() {
+	GroupCmd.AddCommand(CpuUsageProcessSnapshotsCmd)
 	GroupCmd.AddCommand(GetCmd)
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(MetricsCmd)
 	GroupCmd.AddCommand(PurchaseCmd)
 	GroupCmd.AddCommand(RecreateCmd)
+	GroupCmd.AddCommand(RemoveCpuLimitCmd)
 	GroupCmd.AddCommand(ResetHostnameCmd)
 	GroupCmd.AddCommand(RestartCmd)
 	GroupCmd.AddCommand(SetHostnameCmd)

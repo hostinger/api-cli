@@ -6833,6 +6833,24 @@ func (e VPSV1ActionActionResourceState) Valid() bool {
 	}
 }
 
+// Defines values for VPSV1ActionOngoingActionResourceActionsLock.
+const (
+	VPSV1ActionOngoingActionResourceActionsLockLocked   VPSV1ActionOngoingActionResourceActionsLock = "locked"
+	VPSV1ActionOngoingActionResourceActionsLockUnlocked VPSV1ActionOngoingActionResourceActionsLock = "unlocked"
+)
+
+// Valid indicates whether the value is a known member of the VPSV1ActionOngoingActionResourceActionsLock enum.
+func (e VPSV1ActionOngoingActionResourceActionsLock) Valid() bool {
+	switch e {
+	case VPSV1ActionOngoingActionResourceActionsLockLocked:
+		return true
+	case VPSV1ActionOngoingActionResourceActionsLockUnlocked:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for VPSV1DockerManagerContainerPortResourceProtocol.
 const (
 	VPSV1DockerManagerContainerPortResourceProtocolTcp VPSV1DockerManagerContainerPortResourceProtocol = "tcp"
@@ -24324,6 +24342,45 @@ type VPSV1ActionActionResource struct {
 // Example: success
 type VPSV1ActionActionResourceState string
 
+// VPSV1ActionOngoingActionDetailsResource defines model for VPS.V1.Action.OngoingActionDetailsResource.
+type VPSV1ActionOngoingActionDetailsResource struct {
+	// Action Action name
+	//
+	// Example: ct_backup_create
+	Action *string `json:"action,omitempty"`
+
+	// Name Readable action name
+	//
+	// Example: Create backup action
+	Name *string `json:"name,omitempty"`
+
+	// Time Estimated total duration of the action in seconds
+	//
+	// Example: 600
+	Time *int `json:"time,omitempty"`
+}
+
+// VPSV1ActionOngoingActionResource defines model for VPS.V1.Action.OngoingActionResource.
+type VPSV1ActionOngoingActionResource struct {
+	// ActionsLock Whether new actions are blocked (`locked`) or can be started (`unlocked`)
+	//
+	// Example: unlocked
+	ActionsLock *VPSV1ActionOngoingActionResourceActionsLock `json:"actions_lock,omitempty"`
+
+	// Data Action currently running on the virtual machine, `null` when no action is running
+	Data *VPSV1ActionOngoingActionResource_Data `json:"data"`
+}
+
+// VPSV1ActionOngoingActionResourceActionsLock Whether new actions are blocked (`locked`) or can be started (`unlocked`)
+//
+// Example: unlocked
+type VPSV1ActionOngoingActionResourceActionsLock string
+
+// VPSV1ActionOngoingActionResource_Data Action currently running on the virtual machine, `null` when no action is running
+type VPSV1ActionOngoingActionResource_Data struct {
+	union json.RawMessage
+}
+
 // VPSV1BackupBackupCollection Array of [`VPS.V1.Backup.BackupResource`](#model/vpsv1backupbackupresource)
 type VPSV1BackupBackupCollection = []VPSV1BackupBackupResource
 
@@ -24351,6 +24408,27 @@ type VPSV1BackupBackupResource struct {
 	//
 	// Example: 15240192
 	Size *int `json:"size,omitempty"`
+}
+
+// VPSV1CpuUsageProcessCpuUsageProcessCollection Array of [`VPS.V1.CpuUsageProcess.CpuUsageProcessResource`](#model/vpsv1cpuusageprocesscpuusageprocessresource)
+type VPSV1CpuUsageProcessCpuUsageProcessCollection = []VPSV1CpuUsageProcessCpuUsageProcessResource
+
+// VPSV1CpuUsageProcessCpuUsageProcessResource defines model for VPS.V1.CpuUsageProcess.CpuUsageProcessResource.
+type VPSV1CpuUsageProcessCpuUsageProcessResource struct {
+	// Command Process command line, truncated when long
+	//
+	// Example: /usr/bin/php /var/www/html/artisan queue:work
+	Command *string `json:"command,omitempty"`
+
+	// CreatedAt When the snapshot was recorded (minute precision). Processes sharing this value belong to the same snapshot.
+	//
+	// Example: 2025-02-27T11:54:00Z
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// Percentage CPU usage of the process in percent when the snapshot was recorded
+	//
+	// Example: 87.5
+	Percentage *float32 `json:"percentage,omitempty"`
 }
 
 // VPSV1DataCenterDataCenterCollection Array of [`VPS.V1.DataCenter.DataCenterResource`](#model/vpsv1datacenterdatacenterresource)
@@ -29981,6 +30059,42 @@ func (t ReachV1ContactsSegmentsStoreRequest_Conditions_Value) MarshalJSON() ([]b
 }
 
 func (t *ReachV1ContactsSegmentsStoreRequest_Conditions_Value) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsVPSV1ActionOngoingActionDetailsResource returns the union data inside the VPSV1ActionOngoingActionResource_Data as a VPSV1ActionOngoingActionDetailsResource
+func (t VPSV1ActionOngoingActionResource_Data) AsVPSV1ActionOngoingActionDetailsResource() (VPSV1ActionOngoingActionDetailsResource, error) {
+	var body VPSV1ActionOngoingActionDetailsResource
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVPSV1ActionOngoingActionDetailsResource overwrites any union data inside the VPSV1ActionOngoingActionResource_Data as the provided VPSV1ActionOngoingActionDetailsResource
+func (t *VPSV1ActionOngoingActionResource_Data) FromVPSV1ActionOngoingActionDetailsResource(v VPSV1ActionOngoingActionDetailsResource) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeVPSV1ActionOngoingActionDetailsResource performs a merge with any union data inside the VPSV1ActionOngoingActionResource_Data, using the provided VPSV1ActionOngoingActionDetailsResource
+func (t *VPSV1ActionOngoingActionResource_Data) MergeVPSV1ActionOngoingActionDetailsResource(v VPSV1ActionOngoingActionDetailsResource) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t VPSV1ActionOngoingActionResource_Data) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *VPSV1ActionOngoingActionResource_Data) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -41716,6 +41830,40 @@ type ClientInterface interface {
 	// Corresponds with POST /api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore (the `VPSRestoreBackupV1` operationId).
 	VPSRestoreBackupV1(ctx context.Context, virtualMachineId VirtualMachineId, backupId BackupId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// VPSRemoveCPULimitV1 Remove CPU limit
+	//
+	// Remove the CPU limit (throttling) applied to a specified virtual machine after sustained high CPU usage.
+	//
+	// Only one manual removal is allowed per 7 days per virtual machine. Once that quota is used, the
+	// limit is lifted automatically after CPU usage stays well below the limit; no exact time can be given.
+	//
+	// Use this endpoint to restore full CPU performance after fixing what caused the high CPU usage.
+	//
+	// 400 `[VPS:2057]`: no CPU limit is applied to the virtual machine.
+	// 400 `[VPS:2006]`: the manual removal was already used in the last 7 days.
+	//
+	// Corresponds with DELETE /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-limit (the `VPSRemoveCPULimitV1` operationId).
+	VPSRemoveCPULimitV1(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// VPSGetCPUUsageProcessSnapshotsV1 Get CPU usage process snapshots
+	//
+	// Retrieve the processes recorded when a specified virtual machine reached high CPU usage.
+	//
+	// Returns up to 3 latest snapshots from the last 30 days, newest first. A snapshot is recorded
+	// when the virtual machine hits high CPU usage (CPU limit applied, or the virtual machine stopped
+	// or suspended for CPU overuse). Processes of one snapshot share the same `created_at` and are
+	// ordered by CPU usage, highest first.
+	//
+	// This is not live `ps` output, and long command lines are truncated. An empty list means no
+	// snapshot was recorded in the last 30 days.
+	//
+	// Use this endpoint to find which processes caused a CPU limit.
+	//
+	// 400 `[VPS:2012]`: process snapshots are temporarily unavailable, retry later.
+	//
+	// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-usage-processes (the `VPSGetCPUUsageProcessSnapshotsV1` operationId).
+	VPSGetCPUUsageProcessSnapshotsV1(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// VPSGetProjectListV1 Get project list
 	//
 	// Retrieves a list of all Docker Compose projects currently deployed on the virtual machine.
@@ -41980,6 +42128,19 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/vps/v1/virtual-machines/{virtualMachineId}/nameservers (the `VPSSetNameserversV1` operationId).
 	VPSSetNameserversV1(ctx context.Context, virtualMachineId VirtualMachineId, body VPSSetNameserversV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// VPSGetOngoingActionV1 Get ongoing action
+	//
+	// Retrieve the action currently running on a specified virtual machine and whether new actions are locked.
+	//
+	// `data` is `null` when no action is running. `actions_lock` is `locked` while the virtual machine
+	// cannot accept a new action.
+	//
+	// Use this endpoint before starting a new action, or while waiting for one to finish
+	// (backups, restores, recreate, etc.).
+	//
+	// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/ongoing-action (the `VPSGetOngoingActionV1` operationId).
+	VPSGetOngoingActionV1(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// VPSSetPanelPasswordV1WithBody Set panel password
 	//
@@ -61570,6 +61731,60 @@ func (c *Client) VPSRestoreBackupV1(ctx context.Context, virtualMachineId Virtua
 	return c.Client.Do(req)
 }
 
+// VPSRemoveCPULimitV1 Remove CPU limit
+//
+// Remove the CPU limit (throttling) applied to a specified virtual machine after sustained high CPU usage.
+//
+// Only one manual removal is allowed per 7 days per virtual machine. Once that quota is used, the
+// limit is lifted automatically after CPU usage stays well below the limit; no exact time can be given.
+//
+// Use this endpoint to restore full CPU performance after fixing what caused the high CPU usage.
+//
+// 400 `[VPS:2057]`: no CPU limit is applied to the virtual machine.
+// 400 `[VPS:2006]`: the manual removal was already used in the last 7 days.
+//
+// Corresponds with DELETE /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-limit (the `VPSRemoveCPULimitV1` operationId).
+func (c *Client) VPSRemoveCPULimitV1(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVPSRemoveCPULimitV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// VPSGetCPUUsageProcessSnapshotsV1 Get CPU usage process snapshots
+//
+// Retrieve the processes recorded when a specified virtual machine reached high CPU usage.
+//
+// Returns up to 3 latest snapshots from the last 30 days, newest first. A snapshot is recorded
+// when the virtual machine hits high CPU usage (CPU limit applied, or the virtual machine stopped
+// or suspended for CPU overuse). Processes of one snapshot share the same `created_at` and are
+// ordered by CPU usage, highest first.
+//
+// This is not live `ps` output, and long command lines are truncated. An empty list means no
+// snapshot was recorded in the last 30 days.
+//
+// Use this endpoint to find which processes caused a CPU limit.
+//
+// 400 `[VPS:2012]`: process snapshots are temporarily unavailable, retry later.
+//
+// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-usage-processes (the `VPSGetCPUUsageProcessSnapshotsV1` operationId).
+func (c *Client) VPSGetCPUUsageProcessSnapshotsV1(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVPSGetCPUUsageProcessSnapshotsV1Request(c.Server, virtualMachineId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // VPSGetProjectListV1 Get project list
 //
 // Retrieves a list of all Docker Compose projects currently deployed on the virtual machine.
@@ -62015,6 +62230,29 @@ func (c *Client) VPSSetNameserversV1WithBody(ctx context.Context, virtualMachine
 // Corresponds with PUT /api/vps/v1/virtual-machines/{virtualMachineId}/nameservers (the `VPSSetNameserversV1` operationId).
 func (c *Client) VPSSetNameserversV1(ctx context.Context, virtualMachineId VirtualMachineId, body VPSSetNameserversV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewVPSSetNameserversV1Request(c.Server, virtualMachineId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// VPSGetOngoingActionV1 Get ongoing action
+//
+// Retrieve the action currently running on a specified virtual machine and whether new actions are locked.
+//
+// `data` is `null` when no action is running. `actions_lock` is `locked` while the virtual machine
+// cannot accept a new action.
+//
+// Use this endpoint before starting a new action, or while waiting for one to finish
+// (backups, restores, recreate, etc.).
+//
+// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/ongoing-action (the `VPSGetOngoingActionV1` operationId).
+func (c *Client) VPSGetOngoingActionV1(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVPSGetOngoingActionV1Request(c.Server, virtualMachineId)
 	if err != nil {
 		return nil, err
 	}
@@ -90007,6 +90245,74 @@ func NewVPSRestoreBackupV1Request(server string, virtualMachineId VirtualMachine
 	return req, nil
 }
 
+// NewVPSRemoveCPULimitV1Request constructs an http.Request for the VPSRemoveCPULimitV1 method
+func NewVPSRemoveCPULimitV1Request(server string, virtualMachineId VirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/vps/v1/virtual-machines/" + pathParam0 + "/cpu-limit"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewVPSGetCPUUsageProcessSnapshotsV1Request constructs an http.Request for the VPSGetCPUUsageProcessSnapshotsV1 method
+func NewVPSGetCPUUsageProcessSnapshotsV1Request(server string, virtualMachineId VirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/vps/v1/virtual-machines/" + pathParam0 + "/cpu-usage-processes"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewVPSGetProjectListV1Request constructs an http.Request for the VPSGetProjectListV1 method
 func NewVPSGetProjectListV1Request(server string, virtualMachineId VirtualMachineId) (*http.Request, error) {
 	var err error
@@ -90642,6 +90948,40 @@ func NewVPSSetNameserversV1RequestWithBody(server string, virtualMachineId Virtu
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewVPSGetOngoingActionV1Request constructs an http.Request for the VPSGetOngoingActionV1 method
+func NewVPSGetOngoingActionV1Request(server string, virtualMachineId VirtualMachineId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/vps/v1/virtual-machines/" + pathParam0 + "/ongoing-action"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -103622,6 +103962,44 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore (the `VPSRestoreBackupV1` operationId).
 	VPSRestoreBackupV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, backupId BackupId, reqEditors ...RequestEditorFn) (*VPSRestoreBackupV1Response, error)
 
+	// VPSRemoveCPULimitV1WithResponse Remove CPU limit
+	//
+	// Remove the CPU limit (throttling) applied to a specified virtual machine after sustained high CPU usage.
+	//
+	// Only one manual removal is allowed per 7 days per virtual machine. Once that quota is used, the
+	// limit is lifted automatically after CPU usage stays well below the limit; no exact time can be given.
+	//
+	// Use this endpoint to restore full CPU performance after fixing what caused the high CPU usage.
+	//
+	// 400 `[VPS:2057]`: no CPU limit is applied to the virtual machine.
+	// 400 `[VPS:2006]`: the manual removal was already used in the last 7 days.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-limit (the `VPSRemoveCPULimitV1` operationId).
+	VPSRemoveCPULimitV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*VPSRemoveCPULimitV1Response, error)
+
+	// VPSGetCPUUsageProcessSnapshotsV1WithResponse Get CPU usage process snapshots
+	//
+	// Retrieve the processes recorded when a specified virtual machine reached high CPU usage.
+	//
+	// Returns up to 3 latest snapshots from the last 30 days, newest first. A snapshot is recorded
+	// when the virtual machine hits high CPU usage (CPU limit applied, or the virtual machine stopped
+	// or suspended for CPU overuse). Processes of one snapshot share the same `created_at` and are
+	// ordered by CPU usage, highest first.
+	//
+	// This is not live `ps` output, and long command lines are truncated. An empty list means no
+	// snapshot was recorded in the last 30 days.
+	//
+	// Use this endpoint to find which processes caused a CPU limit.
+	//
+	// 400 `[VPS:2012]`: process snapshots are temporarily unavailable, retry later.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-usage-processes (the `VPSGetCPUUsageProcessSnapshotsV1` operationId).
+	VPSGetCPUUsageProcessSnapshotsV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*VPSGetCPUUsageProcessSnapshotsV1Response, error)
+
 	// VPSGetProjectListV1WithResponse Get project list
 	//
 	// Retrieves a list of all Docker Compose projects currently deployed on the virtual machine.
@@ -103912,6 +104290,21 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/vps/v1/virtual-machines/{virtualMachineId}/nameservers (the `VPSSetNameserversV1` operationId).
 	VPSSetNameserversV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, body VPSSetNameserversV1JSONRequestBody, reqEditors ...RequestEditorFn) (*VPSSetNameserversV1Response, error)
+
+	// VPSGetOngoingActionV1WithResponse Get ongoing action
+	//
+	// Retrieve the action currently running on a specified virtual machine and whether new actions are locked.
+	//
+	// `data` is `null` when no action is running. `actions_lock` is `locked` while the virtual machine
+	// cannot accept a new action.
+	//
+	// Use this endpoint before starting a new action, or while waiting for one to finish
+	// (backups, restores, recreate, etc.).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/ongoing-action (the `VPSGetOngoingActionV1` operationId).
+	VPSGetOngoingActionV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*VPSGetOngoingActionV1Response, error)
 
 	// VPSSetPanelPasswordV1WithBodyWithResponse Set panel password
 	//
@@ -140312,6 +140705,130 @@ func (r VPSRestoreBackupV1Response) ContentType() string {
 	return ""
 }
 
+type VPSRemoveCPULimitV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r VPSRemoveCPULimitV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r VPSRemoveCPULimitV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r VPSRemoveCPULimitV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r VPSRemoveCPULimitV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r VPSRemoveCPULimitV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r VPSRemoveCPULimitV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r VPSRemoveCPULimitV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r VPSRemoveCPULimitV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type VPSGetCPUUsageProcessSnapshotsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VPSV1CpuUsageProcessCpuUsageProcessCollection
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *CommonResponseErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r VPSGetCPUUsageProcessSnapshotsV1Response) GetJSON200() *VPSV1CpuUsageProcessCpuUsageProcessCollection {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r VPSGetCPUUsageProcessSnapshotsV1Response) GetJSON400() *CommonResponseErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r VPSGetCPUUsageProcessSnapshotsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r VPSGetCPUUsageProcessSnapshotsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r VPSGetCPUUsageProcessSnapshotsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r VPSGetCPUUsageProcessSnapshotsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r VPSGetCPUUsageProcessSnapshotsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r VPSGetCPUUsageProcessSnapshotsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type VPSGetProjectListV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -141291,6 +141808,61 @@ func (r VPSSetNameserversV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r VPSSetNameserversV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type VPSGetOngoingActionV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VPSV1ActionOngoingActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r VPSGetOngoingActionV1Response) GetJSON200() *VPSV1ActionOngoingActionResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r VPSGetOngoingActionV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r VPSGetOngoingActionV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r VPSGetOngoingActionV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r VPSGetOngoingActionV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r VPSGetOngoingActionV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r VPSGetOngoingActionV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -159239,6 +159811,56 @@ func (c *ClientWithResponses) VPSRestoreBackupV1WithResponse(ctx context.Context
 	return ParseVPSRestoreBackupV1Response(rsp)
 }
 
+// VPSRemoveCPULimitV1WithResponse Remove CPU limit
+//
+// Remove the CPU limit (throttling) applied to a specified virtual machine after sustained high CPU usage.
+//
+// Only one manual removal is allowed per 7 days per virtual machine. Once that quota is used, the
+// limit is lifted automatically after CPU usage stays well below the limit; no exact time can be given.
+//
+// Use this endpoint to restore full CPU performance after fixing what caused the high CPU usage.
+//
+// 400 `[VPS:2057]`: no CPU limit is applied to the virtual machine.
+// 400 `[VPS:2006]`: the manual removal was already used in the last 7 days.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-limit (the `VPSRemoveCPULimitV1` operationId).
+func (c *ClientWithResponses) VPSRemoveCPULimitV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*VPSRemoveCPULimitV1Response, error) {
+	rsp, err := c.VPSRemoveCPULimitV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVPSRemoveCPULimitV1Response(rsp)
+}
+
+// VPSGetCPUUsageProcessSnapshotsV1WithResponse Get CPU usage process snapshots
+//
+// Retrieve the processes recorded when a specified virtual machine reached high CPU usage.
+//
+// Returns up to 3 latest snapshots from the last 30 days, newest first. A snapshot is recorded
+// when the virtual machine hits high CPU usage (CPU limit applied, or the virtual machine stopped
+// or suspended for CPU overuse). Processes of one snapshot share the same `created_at` and are
+// ordered by CPU usage, highest first.
+//
+// This is not live `ps` output, and long command lines are truncated. An empty list means no
+// snapshot was recorded in the last 30 days.
+//
+// Use this endpoint to find which processes caused a CPU limit.
+//
+// 400 `[VPS:2012]`: process snapshots are temporarily unavailable, retry later.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-usage-processes (the `VPSGetCPUUsageProcessSnapshotsV1` operationId).
+func (c *ClientWithResponses) VPSGetCPUUsageProcessSnapshotsV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*VPSGetCPUUsageProcessSnapshotsV1Response, error) {
+	rsp, err := c.VPSGetCPUUsageProcessSnapshotsV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVPSGetCPUUsageProcessSnapshotsV1Response(rsp)
+}
+
 // VPSGetProjectListV1WithResponse Get project list
 //
 // Retrieves a list of all Docker Compose projects currently deployed on the virtual machine.
@@ -159642,6 +160264,27 @@ func (c *ClientWithResponses) VPSSetNameserversV1WithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseVPSSetNameserversV1Response(rsp)
+}
+
+// VPSGetOngoingActionV1WithResponse Get ongoing action
+//
+// Retrieve the action currently running on a specified virtual machine and whether new actions are locked.
+//
+// `data` is `null` when no action is running. `actions_lock` is `locked` while the virtual machine
+// cannot accept a new action.
+//
+// Use this endpoint before starting a new action, or while waiting for one to finish
+// (backups, restores, recreate, etc.).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/ongoing-action (the `VPSGetOngoingActionV1` operationId).
+func (c *ClientWithResponses) VPSGetOngoingActionV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, reqEditors ...RequestEditorFn) (*VPSGetOngoingActionV1Response, error) {
+	rsp, err := c.VPSGetOngoingActionV1(ctx, virtualMachineId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVPSGetOngoingActionV1Response(rsp)
 }
 
 // VPSSetPanelPasswordV1WithBodyWithResponse Set panel password
@@ -187647,6 +188290,100 @@ func ParseVPSRestoreBackupV1Response(rsp *http.Response) (*VPSRestoreBackupV1Res
 	return response, nil
 }
 
+// ParseVPSRemoveCPULimitV1Response parses an HTTP response from a VPSRemoveCPULimitV1WithResponse call
+func ParseVPSRemoveCPULimitV1Response(rsp *http.Response) (*VPSRemoveCPULimitV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &VPSRemoveCPULimitV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseVPSGetCPUUsageProcessSnapshotsV1Response parses an HTTP response from a VPSGetCPUUsageProcessSnapshotsV1WithResponse call
+func ParseVPSGetCPUUsageProcessSnapshotsV1Response(rsp *http.Response) (*VPSGetCPUUsageProcessSnapshotsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &VPSGetCPUUsageProcessSnapshotsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VPSV1CpuUsageProcessCpuUsageProcessCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseVPSGetProjectListV1Response parses an HTTP response from a VPSGetProjectListV1WithResponse call
 func ParseVPSGetProjectListV1Response(rsp *http.Response) (*VPSGetProjectListV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -188379,6 +189116,46 @@ func ParseVPSSetNameserversV1Response(rsp *http.Response) (*VPSSetNameserversV1R
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseVPSGetOngoingActionV1Response parses an HTTP response from a VPSGetOngoingActionV1WithResponse call
+func ParseVPSGetOngoingActionV1Response(rsp *http.Response) (*VPSGetOngoingActionV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &VPSGetOngoingActionV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VPSV1ActionOngoingActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

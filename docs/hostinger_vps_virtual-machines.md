@@ -29,11 +29,13 @@ hostinger vps virtual-machines [flags]
 ### SEE ALSO
 
 * [hostinger vps](hostinger_vps.md)	 - VPS commands
+* [hostinger vps virtual-machines cpu-usage-process-snapshots](hostinger_vps_virtual-machines_cpu-usage-process-snapshots.md)	 - Get CPU usage process snapshots
 * [hostinger vps virtual-machines get](hostinger_vps_virtual-machines_get.md)	 - Get virtual machine details
 * [hostinger vps virtual-machines list](hostinger_vps_virtual-machines_list.md)	 - Get virtual machines
 * [hostinger vps virtual-machines metrics](hostinger_vps_virtual-machines_metrics.md)	 - Get metrics
 * [hostinger vps virtual-machines purchase](hostinger_vps_virtual-machines_purchase.md)	 - Purchase new virtual machine
 * [hostinger vps virtual-machines recreate](hostinger_vps_virtual-machines_recreate.md)	 - Recreate virtual machine
+* [hostinger vps virtual-machines remove-cpu-limit](hostinger_vps_virtual-machines_remove-cpu-limit.md)	 - Remove CPU limit
 * [hostinger vps virtual-machines reset-hostname](hostinger_vps_virtual-machines_reset-hostname.md)	 - Reset hostname
 * [hostinger vps virtual-machines restart](hostinger_vps_virtual-machines_restart.md)	 - Restart virtual machine
 * [hostinger vps virtual-machines set-hostname](hostinger_vps_virtual-machines_set-hostname.md)	 - Set hostname

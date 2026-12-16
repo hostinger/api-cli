@@ -31,4 +31,5 @@ hostinger vps actions [flags]
 * [hostinger vps](hostinger_vps.md)	 - VPS commands
 * [hostinger vps actions get](hostinger_vps_actions_get.md)	 - Get action details
 * [hostinger vps actions list](hostinger_vps_actions_list.md)	 - Get actions
+* [hostinger vps actions ongoing](hostinger_vps_actions_ongoing.md)	 - Get ongoing action
 

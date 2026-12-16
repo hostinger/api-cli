@@ -214,6 +214,11 @@
     "method": "GET",
     "path": "/api/vps/v1/virtual-machines/{virtualMachineId}/backups"
   },
+  "VPS_getCPUUsageProcessSnapshotsV1": {
+    "command": "hostinger vps virtual-machines cpu-usage-process-snapshots",
+    "method": "GET",
+    "path": "/api/vps/v1/virtual-machines/{virtualMachineId}/cpu-usage-processes"
+  },
   "VPS_getDataCenterListV1": {
     "command": "hostinger vps data-centers list",
     "method": "GET",
@@ -233,6 +238,11 @@
     "command": "hostinger vps virtual-machines metrics",
     "method": "GET",
     "path": "/api/vps/v2/virtual-machines/{virtualMachineId}/metrics"
+  },
+  "VPS_getOngoingActionV1": {
+    "command": "hostinger vps actions ongoing",
+    "method": "GET",
+    "path": "/api/vps/v1/virtual-machines/{virtualMachineId}/ongoing-action"
   },
   "VPS_getPostInstallScriptV1": {
     "command": "hostinger vps post-install-scripts get",
@@ -318,6 +328,11 @@
     "command": "hostinger vps virtual-machines recreate",
     "method": "POST",
     "path": "/api/vps/v1/virtual-machines/{virtualMachineId}/recreate"
+  },
+  "VPS_removeCPULimitV1": {
+    "command": "hostinger vps virtual-machines remove-cpu-limit",
+    "method": "DELETE",
+    "path": "/api/vps/v1/virtual-machines/{virtualMachineId}/cpu-limit"
   },
   "VPS_removeVirtualMachineSSHKeysV1": {
     "command": "hostinger vps ssh-keys remove-virtual-machine",
