@@ -2529,6 +2529,11 @@
     "method": "GET",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys"
   },
+  "managed-apps_listVirtualMachineBackupsV1": {
+    "command": "hostinger managed-apps backups list-virtual-machine",
+    "method": "GET",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups"
+  },
   "managed-apps_listVirtualMachinesV1": {
     "command": "hostinger managed-apps virtual-machines list",
     "method": "GET",
@@ -2573,6 +2578,11 @@
     "command": "hostinger managed-apps virtual-machines restart-without-shutdown",
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart"
+  },
+  "managed-apps_restoreVirtualMachineBackupV1": {
+    "command": "hostinger managed-apps backups restore-virtual-machine",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore"
   },
   "managed-apps_restoreVirtualMachineSnapshotV1": {
     "command": "hostinger managed-apps snapshots restore-virtual-machine",

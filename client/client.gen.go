@@ -4760,6 +4760,51 @@ func (e ManagedAppsV1ApplicationApplicationResourceState) Valid() bool {
 	}
 }
 
+// Defines values for ManagedAppsV1BackupBackupResourceState.
+const (
+	ManagedAppsV1BackupBackupResourceStateCancelled ManagedAppsV1BackupBackupResourceState = "cancelled"
+	ManagedAppsV1BackupBackupResourceStateCompleted ManagedAppsV1BackupBackupResourceState = "completed"
+	ManagedAppsV1BackupBackupResourceStateFailed    ManagedAppsV1BackupBackupResourceState = "failed"
+	ManagedAppsV1BackupBackupResourceStateQueued    ManagedAppsV1BackupBackupResourceState = "queued"
+	ManagedAppsV1BackupBackupResourceStateRunning   ManagedAppsV1BackupBackupResourceState = "running"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1BackupBackupResourceState enum.
+func (e ManagedAppsV1BackupBackupResourceState) Valid() bool {
+	switch e {
+	case ManagedAppsV1BackupBackupResourceStateCancelled:
+		return true
+	case ManagedAppsV1BackupBackupResourceStateCompleted:
+		return true
+	case ManagedAppsV1BackupBackupResourceStateFailed:
+		return true
+	case ManagedAppsV1BackupBackupResourceStateQueued:
+		return true
+	case ManagedAppsV1BackupBackupResourceStateRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsV1BackupBackupResourceType.
+const (
+	ManagedAppsV1BackupBackupResourceTypeDaily  ManagedAppsV1BackupBackupResourceType = "daily"
+	ManagedAppsV1BackupBackupResourceTypeWeekly ManagedAppsV1BackupBackupResourceType = "weekly"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsV1BackupBackupResourceType enum.
+func (e ManagedAppsV1BackupBackupResourceType) Valid() bool {
+	switch e {
+	case ManagedAppsV1BackupBackupResourceTypeDaily:
+		return true
+	case ManagedAppsV1BackupBackupResourceTypeWeekly:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ManagedAppsV1CatalogChannelResourceAccess.
 const (
 	PairingCode     ManagedAppsV1CatalogChannelResourceAccess = "pairing_code"
@@ -7736,6 +7781,24 @@ func (e MailWebhookStatus) Valid() bool {
 	}
 }
 
+// Defines values for ManagedAppsBackupType.
+const (
+	ManagedAppsBackupTypeDaily  ManagedAppsBackupType = "daily"
+	ManagedAppsBackupTypeWeekly ManagedAppsBackupType = "weekly"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsBackupType enum.
+func (e ManagedAppsBackupType) Valid() bool {
+	switch e {
+	case ManagedAppsBackupTypeDaily:
+		return true
+	case ManagedAppsBackupTypeWeekly:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ManagedAppsMetricsPeriod.
 const (
 	ManagedAppsMetricsPeriodDaily    ManagedAppsMetricsPeriod = "daily"
@@ -8963,6 +9026,24 @@ func (e MailListWebhooksV1ParamsStatus) Valid() bool {
 	case MailListWebhooksV1ParamsStatusDisabled:
 		return true
 	case MailListWebhooksV1ParamsStatusPaused:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ManagedAppsListVirtualMachineBackupsV1ParamsType.
+const (
+	ManagedAppsListVirtualMachineBackupsV1ParamsTypeDaily  ManagedAppsListVirtualMachineBackupsV1ParamsType = "daily"
+	ManagedAppsListVirtualMachineBackupsV1ParamsTypeWeekly ManagedAppsListVirtualMachineBackupsV1ParamsType = "weekly"
+)
+
+// Valid indicates whether the value is a known member of the ManagedAppsListVirtualMachineBackupsV1ParamsType enum.
+func (e ManagedAppsListVirtualMachineBackupsV1ParamsType) Valid() bool {
+	switch e {
+	case ManagedAppsListVirtualMachineBackupsV1ParamsTypeDaily:
+		return true
+	case ManagedAppsListVirtualMachineBackupsV1ParamsTypeWeekly:
 		return true
 	default:
 		return false
@@ -21347,6 +21428,43 @@ type ManagedAppsV1ApplicationSaveSettingsRequest struct {
 	Environment *string `json:"environment,omitempty"`
 }
 
+// ManagedAppsV1BackupBackupCollection Array of [`ManagedApps.V1.Backup.BackupResource`](#model/managedappsv1backupbackupresource)
+type ManagedAppsV1BackupBackupCollection = []ManagedAppsV1BackupBackupResource
+
+// ManagedAppsV1BackupBackupResource defines model for ManagedApps.V1.Backup.BackupResource.
+type ManagedAppsV1BackupBackupResource struct {
+	CompletedAt *time.Time `json:"completed_at"`
+
+	// CreatedAt When the backup was queued
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+
+	// Id Backup ID
+	//
+	// Example: 7
+	Id *int `json:"id,omitempty"`
+
+	// Size Size of the backed up disk in bytes, once completed
+	//
+	// Example: 5476083302
+	Size *int `json:"size"`
+
+	// State Only `completed` backups can be restored
+	//
+	// Example: completed
+	State *ManagedAppsV1BackupBackupResourceState `json:"state,omitempty"`
+
+	// Type Example: weekly
+	Type *ManagedAppsV1BackupBackupResourceType `json:"type,omitempty"`
+}
+
+// ManagedAppsV1BackupBackupResourceState Only `completed` backups can be restored
+//
+// Example: completed
+type ManagedAppsV1BackupBackupResourceState string
+
+// ManagedAppsV1BackupBackupResourceType Example: weekly
+type ManagedAppsV1BackupBackupResourceType string
+
 // ManagedAppsV1CatalogCatalogApplicationCollection Array of [`ManagedApps.V1.Catalog.CatalogApplicationResource`](#model/managedappsv1catalogcatalogapplicationresource)
 type ManagedAppsV1CatalogCatalogApplicationCollection = []ManagedAppsV1CatalogCatalogApplicationResource
 
@@ -26439,6 +26557,12 @@ type ManagedAppsActionId = int
 // ManagedAppsApplicationAction Example: gateway.status
 type ManagedAppsApplicationAction = string
 
+// ManagedAppsBackupId Example: 7
+type ManagedAppsBackupId = int
+
+// ManagedAppsBackupType Example: weekly
+type ManagedAppsBackupType string
+
 // ManagedAppsCatalogApplicationId Example: 6
 type ManagedAppsCatalogApplicationId = int
 
@@ -27648,6 +27772,15 @@ type ManagedAppsListActionsV1Params struct {
 	// Page Page number
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
 }
+
+// ManagedAppsListVirtualMachineBackupsV1Params defines parameters for ManagedAppsListVirtualMachineBackupsV1.
+type ManagedAppsListVirtualMachineBackupsV1Params struct {
+	// Type Only backups of this type
+	Type *ManagedAppsListVirtualMachineBackupsV1ParamsType `form:"type,omitempty" json:"type,omitempty"`
+}
+
+// ManagedAppsListVirtualMachineBackupsV1ParamsType defines parameters for ManagedAppsListVirtualMachineBackupsV1.
+type ManagedAppsListVirtualMachineBackupsV1ParamsType string
 
 // ManagedAppsGetVirtualMachineMetricsV1Params defines parameters for ManagedAppsGetVirtualMachineMetricsV1.
 type ManagedAppsGetVirtualMachineMetricsV1Params struct {
@@ -39010,6 +39143,30 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/update (the `ManagedAppsUpdateApplicationV1` operationId).
 	ManagedAppsUpdateApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsListVirtualMachineBackupsV1 List virtual machine backups
+	//
+	// Retrieve the backups of a Managed apps virtual machine, newest first: queued, running and completed ones,
+	// and failed or cancelled ones for two days.
+	//
+	// Use the ID of a `completed` backup to restore it.
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups (the `ManagedAppsListVirtualMachineBackupsV1` operationId).
+	ManagedAppsListVirtualMachineBackupsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsListVirtualMachineBackupsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsRestoreVirtualMachineBackupV1 Restore virtual machine backup
+	//
+	// Restore the disk of a Managed apps virtual machine to a backup. The disk goes back to the day the backup was
+	// taken: **every change made on the virtual machine since then is lost** and cannot be recovered. The snapshot
+	// of the virtual machine is deleted too, and the virtual machine restarts.
+	//
+	// Only `completed` backups can be restored; any other answers 404. The virtual machine must be running,
+	// stopped or in error, with no unfinished actions.
+	//
+	// Returns the restore action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore (the `ManagedAppsRestoreVirtualMachineBackupV1` operationId).
+	ManagedAppsRestoreVirtualMachineBackupV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, backupId ManagedAppsBackupId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ManagedAppsListCatalogAppsV1 List catalog apps
 	//
@@ -56926,6 +57083,50 @@ func (c *Client) ManagedAppsStopApplicationV1(ctx context.Context, virtualMachin
 // Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/update (the `ManagedAppsUpdateApplicationV1` operationId).
 func (c *Client) ManagedAppsUpdateApplicationV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewManagedAppsUpdateApplicationV1Request(c.Server, virtualMachineId, projectName)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsListVirtualMachineBackupsV1 List virtual machine backups
+//
+// Retrieve the backups of a Managed apps virtual machine, newest first: queued, running and completed ones,
+// and failed or cancelled ones for two days.
+//
+// Use the ID of a `completed` backup to restore it.
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups (the `ManagedAppsListVirtualMachineBackupsV1` operationId).
+func (c *Client) ManagedAppsListVirtualMachineBackupsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsListVirtualMachineBackupsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsListVirtualMachineBackupsV1Request(c.Server, virtualMachineId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsRestoreVirtualMachineBackupV1 Restore virtual machine backup
+//
+// Restore the disk of a Managed apps virtual machine to a backup. The disk goes back to the day the backup was
+// taken: **every change made on the virtual machine since then is lost** and cannot be recovered. The snapshot
+// of the virtual machine is deleted too, and the virtual machine restarts.
+//
+// Only `completed` backups can be restored; any other answers 404. The virtual machine must be running,
+// stopped or in error, with no unfinished actions.
+//
+// Returns the restore action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore (the `ManagedAppsRestoreVirtualMachineBackupV1` operationId).
+func (c *Client) ManagedAppsRestoreVirtualMachineBackupV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, backupId ManagedAppsBackupId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRestoreVirtualMachineBackupV1Request(c.Server, virtualMachineId, backupId)
 	if err != nil {
 		return nil, err
 	}
@@ -83406,6 +83607,108 @@ func NewManagedAppsUpdateApplicationV1Request(server string, virtualMachineId Ma
 	return req, nil
 }
 
+// NewManagedAppsListVirtualMachineBackupsV1Request constructs an http.Request for the ManagedAppsListVirtualMachineBackupsV1 method
+func NewManagedAppsListVirtualMachineBackupsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsListVirtualMachineBackupsV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/backups"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Type != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", *params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewManagedAppsRestoreVirtualMachineBackupV1Request constructs an http.Request for the ManagedAppsRestoreVirtualMachineBackupV1 method
+func NewManagedAppsRestoreVirtualMachineBackupV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, backupId ManagedAppsBackupId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "backupId", backupId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/backups/" + pathParam1 + "/restore"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewManagedAppsListCatalogAppsV1Request constructs an http.Request for the ManagedAppsListCatalogAppsV1 method
 func NewManagedAppsListCatalogAppsV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId) (*http.Request, error) {
 	var err error
@@ -100401,6 +100704,34 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/update (the `ManagedAppsUpdateApplicationV1` operationId).
 	ManagedAppsUpdateApplicationV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, projectName ManagedAppsProjectName, reqEditors ...RequestEditorFn) (*ManagedAppsUpdateApplicationV1Response, error)
+
+	// ManagedAppsListVirtualMachineBackupsV1WithResponse List virtual machine backups
+	//
+	// Retrieve the backups of a Managed apps virtual machine, newest first: queued, running and completed ones,
+	// and failed or cancelled ones for two days.
+	//
+	// Use the ID of a `completed` backup to restore it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups (the `ManagedAppsListVirtualMachineBackupsV1` operationId).
+	ManagedAppsListVirtualMachineBackupsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsListVirtualMachineBackupsV1Params, reqEditors ...RequestEditorFn) (*ManagedAppsListVirtualMachineBackupsV1Response, error)
+
+	// ManagedAppsRestoreVirtualMachineBackupV1WithResponse Restore virtual machine backup
+	//
+	// Restore the disk of a Managed apps virtual machine to a backup. The disk goes back to the day the backup was
+	// taken: **every change made on the virtual machine since then is lost** and cannot be recovered. The snapshot
+	// of the virtual machine is deleted too, and the virtual machine restarts.
+	//
+	// Only `completed` backups can be restored; any other answers 404. The virtual machine must be running,
+	// stopped or in error, with no unfinished actions.
+	//
+	// Returns the restore action. Follow it with its ID until it reaches `success` or `error`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore (the `ManagedAppsRestoreVirtualMachineBackupV1` operationId).
+	ManagedAppsRestoreVirtualMachineBackupV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, backupId ManagedAppsBackupId, reqEditors ...RequestEditorFn) (*ManagedAppsRestoreVirtualMachineBackupV1Response, error)
 
 	// ManagedAppsListCatalogAppsV1WithResponse List catalog apps
 	//
@@ -131349,6 +131680,137 @@ func (r ManagedAppsUpdateApplicationV1Response) ContentType() string {
 	return ""
 }
 
+type ManagedAppsListVirtualMachineBackupsV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ManagedAppsV1BackupBackupCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ManagedAppsListVirtualMachineBackupsV1Response) GetJSON200() *ManagedAppsV1BackupBackupCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsListVirtualMachineBackupsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsListVirtualMachineBackupsV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsListVirtualMachineBackupsV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsListVirtualMachineBackupsV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsListVirtualMachineBackupsV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsListVirtualMachineBackupsV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsListVirtualMachineBackupsV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsListVirtualMachineBackupsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ManagedAppsRestoreVirtualMachineBackupV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsRestoreVirtualMachineBackupV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsRestoreVirtualMachineBackupV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsRestoreVirtualMachineBackupV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsRestoreVirtualMachineBackupV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsRestoreVirtualMachineBackupV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsRestoreVirtualMachineBackupV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsRestoreVirtualMachineBackupV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsRestoreVirtualMachineBackupV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ManagedAppsListCatalogAppsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -154597,6 +155059,46 @@ func (c *ClientWithResponses) ManagedAppsUpdateApplicationV1WithResponse(ctx con
 		return nil, err
 	}
 	return ParseManagedAppsUpdateApplicationV1Response(rsp)
+}
+
+// ManagedAppsListVirtualMachineBackupsV1WithResponse List virtual machine backups
+//
+// Retrieve the backups of a Managed apps virtual machine, newest first: queued, running and completed ones,
+// and failed or cancelled ones for two days.
+//
+// Use the ID of a `completed` backup to restore it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups (the `ManagedAppsListVirtualMachineBackupsV1` operationId).
+func (c *ClientWithResponses) ManagedAppsListVirtualMachineBackupsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsListVirtualMachineBackupsV1Params, reqEditors ...RequestEditorFn) (*ManagedAppsListVirtualMachineBackupsV1Response, error) {
+	rsp, err := c.ManagedAppsListVirtualMachineBackupsV1(ctx, virtualMachineId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsListVirtualMachineBackupsV1Response(rsp)
+}
+
+// ManagedAppsRestoreVirtualMachineBackupV1WithResponse Restore virtual machine backup
+//
+// Restore the disk of a Managed apps virtual machine to a backup. The disk goes back to the day the backup was
+// taken: **every change made on the virtual machine since then is lost** and cannot be recovered. The snapshot
+// of the virtual machine is deleted too, and the virtual machine restarts.
+//
+// Only `completed` backups can be restored; any other answers 404. The virtual machine must be running,
+// stopped or in error, with no unfinished actions.
+//
+// Returns the restore action. Follow it with its ID until it reaches `success` or `error`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore (the `ManagedAppsRestoreVirtualMachineBackupV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRestoreVirtualMachineBackupV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, backupId ManagedAppsBackupId, reqEditors ...RequestEditorFn) (*ManagedAppsRestoreVirtualMachineBackupV1Response, error) {
+	rsp, err := c.ManagedAppsRestoreVirtualMachineBackupV1(ctx, virtualMachineId, backupId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRestoreVirtualMachineBackupV1Response(rsp)
 }
 
 // ManagedAppsListCatalogAppsV1WithResponse List catalog apps
@@ -180420,6 +180922,107 @@ func ParseManagedAppsUpdateApplicationV1Response(rsp *http.Response) (*ManagedAp
 	}
 
 	response := &ManagedAppsUpdateApplicationV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsListVirtualMachineBackupsV1Response parses an HTTP response from a ManagedAppsListVirtualMachineBackupsV1WithResponse call
+func ParseManagedAppsListVirtualMachineBackupsV1Response(rsp *http.Response) (*ManagedAppsListVirtualMachineBackupsV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsListVirtualMachineBackupsV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ManagedAppsV1BackupBackupCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsRestoreVirtualMachineBackupV1Response parses an HTTP response from a ManagedAppsRestoreVirtualMachineBackupV1WithResponse call
+func ParseManagedAppsRestoreVirtualMachineBackupV1Response(rsp *http.Response) (*ManagedAppsRestoreVirtualMachineBackupV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsRestoreVirtualMachineBackupV1Response{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

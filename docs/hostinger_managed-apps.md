@@ -31,6 +31,7 @@ hostinger managed-apps [flags]
 * [hostinger](hostinger.md)	 - Hostinger API Command Line Interface
 * [hostinger managed-apps actions](hostinger_managed-apps_actions.md)	 - Actions commands
 * [hostinger managed-apps applications](hostinger_managed-apps_applications.md)	 - Applications commands
+* [hostinger managed-apps backups](hostinger_managed-apps_backups.md)	 - Backups commands
 * [hostinger managed-apps catalog](hostinger_managed-apps_catalog.md)	 - Catalog commands
 * [hostinger managed-apps data-centers](hostinger_managed-apps_data-centers.md)	 - Data centers commands
 * [hostinger managed-apps firewalls](hostinger_managed-apps_firewalls.md)	 - Firewalls commands
