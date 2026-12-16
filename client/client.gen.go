@@ -21978,6 +21978,14 @@ type ManagedAppsV1VirtualMachineDomainResource struct {
 // Example: active
 type ManagedAppsV1VirtualMachineDomainResourceState string
 
+// ManagedAppsV1VirtualMachineRecreateInDataCenterRequest defines model for ManagedApps.V1.VirtualMachine.RecreateInDataCenterRequest.
+type ManagedAppsV1VirtualMachineRecreateInDataCenterRequest struct {
+	// DataCenterId Data center to move the virtual machine to, from List data centers; not the one it is in
+	//
+	// Example: 4
+	DataCenterId int `json:"data_center_id"`
+}
+
 // ManagedAppsV1VirtualMachineRecreateRequest defines model for ManagedApps.V1.VirtualMachine.RecreateRequest.
 type ManagedAppsV1VirtualMachineRecreateRequest struct {
 	// CatalogApplicationId Catalog app to deploy on the recreated virtual machine; may be the app it already runs
@@ -22041,6 +22049,9 @@ type ManagedAppsV1VirtualMachineVirtualMachineResource struct {
 	CpuCount  *int       `json:"cpu_count,omitempty"`
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
+	// DataCenter Data center the virtual machine runs in, `null` until it is set up
+	DataCenter *ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter `json:"data_center"`
+
 	// DiskBytes Example: 107374182400
 	DiskBytes *int `json:"disk_bytes,omitempty"`
 
@@ -22071,6 +22082,11 @@ type ManagedAppsV1VirtualMachineVirtualMachineResource struct {
 //
 // Example: unlocked
 type ManagedAppsV1VirtualMachineVirtualMachineResourceActionLock string
+
+// ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter Data center the virtual machine runs in, `null` until it is set up
+type ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter struct {
+	union json.RawMessage
+}
 
 // ManagedAppsV1VirtualMachineVirtualMachineResourceState `initial` until the virtual machine is set up
 //
@@ -28502,6 +28518,9 @@ type ManagedAppsAddFirewallRuleV1JSONRequestBody = ManagedAppsV1FirewallRuleStor
 // ManagedAppsEditFirewallRuleV1JSONRequestBody defines body for ManagedAppsEditFirewallRuleV1 for application/json ContentType.
 type ManagedAppsEditFirewallRuleV1JSONRequestBody = ManagedAppsV1FirewallRuleStoreRequest
 
+// ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1JSONRequestBody defines body for ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1 for application/json ContentType.
+type ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1JSONRequestBody = ManagedAppsV1VirtualMachineRecreateInDataCenterRequest
+
 // ManagedAppsRecreateVirtualMachineWithApplicationV1JSONRequestBody defines body for ManagedAppsRecreateVirtualMachineWithApplicationV1 for application/json ContentType.
 type ManagedAppsRecreateVirtualMachineWithApplicationV1JSONRequestBody = ManagedAppsV1VirtualMachineRecreateRequest
 
@@ -29822,6 +29841,42 @@ func (t MailV1OrdersOrderResource_Plan) MarshalJSON() ([]byte, error) {
 }
 
 func (t *MailV1OrdersOrderResource_Plan) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsManagedAppsV1DataCenterDataCenterResource returns the union data inside the ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter as a ManagedAppsV1DataCenterDataCenterResource
+func (t ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter) AsManagedAppsV1DataCenterDataCenterResource() (ManagedAppsV1DataCenterDataCenterResource, error) {
+	var body ManagedAppsV1DataCenterDataCenterResource
+	err := runtime.JSONUnmarshal(t.union, &body)
+	return body, err
+}
+
+// FromManagedAppsV1DataCenterDataCenterResource overwrites any union data inside the ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter as the provided ManagedAppsV1DataCenterDataCenterResource
+func (t *ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter) FromManagedAppsV1DataCenterDataCenterResource(v ManagedAppsV1DataCenterDataCenterResource) error {
+	b, err := runtime.JSONMarshal(v)
+	t.union = b
+	return err
+}
+
+// MergeManagedAppsV1DataCenterDataCenterResource performs a merge with any union data inside the ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter, using the provided ManagedAppsV1DataCenterDataCenterResource
+func (t *ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter) MergeManagedAppsV1DataCenterDataCenterResource(v ManagedAppsV1DataCenterDataCenterResource) error {
+	b, err := runtime.JSONMarshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -38918,9 +38973,10 @@ type ClientInterface interface {
 
 	// ManagedAppsListDataCentersV1 List data centers
 	//
-	// Retrieve the complete list of data centers a Managed apps virtual machine can be set up in, ordered by name.
+	// Retrieve the complete list of data centers a Managed apps virtual machine can be set up in or moved to,
+	// ordered by name.
 	//
-	// Use this endpoint to choose a location before setting up a virtual machine.
+	// Use this endpoint to choose a location before setting up or moving a virtual machine.
 	//
 	// Corresponds with GET /api/managed-apps/v1/data-centers (the `ManagedAppsListDataCentersV1` operationId).
 	ManagedAppsListDataCentersV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -39381,6 +39437,52 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics (the `ManagedAppsGetVirtualMachineMetricsV1` operationId).
 	ManagedAppsGetVirtualMachineMetricsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithBody Recreate virtual machine in another data center
+	//
+	// Moves the virtual machine to another data center, for when it was set up in the wrong one. It is wiped and
+	// created again there: **its disk is erased, so the app's data and every file on it, the SSH keys, the root
+	// password and the snapshot are lost and cannot be restored.** The app is deployed again with its settings
+	// and compose file, without its data; **when the virtual machine is stopped or not answering, its app settings
+	// cannot be read and the app is removed instead.** The IP addresses change; the plan, hostname and temporary
+	// domain stay. Backups stay in the old data center: they cannot be restored after the move and are deleted
+	// after 9 days.
+	//
+	// A virtual machine can be moved once every 30 days (error 2064); a move that ends in `error` does not count.
+	// Its `state` must be `running`, `stopped` or `error`. Take the data center ID from List data centers; the
+	// data center it already runs in, shown by Get virtual machine, and a data center without free capacity are
+	// refused.
+	//
+	// Returns the move action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs
+	// as a second action after it, listed in the virtual machine's actions.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move (the `ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1` operationId).
+	ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1 Recreate virtual machine in another data center
+	//
+	// Moves the virtual machine to another data center, for when it was set up in the wrong one. It is wiped and
+	// created again there: **its disk is erased, so the app's data and every file on it, the SSH keys, the root
+	// password and the snapshot are lost and cannot be restored.** The app is deployed again with its settings
+	// and compose file, without its data; **when the virtual machine is stopped or not answering, its app settings
+	// cannot be read and the app is removed instead.** The IP addresses change; the plan, hostname and temporary
+	// domain stay. Backups stay in the old data center: they cannot be restored after the move and are deleted
+	// after 9 days.
+	//
+	// A virtual machine can be moved once every 30 days (error 2064); a move that ends in `error` does not count.
+	// Its `state` must be `running`, `stopped` or `error`. Take the data center ID from List data centers; the
+	// data center it already runs in, shown by Get virtual machine, and a data center without free capacity are
+	// refused.
+	//
+	// Returns the move action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs
+	// as a second action after it, listed in the virtual machine's actions.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move (the `ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1` operationId).
+	ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ManagedAppsRecreateVirtualMachineWithApplicationV1WithBody Recreate virtual machine with application
 	//
@@ -56687,9 +56789,10 @@ func (c *Client) MailTestWebhookV1(ctx context.Context, webhookId MailWebhookIdP
 
 // ManagedAppsListDataCentersV1 List data centers
 //
-// Retrieve the complete list of data centers a Managed apps virtual machine can be set up in, ordered by name.
+// Retrieve the complete list of data centers a Managed apps virtual machine can be set up in or moved to,
+// ordered by name.
 //
-// Use this endpoint to choose a location before setting up a virtual machine.
+// Use this endpoint to choose a location before setting up or moving a virtual machine.
 //
 // Corresponds with GET /api/managed-apps/v1/data-centers (the `ManagedAppsListDataCentersV1` operationId).
 func (c *Client) ManagedAppsListDataCentersV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -57531,6 +57634,72 @@ func (c *Client) ManagedAppsEditFirewallRuleV1(ctx context.Context, virtualMachi
 // Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics (the `ManagedAppsGetVirtualMachineMetricsV1` operationId).
 func (c *Client) ManagedAppsGetVirtualMachineMetricsV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewManagedAppsGetVirtualMachineMetricsV1Request(c.Server, virtualMachineId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithBody Recreate virtual machine in another data center
+//
+// Moves the virtual machine to another data center, for when it was set up in the wrong one. It is wiped and
+// created again there: **its disk is erased, so the app's data and every file on it, the SSH keys, the root
+// password and the snapshot are lost and cannot be restored.** The app is deployed again with its settings
+// and compose file, without its data; **when the virtual machine is stopped or not answering, its app settings
+// cannot be read and the app is removed instead.** The IP addresses change; the plan, hostname and temporary
+// domain stay. Backups stay in the old data center: they cannot be restored after the move and are deleted
+// after 9 days.
+//
+// A virtual machine can be moved once every 30 days (error 2064); a move that ends in `error` does not count.
+// Its `state` must be `running`, `stopped` or `error`. Take the data center ID from List data centers; the
+// data center it already runs in, shown by Get virtual machine, and a data center without free capacity are
+// refused.
+//
+// Returns the move action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs
+// as a second action after it, listed in the virtual machine's actions.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move (the `ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1` operationId).
+func (c *Client) ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithBody(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRecreateVirtualMachineInAnotherDataCenterV1RequestWithBody(c.Server, virtualMachineId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1 Recreate virtual machine in another data center
+//
+// Moves the virtual machine to another data center, for when it was set up in the wrong one. It is wiped and
+// created again there: **its disk is erased, so the app's data and every file on it, the SSH keys, the root
+// password and the snapshot are lost and cannot be restored.** The app is deployed again with its settings
+// and compose file, without its data; **when the virtual machine is stopped or not answering, its app settings
+// cannot be read and the app is removed instead.** The IP addresses change; the plan, hostname and temporary
+// domain stay. Backups stay in the old data center: they cannot be restored after the move and are deleted
+// after 9 days.
+//
+// A virtual machine can be moved once every 30 days (error 2064); a move that ends in `error` does not count.
+// Its `state` must be `running`, `stopped` or `error`. Take the data center ID from List data centers; the
+// data center it already runs in, shown by Get virtual machine, and a data center without free capacity are
+// refused.
+//
+// Returns the move action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs
+// as a second action after it, listed in the virtual machine's actions.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move (the `ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1` operationId).
+func (c *Client) ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Request(c.Server, virtualMachineId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -84350,6 +84519,53 @@ func NewManagedAppsGetVirtualMachineMetricsV1Request(server string, virtualMachi
 	return req, nil
 }
 
+// NewManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Request calls the generic ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1 builder with application/json body
+func NewManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewManagedAppsRecreateVirtualMachineInAnotherDataCenterV1RequestWithBody(server, virtualMachineId, "application/json", bodyReader)
+}
+
+// NewManagedAppsRecreateVirtualMachineInAnotherDataCenterV1RequestWithBody constructs an http.Request for the ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1 method, with any body, and a specified content type
+func NewManagedAppsRecreateVirtualMachineInAnotherDataCenterV1RequestWithBody(server string, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/managed-apps/v1/virtual-machines/" + pathParam0 + "/move"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewManagedAppsRecreateVirtualMachineWithApplicationV1Request calls the generic ManagedAppsRecreateVirtualMachineWithApplicationV1 builder with application/json body
 func NewManagedAppsRecreateVirtualMachineWithApplicationV1Request(server string, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRecreateVirtualMachineWithApplicationV1JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -100451,9 +100667,10 @@ type ClientWithResponsesInterface interface {
 
 	// ManagedAppsListDataCentersV1WithResponse List data centers
 	//
-	// Retrieve the complete list of data centers a Managed apps virtual machine can be set up in, ordered by name.
+	// Retrieve the complete list of data centers a Managed apps virtual machine can be set up in or moved to,
+	// ordered by name.
 	//
-	// Use this endpoint to choose a location before setting up a virtual machine.
+	// Use this endpoint to choose a location before setting up or moving a virtual machine.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -100964,6 +101181,52 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics (the `ManagedAppsGetVirtualMachineMetricsV1` operationId).
 	ManagedAppsGetVirtualMachineMetricsV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, params *ManagedAppsGetVirtualMachineMetricsV1Params, reqEditors ...RequestEditorFn) (*ManagedAppsGetVirtualMachineMetricsV1Response, error)
+
+	// ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithBodyWithResponse Recreate virtual machine in another data center
+	//
+	// Moves the virtual machine to another data center, for when it was set up in the wrong one. It is wiped and
+	// created again there: **its disk is erased, so the app's data and every file on it, the SSH keys, the root
+	// password and the snapshot are lost and cannot be restored.** The app is deployed again with its settings
+	// and compose file, without its data; **when the virtual machine is stopped or not answering, its app settings
+	// cannot be read and the app is removed instead.** The IP addresses change; the plan, hostname and temporary
+	// domain stay. Backups stay in the old data center: they cannot be restored after the move and are deleted
+	// after 9 days.
+	//
+	// A virtual machine can be moved once every 30 days (error 2064); a move that ends in `error` does not count.
+	// Its `state` must be `running`, `stopped` or `error`. Take the data center ID from List data centers; the
+	// data center it already runs in, shown by Get virtual machine, and a data center without free capacity are
+	// refused.
+	//
+	// Returns the move action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs
+	// as a second action after it, listed in the virtual machine's actions.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move (the `ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1` operationId).
+	ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response, error)
+
+	// ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithResponse Recreate virtual machine in another data center
+	//
+	// Moves the virtual machine to another data center, for when it was set up in the wrong one. It is wiped and
+	// created again there: **its disk is erased, so the app's data and every file on it, the SSH keys, the root
+	// password and the snapshot are lost and cannot be restored.** The app is deployed again with its settings
+	// and compose file, without its data; **when the virtual machine is stopped or not answering, its app settings
+	// cannot be read and the app is removed instead.** The IP addresses change; the plan, hostname and temporary
+	// domain stay. Backups stay in the old data center: they cannot be restored after the move and are deleted
+	// after 9 days.
+	//
+	// A virtual machine can be moved once every 30 days (error 2064); a move that ends in `error` does not count.
+	// Its `state` must be `running`, `stopped` or `error`. Take the data center ID from List data centers; the
+	// data center it already runs in, shown by Get virtual machine, and a data center without free capacity are
+	// refused.
+	//
+	// Returns the move action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs
+	// as a second action after it, listed in the virtual machine's actions.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move (the `ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1` operationId).
+	ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response, error)
 
 	// ManagedAppsRecreateVirtualMachineWithApplicationV1WithBodyWithResponse Recreate virtual machine with application
 	//
@@ -132721,6 +132984,75 @@ func (r ManagedAppsGetVirtualMachineMetricsV1Response) ContentType() string {
 	return ""
 }
 
+type ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ManagedAppsV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response) GetJSON202() *ManagedAppsV1ActionActionResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ManagedAppsRecreateVirtualMachineWithApplicationV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -154699,9 +155031,10 @@ func (c *ClientWithResponses) MailTestWebhookV1WithResponse(ctx context.Context,
 
 // ManagedAppsListDataCentersV1WithResponse List data centers
 //
-// Retrieve the complete list of data centers a Managed apps virtual machine can be set up in, ordered by name.
+// Retrieve the complete list of data centers a Managed apps virtual machine can be set up in or moved to,
+// ordered by name.
 //
-// Use this endpoint to choose a location before setting up a virtual machine.
+// Use this endpoint to choose a location before setting up or moving a virtual machine.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -155445,6 +155778,64 @@ func (c *ClientWithResponses) ManagedAppsGetVirtualMachineMetricsV1WithResponse(
 		return nil, err
 	}
 	return ParseManagedAppsGetVirtualMachineMetricsV1Response(rsp)
+}
+
+// ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithBodyWithResponse Recreate virtual machine in another data center
+//
+// Moves the virtual machine to another data center, for when it was set up in the wrong one. It is wiped and
+// created again there: **its disk is erased, so the app's data and every file on it, the SSH keys, the root
+// password and the snapshot are lost and cannot be restored.** The app is deployed again with its settings
+// and compose file, without its data; **when the virtual machine is stopped or not answering, its app settings
+// cannot be read and the app is removed instead.** The IP addresses change; the plan, hostname and temporary
+// domain stay. Backups stay in the old data center: they cannot be restored after the move and are deleted
+// after 9 days.
+//
+// A virtual machine can be moved once every 30 days (error 2064); a move that ends in `error` does not count.
+// Its `state` must be `running`, `stopped` or `error`. Take the data center ID from List data centers; the
+// data center it already runs in, shown by Get virtual machine, and a data center without free capacity are
+// refused.
+//
+// Returns the move action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs
+// as a second action after it, listed in the virtual machine's actions.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move (the `ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithBodyWithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response, error) {
+	rsp, err := c.ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithBody(ctx, virtualMachineId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response(rsp)
+}
+
+// ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithResponse Recreate virtual machine in another data center
+//
+// Moves the virtual machine to another data center, for when it was set up in the wrong one. It is wiped and
+// created again there: **its disk is erased, so the app's data and every file on it, the SSH keys, the root
+// password and the snapshot are lost and cannot be restored.** The app is deployed again with its settings
+// and compose file, without its data; **when the virtual machine is stopped or not answering, its app settings
+// cannot be read and the app is removed instead.** The IP addresses change; the plan, hostname and temporary
+// domain stay. Backups stay in the old data center: they cannot be restored after the move and are deleted
+// after 9 days.
+//
+// A virtual machine can be moved once every 30 days (error 2064); a move that ends in `error` does not count.
+// Its `state` must be `running`, `stopped` or `error`. Take the data center ID from List data centers; the
+// data center it already runs in, shown by Get virtual machine, and a data center without free capacity are
+// refused.
+//
+// Returns the move action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs
+// as a second action after it, listed in the virtual machine's actions.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move (the `ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1` operationId).
+func (c *ClientWithResponses) ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, body ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response, error) {
+	rsp, err := c.ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1(ctx, virtualMachineId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response(rsp)
 }
 
 // ManagedAppsRecreateVirtualMachineWithApplicationV1WithBodyWithResponse Recreate virtual machine with application
@@ -181727,6 +182118,60 @@ func ParseManagedAppsGetVirtualMachineMetricsV1Response(rsp *http.Response) (*Ma
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response parses an HTTP response from a ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1WithResponse call
+func ParseManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response(rsp *http.Response) (*ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ManagedAppsRecreateVirtualMachineInAnotherDataCenterV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ManagedAppsV1ActionActionResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest CommonResponseUnauthorizedResponse

@@ -12,7 +12,7 @@ import (
 var ListCmd = &cobra.Command{
 	Use:               "list",
 	Short:             "List data centers",
-	Long:              "Retrieve the complete list of data centers a Managed apps virtual machine can be set up in, ordered by name.\n\nUse this endpoint to choose a location before setting up a virtual machine.",
+	Long:              "Retrieve the complete list of data centers a Managed apps virtual machine can be set up in or moved to,\nordered by name.\n\nUse this endpoint to choose a location before setting up or moving a virtual machine.",
 	Example:           "  hostinger managed-apps data-centers list",
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {

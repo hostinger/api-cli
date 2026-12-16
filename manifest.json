@@ -2544,6 +2544,11 @@
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/start"
   },
+  "managed-apps_recreateVirtualMachineInAnotherDataCenterV1": {
+    "command": "hostinger managed-apps virtual-machines recreate-in-another-data-center",
+    "method": "POST",
+    "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/move"
+  },
   "managed-apps_recreateVirtualMachineWithApplicationV1": {
     "command": "hostinger managed-apps virtual-machines recreate-with-application",
     "method": "POST",

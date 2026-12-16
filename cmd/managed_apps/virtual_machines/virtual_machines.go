@@ -17,6 +17,7 @@ func init() {
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(MetricsCmd)
 	GroupCmd.AddCommand(PowerOnCmd)
+	GroupCmd.AddCommand(RecreateInAnotherDataCenterCmd)
 	GroupCmd.AddCommand(RecreateWithApplicationCmd)
 	GroupCmd.AddCommand(RestartWithoutShutdownCmd)
 	GroupCmd.AddCommand(SetRootPasswordCmd)
