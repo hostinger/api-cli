@@ -22,6 +22,12 @@ With `source_type` `git`, `source_options` carries `owner`, `repository`, `branc
 repository from `List Git installation repositories`; the branch is cloned at its current
 head. The installation must belong to the same customer as the website.
 
+Of the request body fields only `node_version`, `source_type` and `source_options` are
+required. Leave out `app_type`, `root_directory`, `output_directory` or `build_script` when
+the application does not need it: a server with no build step, for example, sends `app_type`
+and `entry_file` but no `build_script` or `output_directory`. They are not filled in from
+the stored build settings, so send each one the application needs on every build.
+
 The returned build `uuid` can be used to poll progress and retrieve logs via
 the `Get Node.js Build Logs` endpoint.
 
@@ -46,23 +52,23 @@ hostinger hosting nodejs start-build [domain] [flags]
 ### Examples
 
 ```
-  hostinger hosting nodejs start-build mydomain.tld --app-type vite --build-script build --node-version 20 --output-directory dist --root-directory webapp --source-options @source-options.json --source-type archive
+  hostinger hosting nodejs start-build mydomain.tld --node-version 20 --source-options @source-options.json --source-type archive
 ```
 
 ### Options
 
 ```
-      --app-type string           Node.js application type (one of: create-react-app, gatsby, vite, angular, react, vue, parcel, next, nuxt, nest, express, fastify, astro, svelte, svelte-kit, hono, react-router, nitro, other)
-      --build-script string       Build script that will be ran to build the application
-      --entry-file .js            The main entry point file for the application. It can be JavaScript (.js, `.mjs`, `.cjs`) or TypeScript (`.ts`, `.mts`, `.tsx`). A TypeScript entry file needs the `bun` runtime, because Node.js can't reliably run TypeScript.
-  -h, --help[=true|false]         help for start-build
-      --node-version int          Node.js version (one of: 18, 20, 22, 24)
-      --output-directory string   Build output directory relative to the root directory
-      --package-manager string    Package manager (one of: npm, yarn, pnpm, bun)
-      --root-directory string     Application root directory (where package.json is located) relative to public_html
-      --runtime string            JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the runtime stored in the build settings (node when none are stored). Use bun for a TypeScript entry file. (one of: node, bun)
-      --source-options archive    Source-specific options. For archive send `archive_path` and a `message` describing the change. For `git` send `owner`, `repository`, `branch` and `installation_uuid`, taken from `List Git installations` and `List Git installation repositories`. (JSON, @file or -; shape in the help above)
-      --source-type archive       Where the files come from: archive (an uploaded archive on the website) or `git` (a branch of a repository reachable through a Git installation). (one of: archive, git)
+      --app-type other                  Node.js application type. Leave it out or send null for a static site: dependencies are installed, the build script runs if one is sent and the output directory is published as static files. A server application needs its type, otherwise it is not set up to run and is not restarted after the deployment; use other with `entry_file` when its framework is not listed. (one of: create-react-app, gatsby, vite, angular, react, vue, parcel, next, nuxt, nest, express, fastify, astro, svelte, svelte-kit, hono, react-router, nitro, other)
+      --build-script string             Name of the package.json script that builds the application. Leave it out or send null when the application has no build step: dependencies are installed and no script is run.
+      --entry-file .js                  The main entry point file for the application. It can be JavaScript (.js, `.mjs`, `.cjs`) or TypeScript (`.ts`, `.mts`, `.tsx`). A TypeScript entry file needs the `bun` runtime, because Node.js can't reliably run TypeScript.
+  -h, --help[=true|false]               help for start-build
+      --node-version int                Node.js version (one of: 18, 20, 22, 24)
+      --output-directory build_script   Build output directory relative to the root directory. When it is left out and build_script is sent, the framework's usual directory is used: `.next` for Next.js, `.output` for Nuxt and Nitro, `dist` for NestJS, Astro, Vite, Vue, Svelte and Parcel, `build` for SvelteKit, React Router, React and Create React App, `public` for Gatsby. With an `entry_file`, only Next.js, Nuxt, Nitro, NestJS, Astro, SvelteKit and React Router get it, and only when `entry_file` is not already inside it. Send it for Angular and whenever the build writes somewhere else: otherwise the root directory itself is published, so a static site serves its source files and a server application can fail or stop responding. Leave it out or send null when there is no build step: a build with no `build_script` fails if it is sent.
+      --package-manager string          Package manager (one of: npm, yarn, pnpm, bun)
+      --root-directory string           Application root directory (where package.json is located), relative to the top level of the archive or repository. Leave it out or send null when package.json is at the top level.
+      --runtime string                  JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the runtime stored in the build settings (node when none are stored). Use bun for a TypeScript entry file. (one of: node, bun)
+      --source-options archive          Source-specific options. For archive send `archive_path` and a `message` describing the change. For `git` send `owner`, `repository`, `branch` and `installation_uuid`, taken from `List Git installations` and `List Git installation repositories`. (JSON, @file or -; shape in the help above)
+      --source-type archive             Where the files come from: archive (an uploaded archive on the website) or `git` (a branch of a repository reachable through a Git installation). (one of: archive, git)
 ```
 
 ### Options inherited from parent commands

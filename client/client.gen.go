@@ -18825,12 +18825,17 @@ type HostingV1NodeJsSourceOptionsResource_Commit struct {
 
 // HostingV1NodeJsStartBuildRequest defines model for Hosting.V1.NodeJs.StartBuildRequest.
 type HostingV1NodeJsStartBuildRequest struct {
-	// AppType Node.js application type
+	// AppType Node.js application type. Leave it out or send null for a static site: dependencies are
+	// installed, the build script runs if one is sent and the output directory is published as
+	// static files. A server application needs its type, otherwise it is not set up to run and is
+	// not restarted after the deployment; use `other` with `entry_file` when its framework is not
+	// listed.
 	//
 	// Example: vite
 	AppType *HostingV1NodeJsStartBuildRequestAppType `json:"app_type"`
 
-	// BuildScript Build script that will be ran to build the application
+	// BuildScript Name of the package.json script that builds the application. Leave it out or send null when
+	// the application has no build step: dependencies are installed and no script is run.
 	//
 	// Example: build
 	BuildScript *string `json:"build_script"`
@@ -18847,7 +18852,15 @@ type HostingV1NodeJsStartBuildRequest struct {
 	// Example: 20
 	NodeVersion HostingV1NodeJsStartBuildRequestNodeVersion `json:"node_version"`
 
-	// OutputDirectory Build output directory relative to the root directory
+	// OutputDirectory Build output directory relative to the root directory. When it is left out and `build_script`
+	// is sent, the framework's usual directory is used: `.next` for Next.js, `.output` for Nuxt and
+	// Nitro, `dist` for NestJS, Astro, Vite, Vue, Svelte and Parcel, `build` for SvelteKit, React
+	// Router, React and Create React App, `public` for Gatsby. With an `entry_file`, only Next.js,
+	// Nuxt, Nitro, NestJS, Astro, SvelteKit and React Router get it, and only when `entry_file` is
+	// not already inside it. Send it for Angular and whenever the build writes somewhere else:
+	// otherwise the root directory itself is published, so a static site serves its source files
+	// and a server application can fail or stop responding. Leave it out or send null when there is
+	// no build step: a build with no `build_script` fails if it is sent.
 	//
 	// Example: dist
 	OutputDirectory *string `json:"output_directory"`
@@ -18857,7 +18870,8 @@ type HostingV1NodeJsStartBuildRequest struct {
 	// Example: npm
 	PackageManager *HostingV1NodeJsStartBuildRequestPackageManager `json:"package_manager"`
 
-	// RootDirectory Application root directory (where package.json is located) relative to public_html
+	// RootDirectory Application root directory (where package.json is located), relative to the top level of the
+	// archive or repository. Leave it out or send null when package.json is at the top level.
 	//
 	// Example: webapp
 	RootDirectory *string `json:"root_directory"`
@@ -18915,7 +18929,11 @@ type HostingV1NodeJsStartBuildRequest struct {
 	SourceType HostingV1NodeJsStartBuildRequestSourceType `json:"source_type"`
 }
 
-// HostingV1NodeJsStartBuildRequestAppType Node.js application type
+// HostingV1NodeJsStartBuildRequestAppType Node.js application type. Leave it out or send null for a static site: dependencies are
+// installed, the build script runs if one is sent and the output directory is published as
+// static files. A server application needs its type, otherwise it is not set up to run and is
+// not restarted after the deployment; use `other` with `entry_file` when its framework is not
+// listed.
 //
 // Example: vite
 type HostingV1NodeJsStartBuildRequestAppType string
@@ -35226,6 +35244,12 @@ type ClientInterface interface {
 	// repository from `List Git installation repositories`; the branch is cloned at its current
 	// head. The installation must belong to the same customer as the website.
 	//
+	// Of the request body fields only `node_version`, `source_type` and `source_options` are
+	// required. Leave out `app_type`, `root_directory`, `output_directory` or `build_script` when
+	// the application does not need it: a server with no build step, for example, sends `app_type`
+	// and `entry_file` but no `build_script` or `output_directory`. They are not filled in from
+	// the stored build settings, so send each one the application needs on every build.
+	//
 	// The returned build `uuid` can be used to poll progress and retrieve logs via
 	// the `Get Node.js Build Logs` endpoint.
 	//
@@ -35253,6 +35277,12 @@ type ClientInterface interface {
 	// `installation_uuid`. Take the installation from `List Git installations` and the owner and
 	// repository from `List Git installation repositories`; the branch is cloned at its current
 	// head. The installation must belong to the same customer as the website.
+	//
+	// Of the request body fields only `node_version`, `source_type` and `source_options` are
+	// required. Leave out `app_type`, `root_directory`, `output_directory` or `build_script` when
+	// the application does not need it: a server with no build step, for example, sends `app_type`
+	// and `entry_file` but no `build_script` or `output_directory`. They are not filled in from
+	// the stored build settings, so send each one the application needs on every build.
 	//
 	// The returned build `uuid` can be used to poll progress and retrieve logs via
 	// the `Get Node.js Build Logs` endpoint.
@@ -50792,6 +50822,12 @@ func (c *Client) HostingListNodeJSBuildsV1(ctx context.Context, username Usernam
 // repository from `List Git installation repositories`; the branch is cloned at its current
 // head. The installation must belong to the same customer as the website.
 //
+// Of the request body fields only `node_version`, `source_type` and `source_options` are
+// required. Leave out `app_type`, `root_directory`, `output_directory` or `build_script` when
+// the application does not need it: a server with no build step, for example, sends `app_type`
+// and `entry_file` but no `build_script` or `output_directory`. They are not filled in from
+// the stored build settings, so send each one the application needs on every build.
+//
 // The returned build `uuid` can be used to poll progress and retrieve logs via
 // the `Get Node.js Build Logs` endpoint.
 //
@@ -50829,6 +50865,12 @@ func (c *Client) HostingStartNodeJsBuildV1WithBody(ctx context.Context, username
 // `installation_uuid`. Take the installation from `List Git installations` and the owner and
 // repository from `List Git installation repositories`; the branch is cloned at its current
 // head. The installation must belong to the same customer as the website.
+//
+// Of the request body fields only `node_version`, `source_type` and `source_options` are
+// required. Leave out `app_type`, `root_directory`, `output_directory` or `build_script` when
+// the application does not need it: a server with no build step, for example, sends `app_type`
+// and `entry_file` but no `build_script` or `output_directory`. They are not filled in from
+// the stored build settings, so send each one the application needs on every build.
 //
 // The returned build `uuid` can be used to poll progress and retrieve logs via
 // the `Get Node.js Build Logs` endpoint.
@@ -96076,6 +96118,12 @@ type ClientWithResponsesInterface interface {
 	// repository from `List Git installation repositories`; the branch is cloned at its current
 	// head. The installation must belong to the same customer as the website.
 	//
+	// Of the request body fields only `node_version`, `source_type` and `source_options` are
+	// required. Leave out `app_type`, `root_directory`, `output_directory` or `build_script` when
+	// the application does not need it: a server with no build step, for example, sends `app_type`
+	// and `entry_file` but no `build_script` or `output_directory`. They are not filled in from
+	// the stored build settings, so send each one the application needs on every build.
+	//
 	// The returned build `uuid` can be used to poll progress and retrieve logs via
 	// the `Get Node.js Build Logs` endpoint.
 	//
@@ -96103,6 +96151,12 @@ type ClientWithResponsesInterface interface {
 	// `installation_uuid`. Take the installation from `List Git installations` and the owner and
 	// repository from `List Git installation repositories`; the branch is cloned at its current
 	// head. The installation must belong to the same customer as the website.
+	//
+	// Of the request body fields only `node_version`, `source_type` and `source_options` are
+	// required. Leave out `app_type`, `root_directory`, `output_directory` or `build_script` when
+	// the application does not need it: a server with no build step, for example, sends `app_type`
+	// and `entry_file` but no `build_script` or `output_directory`. They are not filled in from
+	// the stored build settings, so send each one the application needs on every build.
 	//
 	// The returned build `uuid` can be used to poll progress and retrieve logs via
 	// the `Get Node.js Build Logs` endpoint.
@@ -148658,6 +148712,12 @@ func (c *ClientWithResponses) HostingListNodeJSBuildsV1WithResponse(ctx context.
 // repository from `List Git installation repositories`; the branch is cloned at its current
 // head. The installation must belong to the same customer as the website.
 //
+// Of the request body fields only `node_version`, `source_type` and `source_options` are
+// required. Leave out `app_type`, `root_directory`, `output_directory` or `build_script` when
+// the application does not need it: a server with no build step, for example, sends `app_type`
+// and `entry_file` but no `build_script` or `output_directory`. They are not filled in from
+// the stored build settings, so send each one the application needs on every build.
+//
 // The returned build `uuid` can be used to poll progress and retrieve logs via
 // the `Get Node.js Build Logs` endpoint.
 //
@@ -148691,6 +148751,12 @@ func (c *ClientWithResponses) HostingStartNodeJsBuildV1WithBodyWithResponse(ctx 
 // `installation_uuid`. Take the installation from `List Git installations` and the owner and
 // repository from `List Git installation repositories`; the branch is cloned at its current
 // head. The installation must belong to the same customer as the website.
+//
+// Of the request body fields only `node_version`, `source_type` and `source_options` are
+// required. Leave out `app_type`, `root_directory`, `output_directory` or `build_script` when
+// the application does not need it: a server with no build step, for example, sends `app_type`
+// and `entry_file` but no `build_script` or `output_directory`. They are not filled in from
+// the stored build settings, so send each one the application needs on every build.
 //
 // The returned build `uuid` can be used to poll progress and retrieve logs via
 // the `Get Node.js Build Logs` endpoint.
