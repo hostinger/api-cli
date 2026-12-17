@@ -17183,6 +17183,11 @@ type HostingV1BackupsBackupSnapshotCollection = []HostingV1BackupsBackupSnapshot
 
 // HostingV1BackupsBackupSnapshotResource One snapshot of an account backup: the files of the account or one database.
 type HostingV1BackupsBackupSnapshotResource struct {
+	// ArchiveId ID of the backup the snapshot belongs to; pass it with `snapshot_id` to restore from the snapshot
+	//
+	// Example: 579873acaba1f4ee1dcbaa8688e15465
+	ArchiveId string `json:"archive_id"`
+
 	// CreatedAt When the snapshot was taken
 	//
 	// Example: 2026-11-04T19:45:06Z
@@ -17203,6 +17208,11 @@ type HostingV1BackupsBackupSnapshotResource struct {
 	// Example: 52428800
 	SizeBytes *int64 `json:"size_bytes"`
 
+	// SnapshotId ID of the snapshot within its backup; pass it with `archive_id` to restore from the snapshot
+	//
+	// Example: e0ac1aaa
+	SnapshotId string `json:"snapshot_id"`
+
 	// Type What the snapshot holds: `files` (the files of the account) or `databases` (one database)
 	//
 	// Example: databases
@@ -17218,6 +17228,48 @@ type HostingV1BackupsBackupSnapshotResourceOrigin string
 //
 // Example: databases
 type HostingV1BackupsBackupSnapshotResourceType string
+
+// HostingV1BackupsRestoreDatabaseRequest defines model for Hosting.V1.Backups.RestoreDatabaseRequest.
+type HostingV1BackupsRestoreDatabaseRequest struct {
+	// ArchiveId `archive_id` of a `databases` snapshot, as returned by `List backup snapshots`
+	//
+	// Example: 579873acaba1f4ee1dcbaa8688e15465
+	ArchiveId string `json:"archive_id"`
+
+	// DatabaseName Database stored in the snapshot: the snapshot `name` up to its first dot, e.g. `u123456789_wordpress` for `u123456789_wordpress.20261104194506.sql.gz`
+	//
+	// Example: u123456789_wordpress
+	DatabaseName string `json:"database_name"`
+
+	// SnapshotId `snapshot_id` of the same `databases` snapshot, as returned by `List backup snapshots`
+	//
+	// Example: e0ac1aaa
+	SnapshotId string `json:"snapshot_id"`
+}
+
+// HostingV1BackupsRestoreFilesRequest defines model for Hosting.V1.Backups.RestoreFilesRequest.
+type HostingV1BackupsRestoreFilesRequest struct {
+	// ArchiveId `archive_id` of a `files` snapshot, as returned by `List backup snapshots`
+	//
+	// Example: 579873acaba1f4ee1dcbaa8688e15465
+	ArchiveId string `json:"archive_id"`
+
+	// Paths Files and directories to restore. Each path starts with the account username followed by `/`, directories end with `/`, and no path contains `..`.
+	Paths []string `json:"paths"`
+
+	// SnapshotId `snapshot_id` of the same `files` snapshot, as returned by `List backup snapshots`
+	//
+	// Example: e0ac1aaa
+	SnapshotId string `json:"snapshot_id"`
+}
+
+// HostingV1BackupsStartedBackupRestoreResource Backup restore started in the background.
+type HostingV1BackupsStartedBackupRestoreResource struct {
+	// Id ID of the started restore; find it by this `id` in `List account backup restores`
+	//
+	// Example: 123456
+	Id int `json:"id"`
+}
 
 // HostingV1CacheCacheStatusResource defines model for Hosting.V1.Cache.CacheStatusResource.
 type HostingV1CacheCacheStatusResource struct {
@@ -28395,6 +28447,12 @@ type HorizonsEditWebsiteV1JSONRequestBody = HorizonsV1WebsitesEditWebsiteRequest
 // HorizonsPublishWebsiteV1JSONRequestBody defines body for HorizonsPublishWebsiteV1 for application/json ContentType.
 type HorizonsPublishWebsiteV1JSONRequestBody = HorizonsV1WebsitesPublishWebsiteRequest
 
+// HostingRestoreDatabaseFromBackupV1JSONRequestBody defines body for HostingRestoreDatabaseFromBackupV1 for application/json ContentType.
+type HostingRestoreDatabaseFromBackupV1JSONRequestBody = HostingV1BackupsRestoreDatabaseRequest
+
+// HostingRestoreFilesFromBackupV1JSONRequestBody defines body for HostingRestoreFilesFromBackupV1 for application/json ContentType.
+type HostingRestoreFilesFromBackupV1JSONRequestBody = HostingV1BackupsRestoreFilesRequest
+
 // HostingCreateAccountCronJobV1JSONRequestBody defines body for HostingCreateAccountCronJobV1 for application/json ContentType.
 type HostingCreateAccountCronJobV1JSONRequestBody = HostingV1CronJobsCreateCronJobRequest
 
@@ -34869,6 +34927,140 @@ type ClientInterface interface {
 	// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/restores (the `HostingListAccountBackupRestoresV1` operationId).
 	HostingListAccountBackupRestoresV1(ctx context.Context, username UsernamePath, params *HostingListAccountBackupRestoresV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// HostingRestoreDatabaseFromBackupV1WithBody Restore database from backup
+	//
+	// Restores one database of the hosting account from a `databases` backup snapshot,
+	// replacing its current content. Everything written to the database since the snapshot
+	// (new posts, orders, users, settings) is lost. Confirm with the user before calling it:
+	// tell them which database will be restored and from which snapshot date.
+	//
+	// It restores no files, so website files (themes, plugins, uploads, wp-config.php) stay as
+	// they are now. For a full website restore, also call `Restore files from backup`.
+	//
+	// Take `archive_id` and `snapshot_id` of a `databases` snapshot from `List backup snapshots`
+	// (`types=databases`); `database_name` is that snapshot's `name` up to its first dot, e.g.
+	// `u123456789_wordpress`. A database that no longer exists is recreated only while the
+	// account is below its plan's database limit.
+	//
+	// The restore runs in the background: the response returns right away with the restore
+	// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+	// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+	// start the restore again while it is `processing`.
+	//
+	// Only one restore of an account can run at a time: while any restore is `processing` the
+	// endpoint returns 409. Returns 404 when the snapshot is not a `databases` snapshot of the
+	// account, and 422 when `database_name` does not match the snapshot, when the database
+	// limit is reached, for demo accounts and for accounts being transferred or removed. Files
+	// and database restores share one limit of 10 calls per minute (429 above that).
+	// Provide the hosting account username in the path; it can be obtained from
+	// GET /api/hosting/v1/websites (the `username` field).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/databases (the `HostingRestoreDatabaseFromBackupV1` operationId).
+	HostingRestoreDatabaseFromBackupV1WithBody(ctx context.Context, username UsernamePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingRestoreDatabaseFromBackupV1 Restore database from backup
+	//
+	// Restores one database of the hosting account from a `databases` backup snapshot,
+	// replacing its current content. Everything written to the database since the snapshot
+	// (new posts, orders, users, settings) is lost. Confirm with the user before calling it:
+	// tell them which database will be restored and from which snapshot date.
+	//
+	// It restores no files, so website files (themes, plugins, uploads, wp-config.php) stay as
+	// they are now. For a full website restore, also call `Restore files from backup`.
+	//
+	// Take `archive_id` and `snapshot_id` of a `databases` snapshot from `List backup snapshots`
+	// (`types=databases`); `database_name` is that snapshot's `name` up to its first dot, e.g.
+	// `u123456789_wordpress`. A database that no longer exists is recreated only while the
+	// account is below its plan's database limit.
+	//
+	// The restore runs in the background: the response returns right away with the restore
+	// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+	// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+	// start the restore again while it is `processing`.
+	//
+	// Only one restore of an account can run at a time: while any restore is `processing` the
+	// endpoint returns 409. Returns 404 when the snapshot is not a `databases` snapshot of the
+	// account, and 422 when `database_name` does not match the snapshot, when the database
+	// limit is reached, for demo accounts and for accounts being transferred or removed. Files
+	// and database restores share one limit of 10 calls per minute (429 above that).
+	// Provide the hosting account username in the path; it can be obtained from
+	// GET /api/hosting/v1/websites (the `username` field).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/databases (the `HostingRestoreDatabaseFromBackupV1` operationId).
+	HostingRestoreDatabaseFromBackupV1(ctx context.Context, username UsernamePath, body HostingRestoreDatabaseFromBackupV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingRestoreFilesFromBackupV1WithBody Restore files from backup
+	//
+	// Restores selected files and directories of the hosting account from a `files` backup
+	// snapshot, overwriting their current content. Changes made to those files since the
+	// snapshot are lost. Confirm with the user before calling it: tell them which paths will be
+	// restored and from which snapshot date.
+	//
+	// It restores no database, so database content (WordPress posts, orders, users, settings)
+	// stays as it is now. For a full website restore, also call `Restore database from backup`.
+	//
+	// Take `archive_id` and `snapshot_id` of a `files` snapshot from `List backup snapshots`
+	// (`types=files`). Each path starts with the account username, e.g.
+	// `u123456789/domains/example.com/public_html/`; directories end with `/`. The API cannot
+	// list a snapshot's contents, so pass only paths that existed when the snapshot was taken: a
+	// missing path fails the whole restore, and that shows only later as `failed` in
+	// `List account backup restores`.
+	//
+	// The restore runs in the background: the response returns right away with the restore
+	// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+	// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+	// start the restore again while it is `processing`.
+	//
+	// Only one restore of an account can run at a time: while any restore is `processing` the
+	// endpoint returns 409. Returns 404 when the snapshot is not a `files` snapshot of the
+	// account, and 422 for demo accounts and accounts being transferred or removed. Files and
+	// database restores share one limit of 10 calls per minute (429 above that).
+	// Provide the hosting account username in the path; it can be obtained from
+	// GET /api/hosting/v1/websites (the `username` field).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/files (the `HostingRestoreFilesFromBackupV1` operationId).
+	HostingRestoreFilesFromBackupV1WithBody(ctx context.Context, username UsernamePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingRestoreFilesFromBackupV1 Restore files from backup
+	//
+	// Restores selected files and directories of the hosting account from a `files` backup
+	// snapshot, overwriting their current content. Changes made to those files since the
+	// snapshot are lost. Confirm with the user before calling it: tell them which paths will be
+	// restored and from which snapshot date.
+	//
+	// It restores no database, so database content (WordPress posts, orders, users, settings)
+	// stays as it is now. For a full website restore, also call `Restore database from backup`.
+	//
+	// Take `archive_id` and `snapshot_id` of a `files` snapshot from `List backup snapshots`
+	// (`types=files`). Each path starts with the account username, e.g.
+	// `u123456789/domains/example.com/public_html/`; directories end with `/`. The API cannot
+	// list a snapshot's contents, so pass only paths that existed when the snapshot was taken: a
+	// missing path fails the whole restore, and that shows only later as `failed` in
+	// `List account backup restores`.
+	//
+	// The restore runs in the background: the response returns right away with the restore
+	// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+	// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+	// start the restore again while it is `processing`.
+	//
+	// Only one restore of an account can run at a time: while any restore is `processing` the
+	// endpoint returns 409. Returns 404 when the snapshot is not a `files` snapshot of the
+	// account, and 422 for demo accounts and accounts being transferred or removed. Files and
+	// database restores share one limit of 10 calls per minute (429 above that).
+	// Provide the hosting account username in the path; it can be obtained from
+	// GET /api/hosting/v1/websites (the `username` field).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/files (the `HostingRestoreFilesFromBackupV1` operationId).
+	HostingRestoreFilesFromBackupV1(ctx context.Context, username UsernamePath, body HostingRestoreFilesFromBackupV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// HostingListBackupSnapshotsV1 List backup snapshots
 	//
 	// Returns the snapshots of the hosting account's backups from the last 49 days, newest first.
@@ -34878,6 +35070,9 @@ type ClientInterface interface {
 	//
 	// Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list
 	// holds no download links.
+	//
+	// To restore from a snapshot, pass its `archive_id` and `snapshot_id` to `Restore files from
+	// backup` or `Restore database from backup`.
 	//
 	// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/snapshots (the `HostingListBackupSnapshotsV1` operationId).
 	HostingListBackupSnapshotsV1(ctx context.Context, username UsernamePath, params *HostingListBackupSnapshotsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -50196,6 +50391,180 @@ func (c *Client) HostingListAccountBackupRestoresV1(ctx context.Context, usernam
 	return c.Client.Do(req)
 }
 
+// HostingRestoreDatabaseFromBackupV1WithBody Restore database from backup
+//
+// Restores one database of the hosting account from a `databases` backup snapshot,
+// replacing its current content. Everything written to the database since the snapshot
+// (new posts, orders, users, settings) is lost. Confirm with the user before calling it:
+// tell them which database will be restored and from which snapshot date.
+//
+// It restores no files, so website files (themes, plugins, uploads, wp-config.php) stay as
+// they are now. For a full website restore, also call `Restore files from backup`.
+//
+// Take `archive_id` and `snapshot_id` of a `databases` snapshot from `List backup snapshots`
+// (`types=databases`); `database_name` is that snapshot's `name` up to its first dot, e.g.
+// `u123456789_wordpress`. A database that no longer exists is recreated only while the
+// account is below its plan's database limit.
+//
+// The restore runs in the background: the response returns right away with the restore
+// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+// start the restore again while it is `processing`.
+//
+// Only one restore of an account can run at a time: while any restore is `processing` the
+// endpoint returns 409. Returns 404 when the snapshot is not a `databases` snapshot of the
+// account, and 422 when `database_name` does not match the snapshot, when the database
+// limit is reached, for demo accounts and for accounts being transferred or removed. Files
+// and database restores share one limit of 10 calls per minute (429 above that).
+// Provide the hosting account username in the path; it can be obtained from
+// GET /api/hosting/v1/websites (the `username` field).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/databases (the `HostingRestoreDatabaseFromBackupV1` operationId).
+func (c *Client) HostingRestoreDatabaseFromBackupV1WithBody(ctx context.Context, username UsernamePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingRestoreDatabaseFromBackupV1RequestWithBody(c.Server, username, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingRestoreDatabaseFromBackupV1 Restore database from backup
+//
+// Restores one database of the hosting account from a `databases` backup snapshot,
+// replacing its current content. Everything written to the database since the snapshot
+// (new posts, orders, users, settings) is lost. Confirm with the user before calling it:
+// tell them which database will be restored and from which snapshot date.
+//
+// It restores no files, so website files (themes, plugins, uploads, wp-config.php) stay as
+// they are now. For a full website restore, also call `Restore files from backup`.
+//
+// Take `archive_id` and `snapshot_id` of a `databases` snapshot from `List backup snapshots`
+// (`types=databases`); `database_name` is that snapshot's `name` up to its first dot, e.g.
+// `u123456789_wordpress`. A database that no longer exists is recreated only while the
+// account is below its plan's database limit.
+//
+// The restore runs in the background: the response returns right away with the restore
+// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+// start the restore again while it is `processing`.
+//
+// Only one restore of an account can run at a time: while any restore is `processing` the
+// endpoint returns 409. Returns 404 when the snapshot is not a `databases` snapshot of the
+// account, and 422 when `database_name` does not match the snapshot, when the database
+// limit is reached, for demo accounts and for accounts being transferred or removed. Files
+// and database restores share one limit of 10 calls per minute (429 above that).
+// Provide the hosting account username in the path; it can be obtained from
+// GET /api/hosting/v1/websites (the `username` field).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/databases (the `HostingRestoreDatabaseFromBackupV1` operationId).
+func (c *Client) HostingRestoreDatabaseFromBackupV1(ctx context.Context, username UsernamePath, body HostingRestoreDatabaseFromBackupV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingRestoreDatabaseFromBackupV1Request(c.Server, username, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingRestoreFilesFromBackupV1WithBody Restore files from backup
+//
+// Restores selected files and directories of the hosting account from a `files` backup
+// snapshot, overwriting their current content. Changes made to those files since the
+// snapshot are lost. Confirm with the user before calling it: tell them which paths will be
+// restored and from which snapshot date.
+//
+// It restores no database, so database content (WordPress posts, orders, users, settings)
+// stays as it is now. For a full website restore, also call `Restore database from backup`.
+//
+// Take `archive_id` and `snapshot_id` of a `files` snapshot from `List backup snapshots`
+// (`types=files`). Each path starts with the account username, e.g.
+// `u123456789/domains/example.com/public_html/`; directories end with `/`. The API cannot
+// list a snapshot's contents, so pass only paths that existed when the snapshot was taken: a
+// missing path fails the whole restore, and that shows only later as `failed` in
+// `List account backup restores`.
+//
+// The restore runs in the background: the response returns right away with the restore
+// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+// start the restore again while it is `processing`.
+//
+// Only one restore of an account can run at a time: while any restore is `processing` the
+// endpoint returns 409. Returns 404 when the snapshot is not a `files` snapshot of the
+// account, and 422 for demo accounts and accounts being transferred or removed. Files and
+// database restores share one limit of 10 calls per minute (429 above that).
+// Provide the hosting account username in the path; it can be obtained from
+// GET /api/hosting/v1/websites (the `username` field).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/files (the `HostingRestoreFilesFromBackupV1` operationId).
+func (c *Client) HostingRestoreFilesFromBackupV1WithBody(ctx context.Context, username UsernamePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingRestoreFilesFromBackupV1RequestWithBody(c.Server, username, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingRestoreFilesFromBackupV1 Restore files from backup
+//
+// Restores selected files and directories of the hosting account from a `files` backup
+// snapshot, overwriting their current content. Changes made to those files since the
+// snapshot are lost. Confirm with the user before calling it: tell them which paths will be
+// restored and from which snapshot date.
+//
+// It restores no database, so database content (WordPress posts, orders, users, settings)
+// stays as it is now. For a full website restore, also call `Restore database from backup`.
+//
+// Take `archive_id` and `snapshot_id` of a `files` snapshot from `List backup snapshots`
+// (`types=files`). Each path starts with the account username, e.g.
+// `u123456789/domains/example.com/public_html/`; directories end with `/`. The API cannot
+// list a snapshot's contents, so pass only paths that existed when the snapshot was taken: a
+// missing path fails the whole restore, and that shows only later as `failed` in
+// `List account backup restores`.
+//
+// The restore runs in the background: the response returns right away with the restore
+// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+// start the restore again while it is `processing`.
+//
+// Only one restore of an account can run at a time: while any restore is `processing` the
+// endpoint returns 409. Returns 404 when the snapshot is not a `files` snapshot of the
+// account, and 422 for demo accounts and accounts being transferred or removed. Files and
+// database restores share one limit of 10 calls per minute (429 above that).
+// Provide the hosting account username in the path; it can be obtained from
+// GET /api/hosting/v1/websites (the `username` field).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/files (the `HostingRestoreFilesFromBackupV1` operationId).
+func (c *Client) HostingRestoreFilesFromBackupV1(ctx context.Context, username UsernamePath, body HostingRestoreFilesFromBackupV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingRestoreFilesFromBackupV1Request(c.Server, username, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // HostingListBackupSnapshotsV1 List backup snapshots
 //
 // Returns the snapshots of the hosting account's backups from the last 49 days, newest first.
@@ -50205,6 +50574,9 @@ func (c *Client) HostingListAccountBackupRestoresV1(ctx context.Context, usernam
 //
 // Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list
 // holds no download links.
+//
+// To restore from a snapshot, pass its `archive_id` and `snapshot_id` to `Restore files from
+// backup` or `Restore database from backup`.
 //
 // Corresponds with GET /api/hosting/v1/accounts/{username}/backups/snapshots (the `HostingListBackupSnapshotsV1` operationId).
 func (c *Client) HostingListBackupSnapshotsV1(ctx context.Context, username UsernamePath, params *HostingListBackupSnapshotsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -73000,6 +73372,100 @@ func NewHostingListAccountBackupRestoresV1Request(server string, username Userna
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewHostingRestoreDatabaseFromBackupV1Request calls the generic HostingRestoreDatabaseFromBackupV1 builder with application/json body
+func NewHostingRestoreDatabaseFromBackupV1Request(server string, username UsernamePath, body HostingRestoreDatabaseFromBackupV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingRestoreDatabaseFromBackupV1RequestWithBody(server, username, "application/json", bodyReader)
+}
+
+// NewHostingRestoreDatabaseFromBackupV1RequestWithBody constructs an http.Request for the HostingRestoreDatabaseFromBackupV1 method, with any body, and a specified content type
+func NewHostingRestoreDatabaseFromBackupV1RequestWithBody(server string, username UsernamePath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/backups/restores/databases"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewHostingRestoreFilesFromBackupV1Request calls the generic HostingRestoreFilesFromBackupV1 builder with application/json body
+func NewHostingRestoreFilesFromBackupV1Request(server string, username UsernamePath, body HostingRestoreFilesFromBackupV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingRestoreFilesFromBackupV1RequestWithBody(server, username, "application/json", bodyReader)
+}
+
+// NewHostingRestoreFilesFromBackupV1RequestWithBody constructs an http.Request for the HostingRestoreFilesFromBackupV1 method, with any body, and a specified content type
+func NewHostingRestoreFilesFromBackupV1RequestWithBody(server string, username UsernamePath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/backups/restores/files"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -96919,6 +97385,140 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/hosting/v1/accounts/{username}/backups/restores (the `HostingListAccountBackupRestoresV1` operationId).
 	HostingListAccountBackupRestoresV1WithResponse(ctx context.Context, username UsernamePath, params *HostingListAccountBackupRestoresV1Params, reqEditors ...RequestEditorFn) (*HostingListAccountBackupRestoresV1Response, error)
 
+	// HostingRestoreDatabaseFromBackupV1WithBodyWithResponse Restore database from backup
+	//
+	// Restores one database of the hosting account from a `databases` backup snapshot,
+	// replacing its current content. Everything written to the database since the snapshot
+	// (new posts, orders, users, settings) is lost. Confirm with the user before calling it:
+	// tell them which database will be restored and from which snapshot date.
+	//
+	// It restores no files, so website files (themes, plugins, uploads, wp-config.php) stay as
+	// they are now. For a full website restore, also call `Restore files from backup`.
+	//
+	// Take `archive_id` and `snapshot_id` of a `databases` snapshot from `List backup snapshots`
+	// (`types=databases`); `database_name` is that snapshot's `name` up to its first dot, e.g.
+	// `u123456789_wordpress`. A database that no longer exists is recreated only while the
+	// account is below its plan's database limit.
+	//
+	// The restore runs in the background: the response returns right away with the restore
+	// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+	// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+	// start the restore again while it is `processing`.
+	//
+	// Only one restore of an account can run at a time: while any restore is `processing` the
+	// endpoint returns 409. Returns 404 when the snapshot is not a `databases` snapshot of the
+	// account, and 422 when `database_name` does not match the snapshot, when the database
+	// limit is reached, for demo accounts and for accounts being transferred or removed. Files
+	// and database restores share one limit of 10 calls per minute (429 above that).
+	// Provide the hosting account username in the path; it can be obtained from
+	// GET /api/hosting/v1/websites (the `username` field).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/databases (the `HostingRestoreDatabaseFromBackupV1` operationId).
+	HostingRestoreDatabaseFromBackupV1WithBodyWithResponse(ctx context.Context, username UsernamePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingRestoreDatabaseFromBackupV1Response, error)
+
+	// HostingRestoreDatabaseFromBackupV1WithResponse Restore database from backup
+	//
+	// Restores one database of the hosting account from a `databases` backup snapshot,
+	// replacing its current content. Everything written to the database since the snapshot
+	// (new posts, orders, users, settings) is lost. Confirm with the user before calling it:
+	// tell them which database will be restored and from which snapshot date.
+	//
+	// It restores no files, so website files (themes, plugins, uploads, wp-config.php) stay as
+	// they are now. For a full website restore, also call `Restore files from backup`.
+	//
+	// Take `archive_id` and `snapshot_id` of a `databases` snapshot from `List backup snapshots`
+	// (`types=databases`); `database_name` is that snapshot's `name` up to its first dot, e.g.
+	// `u123456789_wordpress`. A database that no longer exists is recreated only while the
+	// account is below its plan's database limit.
+	//
+	// The restore runs in the background: the response returns right away with the restore
+	// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+	// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+	// start the restore again while it is `processing`.
+	//
+	// Only one restore of an account can run at a time: while any restore is `processing` the
+	// endpoint returns 409. Returns 404 when the snapshot is not a `databases` snapshot of the
+	// account, and 422 when `database_name` does not match the snapshot, when the database
+	// limit is reached, for demo accounts and for accounts being transferred or removed. Files
+	// and database restores share one limit of 10 calls per minute (429 above that).
+	// Provide the hosting account username in the path; it can be obtained from
+	// GET /api/hosting/v1/websites (the `username` field).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/databases (the `HostingRestoreDatabaseFromBackupV1` operationId).
+	HostingRestoreDatabaseFromBackupV1WithResponse(ctx context.Context, username UsernamePath, body HostingRestoreDatabaseFromBackupV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingRestoreDatabaseFromBackupV1Response, error)
+
+	// HostingRestoreFilesFromBackupV1WithBodyWithResponse Restore files from backup
+	//
+	// Restores selected files and directories of the hosting account from a `files` backup
+	// snapshot, overwriting their current content. Changes made to those files since the
+	// snapshot are lost. Confirm with the user before calling it: tell them which paths will be
+	// restored and from which snapshot date.
+	//
+	// It restores no database, so database content (WordPress posts, orders, users, settings)
+	// stays as it is now. For a full website restore, also call `Restore database from backup`.
+	//
+	// Take `archive_id` and `snapshot_id` of a `files` snapshot from `List backup snapshots`
+	// (`types=files`). Each path starts with the account username, e.g.
+	// `u123456789/domains/example.com/public_html/`; directories end with `/`. The API cannot
+	// list a snapshot's contents, so pass only paths that existed when the snapshot was taken: a
+	// missing path fails the whole restore, and that shows only later as `failed` in
+	// `List account backup restores`.
+	//
+	// The restore runs in the background: the response returns right away with the restore
+	// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+	// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+	// start the restore again while it is `processing`.
+	//
+	// Only one restore of an account can run at a time: while any restore is `processing` the
+	// endpoint returns 409. Returns 404 when the snapshot is not a `files` snapshot of the
+	// account, and 422 for demo accounts and accounts being transferred or removed. Files and
+	// database restores share one limit of 10 calls per minute (429 above that).
+	// Provide the hosting account username in the path; it can be obtained from
+	// GET /api/hosting/v1/websites (the `username` field).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/files (the `HostingRestoreFilesFromBackupV1` operationId).
+	HostingRestoreFilesFromBackupV1WithBodyWithResponse(ctx context.Context, username UsernamePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingRestoreFilesFromBackupV1Response, error)
+
+	// HostingRestoreFilesFromBackupV1WithResponse Restore files from backup
+	//
+	// Restores selected files and directories of the hosting account from a `files` backup
+	// snapshot, overwriting their current content. Changes made to those files since the
+	// snapshot are lost. Confirm with the user before calling it: tell them which paths will be
+	// restored and from which snapshot date.
+	//
+	// It restores no database, so database content (WordPress posts, orders, users, settings)
+	// stays as it is now. For a full website restore, also call `Restore database from backup`.
+	//
+	// Take `archive_id` and `snapshot_id` of a `files` snapshot from `List backup snapshots`
+	// (`types=files`). Each path starts with the account username, e.g.
+	// `u123456789/domains/example.com/public_html/`; directories end with `/`. The API cannot
+	// list a snapshot's contents, so pass only paths that existed when the snapshot was taken: a
+	// missing path fails the whole restore, and that shows only later as `failed` in
+	// `List account backup restores`.
+	//
+	// The restore runs in the background: the response returns right away with the restore
+	// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+	// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+	// start the restore again while it is `processing`.
+	//
+	// Only one restore of an account can run at a time: while any restore is `processing` the
+	// endpoint returns 409. Returns 404 when the snapshot is not a `files` snapshot of the
+	// account, and 422 for demo accounts and accounts being transferred or removed. Files and
+	// database restores share one limit of 10 calls per minute (429 above that).
+	// Provide the hosting account username in the path; it can be obtained from
+	// GET /api/hosting/v1/websites (the `username` field).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/files (the `HostingRestoreFilesFromBackupV1` operationId).
+	HostingRestoreFilesFromBackupV1WithResponse(ctx context.Context, username UsernamePath, body HostingRestoreFilesFromBackupV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingRestoreFilesFromBackupV1Response, error)
+
 	// HostingListBackupSnapshotsV1WithResponse List backup snapshots
 	//
 	// Returns the snapshots of the hosting account's backups from the last 49 days, newest first.
@@ -96928,6 +97528,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list
 	// holds no download links.
+	//
+	// To restore from a snapshot, pass its `archive_id` and `snapshot_id` to `Restore files from
+	// backup` or `Restore database from backup`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -119521,6 +120124,186 @@ func (r HostingListAccountBackupRestoresV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HostingListAccountBackupRestoresV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// HostingRestoreDatabaseFromBackupV1Response409Headers the declared response headers of an HTTP 409 response for HostingRestoreDatabaseFromBackupV1
+type HostingRestoreDatabaseFromBackupV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type HostingRestoreDatabaseFromBackupV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1BackupsStartedBackupRestoreResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *HostingRestoreDatabaseFromBackupV1Response409Headers
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingRestoreDatabaseFromBackupV1Response) GetJSON202() *HostingV1BackupsStartedBackupRestoreResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingRestoreDatabaseFromBackupV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingRestoreDatabaseFromBackupV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingRestoreDatabaseFromBackupV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingRestoreDatabaseFromBackupV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r HostingRestoreDatabaseFromBackupV1Response) GetJSON429() *CommonResponseErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingRestoreDatabaseFromBackupV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingRestoreDatabaseFromBackupV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingRestoreDatabaseFromBackupV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingRestoreDatabaseFromBackupV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingRestoreDatabaseFromBackupV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// HostingRestoreFilesFromBackupV1Response409Headers the declared response headers of an HTTP 409 response for HostingRestoreFilesFromBackupV1
+type HostingRestoreFilesFromBackupV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type HostingRestoreFilesFromBackupV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *HostingV1BackupsStartedBackupRestoreResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *HostingRestoreFilesFromBackupV1Response409Headers
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r HostingRestoreFilesFromBackupV1Response) GetJSON202() *HostingV1BackupsStartedBackupRestoreResource {
+	return r.JSON202
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingRestoreFilesFromBackupV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingRestoreFilesFromBackupV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r HostingRestoreFilesFromBackupV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingRestoreFilesFromBackupV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r HostingRestoreFilesFromBackupV1Response) GetJSON429() *CommonResponseErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingRestoreFilesFromBackupV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingRestoreFilesFromBackupV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingRestoreFilesFromBackupV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingRestoreFilesFromBackupV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingRestoreFilesFromBackupV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -150253,6 +151036,164 @@ func (c *ClientWithResponses) HostingListAccountBackupRestoresV1WithResponse(ctx
 	return ParseHostingListAccountBackupRestoresV1Response(rsp)
 }
 
+// HostingRestoreDatabaseFromBackupV1WithBodyWithResponse Restore database from backup
+//
+// Restores one database of the hosting account from a `databases` backup snapshot,
+// replacing its current content. Everything written to the database since the snapshot
+// (new posts, orders, users, settings) is lost. Confirm with the user before calling it:
+// tell them which database will be restored and from which snapshot date.
+//
+// It restores no files, so website files (themes, plugins, uploads, wp-config.php) stay as
+// they are now. For a full website restore, also call `Restore files from backup`.
+//
+// Take `archive_id` and `snapshot_id` of a `databases` snapshot from `List backup snapshots`
+// (`types=databases`); `database_name` is that snapshot's `name` up to its first dot, e.g.
+// `u123456789_wordpress`. A database that no longer exists is recreated only while the
+// account is below its plan's database limit.
+//
+// The restore runs in the background: the response returns right away with the restore
+// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+// start the restore again while it is `processing`.
+//
+// Only one restore of an account can run at a time: while any restore is `processing` the
+// endpoint returns 409. Returns 404 when the snapshot is not a `databases` snapshot of the
+// account, and 422 when `database_name` does not match the snapshot, when the database
+// limit is reached, for demo accounts and for accounts being transferred or removed. Files
+// and database restores share one limit of 10 calls per minute (429 above that).
+// Provide the hosting account username in the path; it can be obtained from
+// GET /api/hosting/v1/websites (the `username` field).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/databases (the `HostingRestoreDatabaseFromBackupV1` operationId).
+func (c *ClientWithResponses) HostingRestoreDatabaseFromBackupV1WithBodyWithResponse(ctx context.Context, username UsernamePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingRestoreDatabaseFromBackupV1Response, error) {
+	rsp, err := c.HostingRestoreDatabaseFromBackupV1WithBody(ctx, username, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingRestoreDatabaseFromBackupV1Response(rsp)
+}
+
+// HostingRestoreDatabaseFromBackupV1WithResponse Restore database from backup
+//
+// Restores one database of the hosting account from a `databases` backup snapshot,
+// replacing its current content. Everything written to the database since the snapshot
+// (new posts, orders, users, settings) is lost. Confirm with the user before calling it:
+// tell them which database will be restored and from which snapshot date.
+//
+// It restores no files, so website files (themes, plugins, uploads, wp-config.php) stay as
+// they are now. For a full website restore, also call `Restore files from backup`.
+//
+// Take `archive_id` and `snapshot_id` of a `databases` snapshot from `List backup snapshots`
+// (`types=databases`); `database_name` is that snapshot's `name` up to its first dot, e.g.
+// `u123456789_wordpress`. A database that no longer exists is recreated only while the
+// account is below its plan's database limit.
+//
+// The restore runs in the background: the response returns right away with the restore
+// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+// start the restore again while it is `processing`.
+//
+// Only one restore of an account can run at a time: while any restore is `processing` the
+// endpoint returns 409. Returns 404 when the snapshot is not a `databases` snapshot of the
+// account, and 422 when `database_name` does not match the snapshot, when the database
+// limit is reached, for demo accounts and for accounts being transferred or removed. Files
+// and database restores share one limit of 10 calls per minute (429 above that).
+// Provide the hosting account username in the path; it can be obtained from
+// GET /api/hosting/v1/websites (the `username` field).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/databases (the `HostingRestoreDatabaseFromBackupV1` operationId).
+func (c *ClientWithResponses) HostingRestoreDatabaseFromBackupV1WithResponse(ctx context.Context, username UsernamePath, body HostingRestoreDatabaseFromBackupV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingRestoreDatabaseFromBackupV1Response, error) {
+	rsp, err := c.HostingRestoreDatabaseFromBackupV1(ctx, username, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingRestoreDatabaseFromBackupV1Response(rsp)
+}
+
+// HostingRestoreFilesFromBackupV1WithBodyWithResponse Restore files from backup
+//
+// Restores selected files and directories of the hosting account from a `files` backup
+// snapshot, overwriting their current content. Changes made to those files since the
+// snapshot are lost. Confirm with the user before calling it: tell them which paths will be
+// restored and from which snapshot date.
+//
+// It restores no database, so database content (WordPress posts, orders, users, settings)
+// stays as it is now. For a full website restore, also call `Restore database from backup`.
+//
+// Take `archive_id` and `snapshot_id` of a `files` snapshot from `List backup snapshots`
+// (`types=files`). Each path starts with the account username, e.g.
+// `u123456789/domains/example.com/public_html/`; directories end with `/`. The API cannot
+// list a snapshot's contents, so pass only paths that existed when the snapshot was taken: a
+// missing path fails the whole restore, and that shows only later as `failed` in
+// `List account backup restores`.
+//
+// The restore runs in the background: the response returns right away with the restore
+// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+// start the restore again while it is `processing`.
+//
+// Only one restore of an account can run at a time: while any restore is `processing` the
+// endpoint returns 409. Returns 404 when the snapshot is not a `files` snapshot of the
+// account, and 422 for demo accounts and accounts being transferred or removed. Files and
+// database restores share one limit of 10 calls per minute (429 above that).
+// Provide the hosting account username in the path; it can be obtained from
+// GET /api/hosting/v1/websites (the `username` field).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/files (the `HostingRestoreFilesFromBackupV1` operationId).
+func (c *ClientWithResponses) HostingRestoreFilesFromBackupV1WithBodyWithResponse(ctx context.Context, username UsernamePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingRestoreFilesFromBackupV1Response, error) {
+	rsp, err := c.HostingRestoreFilesFromBackupV1WithBody(ctx, username, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingRestoreFilesFromBackupV1Response(rsp)
+}
+
+// HostingRestoreFilesFromBackupV1WithResponse Restore files from backup
+//
+// Restores selected files and directories of the hosting account from a `files` backup
+// snapshot, overwriting their current content. Changes made to those files since the
+// snapshot are lost. Confirm with the user before calling it: tell them which paths will be
+// restored and from which snapshot date.
+//
+// It restores no database, so database content (WordPress posts, orders, users, settings)
+// stays as it is now. For a full website restore, also call `Restore database from backup`.
+//
+// Take `archive_id` and `snapshot_id` of a `files` snapshot from `List backup snapshots`
+// (`types=files`). Each path starts with the account username, e.g.
+// `u123456789/domains/example.com/public_html/`; directories end with `/`. The API cannot
+// list a snapshot's contents, so pass only paths that existed when the snapshot was taken: a
+// missing path fails the whole restore, and that shows only later as `failed` in
+// `List account backup restores`.
+//
+// The restore runs in the background: the response returns right away with the restore
+// `id`. Poll `List account backup restores` every minute or so and find the restore by that
+// `id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+// start the restore again while it is `processing`.
+//
+// Only one restore of an account can run at a time: while any restore is `processing` the
+// endpoint returns 409. Returns 404 when the snapshot is not a `files` snapshot of the
+// account, and 422 for demo accounts and accounts being transferred or removed. Files and
+// database restores share one limit of 10 calls per minute (429 above that).
+// Provide the hosting account username in the path; it can be obtained from
+// GET /api/hosting/v1/websites (the `username` field).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/backups/restores/files (the `HostingRestoreFilesFromBackupV1` operationId).
+func (c *ClientWithResponses) HostingRestoreFilesFromBackupV1WithResponse(ctx context.Context, username UsernamePath, body HostingRestoreFilesFromBackupV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingRestoreFilesFromBackupV1Response, error) {
+	rsp, err := c.HostingRestoreFilesFromBackupV1(ctx, username, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingRestoreFilesFromBackupV1Response(rsp)
+}
+
 // HostingListBackupSnapshotsV1WithResponse List backup snapshots
 //
 // Returns the snapshots of the hosting account's backups from the last 49 days, newest first.
@@ -150262,6 +151203,9 @@ func (c *ClientWithResponses) HostingListAccountBackupRestoresV1WithResponse(ctx
 //
 // Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list
 // holds no download links.
+//
+// To restore from a snapshot, pass its `archive_id` and `snapshot_id` to `Restore files from
+// backup` or `Restore database from backup`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -172694,6 +173638,168 @@ func ParseHostingListAccountBackupRestoresV1Response(rsp *http.Response) (*Hosti
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseHostingRestoreDatabaseFromBackupV1Response parses an HTTP response from a HostingRestoreDatabaseFromBackupV1WithResponse call
+func ParseHostingRestoreDatabaseFromBackupV1Response(rsp *http.Response) (*HostingRestoreDatabaseFromBackupV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingRestoreDatabaseFromBackupV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1BackupsStartedBackupRestoreResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers HostingRestoreDatabaseFromBackupV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseHostingRestoreFilesFromBackupV1Response parses an HTTP response from a HostingRestoreFilesFromBackupV1WithResponse call
+func ParseHostingRestoreFilesFromBackupV1Response(rsp *http.Response) (*HostingRestoreFilesFromBackupV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingRestoreFilesFromBackupV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest HostingV1BackupsStartedBackupRestoreResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers HostingRestoreFilesFromBackupV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil

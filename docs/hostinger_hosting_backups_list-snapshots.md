@@ -12,6 +12,9 @@ from when.
 Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list
 holds no download links.
 
+To restore from a snapshot, pass its `archive_id` and `snapshot_id` to `Restore files from
+backup` or `Restore database from backup`.
+
 The hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.
 
 ```

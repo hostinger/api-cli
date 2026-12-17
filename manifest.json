@@ -2059,6 +2059,16 @@
     "method": "POST",
     "path": "/api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/server/restart"
   },
+  "hosting_restoreDatabaseFromBackupV1": {
+    "command": "hostinger hosting backups restore-database-from",
+    "method": "POST",
+    "path": "/api/hosting/v1/accounts/{username}/backups/restores/databases"
+  },
+  "hosting_restoreFilesFromBackupV1": {
+    "command": "hostinger hosting backups restore-files-from",
+    "method": "POST",
+    "path": "/api/hosting/v1/accounts/{username}/backups/restores/files"
+  },
   "hosting_searchWordPressPluginsV1": {
     "command": "hostinger wordpress plugins search",
     "method": "GET",

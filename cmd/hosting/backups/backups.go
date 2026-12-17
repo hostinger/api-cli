@@ -17,4 +17,6 @@ func init() {
 	GroupCmd.AddCommand(ListRequestsCmd)
 	GroupCmd.AddCommand(ListRestoresCmd)
 	GroupCmd.AddCommand(ListSnapshotsCmd)
+	GroupCmd.AddCommand(RestoreDatabaseFromCmd)
+	GroupCmd.AddCommand(RestoreFilesFromCmd)
 }

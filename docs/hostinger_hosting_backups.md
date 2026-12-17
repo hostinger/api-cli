@@ -33,4 +33,6 @@ hostinger hosting backups [flags]
 * [hostinger hosting backups list-requests](hostinger_hosting_backups_list-requests.md)	 - List account backup requests
 * [hostinger hosting backups list-restores](hostinger_hosting_backups_list-restores.md)	 - List account backup restores
 * [hostinger hosting backups list-snapshots](hostinger_hosting_backups_list-snapshots.md)	 - List backup snapshots
+* [hostinger hosting backups restore-database-from](hostinger_hosting_backups_restore-database-from.md)	 - Restore database from backup
+* [hostinger hosting backups restore-files-from](hostinger_hosting_backups_restore-files-from.md)	 - Restore files from backup
 
