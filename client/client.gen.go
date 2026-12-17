@@ -19923,6 +19923,40 @@ type HostingV1ServiceNoticesServiceNoticeResourceScope string
 // Example: recaptcha
 type HostingV1ServiceNoticesServiceNoticeResourceType string
 
+// HostingV1SshAddSshKeyRequest defines model for Hosting.V1.Ssh.AddSshKeyRequest.
+type HostingV1SshAddSshKeyRequest struct {
+	// Name Name for the key, unique within the hosting account (compared without case).
+	//
+	// Example: laptop
+	Name string `json:"name"`
+
+	// PublicKey SSH public key in OpenSSH format on one line, as in a `.pub` file: ssh-ed25519, ecdsa-sha2-nistp256 or ssh-rsa of at least 3072 bits. Never send a private key.
+	//
+	// Example: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKMcVjq/WUmoq/4O1Y40FqVueFOw9pgVT4Bdv86/bO9G user@laptop
+	PublicKey string `json:"public_key"`
+}
+
+// HostingV1SshSshKeyCollection Array of [`Hosting.V1.Ssh.SshKeyResource`](#model/hostingv1sshsshkeyresource)
+type HostingV1SshSshKeyCollection = []HostingV1SshSshKeyResource
+
+// HostingV1SshSshKeyResource defines model for Hosting.V1.Ssh.SshKeyResource.
+type HostingV1SshSshKeyResource struct {
+	// CreatedAt When the key was added. Null for a key found on the server that was not added through hPanel or the API.
+	//
+	// Example: 2026-12-16T10:11:50+00:00
+	CreatedAt *time.Time `json:"created_at"`
+
+	// Name Name of the key, unique within the hosting account. Pass it to `Delete SSH key`.
+	//
+	// Example: laptop
+	Name string `json:"name"`
+
+	// PublicKey SSH public key in OpenSSH format
+	//
+	// Example: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKMcVjq/WUmoq/4O1Y40FqVueFOw9pgVT4Bdv86/bO9G user@laptop
+	PublicKey string `json:"public_key"`
+}
+
 // HostingV1SshSshStatusResource defines model for Hosting.V1.Ssh.SshStatusResource.
 type HostingV1SshSshStatusResource struct {
 	// IsEnabled Whether SSH access is turned on for the hosting account
@@ -27301,6 +27335,12 @@ type HostingListMalwareFilesV1Params struct {
 // HostingListMalwareFilesV1ParamsStatus defines parameters for HostingListMalwareFilesV1.
 type HostingListMalwareFilesV1ParamsStatus string
 
+// HostingDeleteSSHKeyV1Params defines parameters for HostingDeleteSSHKeyV1.
+type HostingDeleteSSHKeyV1Params struct {
+	// Name Name of the key to delete, exactly as returned by `List SSH keys`.
+	Name string `form:"name" json:"name"`
+}
+
 // HostingClearWebsiteCacheV1Params defines parameters for HostingClearWebsiteCacheV1.
 type HostingClearWebsiteCacheV1Params struct {
 	// Directory Directory of the website installation to clear, relative to the website root.
@@ -28360,6 +28400,9 @@ type HostingChangeDatabasePasswordV1JSONRequestBody = HostingV1DatabasesChangeDa
 
 // HostingCreateDatabaseRemoteConnectionV1JSONRequestBody defines body for HostingCreateDatabaseRemoteConnectionV1 for application/json ContentType.
 type HostingCreateDatabaseRemoteConnectionV1JSONRequestBody = HostingV1DatabasesRemoteConnectionsCreateRemoteConnectionRequest
+
+// HostingAddSSHKeyV1JSONRequestBody defines body for HostingAddSSHKeyV1 for application/json ContentType.
+type HostingAddSSHKeyV1JSONRequestBody = HostingV1SshAddSshKeyRequest
 
 // HostingToggleWebsiteCacheV1JSONRequestBody defines body for HostingToggleWebsiteCacheV1 for application/json ContentType.
 type HostingToggleWebsiteCacheV1JSONRequestBody = HostingV1CacheToggleCacheRequest
@@ -35129,6 +35172,82 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/enable (the `HostingEnableSSHAccessV1` operationId).
 	HostingEnableSSHAccessV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingDeleteSSHKeyV1 Delete SSH key
+	//
+	// Removes an SSH public key from the hosting account, so it can no longer log in over SSH and
+	// SFTP. Confirm with the user before calling it, because anyone using that key, including the
+	// user, loses access with it.
+	//
+	// Identify the key with the required `name` query parameter, exactly as returned by
+	// `List SSH keys`. When no key has that name the call succeeds and changes nothing, so list
+	// the keys first.
+	//
+	// Returns 422 on free trial plans and for demo accounts. Returns 404 when the hosting account
+	// does not exist or does not belong to the customer. Adding and deleting keys share one limit
+	// of 10 calls per minute per API client (429 above that).
+	//
+	// Corresponds with DELETE /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingDeleteSSHKeyV1` operationId).
+	HostingDeleteSSHKeyV1(ctx context.Context, username UsernamePath, params *HostingDeleteSSHKeyV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingListSSHKeysV1 List SSH keys
+	//
+	// Lists the SSH public keys that can log in to the hosting account over SSH and SFTP, with the
+	// name each key is deleted by. These are login keys for the account, not the deploy key of
+	// `Get Git SSH public key`.
+	//
+	// Keys found on the server that were not added through hPanel or the API are listed too,
+	// named `Default-1`, `Default-2` and so on, with `created_at` null. Logging in with a key also
+	// needs SSH access to be on: check `Get SSH access status`.
+	//
+	// Returns 404 when the hosting account does not exist or does not belong to the customer.
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingListSSHKeysV1` operationId).
+	HostingListSSHKeysV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingAddSSHKeyV1WithBody Add SSH key
+	//
+	// Authorizes an SSH public key to log in to the hosting account over SSH and SFTP without a
+	// password, and returns the stored key. Confirm with the user before calling it, because
+	// whoever holds the matching private key gets shell access to the account and its files.
+	//
+	// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+	// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+	// are accepted; DSA keys and shorter RSA keys are refused. Logging in with the key also needs
+	// SSH access to be on: check `Get SSH access status`.
+	//
+	// Returns 422 when the key is not a valid or strong enough public key, when the account
+	// already has the same key or a key with the same name, on free trial plans, when the account
+	// is disabled and for demo accounts. Returns 404 when the hosting account does not exist or
+	// does not belong to the customer. Adding and deleting keys share one limit of 10 calls per
+	// minute per API client (429 above that).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingAddSSHKeyV1` operationId).
+	HostingAddSSHKeyV1WithBody(ctx context.Context, username UsernamePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HostingAddSSHKeyV1 Add SSH key
+	//
+	// Authorizes an SSH public key to log in to the hosting account over SSH and SFTP without a
+	// password, and returns the stored key. Confirm with the user before calling it, because
+	// whoever holds the matching private key gets shell access to the account and its files.
+	//
+	// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+	// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+	// are accepted; DSA keys and shorter RSA keys are refused. Logging in with the key also needs
+	// SSH access to be on: check `Get SSH access status`.
+	//
+	// Returns 422 when the key is not a valid or strong enough public key, when the account
+	// already has the same key or a key with the same name, on free trial plans, when the account
+	// is disabled and for demo accounts. Returns 404 when the hosting account does not exist or
+	// does not belong to the customer. Adding and deleting keys share one limit of 10 calls per
+	// minute per API client (429 above that).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingAddSSHKeyV1` operationId).
+	HostingAddSSHKeyV1(ctx context.Context, username UsernamePath, body HostingAddSSHKeyV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HostingGetSSHAccessStatusV1 Get SSH access status
 	//
@@ -50627,6 +50746,122 @@ func (c *Client) HostingDisableSSHAccessV1(ctx context.Context, username Usernam
 // Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/enable (the `HostingEnableSSHAccessV1` operationId).
 func (c *Client) HostingEnableSSHAccessV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHostingEnableSSHAccessV1Request(c.Server, username)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingDeleteSSHKeyV1 Delete SSH key
+//
+// Removes an SSH public key from the hosting account, so it can no longer log in over SSH and
+// SFTP. Confirm with the user before calling it, because anyone using that key, including the
+// user, loses access with it.
+//
+// Identify the key with the required `name` query parameter, exactly as returned by
+// `List SSH keys`. When no key has that name the call succeeds and changes nothing, so list
+// the keys first.
+//
+// Returns 422 on free trial plans and for demo accounts. Returns 404 when the hosting account
+// does not exist or does not belong to the customer. Adding and deleting keys share one limit
+// of 10 calls per minute per API client (429 above that).
+//
+// Corresponds with DELETE /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingDeleteSSHKeyV1` operationId).
+func (c *Client) HostingDeleteSSHKeyV1(ctx context.Context, username UsernamePath, params *HostingDeleteSSHKeyV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingDeleteSSHKeyV1Request(c.Server, username, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingListSSHKeysV1 List SSH keys
+//
+// Lists the SSH public keys that can log in to the hosting account over SSH and SFTP, with the
+// name each key is deleted by. These are login keys for the account, not the deploy key of
+// `Get Git SSH public key`.
+//
+// Keys found on the server that were not added through hPanel or the API are listed too,
+// named `Default-1`, `Default-2` and so on, with `created_at` null. Logging in with a key also
+// needs SSH access to be on: check `Get SSH access status`.
+//
+// Returns 404 when the hosting account does not exist or does not belong to the customer.
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingListSSHKeysV1` operationId).
+func (c *Client) HostingListSSHKeysV1(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingListSSHKeysV1Request(c.Server, username)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingAddSSHKeyV1WithBody Add SSH key
+//
+// Authorizes an SSH public key to log in to the hosting account over SSH and SFTP without a
+// password, and returns the stored key. Confirm with the user before calling it, because
+// whoever holds the matching private key gets shell access to the account and its files.
+//
+// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+// are accepted; DSA keys and shorter RSA keys are refused. Logging in with the key also needs
+// SSH access to be on: check `Get SSH access status`.
+//
+// Returns 422 when the key is not a valid or strong enough public key, when the account
+// already has the same key or a key with the same name, on free trial plans, when the account
+// is disabled and for demo accounts. Returns 404 when the hosting account does not exist or
+// does not belong to the customer. Adding and deleting keys share one limit of 10 calls per
+// minute per API client (429 above that).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingAddSSHKeyV1` operationId).
+func (c *Client) HostingAddSSHKeyV1WithBody(ctx context.Context, username UsernamePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingAddSSHKeyV1RequestWithBody(c.Server, username, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HostingAddSSHKeyV1 Add SSH key
+//
+// Authorizes an SSH public key to log in to the hosting account over SSH and SFTP without a
+// password, and returns the stored key. Confirm with the user before calling it, because
+// whoever holds the matching private key gets shell access to the account and its files.
+//
+// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+// are accepted; DSA keys and shorter RSA keys are refused. Logging in with the key also needs
+// SSH access to be on: check `Get SSH access status`.
+//
+// Returns 422 when the key is not a valid or strong enough public key, when the account
+// already has the same key or a key with the same name, on free trial plans, when the account
+// is disabled and for demo accounts. Returns 404 when the hosting account does not exist or
+// does not belong to the customer. Adding and deleting keys share one limit of 10 calls per
+// minute per API client (429 above that).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingAddSSHKeyV1` operationId).
+func (c *Client) HostingAddSSHKeyV1(ctx context.Context, username UsernamePath, body HostingAddSSHKeyV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHostingAddSSHKeyV1Request(c.Server, username, body)
 	if err != nil {
 		return nil, err
 	}
@@ -74000,6 +74235,144 @@ func NewHostingEnableSSHAccessV1Request(server string, username UsernamePath) (*
 	return req, nil
 }
 
+// NewHostingDeleteSSHKeyV1Request constructs an http.Request for the HostingDeleteSSHKeyV1 method
+func NewHostingDeleteSSHKeyV1Request(server string, username UsernamePath, params *HostingDeleteSSHKeyV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/ssh/keys"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHostingListSSHKeysV1Request constructs an http.Request for the HostingListSSHKeysV1 method
+func NewHostingListSSHKeysV1Request(server string, username UsernamePath) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/ssh/keys"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHostingAddSSHKeyV1Request calls the generic HostingAddSSHKeyV1 builder with application/json body
+func NewHostingAddSSHKeyV1Request(server string, username UsernamePath, body HostingAddSSHKeyV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewHostingAddSSHKeyV1RequestWithBody(server, username, "application/json", bodyReader)
+}
+
+// NewHostingAddSSHKeyV1RequestWithBody constructs an http.Request for the HostingAddSSHKeyV1 method, with any body, and a specified content type
+func NewHostingAddSSHKeyV1RequestWithBody(server string, username UsernamePath, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "username", username, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/hosting/v1/accounts/" + pathParam0 + "/ssh/keys"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewHostingGetSSHAccessStatusV1Request constructs an http.Request for the HostingGetSSHAccessStatusV1 method
 func NewHostingGetSSHAccessStatusV1Request(server string, username UsernamePath) (*http.Request, error) {
 	var err error
@@ -96859,6 +97232,86 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/enable (the `HostingEnableSSHAccessV1` operationId).
 	HostingEnableSSHAccessV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingEnableSSHAccessV1Response, error)
+
+	// HostingDeleteSSHKeyV1WithResponse Delete SSH key
+	//
+	// Removes an SSH public key from the hosting account, so it can no longer log in over SSH and
+	// SFTP. Confirm with the user before calling it, because anyone using that key, including the
+	// user, loses access with it.
+	//
+	// Identify the key with the required `name` query parameter, exactly as returned by
+	// `List SSH keys`. When no key has that name the call succeeds and changes nothing, so list
+	// the keys first.
+	//
+	// Returns 422 on free trial plans and for demo accounts. Returns 404 when the hosting account
+	// does not exist or does not belong to the customer. Adding and deleting keys share one limit
+	// of 10 calls per minute per API client (429 above that).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingDeleteSSHKeyV1` operationId).
+	HostingDeleteSSHKeyV1WithResponse(ctx context.Context, username UsernamePath, params *HostingDeleteSSHKeyV1Params, reqEditors ...RequestEditorFn) (*HostingDeleteSSHKeyV1Response, error)
+
+	// HostingListSSHKeysV1WithResponse List SSH keys
+	//
+	// Lists the SSH public keys that can log in to the hosting account over SSH and SFTP, with the
+	// name each key is deleted by. These are login keys for the account, not the deploy key of
+	// `Get Git SSH public key`.
+	//
+	// Keys found on the server that were not added through hPanel or the API are listed too,
+	// named `Default-1`, `Default-2` and so on, with `created_at` null. Logging in with a key also
+	// needs SSH access to be on: check `Get SSH access status`.
+	//
+	// Returns 404 when the hosting account does not exist or does not belong to the customer.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingListSSHKeysV1` operationId).
+	HostingListSSHKeysV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingListSSHKeysV1Response, error)
+
+	// HostingAddSSHKeyV1WithBodyWithResponse Add SSH key
+	//
+	// Authorizes an SSH public key to log in to the hosting account over SSH and SFTP without a
+	// password, and returns the stored key. Confirm with the user before calling it, because
+	// whoever holds the matching private key gets shell access to the account and its files.
+	//
+	// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+	// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+	// are accepted; DSA keys and shorter RSA keys are refused. Logging in with the key also needs
+	// SSH access to be on: check `Get SSH access status`.
+	//
+	// Returns 422 when the key is not a valid or strong enough public key, when the account
+	// already has the same key or a key with the same name, on free trial plans, when the account
+	// is disabled and for demo accounts. Returns 404 when the hosting account does not exist or
+	// does not belong to the customer. Adding and deleting keys share one limit of 10 calls per
+	// minute per API client (429 above that).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingAddSSHKeyV1` operationId).
+	HostingAddSSHKeyV1WithBodyWithResponse(ctx context.Context, username UsernamePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingAddSSHKeyV1Response, error)
+
+	// HostingAddSSHKeyV1WithResponse Add SSH key
+	//
+	// Authorizes an SSH public key to log in to the hosting account over SSH and SFTP without a
+	// password, and returns the stored key. Confirm with the user before calling it, because
+	// whoever holds the matching private key gets shell access to the account and its files.
+	//
+	// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+	// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+	// are accepted; DSA keys and shorter RSA keys are refused. Logging in with the key also needs
+	// SSH access to be on: check `Get SSH access status`.
+	//
+	// Returns 422 when the key is not a valid or strong enough public key, when the account
+	// already has the same key or a key with the same name, on free trial plans, when the account
+	// is disabled and for demo accounts. Returns 404 when the hosting account does not exist or
+	// does not belong to the customer. Adding and deleting keys share one limit of 10 calls per
+	// minute per API client (429 above that).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingAddSSHKeyV1` operationId).
+	HostingAddSSHKeyV1WithResponse(ctx context.Context, username UsernamePath, body HostingAddSSHKeyV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingAddSSHKeyV1Response, error)
 
 	// HostingGetSSHAccessStatusV1WithResponse Get SSH access status
 	//
@@ -120406,6 +120859,206 @@ func (r HostingEnableSSHAccessV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HostingEnableSSHAccessV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingDeleteSSHKeyV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingDeleteSSHKeyV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingDeleteSSHKeyV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingDeleteSSHKeyV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingDeleteSSHKeyV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingDeleteSSHKeyV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingDeleteSSHKeyV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingDeleteSSHKeyV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingDeleteSSHKeyV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingDeleteSSHKeyV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingListSSHKeysV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostingV1SshSshKeyCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingListSSHKeysV1Response) GetJSON200() *HostingV1SshSshKeyCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingListSSHKeysV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingListSSHKeysV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingListSSHKeysV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingListSSHKeysV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingListSSHKeysV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingListSSHKeysV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingListSSHKeysV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HostingAddSSHKeyV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *HostingV1SshSshKeyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HostingAddSSHKeyV1Response) GetJSON200() *HostingV1SshSshKeyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r HostingAddSSHKeyV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r HostingAddSSHKeyV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r HostingAddSSHKeyV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r HostingAddSSHKeyV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r HostingAddSSHKeyV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HostingAddSSHKeyV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HostingAddSSHKeyV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HostingAddSSHKeyV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -150062,6 +150715,110 @@ func (c *ClientWithResponses) HostingEnableSSHAccessV1WithResponse(ctx context.C
 	return ParseHostingEnableSSHAccessV1Response(rsp)
 }
 
+// HostingDeleteSSHKeyV1WithResponse Delete SSH key
+//
+// Removes an SSH public key from the hosting account, so it can no longer log in over SSH and
+// SFTP. Confirm with the user before calling it, because anyone using that key, including the
+// user, loses access with it.
+//
+// Identify the key with the required `name` query parameter, exactly as returned by
+// `List SSH keys`. When no key has that name the call succeeds and changes nothing, so list
+// the keys first.
+//
+// Returns 422 on free trial plans and for demo accounts. Returns 404 when the hosting account
+// does not exist or does not belong to the customer. Adding and deleting keys share one limit
+// of 10 calls per minute per API client (429 above that).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingDeleteSSHKeyV1` operationId).
+func (c *ClientWithResponses) HostingDeleteSSHKeyV1WithResponse(ctx context.Context, username UsernamePath, params *HostingDeleteSSHKeyV1Params, reqEditors ...RequestEditorFn) (*HostingDeleteSSHKeyV1Response, error) {
+	rsp, err := c.HostingDeleteSSHKeyV1(ctx, username, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingDeleteSSHKeyV1Response(rsp)
+}
+
+// HostingListSSHKeysV1WithResponse List SSH keys
+//
+// Lists the SSH public keys that can log in to the hosting account over SSH and SFTP, with the
+// name each key is deleted by. These are login keys for the account, not the deploy key of
+// `Get Git SSH public key`.
+//
+// Keys found on the server that were not added through hPanel or the API are listed too,
+// named `Default-1`, `Default-2` and so on, with `created_at` null. Logging in with a key also
+// needs SSH access to be on: check `Get SSH access status`.
+//
+// Returns 404 when the hosting account does not exist or does not belong to the customer.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingListSSHKeysV1` operationId).
+func (c *ClientWithResponses) HostingListSSHKeysV1WithResponse(ctx context.Context, username UsernamePath, reqEditors ...RequestEditorFn) (*HostingListSSHKeysV1Response, error) {
+	rsp, err := c.HostingListSSHKeysV1(ctx, username, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingListSSHKeysV1Response(rsp)
+}
+
+// HostingAddSSHKeyV1WithBodyWithResponse Add SSH key
+//
+// Authorizes an SSH public key to log in to the hosting account over SSH and SFTP without a
+// password, and returns the stored key. Confirm with the user before calling it, because
+// whoever holds the matching private key gets shell access to the account and its files.
+//
+// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+// are accepted; DSA keys and shorter RSA keys are refused. Logging in with the key also needs
+// SSH access to be on: check `Get SSH access status`.
+//
+// Returns 422 when the key is not a valid or strong enough public key, when the account
+// already has the same key or a key with the same name, on free trial plans, when the account
+// is disabled and for demo accounts. Returns 404 when the hosting account does not exist or
+// does not belong to the customer. Adding and deleting keys share one limit of 10 calls per
+// minute per API client (429 above that).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingAddSSHKeyV1` operationId).
+func (c *ClientWithResponses) HostingAddSSHKeyV1WithBodyWithResponse(ctx context.Context, username UsernamePath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*HostingAddSSHKeyV1Response, error) {
+	rsp, err := c.HostingAddSSHKeyV1WithBody(ctx, username, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingAddSSHKeyV1Response(rsp)
+}
+
+// HostingAddSSHKeyV1WithResponse Add SSH key
+//
+// Authorizes an SSH public key to log in to the hosting account over SSH and SFTP without a
+// password, and returns the stored key. Confirm with the user before calling it, because
+// whoever holds the matching private key gets shell access to the account and its files.
+//
+// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+// are accepted; DSA keys and shorter RSA keys are refused. Logging in with the key also needs
+// SSH access to be on: check `Get SSH access status`.
+//
+// Returns 422 when the key is not a valid or strong enough public key, when the account
+// already has the same key or a key with the same name, on free trial plans, when the account
+// is disabled and for demo accounts. Returns 404 when the hosting account does not exist or
+// does not belong to the customer. Adding and deleting keys share one limit of 10 calls per
+// minute per API client (429 above that).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/hosting/v1/accounts/{username}/ssh/keys (the `HostingAddSSHKeyV1` operationId).
+func (c *ClientWithResponses) HostingAddSSHKeyV1WithResponse(ctx context.Context, username UsernamePath, body HostingAddSSHKeyV1JSONRequestBody, reqEditors ...RequestEditorFn) (*HostingAddSSHKeyV1Response, error) {
+	rsp, err := c.HostingAddSSHKeyV1(ctx, username, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHostingAddSSHKeyV1Response(rsp)
+}
+
 // HostingGetSSHAccessStatusV1WithResponse Get SSH access status
 //
 // Returns whether SSH access is turned on for the hosting account. While it is off, SSH and
@@ -172875,6 +173632,161 @@ func ParseHostingEnableSSHAccessV1Response(rsp *http.Response) (*HostingEnableSS
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingDeleteSSHKeyV1Response parses an HTTP response from a HostingDeleteSSHKeyV1WithResponse call
+func ParseHostingDeleteSSHKeyV1Response(rsp *http.Response) (*HostingDeleteSSHKeyV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingDeleteSSHKeyV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingListSSHKeysV1Response parses an HTTP response from a HostingListSSHKeysV1WithResponse call
+func ParseHostingListSSHKeysV1Response(rsp *http.Response) (*HostingListSSHKeysV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingListSSHKeysV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostingV1SshSshKeyCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHostingAddSSHKeyV1Response parses an HTTP response from a HostingAddSSHKeyV1WithResponse call
+func ParseHostingAddSSHKeyV1Response(rsp *http.Response) (*HostingAddSSHKeyV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HostingAddSSHKeyV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest HostingV1SshSshKeyResource
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

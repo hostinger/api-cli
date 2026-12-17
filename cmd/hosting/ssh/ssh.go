@@ -13,7 +13,10 @@ var GroupCmd = &cobra.Command{
 }
 
 func init() {
+	GroupCmd.AddCommand(AddKeyCmd)
+	GroupCmd.AddCommand(DeleteKeyCmd)
 	GroupCmd.AddCommand(DisableCmd)
 	GroupCmd.AddCommand(EnableCmd)
+	GroupCmd.AddCommand(ListKeysCmd)
 	GroupCmd.AddCommand(StatusCmd)
 }

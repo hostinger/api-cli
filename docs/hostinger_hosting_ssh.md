@@ -29,7 +29,10 @@ hostinger hosting ssh [flags]
 ### SEE ALSO
 
 * [hostinger hosting](hostinger_hosting.md)	 - Hosting commands
+* [hostinger hosting ssh add-key](hostinger_hosting_ssh_add-key.md)	 - Add SSH key
+* [hostinger hosting ssh delete-key](hostinger_hosting_ssh_delete-key.md)	 - Delete SSH key
 * [hostinger hosting ssh disable](hostinger_hosting_ssh_disable.md)	 - Disable SSH access
 * [hostinger hosting ssh enable](hostinger_hosting_ssh_enable.md)	 - Enable SSH access
+* [hostinger hosting ssh list-keys](hostinger_hosting_ssh_list-keys.md)	 - List SSH keys
 * [hostinger hosting ssh status](hostinger_hosting_ssh_status.md)	 - Get SSH access status
 
