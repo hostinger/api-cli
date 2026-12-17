@@ -68,6 +68,10 @@ no_input: false     # true: never prompt
 API requests name what runs the CLI in their User-Agent, e.g. `agent=claude-code`, `agent=ci` or
 `agent=human`, detected from the environment. Set `HOSTINGER_AGENT` to name it yourself, e.g. `n8n`.
 
+An install script run with `HOSTINGER_INSTALL_SOURCE` set, e.g. `HOSTINGER_INSTALL_SOURCE=mcp`, stores
+`install_source: mcp` in the config file, and API requests then add `(source=mcp)` to their User-Agent.
+A reinstall keeps the stored source; `hostinger config unset install_source` removes it.
+
 ## Usage
 
 ```

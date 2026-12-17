@@ -5,10 +5,22 @@ binary="hostinger"
 repo="hostinger/api-cli"
 version="${HOSTINGER_VERSION:-__INSTALL_VERSION__}"
 install_dir="${HOSTINGER_INSTALL_DIR:-$HOME/.local/bin}"
+install_source="${HOSTINGER_INSTALL_SOURCE:-}"
 
 fail() {
 	printf 'error: %s\n' "$1" >&2
 	exit 1
+}
+
+# record_source stores the install source as install_source through the CLI it
+# just installed, which sends it with API requests. The first source wins: a
+# reinstall keeps a stored one. The variable is cleared for `config get`, which
+# would otherwise read it instead of the file.
+record_source() {
+	[ -n "$install_source" ] || return 0
+	[ -z "$(HOSTINGER_INSTALL_SOURCE='' "$1" config get install_source 2>/dev/null)" ] || return 0
+	"$1" config set install_source "$install_source" >/dev/null 2>&1 ||
+		printf "warning: could not record the install source '%s': use up to 32 lowercase letters, digits, '.', '_' or '-', and a CLI that has the install_source setting\n" "$install_source" >&2
 }
 
 download() {
@@ -76,6 +88,7 @@ main() {
 	mv -f "$install_dir/.$binary.new" "$install_dir/$binary"
 
 	printf 'Installed %s %s to %s\n' "$binary" "$version" "$install_dir/$binary"
+	record_source "$install_dir/$binary"
 
 	case ":$PATH:" in
 	*":$install_dir:"*) ;;

@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/hostinger/api-cli/utils"
+	"github.com/spf13/viper"
 )
 
 // clearAgentEnv unsets every variable Agent reads, so the runner's own
@@ -68,7 +69,7 @@ func TestSanitizeAgent(t *testing.T) {
 		"café":                                "caf",
 		"café bot":                            "caf--bot",
 		"":                                    "",
-		strings.Repeat("a", maxAgentLength+5): strings.Repeat("a", maxAgentLength),
+		strings.Repeat("a", MaxTokenLength+5): strings.Repeat("a", MaxTokenLength),
 	}
 	for in, want := range cases {
 		if got := sanitizeAgent(in); got != want {
@@ -91,5 +92,33 @@ func TestAddUserAgentAppendsAgent(t *testing.T) {
 	}
 	if strings.Contains(UserAgent(), "agent=") {
 		t.Errorf("UserAgent() = %q, want it without the agent", UserAgent())
+	}
+}
+
+func TestInstallSource(t *testing.T) {
+	t.Cleanup(func() { viper.Set("install_source", nil) })
+	cases := map[string]string{
+		"":                      "",
+		"mcp":                   "mcp",
+		"remote-mcp_2.0":        "remote-mcp_2.0",
+		"MCP":                   "",
+		"mcp) (agent=x":         "",
+		strings.Repeat("a", 32): strings.Repeat("a", 32),
+		strings.Repeat("a", 33): "",
+	}
+	for in, want := range cases {
+		viper.Set("install_source", in)
+		if got := InstallSource(); got != want {
+			t.Errorf("InstallSource() with %q = %q, want %q", in, got, want)
+		}
+	}
+}
+
+func TestFormatRequestUserAgent(t *testing.T) {
+	if got, want := formatRequestUserAgent("hostinger-cli/9.0.0", "codex", ""), "hostinger-cli/9.0.0 (agent=codex)"; got != want {
+		t.Errorf("without a source = %q, want %q", got, want)
+	}
+	if got, want := formatRequestUserAgent("hostinger-cli/9.0.0", "codex", "mcp"), "hostinger-cli/9.0.0 (agent=codex) (source=mcp)"; got != want {
+		t.Errorf("with a source = %q, want %q", got, want)
 	}
 }

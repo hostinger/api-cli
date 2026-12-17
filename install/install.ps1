@@ -88,6 +88,30 @@
     }
 
     Write-Host "Installed $binary $version to $installed"
+
+    # Store the install source as install_source through the CLI just installed,
+    # which sends it with API requests. The first source wins: a reinstall keeps a
+    # stored one. The variable is cleared for `config get`, which would otherwise
+    # read it instead of the file.
+    $installSource = $env:HOSTINGER_INSTALL_SOURCE
+    if ($installSource) {
+        try {
+            $env:HOSTINGER_INSTALL_SOURCE = $null
+            $stored = & $installed config get install_source
+            if ($LASTEXITCODE -eq 0 -and -not $stored) {
+                & $installed config set install_source $installSource | Out-Null
+            }
+            if ($LASTEXITCODE -ne 0) {
+                Write-Warning 'Could not record the install source.'
+            }
+        }
+        catch {
+            Write-Warning "Could not record the install source: $_"
+        }
+        finally {
+            $env:HOSTINGER_INSTALL_SOURCE = $installSource
+        }
+    }
     Write-Host ''
     Write-Host "Run '$binary --help' to get started."
 }

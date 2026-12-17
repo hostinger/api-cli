@@ -10,6 +10,7 @@ import (
 	"strings"
 	"text/tabwriter"
 
+	"github.com/hostinger/api-cli/api"
 	"github.com/hostinger/api-cli/output"
 	"github.com/hostinger/api-cli/utils"
 	"github.com/spf13/cobra"
@@ -25,6 +26,7 @@ var configKeys = []struct{ key, desc string }{
 	{"api_url", "API base URL"},
 	{"format", "Default output format (" + strings.Join(output.Formats, "|") + ")"},
 	{"no_input", "Never prompt for missing values or confirmations (true|false)"},
+	{"install_source", "Where the CLI was installed from, sent with API requests (set by the install script)"},
 }
 
 var ConfigCmd = &cobra.Command{
@@ -250,6 +252,10 @@ func checkConfigValue(key, value string) error {
 	case "no_input":
 		if value != "true" && value != "false" {
 			return utils.FlagErrorf("no_input must be true or false")
+		}
+	case "install_source":
+		if !api.ValidInstallSource(value) {
+			return utils.FlagErrorf("install_source must be up to %d lowercase letters, digits, '.', '_' or '-'", api.MaxTokenLength)
 		}
 	}
 	return nil

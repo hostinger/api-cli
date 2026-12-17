@@ -54,6 +54,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     env:
       BINARY: hostinger
+      INSTALL_SOURCE_ENV: HOSTINGER_INSTALL_SOURCE
       SCRIPT_URL: https://github.com/${{ github.repository }}/releases/download/${{ needs.tag.outputs.new_tag }}
       TAG: ${{ needs.tag.outputs.new_tag }}
     steps:
@@ -61,16 +62,20 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: |
-          curl -fsSL "$SCRIPT_URL/install.sh" | sh
+          curl -fsSL "$SCRIPT_URL/install.sh" | env "$INSTALL_SOURCE_ENV=release-check" sh
           "$HOME/.local/bin/$BINARY" version | grep -F "${TAG#v} "
+          test "$("$HOME/.local/bin/$BINARY" config get install_source)" = release-check
 
       - name: Install with install.ps1 in Windows PowerShell
         if: runner.os == 'Windows'
         shell: powershell
         run: |
+          Set-Item "env:$env:INSTALL_SOURCE_ENV" 'release-check'
           irm "$env:SCRIPT_URL/install.ps1" | iex
+          Remove-Item "env:$env:INSTALL_SOURCE_ENV"
           $installDir = Join-Path $env:LOCALAPPDATA "Programs\$env:BINARY"
           if (((Get-ItemProperty HKCU:\Environment).Path -split ';') -notcontains $installDir) { throw "$installDir is not on the user PATH" }
+          if ((& $env:BINARY config get install_source) -ne 'release-check') { throw 'install.ps1 did not store the install source' }
           $version = & $env:BINARY version
           if ($version -notlike "$($env:TAG.TrimStart('v')) *") { throw "Installed $version, expected $env:TAG" }
 
@@ -82,6 +87,7 @@ jobs:
           $installDir = Join-Path $env:LOCALAPPDATA "Programs\$env:BINARY"
           $entries = (Get-ItemProperty HKCU:\Environment).Path -split ';' | Where-Object { $_ -eq $installDir }
           if (@($entries).Count -ne 1) { throw "$installDir is on the user PATH $(@($entries).Count) times" }
+          if ((& $env:BINARY config get install_source) -ne 'release-check') { throw 'A reinstall did not keep the install source' }
           $version = & $env:BINARY version
           if ($version -notlike "$($env:TAG.TrimStart('v')) *") { throw "Installed $version, expected $env:TAG" }
 
