@@ -85,13 +85,38 @@ func SelectedFormat(cmd *cobra.Command) (string, error) {
 	return "", utils.FlagErrorf("invalid format %q (one of: table, json, yaml, tree)", format)
 }
 
+// Check rejects an invalid --format or --jq, for a command whose request must
+// not be sent when its response cannot be printed.
+func Check(cmd *cobra.Command) error {
+	if _, err := SelectedFormat(cmd); err != nil {
+		return err
+	}
+	if expr, _ := cmd.Flags().GetString("jq"); expr != "" {
+		_, err := compileJQ(expr)
+		return err
+	}
+	return nil
+}
+
+func compileJQ(expr string) (*gojq.Code, error) {
+	q, err := gojq.Parse(expr)
+	if err != nil {
+		return nil, utils.FlagErrorf("invalid --jq expression: %v", err)
+	}
+	code, err := gojq.Compile(q) // unknown functions and variables
+	if err != nil {
+		return nil, utils.FlagErrorf("invalid --jq expression: %v", err)
+	}
+	return code, nil
+}
+
 // printJQ applies a jq expression to the response. Strings print raw (like
 // jq -r); every other result prints as compact JSON, one per line. On a
 // terminal raw strings lose control characters; piped, they stay byte-exact.
 func printJQ(expr string, body []byte) error {
-	q, err := gojq.Parse(expr)
+	code, err := compileJQ(expr)
 	if err != nil {
-		return utils.FlagErrorf("invalid --jq expression: %v", err)
+		return err
 	}
 	var input any
 	dec := json.NewDecoder(bytes.NewReader(body))
@@ -99,7 +124,7 @@ func printJQ(expr string, body []byte) error {
 	if err := dec.Decode(&input); err != nil {
 		return fmt.Errorf("--jq: response is not JSON: %w", err)
 	}
-	iter := q.Run(normalizeNumbers(input))
+	iter := code.Run(normalizeNumbers(input))
 	enc := json.NewEncoder(out())
 	enc.SetEscapeHTML(false) // print & < > like jq does
 	terminal := stdoutIsTerminal()

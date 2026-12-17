@@ -23,6 +23,7 @@ type RawClient struct {
 	server  string
 	doer    client.HttpRequestDoer
 	editors []client.RequestEditorFn
+	noLogin bool
 }
 
 // Raw ignores --dry-run: hand-written commands look up the website, account or
@@ -30,7 +31,26 @@ type RawClient struct {
 // Under --dry-run they use a token or a stored sign-in but never start a login,
 // so a dry run without credentials fails at once instead of waiting on a browser.
 func Raw() *RawClient {
-	apiURL, opts := clientOptions(!viper.GetBool("dry_run"), false)
+	return newRaw(!viper.GetBool("dry_run"), false)
+}
+
+// RawCommand is Raw for the request a command exists to make: --dry-run prints
+// it instead of sending it, and needs no credentials. It uses a token or a
+// stored sign-in, refreshed as usual, but never opens the browser to sign in.
+func RawCommand() *RawClient {
+	r := newRaw(true, viper.GetBool("dry_run"))
+	r.noLogin = true
+	return r
+}
+
+type noLoginKey struct{}
+
+// loginForbidden reports whether ctx belongs to a request that must fail
+// rather than open the browser.
+func loginForbidden(ctx context.Context) bool { return ctx.Value(noLoginKey{}) != nil }
+
+func newRaw(interactive, dryRun bool) *RawClient {
+	apiURL, opts := clientOptions(interactive, dryRun)
 	c, err := client.NewClient(apiURL, opts...)
 	if err != nil {
 		log.Fatal(err)
@@ -74,6 +94,32 @@ func (e *Error) Error() string {
 	return fmt.Sprintf("%s (HTTP %d from %s %s)", msg, e.Status, e.Method, e.Path)
 }
 
+// CheckCredentials obtains the token a request would use, refreshing a stored
+// sign-in when needed, so a command can fail before it asks for input.
+func (r *RawClient) CheckCredentials(ctx context.Context) error {
+	req, err := r.newRequest(ctx, http.MethodGet, r.server, nil)
+	if err != nil {
+		return err
+	}
+	return r.edit(req)
+}
+
+func (r *RawClient) newRequest(ctx context.Context, method, url string, body io.Reader) (*http.Request, error) {
+	if r.noLogin {
+		ctx = context.WithValue(ctx, noLoginKey{}, true)
+	}
+	return http.NewRequestWithContext(ctx, method, url, body)
+}
+
+func (r *RawClient) edit(req *http.Request) error {
+	for _, edit := range r.editors {
+		if err := edit(req.Context(), req); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // JSON decodes a 2xx response into out (may be nil); other statuses are *Error.
 func (r *RawClient) JSON(ctx context.Context, method, path string, query url.Values, body any, out any) error {
 	var reader io.Reader
@@ -90,7 +136,7 @@ func (r *RawClient) JSON(ctx context.Context, method, path string, query url.Val
 	if len(query) > 0 {
 		u += "?" + query.Encode()
 	}
-	req, err := http.NewRequestWithContext(ctx, method, u, reader)
+	req, err := r.newRequest(ctx, method, u, reader)
 	if err != nil {
 		return err
 	}
@@ -99,10 +145,8 @@ func (r *RawClient) JSON(ctx context.Context, method, path string, query url.Val
 		req.GetBody = func() (io.ReadCloser, error) { return io.NopCloser(bytes.NewReader(raw)), nil }
 	}
 	req.Header.Set("Accept", "application/json")
-	for _, edit := range r.editors {
-		if err := edit(ctx, req); err != nil {
-			return err
-		}
+	if err := r.edit(req); err != nil {
+		return err
 	}
 	resp, err := r.doer.Do(req)
 	if err != nil {

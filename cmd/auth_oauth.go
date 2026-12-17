@@ -14,8 +14,8 @@ var authLoginCmd = &cobra.Command{
 	Use:   "login",
 	Short: "Sign in through the browser",
 	Long: `Sign in through the browser (OAuth). The tokens are stored locally and
-refreshed automatically; commands also sign in on first use when no API token
-is configured.`,
+refreshed automatically; most commands also sign in on first use when no API
+token is configured.`,
 	Args: cobra.NoArgs,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		oauth, err := api.NewOAuthService()

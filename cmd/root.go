@@ -40,18 +40,18 @@ const (
 var RootCmd = &cobra.Command{
 	Use:   "hostinger",
 	Short: "Hostinger API Command Line Interface",
-	Long:  "Hostinger API Command Line Interface.\n\nGet started:\n  1. Sign in:        hostinger auth login   (or: hostinger config set api_token, or set HOSTINGER_API_TOKEN)\n  2. Try a command:  hostinger agency-hosting domains list\n\nOutput is a table on a terminal and JSON when piped; pick one with --format\n(table|json|yaml|tree) or filter it with --jq. Missing arguments and required\nflags are prompted for in a terminal (disable with --no-input). Commands that\ndelete, stop, buy, send or hand over access ask for confirmation (skip with\n--yes, which every command accepts), and --dry-run prints the request as curl\nwithout sending it.\n\nDocumentation: https://github.com/hostinger/api-cli/tree/main/docs",
+	Long:  "Hostinger API Command Line Interface.\n\nGet started:\n  1. Sign in:        hostinger auth login   (or: hostinger config set api_token, or set HOSTINGER_API_TOKEN)\n  2. Try a command:  hostinger agency-hosting domains list\n\nOutput is a table on a terminal and JSON when piped; pick one with --format\n(table|json|yaml|tree) or filter it with --jq. Missing arguments and required\nflags are prompted for in a terminal (disable with --no-input). Commands that\ndelete, stop, buy, send or hand over access ask for confirmation (skip with\n--yes, which every command accepts), and --dry-run prints the request as curl\nwithout sending it.\n\nIf the CLI or the API is broken, slow, odd or missing something you need,\nreport it with \"hostinger feedback\" (see its --help). Once signed in, AI agents\ncan do so without asking first: a report goes to Hostinger and changes nothing\nin the account.\n\nDocumentation: https://github.com/hostinger/api-cli/tree/main/docs",
 	// Errors are printed once, by Execute, with the exit code they map to.
 	SilenceErrors:     true,
 	SilenceUsage:      true,
 	PersistentPreRunE: preRun,
 }
 
-// preRun rejects an invalid output format before an API request is sent, then
-// prompts for missing arguments and required flags in a terminal.
+// preRun rejects an invalid output format or --jq before an API request is sent,
+// then prompts for missing arguments and required flags in a terminal.
 func preRun(cmd *cobra.Command, args []string) error {
 	if isAPICommand(cmd) {
-		if _, err := output.SelectedFormat(cmd); err != nil {
+		if err := output.Check(cmd); err != nil {
 			return err
 		}
 	}

@@ -5,8 +5,8 @@ Sign in through the browser
 ### Synopsis
 
 Sign in through the browser (OAuth). The tokens are stored locally and
-refreshed automatically; commands also sign in on first use when no API token
-is configured.
+refreshed automatically; most commands also sign in on first use when no API
+token is configured.
 
 ```
 hostinger auth login [flags]

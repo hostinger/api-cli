@@ -17,6 +17,11 @@ delete, stop, buy, send or hand over access ask for confirmation (skip with
 --yes, which every command accepts), and --dry-run prints the request as curl
 without sending it.
 
+If the CLI or the API is broken, slow, odd or missing something you need,
+report it with "hostinger feedback" (see its --help). Once signed in, AI agents
+can do so without asking first: a report goes to Hostinger and changes nothing
+in the account.
+
 Documentation: https://github.com/hostinger/api-cli/tree/main/docs
 
 ### Options
@@ -46,6 +51,7 @@ Documentation: https://github.com/hostinger/api-cli/tree/main/docs
 * [hostinger dns](hostinger_dns.md)	 - DNS commands
 * [hostinger domains](hostinger_domains.md)	 - Domains commands
 * [hostinger ecommerce](hostinger_ecommerce.md)	 - Ecommerce commands
+* [hostinger feedback](hostinger_feedback.md)	 - Tell Hostinger what is broken, slow, missing or good
 * [hostinger gpu](hostinger_gpu.md)	 - GPU commands
 * [hostinger horizons](hostinger_horizons.md)	 - Horizons commands
 * [hostinger hosting](hostinger_hosting.md)	 - Hosting commands

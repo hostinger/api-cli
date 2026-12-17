@@ -24,6 +24,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/hostinger/api-cli/utils"
 )
 
 // OAuth 2.0 + PKCE (S256) client for Hostinger SSO. It runs an interactive
@@ -408,9 +410,15 @@ func (s *OAuthService) refreshOrLogin(ctx context.Context, creds credentials) (s
 	return s.login(ctx)
 }
 
-// login runs the PKCE flow end to end and returns the issued access token.
-// Callers must hold s.mu.
+// login runs the PKCE flow end to end and returns the issued access token. For
+// a request that must not open the browser (see RawCommand), it returns
+// utils.ErrNoCredentials instead. Callers must hold s.mu.
 func (s *OAuthService) login(ctx context.Context) (string, error) {
+	if loginForbidden(ctx) {
+		return "", fmt.Errorf("%w: sign in with '%s auth login' or set %sAPI_TOKEN",
+			utils.ErrNoCredentials, filepath.Base(os.Args[0]), utils.EnvPrefix)
+	}
+
 	// Bind the loopback callback before launching the browser so the redirect
 	// can never race ahead of the listener.
 	listener, err := net.Listen("tcp", "127.0.0.1:0")

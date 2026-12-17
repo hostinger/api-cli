@@ -87,6 +87,21 @@ func TestFormatJQ(t *testing.T) {
 	}
 }
 
+func TestCheck(t *testing.T) {
+	for _, flags := range []map[string]string{{}, {"format": "yaml"}, {"jq": ".id"}} {
+		if err := Check(newCmd(t, flags)); err != nil {
+			t.Errorf("%v: %v", flags, err)
+		}
+	}
+	// An unknown function parses; only compiling finds it.
+	for _, flags := range []map[string]string{{"format": "xml"}, {"jq": ".id["}, {"jq": "nosuchfunction"}} {
+		var fe *utils.FlagError
+		if err := Check(newCmd(t, flags)); !errors.As(err, &fe) {
+			t.Errorf("%v: err = %v, want a usage error", flags, err)
+		}
+	}
+}
+
 func TestFormatReturnsAPIError(t *testing.T) {
 	out := capture(t, false)
 	err := Format(newCmd(t, nil), []byte(`{"message":"Not found"}`), 404)

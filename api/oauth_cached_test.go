@@ -16,6 +16,8 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"github.com/hostinger/api-cli/utils"
 )
 
 // rotatingTokenServer is a fake auth server whose refresh grant rotates the
@@ -90,7 +92,7 @@ func failOnLogin(t *testing.T) {
 	t.Helper()
 	prev := openBrowser
 	openBrowser = func(string) error {
-		t.Error("CachedToken attempted an interactive login")
+		t.Error("attempted an interactive login")
 		return errors.New("login not allowed")
 	}
 	t.Cleanup(func() { openBrowser = prev })
@@ -525,6 +527,117 @@ func TestTokenNoLogin(t *testing.T) {
 			t.Fatalf("err = %v, want errRefreshTokenDead", err)
 		}
 	})
+}
+
+// A command's own request uses a stored sign-in as every command does, but
+// where the others would open the browser it fails.
+func TestRawCommandNeverLogsIn(t *testing.T) {
+	stored := func(accessToken, refreshToken string, expiry time.Duration) *credentials {
+		return &credentials{ClientID: "client-1", AccessToken: accessToken, RefreshToken: refreshToken,
+			ExpiresAt: time.Now().Add(expiry).UnixMilli()}
+	}
+	for _, tt := range []struct {
+		name  string
+		creds *credentials
+		ok    bool
+	}{
+		{"not signed in", nil, false},
+		{"valid token", stored("at-valid", "rt-1", time.Hour), true},
+		{"expired token", stored("at-expired", "rt-1", -time.Minute), true},
+		{"expired token, dead refresh token", stored("at-expired", "rt-dead", -time.Minute), false},
+		{"token the API rejects", stored("at-revoked", "rt-1", time.Hour), true},
+		{"token the API rejects, dead refresh token", stored("at-revoked", "rt-dead", time.Hour), false},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			failOnLogin(t)
+			auth := newRotatingTokenServer(t, "rt-1", 0)
+			var accepted atomic.Int32
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if got := r.Header.Get("Authorization"); got != "Bearer at-valid" && got != "Bearer at-fresh-1" {
+					w.WriteHeader(http.StatusUnauthorized)
+					return
+				}
+				accepted.Add(1)
+			}))
+			defer srv.Close()
+			t.Setenv("HOME", t.TempDir())
+			t.Setenv("APPDATA", t.TempDir())
+			t.Setenv("HOSTINGER_OAUTH_ISSUER", auth.URL)
+			setConfig(t, map[string]any{"api_url": srv.URL, "api_token": "", "dry_run": false})
+			if tt.creds != nil {
+				path, err := defaultCredPath()
+				if err != nil {
+					t.Fatal(err)
+				}
+				writeCreds(t, path, *tt.creds)
+			}
+
+			err := RawCommand().JSON(context.Background(), http.MethodPost, "/api/x", nil, map[string]string{"a": "b"}, nil)
+			if tt.ok && (err != nil || accepted.Load() != 1) {
+				t.Errorf("err = %v, %d requests accepted", err, accepted.Load())
+			}
+			if !tt.ok && (!errors.Is(err, utils.ErrNoCredentials) || accepted.Load() != 0) {
+				t.Errorf("err = %v, %d requests accepted, want ErrNoCredentials", err, accepted.Load())
+			}
+			if auth.other.Load() != 0 {
+				t.Error("started a sign-in")
+			}
+		})
+	}
+}
+
+// CheckCredentials accepts what a request would be sent with, without sending
+// one, and where a request would fail for lack of a sign-in it fails the same.
+func TestCheckCredentials(t *testing.T) {
+	stored := func(refreshToken string, expiry time.Duration) *credentials {
+		return &credentials{ClientID: "client-1", AccessToken: "at-stored", RefreshToken: refreshToken,
+			ExpiresAt: time.Now().Add(expiry).UnixMilli()}
+	}
+	for _, tt := range []struct {
+		name      string
+		creds     *credentials
+		refreshes int32
+		ok        bool
+	}{
+		{"not signed in", nil, 0, false},
+		{"valid token", stored("rt-1", time.Hour), 0, true},
+		{"expired token", stored("rt-1", -time.Minute), 1, true},
+		{"expired token, dead refresh token", stored("rt-dead", -time.Minute), 0, false},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			failOnLogin(t)
+			auth := newRotatingTokenServer(t, "rt-1", 0)
+			srv := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+				t.Errorf("sent %s %s", r.Method, r.URL.Path)
+			}))
+			defer srv.Close()
+			t.Setenv("HOME", t.TempDir())
+			t.Setenv("APPDATA", t.TempDir())
+			t.Setenv("HOSTINGER_OAUTH_ISSUER", auth.URL)
+			setConfig(t, map[string]any{"api_url": srv.URL, "api_token": "", "dry_run": false})
+			if tt.creds != nil {
+				path, err := defaultCredPath()
+				if err != nil {
+					t.Fatal(err)
+				}
+				writeCreds(t, path, *tt.creds)
+			}
+
+			err := RawCommand().CheckCredentials(context.Background())
+			if tt.ok && err != nil {
+				t.Errorf("err = %v", err)
+			}
+			if !tt.ok && !errors.Is(err, utils.ErrNoCredentials) {
+				t.Errorf("err = %v, want ErrNoCredentials", err)
+			}
+			if n := auth.refreshes.Load(); n != tt.refreshes {
+				t.Errorf("refreshed %d times, want %d", n, tt.refreshes)
+			}
+			if auth.other.Load() != 0 {
+				t.Error("started a sign-in")
+			}
+		})
+	}
 }
 
 // holdLockWhile takes the credentials lock, runs change while holding it after
