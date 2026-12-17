@@ -18,7 +18,7 @@ var ListCmd = &cobra.Command{
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
-		if err := utils.EnumCheck(cmd, "category", []string{"DOMAIN", "VPS", "EMAIL", "HOSTING"}); err != nil {
+		if err := utils.EnumCheck(cmd, "category", []string{"DOMAIN", "VPS", "EMAIL", "HOSTING", "MANAGED_APPS"}); err != nil {
 			return err
 		}
 		params := listParams(cmd)
@@ -39,9 +39,9 @@ var ListCmd = &cobra.Command{
 
 func init() {
 	utils.RegisterArgs(ListCmd)
-	ListCmd.Flags().StringP("category", "", "", "Filter catalog items by category (one of: DOMAIN, VPS, EMAIL, HOSTING)")
+	ListCmd.Flags().StringP("category", "", "", "Filter catalog items by category (one of: DOMAIN, VPS, EMAIL, HOSTING, MANAGED_APPS)")
 	ListCmd.Flags().StringP("name", "", "", "Filter catalog items by name. Use `*` for wildcard search, e.g. `.COM*` to find .com domain")
-	ListCmd.RegisterFlagCompletionFunc("category", cobra.FixedCompletions([]cobra.Completion{"DOMAIN", "VPS", "EMAIL", "HOSTING"}, cobra.ShellCompDirectiveNoFileComp))
+	ListCmd.RegisterFlagCompletionFunc("category", cobra.FixedCompletions([]cobra.Completion{"DOMAIN", "VPS", "EMAIL", "HOSTING", "MANAGED_APPS"}, cobra.ShellCompDirectiveNoFileComp))
 	ListCmd.RegisterFlagCompletionFunc("name", cobra.NoFileCompletions)
 }
 

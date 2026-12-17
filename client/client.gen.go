@@ -7579,10 +7579,11 @@ func (e AiRouterUsagePeriod) Valid() bool {
 
 // Defines values for Category.
 const (
-	CategoryDOMAIN  Category = "DOMAIN"
-	CategoryEMAIL   Category = "EMAIL"
-	CategoryHOSTING Category = "HOSTING"
-	CategoryVPS     Category = "VPS"
+	CategoryDOMAIN      Category = "DOMAIN"
+	CategoryEMAIL       Category = "EMAIL"
+	CategoryHOSTING     Category = "HOSTING"
+	CategoryMANAGEDAPPS Category = "MANAGED_APPS"
+	CategoryVPS         Category = "VPS"
 )
 
 // Valid indicates whether the value is a known member of the Category enum.
@@ -7593,6 +7594,8 @@ func (e Category) Valid() bool {
 	case CategoryEMAIL:
 		return true
 	case CategoryHOSTING:
+		return true
+	case CategoryMANAGEDAPPS:
 		return true
 	case CategoryVPS:
 		return true
@@ -8188,10 +8191,11 @@ func (e AiRouterGetAIRouterAPIKeyUsageV1ParamsPeriod) Valid() bool {
 
 // Defines values for BillingGetCatalogItemListV1ParamsCategory.
 const (
-	BillingGetCatalogItemListV1ParamsCategoryDOMAIN  BillingGetCatalogItemListV1ParamsCategory = "DOMAIN"
-	BillingGetCatalogItemListV1ParamsCategoryEMAIL   BillingGetCatalogItemListV1ParamsCategory = "EMAIL"
-	BillingGetCatalogItemListV1ParamsCategoryHOSTING BillingGetCatalogItemListV1ParamsCategory = "HOSTING"
-	BillingGetCatalogItemListV1ParamsCategoryVPS     BillingGetCatalogItemListV1ParamsCategory = "VPS"
+	BillingGetCatalogItemListV1ParamsCategoryDOMAIN      BillingGetCatalogItemListV1ParamsCategory = "DOMAIN"
+	BillingGetCatalogItemListV1ParamsCategoryEMAIL       BillingGetCatalogItemListV1ParamsCategory = "EMAIL"
+	BillingGetCatalogItemListV1ParamsCategoryHOSTING     BillingGetCatalogItemListV1ParamsCategory = "HOSTING"
+	BillingGetCatalogItemListV1ParamsCategoryMANAGEDAPPS BillingGetCatalogItemListV1ParamsCategory = "MANAGED_APPS"
+	BillingGetCatalogItemListV1ParamsCategoryVPS         BillingGetCatalogItemListV1ParamsCategory = "VPS"
 )
 
 // Valid indicates whether the value is a known member of the BillingGetCatalogItemListV1ParamsCategory enum.
@@ -8202,6 +8206,8 @@ func (e BillingGetCatalogItemListV1ParamsCategory) Valid() bool {
 	case BillingGetCatalogItemListV1ParamsCategoryEMAIL:
 		return true
 	case BillingGetCatalogItemListV1ParamsCategoryHOSTING:
+		return true
+	case BillingGetCatalogItemListV1ParamsCategoryMANAGEDAPPS:
 		return true
 	case BillingGetCatalogItemListV1ParamsCategoryVPS:
 		return true
@@ -31310,6 +31316,13 @@ type ClientInterface interface {
 	// Domain registration items need the domain name in `metadata.domain`. Once the order
 	// completes, register the domain with `Complete domain setup`.
 	//
+	// Ordering a Managed apps plan (catalog category `MANAGED_APPS`) creates a virtual machine that
+	// waits for setup. The order response does not include the virtual machine ID: find the new virtual
+	// machine with Managed apps `List virtual machines`, which lists newest first, as the first one in the
+	// `initial` state, and use its `id` (not the subscription ID) as `virtualMachineId`. Finish with
+	// `Setup virtual machine`: `data_center_id` is required; leave out `catalog_application_id` for an
+	// empty Debian 13 virtual machine with Docker.
+	//
 	// If no payment method is provided, your default payment method will be used automatically.
 	//
 	// If the response is `202 Accepted`, the payment is still being processed and the order will
@@ -31338,6 +31351,13 @@ type ClientInterface interface {
 	//
 	// Domain registration items need the domain name in `metadata.domain`. Once the order
 	// completes, register the domain with `Complete domain setup`.
+	//
+	// Ordering a Managed apps plan (catalog category `MANAGED_APPS`) creates a virtual machine that
+	// waits for setup. The order response does not include the virtual machine ID: find the new virtual
+	// machine with Managed apps `List virtual machines`, which lists newest first, as the first one in the
+	// `initial` state, and use its `id` (not the subscription ID) as `virtualMachineId`. Finish with
+	// `Setup virtual machine`: `data_center_id` is required; leave out `catalog_application_id` for an
+	// empty Debian 13 virtual machine with Docker.
 	//
 	// If no payment method is provided, your default payment method will be used automatically.
 	//
@@ -44215,6 +44235,13 @@ func (c *Client) BillingGetCatalogItemListV1(ctx context.Context, params *Billin
 // Domain registration items need the domain name in `metadata.domain`. Once the order
 // completes, register the domain with `Complete domain setup`.
 //
+// Ordering a Managed apps plan (catalog category `MANAGED_APPS`) creates a virtual machine that
+// waits for setup. The order response does not include the virtual machine ID: find the new virtual
+// machine with Managed apps `List virtual machines`, which lists newest first, as the first one in the
+// `initial` state, and use its `id` (not the subscription ID) as `virtualMachineId`. Finish with
+// `Setup virtual machine`: `data_center_id` is required; leave out `catalog_application_id` for an
+// empty Debian 13 virtual machine with Docker.
+//
 // If no payment method is provided, your default payment method will be used automatically.
 //
 // If the response is `202 Accepted`, the payment is still being processed and the order will
@@ -44253,6 +44280,13 @@ func (c *Client) BillingCreatePurchaseOrderV1WithBody(ctx context.Context, conte
 //
 // Domain registration items need the domain name in `metadata.domain`. Once the order
 // completes, register the domain with `Complete domain setup`.
+//
+// Ordering a Managed apps plan (catalog category `MANAGED_APPS`) creates a virtual machine that
+// waits for setup. The order response does not include the virtual machine ID: find the new virtual
+// machine with Managed apps `List virtual machines`, which lists newest first, as the first one in the
+// `initial` state, and use its `id` (not the subscription ID) as `virtualMachineId`. Finish with
+// `Setup virtual machine`: `data_center_id` is required; leave out `catalog_application_id` for an
+// empty Debian 13 virtual machine with Docker.
 //
 // If no payment method is provided, your default payment method will be used automatically.
 //
@@ -93130,6 +93164,13 @@ type ClientWithResponsesInterface interface {
 	// Domain registration items need the domain name in `metadata.domain`. Once the order
 	// completes, register the domain with `Complete domain setup`.
 	//
+	// Ordering a Managed apps plan (catalog category `MANAGED_APPS`) creates a virtual machine that
+	// waits for setup. The order response does not include the virtual machine ID: find the new virtual
+	// machine with Managed apps `List virtual machines`, which lists newest first, as the first one in the
+	// `initial` state, and use its `id` (not the subscription ID) as `virtualMachineId`. Finish with
+	// `Setup virtual machine`: `data_center_id` is required; leave out `catalog_application_id` for an
+	// empty Debian 13 virtual machine with Docker.
+	//
 	// If no payment method is provided, your default payment method will be used automatically.
 	//
 	// If the response is `202 Accepted`, the payment is still being processed and the order will
@@ -93158,6 +93199,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Domain registration items need the domain name in `metadata.domain`. Once the order
 	// completes, register the domain with `Complete domain setup`.
+	//
+	// Ordering a Managed apps plan (catalog category `MANAGED_APPS`) creates a virtual machine that
+	// waits for setup. The order response does not include the virtual machine ID: find the new virtual
+	// machine with Managed apps `List virtual machines`, which lists newest first, as the first one in the
+	// `initial` state, and use its `id` (not the subscription ID) as `virtualMachineId`. Finish with
+	// `Setup virtual machine`: `data_center_id` is required; leave out `catalog_application_id` for an
+	// empty Debian 13 virtual machine with Docker.
 	//
 	// If no payment method is provided, your default payment method will be used automatically.
 	//
@@ -145005,6 +145053,13 @@ func (c *ClientWithResponses) BillingGetCatalogItemListV1WithResponse(ctx contex
 // Domain registration items need the domain name in `metadata.domain`. Once the order
 // completes, register the domain with `Complete domain setup`.
 //
+// Ordering a Managed apps plan (catalog category `MANAGED_APPS`) creates a virtual machine that
+// waits for setup. The order response does not include the virtual machine ID: find the new virtual
+// machine with Managed apps `List virtual machines`, which lists newest first, as the first one in the
+// `initial` state, and use its `id` (not the subscription ID) as `virtualMachineId`. Finish with
+// `Setup virtual machine`: `data_center_id` is required; leave out `catalog_application_id` for an
+// empty Debian 13 virtual machine with Docker.
+//
 // If no payment method is provided, your default payment method will be used automatically.
 //
 // If the response is `202 Accepted`, the payment is still being processed and the order will
@@ -145039,6 +145094,13 @@ func (c *ClientWithResponses) BillingCreatePurchaseOrderV1WithBodyWithResponse(c
 //
 // Domain registration items need the domain name in `metadata.domain`. Once the order
 // completes, register the domain with `Complete domain setup`.
+//
+// Ordering a Managed apps plan (catalog category `MANAGED_APPS`) creates a virtual machine that
+// waits for setup. The order response does not include the virtual machine ID: find the new virtual
+// machine with Managed apps `List virtual machines`, which lists newest first, as the first one in the
+// `initial` state, and use its `id` (not the subscription ID) as `virtualMachineId`. Finish with
+// `Setup virtual machine`: `data_center_id` is required; leave out `catalog_application_id` for an
+// empty Debian 13 virtual machine with Docker.
 //
 // If no payment method is provided, your default payment method will be used automatically.
 //
