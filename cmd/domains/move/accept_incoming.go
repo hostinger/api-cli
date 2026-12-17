@@ -29,6 +29,8 @@ var AcceptIncomingCmd = &cobra.Command{
 	}),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
+		// A destructive command acts without a question only on a target that was typed.
+		typed := len(args) > 0
 		domain, args, err := site.ResolveDomain(cmd, args, 0, "domains")
 		if err != nil {
 			return api.CommandError(err)
@@ -39,6 +41,11 @@ var AcceptIncomingCmd = &cobra.Command{
 		}
 		payload, err := json.Marshal(body)
 		if err != nil {
+			return err
+		}
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.ConfirmScoped(cmd, "Accept incoming domain move", append([]string{domain}, args...), typed); err != nil {
 			return err
 		}
 		call := func(ctx context.Context) ([]byte, int, error) {
@@ -61,6 +68,7 @@ func init() {
 	AcceptIncomingCmd.Flags().StringP("domain-contacts", "", "", "WHOIS profiles of the accepting account. Only the contact types required by the TLD are applied, but all four IDs must be provided. (JSON, @file or -; shape in the help above)")
 	AcceptIncomingCmd.MarkFlagRequired("domain-contacts")
 	AcceptIncomingCmd.RegisterFlagCompletionFunc("domain-contacts", cobra.FixedCompletions(nil, cobra.ShellCompDirectiveDefault))
+	AcceptIncomingCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }
 
 func acceptIncomingBody(cmd *cobra.Command) (map[string]any, error) {

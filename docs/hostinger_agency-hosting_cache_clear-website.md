@@ -22,7 +22,6 @@ hostinger agency-hosting cache clear-website <website_uid> [flags]
 
 ```
   -h, --help[=true|false]   help for clear-website
-  -y, --yes[=true|false]    Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

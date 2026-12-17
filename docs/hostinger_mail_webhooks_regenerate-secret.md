@@ -22,6 +22,7 @@ hostinger mail webhooks regenerate-secret <webhook-id> [flags]
 
 ```
   -h, --help[=true|false]   help for regenerate-secret
+  -y, --yes[=true|false]    Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

@@ -68,6 +68,7 @@ hostinger billing orders create-purchase [flags]
   -h, --help[=true|false]       help for create-purchase
       --items string            Catalog price items to purchase (JSON, @file or -; shape in the help above)
       --payment-method-id int   Payment method ID, default will be used if not provided
+  -y, --yes[=true|false]        Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

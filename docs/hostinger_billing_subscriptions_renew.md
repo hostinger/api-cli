@@ -41,6 +41,7 @@ hostinger billing subscriptions renew <subscription-id> [flags]
       --coupons string          Discount coupon codes (JSON, @file or -; shape in the help above)
   -h, --help[=true|false]       help for renew
       --payment-method-id int   Payment method ID, default will be used if not provided
+  -y, --yes[=true|false]        Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

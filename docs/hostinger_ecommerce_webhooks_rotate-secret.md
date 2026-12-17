@@ -27,6 +27,7 @@ hostinger ecommerce webhooks rotate-secret <store_id> <endpoint_id> [flags]
 
 ```
   -h, --help[=true|false]   help for rotate-secret
+  -y, --yes[=true|false]    Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

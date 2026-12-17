@@ -27,6 +27,11 @@ var CreatePurchaseCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.Confirm(cmd, "Create purchase order", args); err != nil {
+			return err
+		}
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().BillingCreatePurchaseOrderV1WithBodyWithResponse(ctx, "application/json", bytes.NewReader(payload))
 			if err != nil {
@@ -51,6 +56,7 @@ func init() {
 	CreatePurchaseCmd.RegisterFlagCompletionFunc("coupons", cobra.FixedCompletions(nil, cobra.ShellCompDirectiveDefault))
 	CreatePurchaseCmd.RegisterFlagCompletionFunc("items", cobra.FixedCompletions(nil, cobra.ShellCompDirectiveDefault))
 	CreatePurchaseCmd.RegisterFlagCompletionFunc("payment-method-id", cobra.NoFileCompletions)
+	CreatePurchaseCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }
 
 func createPurchaseBody(cmd *cobra.Command) (map[string]any, error) {

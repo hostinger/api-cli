@@ -97,8 +97,9 @@ JSON accept inline JSON, `@file.json`, or `-` for stdin; the help shows the expe
 
 - In a terminal, missing arguments and required flags are asked for, with choices listed where
   they are known. `--no-input` (or `no_input: true`) turns prompting off.
-- Commands that delete, stop, restore or purchase ask for confirmation. Pass `--yes` to skip it;
-  non-interactive runs (scripts, CI) must pass `--yes`.
+- Commands that delete, stop, buy, send or hand over access ask for confirmation. Pass `--yes`
+  to skip it; non-interactive runs (scripts, CI) must pass `--yes`. Every command accepts
+  `--yes`; where nothing is asked it does nothing, so scripts can pass it unconditionally.
 - `--dry-run` prints the request as a `curl` command instead of sending it.
 - Commands that start an asynchronous action take `--wait` to block until it finishes.
 - `--verbose` prints each HTTP request and its status to stderr.

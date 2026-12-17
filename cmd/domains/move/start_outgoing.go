@@ -29,6 +29,8 @@ var StartOutgoingCmd = &cobra.Command{
 	}),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
+		// A destructive command acts without a question only on a target that was typed.
+		typed := len(args) > 0
 		domain, args, err := site.ResolveDomain(cmd, args, 0, "domains")
 		if err != nil {
 			return api.CommandError(err)
@@ -39,6 +41,11 @@ var StartOutgoingCmd = &cobra.Command{
 		}
 		payload, err := json.Marshal(body)
 		if err != nil {
+			return err
+		}
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.ConfirmScoped(cmd, "Start outgoing domain move", append([]string{domain}, args...), typed); err != nil {
 			return err
 		}
 		call := func(ctx context.Context) ([]byte, int, error) {
@@ -61,6 +68,7 @@ func init() {
 	StartOutgoingCmd.Flags().StringP("new-customer-email", "", "", "Email address of the Hostinger account receiving the domain")
 	StartOutgoingCmd.MarkFlagRequired("new-customer-email")
 	StartOutgoingCmd.RegisterFlagCompletionFunc("new-customer-email", cobra.NoFileCompletions)
+	StartOutgoingCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }
 
 func startOutgoingBody(cmd *cobra.Command) (map[string]any, error) {

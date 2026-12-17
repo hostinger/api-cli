@@ -27,6 +27,11 @@ var ClaimFreeCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.Confirm(cmd, "Claim free domain transfer", args); err != nil {
+			return err
+		}
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().DomainsClaimFreeDomainTransferV1WithBodyWithResponse(ctx, "application/json", bytes.NewReader(payload))
 			if err != nil {
@@ -53,6 +58,7 @@ func init() {
 	ClaimFreeCmd.RegisterFlagCompletionFunc("domain", cobra.NoFileCompletions)
 	ClaimFreeCmd.RegisterFlagCompletionFunc("domain-contacts", cobra.FixedCompletions(nil, cobra.ShellCompDirectiveDefault))
 	ClaimFreeCmd.RegisterFlagCompletionFunc("should-keep-ns", cobra.FixedCompletions([]cobra.Completion{"true", "false"}, cobra.ShellCompDirectiveNoFileComp))
+	ClaimFreeCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }
 
 func claimFreeBody(cmd *cobra.Command) (map[string]any, error) {

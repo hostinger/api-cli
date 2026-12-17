@@ -27,6 +27,11 @@ var StartCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.Confirm(cmd, "Start domain transfer", args); err != nil {
+			return err
+		}
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().DomainsStartDomainTransferV1WithBodyWithResponse(ctx, "application/json", bytes.NewReader(payload))
 			if err != nil {
@@ -53,6 +58,7 @@ func init() {
 	StartCmd.RegisterFlagCompletionFunc("domain", cobra.NoFileCompletions)
 	StartCmd.RegisterFlagCompletionFunc("domain-contacts", cobra.FixedCompletions(nil, cobra.ShellCompDirectiveDefault))
 	StartCmd.RegisterFlagCompletionFunc("should-keep-ns", cobra.FixedCompletions([]cobra.Completion{"true", "false"}, cobra.ShellCompDirectiveNoFileComp))
+	StartCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }
 
 func startBody(cmd *cobra.Command) (map[string]any, error) {

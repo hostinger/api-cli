@@ -29,6 +29,7 @@ hostinger ecommerce orders email-invoice-archive <store_id> [flags]
   -h, --help[=true|false]   help for email-invoice-archive
       --time-zone string    IANA time zone the days are counted in. Defaults to the store's time zone, then UTC.
       --to string           Last day of the range, YYYY-MM-DD, inclusive.
+  -y, --yes[=true|false]    Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

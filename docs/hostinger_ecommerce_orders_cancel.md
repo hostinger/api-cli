@@ -21,6 +21,7 @@ hostinger ecommerce orders cancel <store_id> <order_id> [flags]
 ```
   -h, --help[=true|false]              help for cancel
       --notify-customer[=true|false]   Whether to email the customer about the cancellation. Defaults to true.
+  -y, --yes[=true|false]               Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

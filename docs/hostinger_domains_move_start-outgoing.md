@@ -47,6 +47,7 @@ hostinger domains move start-outgoing [domain] [flags]
 ```
   -h, --help[=true|false]           help for start-outgoing
       --new-customer-email string   Email address of the Hostinger account receiving the domain
+  -y, --yes[=true|false]            Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

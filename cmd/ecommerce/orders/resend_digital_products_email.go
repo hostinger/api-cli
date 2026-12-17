@@ -17,6 +17,11 @@ var ResendDigitalProductsEmailCmd = &cobra.Command{
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.Confirm(cmd, "Resend order digital products email", args); err != nil {
+			return err
+		}
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().EcommerceResendOrderDigitalProductsEmailV1WithResponse(ctx, args[0], args[1])
 			if err != nil {
@@ -34,4 +39,5 @@ var ResendDigitalProductsEmailCmd = &cobra.Command{
 
 func init() {
 	utils.RegisterArgs(ResendDigitalProductsEmailCmd, utils.StringArg("store_id"), utils.StringArg("order_id"))
+	ResendDigitalProductsEmailCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }

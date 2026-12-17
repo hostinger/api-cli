@@ -27,16 +27,9 @@ var PurgeCacheCmd = &cobra.Command{
 	}),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
-		// A destructive command acts without a question only on a target that was typed.
-		typed := len(args) > 0
 		username, domain, args, err := site.Resolve(cmd, args, 0)
 		if err != nil {
 			return api.CommandError(err)
-		}
-		// Last step before the request: every input check has passed. Name
-		// the target, which may have come from the link.
-		if err := utils.ConfirmScoped(cmd, "Purge CDN cache", append([]string{domain}, args...), typed); err != nil {
-			return err
 		}
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().HostingPurgeCDNCacheV1WithResponse(ctx, username, domain)
@@ -55,5 +48,4 @@ var PurgeCacheCmd = &cobra.Command{
 
 func init() {
 	utils.RegisterScopedArgs(PurgeCacheCmd, 2, utils.StringArg("username"), utils.StringArg("domain"))
-	PurgeCacheCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }

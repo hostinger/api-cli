@@ -17,11 +17,6 @@ var ClearWebsiteCmd = &cobra.Command{
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
-		// Last step before the request: every input check has passed. Name
-		// the target, which may have come from the link.
-		if err := utils.Confirm(cmd, "Clear website cache", args); err != nil {
-			return err
-		}
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().AgencyHostingClearWebsiteCacheV1WithResponse(ctx, args[0])
 			if err != nil {
@@ -39,5 +34,4 @@ var ClearWebsiteCmd = &cobra.Command{
 
 func init() {
 	utils.RegisterArgs(ClearWebsiteCmd, utils.StringArg("website_uid"))
-	ClearWebsiteCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }

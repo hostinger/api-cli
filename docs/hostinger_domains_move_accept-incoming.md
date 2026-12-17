@@ -47,6 +47,7 @@ hostinger domains move accept-incoming [domain] [flags]
 ```
       --domain-contacts string   WHOIS profiles of the accepting account. Only the contact types required by the TLD are applied, but all four IDs must be provided. (JSON, @file or -; shape in the help above)
   -h, --help[=true|false]        help for accept-incoming
+  -y, --yes[=true|false]         Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

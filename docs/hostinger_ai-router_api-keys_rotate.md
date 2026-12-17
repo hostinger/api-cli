@@ -26,6 +26,7 @@ hostinger ai-router api-keys rotate <key-id> [flags]
 
 ```
   -h, --help[=true|false]   help for rotate
+  -y, --yes[=true|false]    Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

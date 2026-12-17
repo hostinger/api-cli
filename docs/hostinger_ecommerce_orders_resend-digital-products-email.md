@@ -26,6 +26,7 @@ hostinger ecommerce orders resend-digital-products-email <store_id> <order_id> [
 
 ```
   -h, --help[=true|false]   help for resend-digital-products-email
+  -y, --yes[=true|false]    Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

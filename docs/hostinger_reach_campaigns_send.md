@@ -27,6 +27,7 @@ hostinger reach campaigns send <profile-uuid> <campaign-uuid> [flags]
 
 ```
   -h, --help[=true|false]   help for send
+  -y, --yes[=true|false]    Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

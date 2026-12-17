@@ -13,8 +13,9 @@ Get started:
 Output is a table on a terminal and JSON when piped; pick one with --format
 (table|json|yaml|tree) or filter it with --jq. Missing arguments and required
 flags are prompted for in a terminal (disable with --no-input). Commands that
-delete or stop things ask for confirmation (skip with --yes), and --dry-run
-prints the request as curl without sending it.
+delete, stop, buy, send or hand over access ask for confirmation (skip with
+--yes, which every command accepts), and --dry-run prints the request as curl
+without sending it.
 
 Documentation: https://github.com/hostinger/api-cli/tree/main/docs
 

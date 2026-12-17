@@ -38,6 +38,11 @@ var RenewCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.Confirm(cmd, "Renew subscription", args); err != nil {
+			return err
+		}
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().BillingRenewSubscriptionV1WithBodyWithResponse(ctx, args[0], "application/json", bytes.NewReader(payload))
 			if err != nil {
@@ -59,6 +64,7 @@ func init() {
 	RenewCmd.Flags().IntP("payment-method-id", "", 0, "Payment method ID, default will be used if not provided")
 	RenewCmd.RegisterFlagCompletionFunc("coupons", cobra.FixedCompletions(nil, cobra.ShellCompDirectiveDefault))
 	RenewCmd.RegisterFlagCompletionFunc("payment-method-id", cobra.NoFileCompletions)
+	RenewCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }
 
 func renewBody(cmd *cobra.Command) (map[string]any, error) {

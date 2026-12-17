@@ -28,7 +28,6 @@ hostinger hosting cache clear-website [domain] [flags]
 ```
       --directory string    Directory of the website installation to clear, relative to the website root. Defaults to the website root.
   -h, --help[=true|false]   help for clear-website
-  -y, --yes[=true|false]    Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

@@ -38,6 +38,11 @@ var UpgradeCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.Confirm(cmd, "Upgrade subscription", args); err != nil {
+			return err
+		}
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().BillingUpgradeSubscriptionV1WithBodyWithResponse(ctx, args[0], "application/json", bytes.NewReader(payload))
 			if err != nil {
@@ -64,6 +69,7 @@ func init() {
 	UpgradeCmd.RegisterFlagCompletionFunc("item-price-id", cobra.NoFileCompletions)
 	UpgradeCmd.RegisterFlagCompletionFunc("payment-method-id", cobra.NoFileCompletions)
 	UpgradeCmd.RegisterFlagCompletionFunc("quantity", cobra.NoFileCompletions)
+	UpgradeCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }
 
 func upgradeBody(cmd *cobra.Command) (map[string]any, error) {

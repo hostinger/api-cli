@@ -51,6 +51,7 @@ hostinger billing subscriptions upgrade <subscription-id> [flags]
       --item-price-id upgrade_prices   Price item ID of the target plan, one of the subscription's upgrade_prices
       --payment-method-id int          Payment method ID, default will be used if not provided
       --quantity int                   Quantity of the target plan. Defaults to 1; it cannot be lower than the current quantity
+  -y, --yes[=true|false]               Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

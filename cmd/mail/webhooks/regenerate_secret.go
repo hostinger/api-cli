@@ -17,6 +17,11 @@ var RegenerateSecretCmd = &cobra.Command{
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.Confirm(cmd, "Regenerate webhook secret", args); err != nil {
+			return err
+		}
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().MailRegenerateWebhookSecretV1WithResponse(ctx, args[0])
 			if err != nil {
@@ -34,4 +39,5 @@ var RegenerateSecretCmd = &cobra.Command{
 
 func init() {
 	utils.RegisterArgs(RegenerateSecretCmd, utils.StringArg("webhook-id"))
+	RegenerateSecretCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }

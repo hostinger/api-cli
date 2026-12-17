@@ -28,18 +28,11 @@ var ClearWebsiteCmd = &cobra.Command{
 	}),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
-		// A destructive command acts without a question only on a target that was typed.
-		typed := len(args) > 0
 		username, domain, args, err := site.Resolve(cmd, args, 0)
 		if err != nil {
 			return api.CommandError(err)
 		}
 		params := clearWebsiteParams(cmd)
-		// Last step before the request: every input check has passed. Name
-		// the target, which may have come from the link.
-		if err := utils.ConfirmScoped(cmd, "Clear website cache", append([]string{domain}, args...), typed); err != nil {
-			return err
-		}
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().HostingClearWebsiteCacheV1WithResponse(ctx, username, domain, params)
 			if err != nil {
@@ -59,7 +52,6 @@ func init() {
 	utils.RegisterScopedArgs(ClearWebsiteCmd, 2, utils.StringArg("username"), utils.StringArg("domain"))
 	ClearWebsiteCmd.Flags().StringP("directory", "", "", "Directory of the website installation to clear, relative to the website root. Defaults to the website root.")
 	ClearWebsiteCmd.RegisterFlagCompletionFunc("directory", cobra.NoFileCompletions)
-	ClearWebsiteCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }
 
 func clearWebsiteParams(cmd *cobra.Command) *client.HostingClearWebsiteCacheV1Params {

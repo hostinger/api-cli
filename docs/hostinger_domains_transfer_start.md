@@ -47,6 +47,7 @@ hostinger domains transfer start [flags]
       --domain-contacts string        Domain contact information (JSON, @file or -; shape in the help above)
   -h, --help[=true|false]             help for start
       --should-keep-ns[=true|false]   Keep the existing nameservers of the domain (default true)
+  -y, --yes[=true|false]              Skip the confirmation prompt
 ```
 
 ### Options inherited from parent commands

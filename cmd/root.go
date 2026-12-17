@@ -40,7 +40,7 @@ const (
 var RootCmd = &cobra.Command{
 	Use:   "hostinger",
 	Short: "Hostinger API Command Line Interface",
-	Long:  "Hostinger API Command Line Interface.\n\nGet started:\n  1. Sign in:        hostinger auth login   (or: hostinger config set api_token, or set HOSTINGER_API_TOKEN)\n  2. Try a command:  hostinger agency-hosting domains list\n\nOutput is a table on a terminal and JSON when piped; pick one with --format\n(table|json|yaml|tree) or filter it with --jq. Missing arguments and required\nflags are prompted for in a terminal (disable with --no-input). Commands that\ndelete or stop things ask for confirmation (skip with --yes), and --dry-run\nprints the request as curl without sending it.\n\nDocumentation: https://github.com/hostinger/api-cli/tree/main/docs",
+	Long:  "Hostinger API Command Line Interface.\n\nGet started:\n  1. Sign in:        hostinger auth login   (or: hostinger config set api_token, or set HOSTINGER_API_TOKEN)\n  2. Try a command:  hostinger agency-hosting domains list\n\nOutput is a table on a terminal and JSON when piped; pick one with --format\n(table|json|yaml|tree) or filter it with --jq. Missing arguments and required\nflags are prompted for in a terminal (disable with --no-input). Commands that\ndelete, stop, buy, send or hand over access ask for confirmation (skip with\n--yes, which every command accepts), and --dry-run prints the request as curl\nwithout sending it.\n\nDocumentation: https://github.com/hostinger/api-cli/tree/main/docs",
 	// Errors are printed once, by Execute, with the exit code they map to.
 	SilenceErrors:     true,
 	SilenceUsage:      true,
@@ -105,6 +105,11 @@ func init() {
 	flags.Bool("dry-run", false, "Print the request as a curl command instead of sending it")
 	flags.Bool("verbose", false, "Print the config file used and each HTTP request to stderr")
 	flags.Bool("no-input", false, "Never prompt; fail when an argument, flag or confirmation is missing")
+	// Every command, hand-written ones included, takes --yes so a script can pass it whether or
+	// not a command asks: a command that confirms (or that has its own --yes, like up) defines it
+	// and shadows this one, which elsewhere is accepted, ignored and hidden from help.
+	flags.BoolP("yes", "y", false, "Ignored: this command asks for no confirmation")
+	cobra.CheckErr(flags.MarkHidden("yes"))
 	for key, flag := range map[string]string{"dry_run": "dry-run", "verbose": "verbose", "no_input": "no-input"} {
 		cobra.CheckErr(viper.BindPFlag(key, flags.Lookup(flag)))
 	}

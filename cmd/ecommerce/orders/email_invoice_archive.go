@@ -27,6 +27,11 @@ var EmailInvoiceArchiveCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.Confirm(cmd, "Email invoice archive", args); err != nil {
+			return err
+		}
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().EcommerceEmailInvoiceArchiveV1WithBodyWithResponse(ctx, args[0], "application/json", bytes.NewReader(payload))
 			if err != nil {
@@ -52,6 +57,7 @@ func init() {
 	EmailInvoiceArchiveCmd.RegisterFlagCompletionFunc("from", cobra.NoFileCompletions)
 	EmailInvoiceArchiveCmd.RegisterFlagCompletionFunc("time-zone", cobra.NoFileCompletions)
 	EmailInvoiceArchiveCmd.RegisterFlagCompletionFunc("to", cobra.NoFileCompletions)
+	EmailInvoiceArchiveCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }
 
 func emailInvoiceArchiveBody(cmd *cobra.Command) (map[string]any, error) {

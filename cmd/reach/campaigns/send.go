@@ -29,6 +29,11 @@ var SendCmd = &cobra.Command{
 	),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
+		// Last step before the request: every input check has passed. Name
+		// the target, which may have come from the link.
+		if err := utils.Confirm(cmd, "Send campaign", args); err != nil {
+			return err
+		}
 		call := func(ctx context.Context) ([]byte, int, error) {
 			r, err := api.Request().ReachSendCampaignV1WithResponse(ctx, args[0], args[1])
 			if err != nil {
@@ -46,4 +51,5 @@ var SendCmd = &cobra.Command{
 
 func init() {
 	utils.RegisterArgs(SendCmd, utils.StringArg("profile-uuid"), utils.StringArg("campaign-uuid"))
+	SendCmd.Flags().BoolP("yes", "y", false, "Skip the confirmation prompt")
 }
