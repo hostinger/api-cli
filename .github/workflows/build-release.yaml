@@ -22,12 +22,18 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Bump version and push tag
+      # The generator decides the version and writes it to VERSION.
+      - name: Tag the generated version
         id: bump
-        uses: mathieudutour/github-tag-action@a22cf08638b34d5badda920f9daf6e72c477b07b # v6.2
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          release_branches: main
+        run: |
+          tag="v$(cat VERSION)"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "$tag is already tagged; nothing to release."
+          else
+            git tag "$tag"
+            git push origin "$tag"
+            echo "new_tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
 
   release:
     needs: tag
