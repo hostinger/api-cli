@@ -4,11 +4,11 @@ Get form details
 
 ### Synopsis
 
-Get a single form with the URL of its hosted template and the tags it applies to the contacts
-it captures.
+Get a single form with the URL of its hosted template, the code to embed it on a website, the custom
+contact fields its published design submits and the tags it applies to the contacts it captures.
 
-There is no ready-made embed snippet in the response - either serve the template HTML yourself
-or build your own embed around the form uuid.
+`has_unpublished_changes` is true when saved design changes are not live yet. Take them live with the
+publish form operation, or drop them with the discard form changes operation.
 
 ```
 hostinger reach forms get <profile-uuid> <form-uuid> [flags]

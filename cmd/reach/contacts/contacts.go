@@ -19,8 +19,6 @@ func init() {
 	GroupCmd.AddCommand(DeleteCmd)
 	GroupCmd.AddCommand(DeleteProfileCmd)
 	GroupCmd.AddCommand(GetCmd)
-	GroupCmd.AddCommand(ListCmd)
-	GroupCmd.AddCommand(ListGroupsCmd)
 	GroupCmd.AddCommand(ListProfileCmd)
 	GroupCmd.AddCommand(UpdateCmd)
 }

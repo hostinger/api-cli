@@ -11,24 +11,11 @@ import (
 )
 
 var RemoveContactFromCmd = &cobra.Command{
-	Use:     "remove-contact-from <profile-uuid> <tag-uuid> <contact-uuid>",
-	Short:   "Remove a contact from a tag",
-	Long:    "Remove a tag from a single contact.\n\nUnlike the bulk endpoint this is applied immediately rather than queued. Neither the tag\nnor the contact is deleted.",
-	Example: "  hostinger reach tags remove-contact-from 550e8400-e09b-41d4-a716-400055000000 550e8400-e29b-41d4-a716-446655440000 550e8400-e29b-41d4-a716-446655440000",
-	ValidArgsFunction: utils.CompleteArgs(
-		nil,
-		nil,
-		&utils.ArgSource{
-			Value: "uuid",
-			Fetch: func(ctx context.Context, args []string) ([]byte, int, error) {
-				r, err := api.CompletionRequest().ReachListContactsV1WithResponse(ctx, nil)
-				if err != nil {
-					return nil, 0, err
-				}
-				return r.Body, r.StatusCode(), nil
-			},
-		},
-	),
+	Use:               "remove-contact-from <profile-uuid> <tag-uuid> <contact-uuid>",
+	Short:             "Remove a contact from a tag",
+	Long:              "Remove a tag from a single contact.\n\nUnlike the bulk endpoint this is applied immediately rather than queued. Neither the tag\nnor the contact is deleted.",
+	Example:           "  hostinger reach tags remove-contact-from 550e8400-e09b-41d4-a716-400055000000 550e8400-e29b-41d4-a716-446655440000 550e8400-e29b-41d4-a716-446655440000",
+	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
 		// Last step before the request: every input check has passed. Name

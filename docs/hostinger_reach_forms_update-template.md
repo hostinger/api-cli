@@ -14,8 +14,8 @@ with `422` and `errors.content` lists `missing_form_container`, `missing_email_f
 `missing_submit_button`.
 
 A `draft` or `paused` form stays unreachable until its status is set to `active`, which publishes this
-design. On a form that is already `active` the saved design is not public until the form is paused and
-set to `active` again. Saving a design does not consume AI credits.
+design. On a form that is already `active` the saved design is not public until you call the publish
+form operation. Saving a design does not consume AI credits.
 
 ```
 hostinger reach forms update-template <profile-uuid> <form-uuid> [flags]

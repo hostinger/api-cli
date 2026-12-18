@@ -1,32 +1,34 @@
-## hostinger reach segments get
+## hostinger reach forms publish
 
-Get segment details
+Publish form
 
 ### Synopsis
 
-Get details of a specific segment.
+Make the latest saved design of an `active` form the one visitors get.
 
-This endpoint retrieves information about a single segment identified by UUID.
-Segments are used to organize and group contacts based on specific criteria.
+The form stays `active` and keeps accepting submissions during the call. A form whose latest design is
+already published is left as it is. Use it after saving a design with the update form template
+operation while the form is live, or when the form details report `has_unpublished_changes`.
 
-Deprecated. This endpoint cannot target a profile, so it always falls back to
-the client's default profile and cannot read segments of any other profile. Use
-`GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}` instead.
+Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged; to
+take such a form live, set its status to `active` with the update form operation, which also publishes
+its latest design. Fails with `409` (`FORM_HAS_NO_LATEST_TEMPLATE`) when the form has no saved design,
+and with `422` when the design is incomplete or the popup settings are invalid.
 
 ```
-hostinger reach segments get <segment-uuid> [flags]
+hostinger reach forms publish <profile-uuid> <form-uuid> [flags]
 ```
 
 ### Examples
 
 ```
-  hostinger reach segments get 550e8400-e09b-41d4-a716-400055000000
+  hostinger reach forms publish 550e8400-e09b-41d4-a716-400055000000 550e8400-e09b-41d4-a716-400055000000
 ```
 
 ### Options
 
 ```
-  -h, --help[=true|false]   help for get
+  -h, --help[=true|false]   help for publish
 ```
 
 ### Options inherited from parent commands
@@ -45,5 +47,5 @@ hostinger reach segments get <segment-uuid> [flags]
 
 ### SEE ALSO
 
-* [hostinger reach segments](hostinger_reach_segments.md)	 - Segments commands
+* [hostinger reach forms](hostinger_reach_forms.md)	 - Forms commands
 

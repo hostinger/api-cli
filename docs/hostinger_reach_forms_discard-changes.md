@@ -1,27 +1,31 @@
-## hostinger reach contacts list-groups
+## hostinger reach forms discard-changes
 
-List contact groups
+Discard form changes
 
 ### Synopsis
 
-Get a list of all contact groups.
+Drop the saved design changes of an `active` form that are not published yet.
 
-This endpoint returns a list of contact groups that can be used to organize contacts.
+Visitors keep getting the published design, and the form details report `has_unpublished_changes` as
+false afterwards. The dropped changes cannot be restored.
+
+Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged, and
+with `409` (`FORM_WAS_NEVER_PUBLISHED`) when the form has no published design to go back to.
 
 ```
-hostinger reach contacts list-groups [flags]
+hostinger reach forms discard-changes <profile-uuid> <form-uuid> [flags]
 ```
 
 ### Examples
 
 ```
-  hostinger reach contacts list-groups
+  hostinger reach forms discard-changes 550e8400-e09b-41d4-a716-400055000000 550e8400-e09b-41d4-a716-400055000000
 ```
 
 ### Options
 
 ```
-  -h, --help[=true|false]   help for list-groups
+  -h, --help[=true|false]   help for discard-changes
 ```
 
 ### Options inherited from parent commands
@@ -40,5 +44,5 @@ hostinger reach contacts list-groups [flags]
 
 ### SEE ALSO
 
-* [hostinger reach contacts](hostinger_reach_contacts.md)	 - Contacts commands
+* [hostinger reach forms](hostinger_reach_forms.md)	 - Forms commands
 

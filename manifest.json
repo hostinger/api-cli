@@ -2724,11 +2724,6 @@
     "method": "POST",
     "path": "/api/reach/v1/profiles/{profileUuid}/campaigns"
   },
-  "reach_createANewContactSegmentV1": {
-    "command": "hostinger reach segments create",
-    "method": "POST",
-    "path": "/api/reach/v1/segmentation/segments"
-  },
   "reach_createANewContactV1": {
     "command": "hostinger reach contacts create",
     "method": "POST",
@@ -2803,6 +2798,11 @@
     "command": "hostinger reach profiles delete-sending-domain",
     "method": "DELETE",
     "path": "/api/reach/v1/profiles/{profileUuid}/domains"
+  },
+  "reach_discardFormChangesV1": {
+    "command": "hostinger reach forms discard-changes",
+    "method": "POST",
+    "path": "/api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/discard"
   },
   "reach_disconnectAIWebsiteBuilderSiteV1": {
     "command": "hostinger reach integrations disconnect-ai-website-builder-site",
@@ -2879,11 +2879,6 @@
     "method": "GET",
     "path": "/api/reach/v1/profiles/{profileUuid}/limits"
   },
-  "reach_getSegmentDetailsV1": {
-    "command": "hostinger reach segments get",
-    "method": "GET",
-    "path": "/api/reach/v1/segmentation/segments/{segmentUuid}"
-  },
   "reach_getSendingDomainSPFStatusV1": {
     "command": "hostinger reach profiles sending-domain-spf-status",
     "method": "GET",
@@ -2918,16 +2913,6 @@
     "command": "hostinger reach contact-fields list",
     "method": "GET",
     "path": "/api/reach/v1/profiles/{profileUuid}/contacts/fields"
-  },
-  "reach_listContactGroupsV1": {
-    "command": "hostinger reach contacts list-groups",
-    "method": "GET",
-    "path": "/api/reach/v1/contacts/groups"
-  },
-  "reach_listContactsV1": {
-    "command": "hostinger reach contacts list",
-    "method": "GET",
-    "path": "/api/reach/v1/contacts"
   },
   "reach_listEcommerceStoresV1": {
     "command": "hostinger reach integrations list-ecommerce-stores",
@@ -2984,15 +2969,15 @@
     "method": "GET",
     "path": "/api/reach/v1/profiles/{profileUuid}/segmentation/filters/attributes"
   },
-  "reach_listSegmentsV1": {
-    "command": "hostinger reach segments list",
-    "method": "GET",
-    "path": "/api/reach/v1/segmentation/segments"
-  },
   "reach_previewContactsMatchingConditionsV1": {
     "command": "hostinger reach segments preview-contacts-matching-conditions",
     "method": "POST",
     "path": "/api/reach/v1/profiles/{profileUuid}/segmentation/filters/contacts"
+  },
+  "reach_publishFormV1": {
+    "command": "hostinger reach forms publish",
+    "method": "POST",
+    "path": "/api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/publish"
   },
   "reach_removeAContactFromATagV1": {
     "command": "hostinger reach tags remove-contact-from",

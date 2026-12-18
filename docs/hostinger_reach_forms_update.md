@@ -9,8 +9,8 @@ Rename a form and/or change its status.
 Setting a `draft` or `paused` form to `active` takes it live: its latest saved design is published
 and visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is
 not reachable by visitors until it is taken live. Design changes saved while the form is already
-`active` stay unpublished until the form is paused and set to `active` again. Renaming does not rename
-the automatic `form:{name}` tag.
+`active` stay unpublished until you call the publish form operation. Renaming does not rename the
+automatic `form:{name}` tag.
 
 ```
 hostinger reach forms update <profile-uuid> <form-uuid> [flags]

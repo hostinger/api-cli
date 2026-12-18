@@ -14,7 +14,7 @@ import (
 var UpdateCmd = &cobra.Command{
 	Use:     "update <profile-uuid> <form-uuid>",
 	Short:   "Update form",
-	Long:    "Rename a form and/or change its status.\n\nSetting a `draft` or `paused` form to `active` takes it live: its latest saved design is published\nand visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is\nnot reachable by visitors until it is taken live. Design changes saved while the form is already\n`active` stay unpublished until the form is paused and set to `active` again. Renaming does not rename\nthe automatic `form:{name}` tag.",
+	Long:    "Rename a form and/or change its status.\n\nSetting a `draft` or `paused` form to `active` takes it live: its latest saved design is published\nand visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is\nnot reachable by visitors until it is taken live. Design changes saved while the form is already\n`active` stay unpublished until you call the publish form operation. Renaming does not rename the\nautomatic `form:{name}` tag.",
 	Example: "  hostinger reach forms update 550e8400-e09b-41d4-a716-400055000000 550e8400-e09b-41d4-a716-400055000000",
 	ValidArgsFunction: utils.CompleteArgs(
 		nil,

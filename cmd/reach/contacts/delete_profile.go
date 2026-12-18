@@ -11,23 +11,11 @@ import (
 )
 
 var DeleteProfileCmd = &cobra.Command{
-	Use:     "delete-profile <profile-uuid> <contact-uuid>",
-	Short:   "Delete a profile contact",
-	Long:    "Permanently delete a contact from a profile.\n\nThe contact is removed together with its custom field values and tag assignments.",
-	Example: "  hostinger reach contacts delete-profile 550e8400-e09b-41d4-a716-400055000000 550e8400-e29b-41d4-a716-446655440000",
-	ValidArgsFunction: utils.CompleteArgs(
-		nil,
-		&utils.ArgSource{
-			Value: "uuid",
-			Fetch: func(ctx context.Context, args []string) ([]byte, int, error) {
-				r, err := api.CompletionRequest().ReachListContactsV1WithResponse(ctx, nil)
-				if err != nil {
-					return nil, 0, err
-				}
-				return r.Body, r.StatusCode(), nil
-			},
-		},
-	),
+	Use:               "delete-profile <profile-uuid> <contact-uuid>",
+	Short:             "Delete a profile contact",
+	Long:              "Permanently delete a contact from a profile.\n\nThe contact is removed together with its custom field values and tag assignments.",
+	Example:           "  hostinger reach contacts delete-profile 550e8400-e09b-41d4-a716-400055000000 550e8400-e29b-41d4-a716-446655440000",
+	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
 		// Last step before the request: every input check has passed. Name

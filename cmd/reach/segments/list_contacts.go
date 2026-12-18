@@ -11,22 +11,11 @@ import (
 )
 
 var ListContactsCmd = &cobra.Command{
-	Use:     "list-contacts <segment-uuid>",
-	Short:   "List segment contacts",
-	Long:    "Retrieve contacts associated with a specific segment.\n\nThis endpoint allows you to fetch and filter contacts that belong to a particular segment,\nidentified by its UUID.\n\nDeprecated. This endpoint cannot target a profile, so it always falls back to\nthe client's default profile and cannot read segments of any other profile. Use\n`GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/contacts` instead.",
-	Example: "  hostinger reach segments list-contacts 550e8400-e09b-41d4-a716-400055000000",
-	ValidArgsFunction: utils.CompleteArgs(
-		&utils.ArgSource{
-			Value: "uuid",
-			Fetch: func(ctx context.Context, args []string) ([]byte, int, error) {
-				r, err := api.CompletionRequest().ReachListSegmentsV1WithResponse(ctx)
-				if err != nil {
-					return nil, 0, err
-				}
-				return r.Body, r.StatusCode(), nil
-			},
-		},
-	),
+	Use:               "list-contacts <segment-uuid>",
+	Short:             "List segment contacts",
+	Long:              "Retrieve contacts associated with a specific segment.\n\nThis endpoint allows you to fetch and filter contacts that belong to a particular segment,\nidentified by its UUID.\n\nDeprecated. This endpoint cannot target a profile, so it always falls back to\nthe client's default profile and cannot read segments of any other profile. Use\n`GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/contacts` instead.",
+	Example:           "  hostinger reach segments list-contacts 550e8400-e09b-41d4-a716-400055000000",
+	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		args = utils.PromptedArgs(cmd, args)
 		params := listContactsParams(cmd)

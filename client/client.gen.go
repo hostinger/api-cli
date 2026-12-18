@@ -5507,63 +5507,6 @@ func (e ReachV1ContactsContactDetailsResourceSubscriptionStatus) Valid() bool {
 	}
 }
 
-// Defines values for ReachV1ContactsContactResourceSource.
-const (
-	ReachV1ContactsContactResourceSourceApi      ReachV1ContactsContactResourceSource = "api"
-	ReachV1ContactsContactResourceSourceCheckout ReachV1ContactsContactResourceSource = "checkout"
-	ReachV1ContactsContactResourceSourceForm     ReachV1ContactsContactResourceSource = "form"
-	ReachV1ContactsContactResourceSourceHorizons ReachV1ContactsContactResourceSource = "horizons"
-	ReachV1ContactsContactResourceSourceImport   ReachV1ContactsContactResourceSource = "import"
-	ReachV1ContactsContactResourceSourceManual   ReachV1ContactsContactResourceSource = "manual"
-	ReachV1ContactsContactResourceSourceSync     ReachV1ContactsContactResourceSource = "sync"
-)
-
-// Valid indicates whether the value is a known member of the ReachV1ContactsContactResourceSource enum.
-func (e ReachV1ContactsContactResourceSource) Valid() bool {
-	switch e {
-	case ReachV1ContactsContactResourceSourceApi:
-		return true
-	case ReachV1ContactsContactResourceSourceCheckout:
-		return true
-	case ReachV1ContactsContactResourceSourceForm:
-		return true
-	case ReachV1ContactsContactResourceSourceHorizons:
-		return true
-	case ReachV1ContactsContactResourceSourceImport:
-		return true
-	case ReachV1ContactsContactResourceSourceManual:
-		return true
-	case ReachV1ContactsContactResourceSourceSync:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ReachV1ContactsContactResourceSubscriptionStatus.
-const (
-	ReachV1ContactsContactResourceSubscriptionStatusConfirmed    ReachV1ContactsContactResourceSubscriptionStatus = "confirmed"
-	ReachV1ContactsContactResourceSubscriptionStatusPending      ReachV1ContactsContactResourceSubscriptionStatus = "pending"
-	ReachV1ContactsContactResourceSubscriptionStatusSubscribed   ReachV1ContactsContactResourceSubscriptionStatus = "subscribed"
-	ReachV1ContactsContactResourceSubscriptionStatusUnsubscribed ReachV1ContactsContactResourceSubscriptionStatus = "unsubscribed"
-)
-
-// Valid indicates whether the value is a known member of the ReachV1ContactsContactResourceSubscriptionStatus enum.
-func (e ReachV1ContactsContactResourceSubscriptionStatus) Valid() bool {
-	switch e {
-	case ReachV1ContactsContactResourceSubscriptionStatusConfirmed:
-		return true
-	case ReachV1ContactsContactResourceSubscriptionStatusPending:
-		return true
-	case ReachV1ContactsContactResourceSubscriptionStatusSubscribed:
-		return true
-	case ReachV1ContactsContactResourceSubscriptionStatusUnsubscribed:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ReachV1ContactsFieldsContactFieldResourceType.
 const (
 	ReachV1ContactsFieldsContactFieldResourceTypeDate         ReachV1ContactsFieldsContactFieldResourceType = "date"
@@ -6097,34 +6040,34 @@ func (e ReachV1ContactsSegmentsProfileUpdateRequestLogic) Valid() bool {
 
 // Defines values for ReachV1ContactsSegmentsSegmentFilterAttributeResourceType.
 const (
-	ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeCampaignEvents         ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "campaign_events"
-	ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeCampaigns              ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "campaigns"
-	ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeContactFieldSelections ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "contact_field_selections"
-	ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeContactFieldValues     ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "contact_field_values"
-	ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeContactMetadata        ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "contact_metadata"
-	ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeContactTags            ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "contact_tags"
-	ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeContacts               ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "contacts"
-	ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeOptInMethod            ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "opt_in_method"
+	CampaignEvents         ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "campaign_events"
+	Campaigns              ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "campaigns"
+	ContactFieldSelections ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "contact_field_selections"
+	ContactFieldValues     ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "contact_field_values"
+	ContactMetadata        ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "contact_metadata"
+	ContactTags            ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "contact_tags"
+	Contacts               ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "contacts"
+	OptInMethod            ReachV1ContactsSegmentsSegmentFilterAttributeResourceType = "opt_in_method"
 )
 
 // Valid indicates whether the value is a known member of the ReachV1ContactsSegmentsSegmentFilterAttributeResourceType enum.
 func (e ReachV1ContactsSegmentsSegmentFilterAttributeResourceType) Valid() bool {
 	switch e {
-	case ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeCampaignEvents:
+	case CampaignEvents:
 		return true
-	case ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeCampaigns:
+	case Campaigns:
 		return true
-	case ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeContactFieldSelections:
+	case ContactFieldSelections:
 		return true
-	case ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeContactFieldValues:
+	case ContactFieldValues:
 		return true
-	case ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeContactMetadata:
+	case ContactMetadata:
 		return true
-	case ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeContactTags:
+	case ContactTags:
 		return true
-	case ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeContacts:
+	case Contacts:
 		return true
-	case ReachV1ContactsSegmentsSegmentFilterAttributeResourceTypeOptInMethod:
+	case OptInMethod:
 		return true
 	default:
 		return false
@@ -6302,186 +6245,6 @@ func (e ReachV1ContactsSegmentsSegmentationContactResourceSubscriptionStatus) Va
 	}
 }
 
-// Defines values for ReachV1ContactsSegmentsStoreRequestConditionsAttribute.
-const (
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeBounced            ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "bounced"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeCampaigns          ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "campaigns"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeClicked            ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "clicked"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeComment            ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "comment"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeDelivered          ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "delivered"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeDomain             ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "domain"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeDropped            ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "dropped"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeEmail              ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "email"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeIntegration        ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "integration"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeName               ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "name"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeNote               ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "note"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeOpened             ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "opened"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeProcessed          ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "processed"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeSource             ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "source"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeSubscribedAt       ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "subscribed_at"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeSubscriptionStatus ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "subscription_status"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeSurname            ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "surname"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeTag                ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "tag"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeUnsubscribed       ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "unsubscribed"
-	ReachV1ContactsSegmentsStoreRequestConditionsAttributeUnsubscribedAt     ReachV1ContactsSegmentsStoreRequestConditionsAttribute = "unsubscribed_at"
-)
-
-// Valid indicates whether the value is a known member of the ReachV1ContactsSegmentsStoreRequestConditionsAttribute enum.
-func (e ReachV1ContactsSegmentsStoreRequestConditionsAttribute) Valid() bool {
-	switch e {
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeBounced:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeCampaigns:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeClicked:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeComment:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeDelivered:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeDomain:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeDropped:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeEmail:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeIntegration:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeName:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeNote:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeOpened:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeProcessed:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeSource:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeSubscribedAt:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeSubscriptionStatus:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeSurname:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeTag:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeUnsubscribed:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsAttributeUnsubscribedAt:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ReachV1ContactsSegmentsStoreRequestConditionsOperator.
-const (
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorBounced           ReachV1ContactsSegmentsStoreRequestConditionsOperator = "bounced"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorClicked           ReachV1ContactsSegmentsStoreRequestConditionsOperator = "clicked"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorContains          ReachV1ContactsSegmentsStoreRequestConditionsOperator = "contains"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorDelivered         ReachV1ContactsSegmentsStoreRequestConditionsOperator = "delivered"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorDropped           ReachV1ContactsSegmentsStoreRequestConditionsOperator = "dropped"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorEquals            ReachV1ContactsSegmentsStoreRequestConditionsOperator = "equals"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorExists            ReachV1ContactsSegmentsStoreRequestConditionsOperator = "exists"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorGte               ReachV1ContactsSegmentsStoreRequestConditionsOperator = "gte"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorLte               ReachV1ContactsSegmentsStoreRequestConditionsOperator = "lte"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotBounced        ReachV1ContactsSegmentsStoreRequestConditionsOperator = "not_bounced"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotClicked        ReachV1ContactsSegmentsStoreRequestConditionsOperator = "not_clicked"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotContains       ReachV1ContactsSegmentsStoreRequestConditionsOperator = "not_contains"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotDelivered      ReachV1ContactsSegmentsStoreRequestConditionsOperator = "not_delivered"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotDropped        ReachV1ContactsSegmentsStoreRequestConditionsOperator = "not_dropped"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotEquals         ReachV1ContactsSegmentsStoreRequestConditionsOperator = "not_equals"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotOpened         ReachV1ContactsSegmentsStoreRequestConditionsOperator = "not_opened"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotProcessed      ReachV1ContactsSegmentsStoreRequestConditionsOperator = "not_processed"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotSoftBounced    ReachV1ContactsSegmentsStoreRequestConditionsOperator = "not_soft_bounced"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotUnsubscribed   ReachV1ContactsSegmentsStoreRequestConditionsOperator = "not_unsubscribed"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotWithinLastDays ReachV1ContactsSegmentsStoreRequestConditionsOperator = "not_within_last_days"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorOlderThanDays     ReachV1ContactsSegmentsStoreRequestConditionsOperator = "older_than_days"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorOpened            ReachV1ContactsSegmentsStoreRequestConditionsOperator = "opened"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorProcessed         ReachV1ContactsSegmentsStoreRequestConditionsOperator = "processed"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorSoftBounced       ReachV1ContactsSegmentsStoreRequestConditionsOperator = "soft_bounced"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorUnsubscribed      ReachV1ContactsSegmentsStoreRequestConditionsOperator = "unsubscribed"
-	ReachV1ContactsSegmentsStoreRequestConditionsOperatorWithinLastDays    ReachV1ContactsSegmentsStoreRequestConditionsOperator = "within_last_days"
-)
-
-// Valid indicates whether the value is a known member of the ReachV1ContactsSegmentsStoreRequestConditionsOperator enum.
-func (e ReachV1ContactsSegmentsStoreRequestConditionsOperator) Valid() bool {
-	switch e {
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorBounced:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorClicked:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorContains:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorDelivered:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorDropped:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorEquals:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorExists:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorGte:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorLte:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotBounced:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotClicked:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotContains:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotDelivered:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotDropped:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotEquals:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotOpened:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotProcessed:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotSoftBounced:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotUnsubscribed:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorNotWithinLastDays:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorOlderThanDays:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorOpened:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorProcessed:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorSoftBounced:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorUnsubscribed:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestConditionsOperatorWithinLastDays:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ReachV1ContactsSegmentsStoreRequestLogic.
-const (
-	ReachV1ContactsSegmentsStoreRequestLogicAND ReachV1ContactsSegmentsStoreRequestLogic = "AND"
-	ReachV1ContactsSegmentsStoreRequestLogicOR  ReachV1ContactsSegmentsStoreRequestLogic = "OR"
-)
-
-// Valid indicates whether the value is a known member of the ReachV1ContactsSegmentsStoreRequestLogic enum.
-func (e ReachV1ContactsSegmentsStoreRequestLogic) Valid() bool {
-	switch e {
-	case ReachV1ContactsSegmentsStoreRequestLogicAND:
-		return true
-	case ReachV1ContactsSegmentsStoreRequestLogicOR:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ReachV1ContactsTagsTagResourceType.
 const (
 	ReachV1ContactsTagsTagResourceTypeCustom ReachV1ContactsTagsTagResourceType = "custom"
@@ -6557,6 +6320,33 @@ func (e ReachV1FormsFormDetailsResourceType) Valid() bool {
 	case ReachV1FormsFormDetailsResourceTypeForm:
 		return true
 	case ReachV1FormsFormDetailsResourceTypePopup:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReachV1FormsFormFieldResourceType.
+const (
+	ReachV1FormsFormFieldResourceTypeDate         ReachV1FormsFormFieldResourceType = "date"
+	ReachV1FormsFormFieldResourceTypeMultiChoice  ReachV1FormsFormFieldResourceType = "multi_choice"
+	ReachV1FormsFormFieldResourceTypeNumber       ReachV1FormsFormFieldResourceType = "number"
+	ReachV1FormsFormFieldResourceTypeSingleChoice ReachV1FormsFormFieldResourceType = "single_choice"
+	ReachV1FormsFormFieldResourceTypeText         ReachV1FormsFormFieldResourceType = "text"
+)
+
+// Valid indicates whether the value is a known member of the ReachV1FormsFormFieldResourceType enum.
+func (e ReachV1FormsFormFieldResourceType) Valid() bool {
+	switch e {
+	case ReachV1FormsFormFieldResourceTypeDate:
+		return true
+	case ReachV1FormsFormFieldResourceTypeMultiChoice:
+		return true
+	case ReachV1FormsFormFieldResourceTypeNumber:
+		return true
+	case ReachV1FormsFormFieldResourceTypeSingleChoice:
+		return true
+	case ReachV1FormsFormFieldResourceTypeText:
 		return true
 	default:
 		return false
@@ -9092,30 +8882,6 @@ func (e ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod) Valid() bool {
 	case ManagedAppsGetVirtualMachineMetricsV1ParamsPeriodN6months:
 		return true
 	case ManagedAppsGetVirtualMachineMetricsV1ParamsPeriodWeekly:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ReachListContactsV1ParamsSubscriptionStatus.
-const (
-	ReachListContactsV1ParamsSubscriptionStatusConfirmed    ReachListContactsV1ParamsSubscriptionStatus = "confirmed"
-	ReachListContactsV1ParamsSubscriptionStatusPending      ReachListContactsV1ParamsSubscriptionStatus = "pending"
-	ReachListContactsV1ParamsSubscriptionStatusSubscribed   ReachListContactsV1ParamsSubscriptionStatus = "subscribed"
-	ReachListContactsV1ParamsSubscriptionStatusUnsubscribed ReachListContactsV1ParamsSubscriptionStatus = "unsubscribed"
-)
-
-// Valid indicates whether the value is a known member of the ReachListContactsV1ParamsSubscriptionStatus enum.
-func (e ReachListContactsV1ParamsSubscriptionStatus) Valid() bool {
-	switch e {
-	case ReachListContactsV1ParamsSubscriptionStatusConfirmed:
-		return true
-	case ReachListContactsV1ParamsSubscriptionStatusPending:
-		return true
-	case ReachListContactsV1ParamsSubscriptionStatusSubscribed:
-		return true
-	case ReachListContactsV1ParamsSubscriptionStatusUnsubscribed:
 		return true
 	default:
 		return false
@@ -22761,9 +22527,6 @@ type ReachV1ContactsBulkStoreRequest struct {
 	TagUuids *[]string `json:"tag_uuids,omitempty"`
 }
 
-// ReachV1ContactsContactCollection Array of [`Reach.V1.Contacts.ContactResource`](#model/reachv1contactscontactresource)
-type ReachV1ContactsContactCollection = []ReachV1ContactsContactResource
-
 // ReachV1ContactsContactDetailsResource defines model for Reach.V1.Contacts.ContactDetailsResource.
 type ReachV1ContactsContactDetailsResource struct {
 	// CreatedAt Example: 2022-12-01T00:00:00Z
@@ -22812,39 +22575,6 @@ type ReachV1ContactsContactDetailsResourceSource string
 
 // ReachV1ContactsContactDetailsResourceSubscriptionStatus Example: subscribed
 type ReachV1ContactsContactDetailsResourceSubscriptionStatus string
-
-// ReachV1ContactsContactResource defines model for Reach.V1.Contacts.ContactResource.
-type ReachV1ContactsContactResource struct {
-	// Email Example: john.doe@example.com
-	Email *string `json:"email,omitempty"`
-
-	// Name Example: John
-	Name *string `json:"name"`
-
-	// Note Example: VIP customer
-	Note *string `json:"note"`
-
-	// Source Example: sync
-	Source *ReachV1ContactsContactResourceSource `json:"source"`
-
-	// SubscribedAt Example: 2023-01-01T00:00:00Z
-	SubscribedAt *time.Time `json:"subscribed_at,omitempty"`
-
-	// SubscriptionStatus Example: subscribed
-	SubscriptionStatus *ReachV1ContactsContactResourceSubscriptionStatus `json:"subscription_status,omitempty"`
-
-	// Surname Example: Doe
-	Surname *string `json:"surname"`
-
-	// Uuid Example: 550e8400-e29b-41d4-a716-446655440000
-	Uuid *string `json:"uuid,omitempty"`
-}
-
-// ReachV1ContactsContactResourceSource Example: sync
-type ReachV1ContactsContactResourceSource string
-
-// ReachV1ContactsContactResourceSubscriptionStatus Example: subscribed
-type ReachV1ContactsContactResourceSubscriptionStatus string
 
 // ReachV1ContactsFieldsContactFieldCollection Array of [`Reach.V1.Contacts.Fields.ContactFieldResource`](#model/reachv1contactsfieldscontactfieldresource)
 type ReachV1ContactsFieldsContactFieldCollection = []ReachV1ContactsFieldsContactFieldResource
@@ -22947,18 +22677,6 @@ type ReachV1ContactsFieldsUpdateRequest struct {
 	} `json:"options"`
 }
 
-// ReachV1ContactsGroupsContactGroupCollection Array of [`Reach.V1.Contacts.Groups.ContactGroupResource`](#model/reachv1contactsgroupscontactgroupresource)
-type ReachV1ContactsGroupsContactGroupCollection = []ReachV1ContactsGroupsContactGroupResource
-
-// ReachV1ContactsGroupsContactGroupResource defines model for Reach.V1.Contacts.Groups.ContactGroupResource.
-type ReachV1ContactsGroupsContactGroupResource struct {
-	// Title Example: Newsletter Subscribers
-	Title *string `json:"title,omitempty"`
-
-	// Uuid Example: 550e8400-e29b-41d4-a716-446655440000
-	Uuid *string `json:"uuid,omitempty"`
-}
-
 // ReachV1ContactsProfileContactCollection Array of [`Reach.V1.Contacts.ProfileContactResource`](#model/reachv1contactsprofilecontactresource)
 type ReachV1ContactsProfileContactCollection = []ReachV1ContactsProfileContactResource
 
@@ -23030,24 +22748,6 @@ type ReachV1ContactsProfileContactUpdateResource struct {
 
 // ReachV1ContactsProfileContactUpdateResourceSubscriptionStatus Example: subscribed
 type ReachV1ContactsProfileContactUpdateResourceSubscriptionStatus string
-
-// ReachV1ContactsSegmentsContactSegmentCollection Array of [`Reach.V1.Contacts.Segments.ContactSegmentResource`](#model/reachv1contactssegmentscontactsegmentresource)
-type ReachV1ContactsSegmentsContactSegmentCollection = []ReachV1ContactsSegmentsContactSegmentResource
-
-// ReachV1ContactsSegmentsContactSegmentResource defines model for Reach.V1.Contacts.Segments.ContactSegmentResource.
-type ReachV1ContactsSegmentsContactSegmentResource struct {
-	// CreatedAt Example: 2025-02-27T11:54:22Z
-	CreatedAt *time.Time `json:"created_at,omitempty"`
-
-	// Name Example: Newsletter Subscribers
-	Name *string `json:"name,omitempty"`
-
-	// UpdatedAt Example: 2025-02-27T11:54:22Z
-	UpdatedAt *time.Time `json:"updated_at,omitempty"`
-
-	// Uuid Example: 550e8400-e29b-41d4-a716-446655440000
-	Uuid *string `json:"uuid,omitempty"`
-}
 
 // ReachV1ContactsSegmentsProfileFilterContactsRequest Conditions to preview, in the same shape accepted when creating a segment
 type ReachV1ContactsSegmentsProfileFilterContactsRequest struct {
@@ -23361,44 +23061,6 @@ type ReachV1ContactsSegmentsSegmentationContactResourceSource string
 // ReachV1ContactsSegmentsSegmentationContactResourceSubscriptionStatus Example: subscribed
 type ReachV1ContactsSegmentsSegmentationContactResourceSubscriptionStatus string
 
-// ReachV1ContactsSegmentsStoreRequest defines model for Reach.V1.Contacts.Segments.StoreRequest.
-type ReachV1ContactsSegmentsStoreRequest struct {
-	Conditions []struct {
-		// Attribute Example: note
-		Attribute *ReachV1ContactsSegmentsStoreRequestConditionsAttribute `json:"attribute,omitempty"`
-
-		// Operator Example: equals
-		Operator *ReachV1ContactsSegmentsStoreRequestConditionsOperator `json:"operator,omitempty"`
-		Value    *ReachV1ContactsSegmentsStoreRequest_Conditions_Value  `json:"value,omitempty"`
-	} `json:"conditions"`
-
-	// Logic Example: AND
-	Logic ReachV1ContactsSegmentsStoreRequestLogic `json:"logic"`
-
-	// Name Example: New segment name
-	Name string `json:"name"`
-}
-
-// ReachV1ContactsSegmentsStoreRequestConditionsAttribute Example: note
-type ReachV1ContactsSegmentsStoreRequestConditionsAttribute string
-
-// ReachV1ContactsSegmentsStoreRequestConditionsOperator Example: equals
-type ReachV1ContactsSegmentsStoreRequestConditionsOperator string
-
-// ReachV1ContactsSegmentsStoreRequestConditionsValue0 Example: example@example.com
-type ReachV1ContactsSegmentsStoreRequestConditionsValue0 = string
-
-// ReachV1ContactsSegmentsStoreRequestConditionsValue1 Example: 10
-type ReachV1ContactsSegmentsStoreRequestConditionsValue1 = int
-
-// ReachV1ContactsSegmentsStoreRequest_Conditions_Value defines model for ReachV1ContactsSegmentsStoreRequest.Conditions.Value.
-type ReachV1ContactsSegmentsStoreRequest_Conditions_Value struct {
-	union json.RawMessage
-}
-
-// ReachV1ContactsSegmentsStoreRequestLogic Example: AND
-type ReachV1ContactsSegmentsStoreRequestLogic string
-
 // ReachV1ContactsStoreRequest defines model for Reach.V1.Contacts.StoreRequest.
 type ReachV1ContactsStoreRequest struct {
 	// Email Example: john.doe@example.com
@@ -23532,6 +23194,22 @@ type ReachV1FormsFormDetailsResource struct {
 	// CreatedAt Example: 2025-02-27T11:54:22Z
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
+	// Embed Code to paste into a website to show this form. Add `script` once to the main template of the site,
+	// before the `</body>` tag. For a form, also place `container` wherever the form should appear. A popup
+	// needs only `script`, so `container` is null.
+	Embed *ReachV1FormsFormEmbedResource `json:"embed,omitempty"`
+
+	// Fields Custom contact fields the published design submits, in the order they appear. Built-in inputs
+	// (email, name, surname, phone) are not listed. Empty when the form has never been published.
+	Fields *[]ReachV1FormsFormFieldResource `json:"fields,omitempty"`
+
+	// HasUnpublishedChanges True when the latest saved design, or for a popup its latest saved settings, is not what visitors
+	// get. Take the changes live with the publish form operation, or drop them with the discard form
+	// changes operation.
+	//
+	// Example: false
+	HasUnpublishedChanges *bool `json:"has_unpublished_changes,omitempty"`
+
 	// Name Example: Newsletter signup
 	Name *string `json:"name,omitempty"`
 
@@ -23543,8 +23221,9 @@ type ReachV1FormsFormDetailsResource struct {
 	// Tags Tags applied to every contact this form captures.
 	Tags *[]ReachV1FormsFormTagResource `json:"tags,omitempty"`
 
-	// Template The rendered form template. There is no ready-made embed snippet - either serve the HTML behind
-	// `url` or build your own embed around the form uuid. All fields stay null until the template has
+	// Template The rendered form template. To show the form on a website, use `embed` instead. This is the version
+	// visitors get: saved changes that are not published yet are not reflected here. A form that has never
+	// been published falls back to its latest saved version. All fields stay null until the template has
 	// been generated.
 	Template *ReachV1FormsFormTemplateDetailsResource `json:"template,omitempty"`
 
@@ -23565,6 +23244,32 @@ type ReachV1FormsFormDetailsResourceStatus string
 
 // ReachV1FormsFormDetailsResourceType Example: form
 type ReachV1FormsFormDetailsResourceType string
+
+// ReachV1FormsFormEmbedResource Code to paste into a website to show this form. Add `script` once to the main template of the site,
+// before the `</body>` tag. For a form, also place `container` wherever the form should appear. A popup
+// needs only `script`, so `container` is null.
+type ReachV1FormsFormEmbedResource struct {
+	// Container Example: <div data-reach-form="458fb512-746e-4bea-8241-648381b164c4"></div>
+	Container *string `json:"container"`
+
+	// Script Example: <script src="https://cdn-reach.hostinger.com/js/embed.js"></script>
+	Script *string `json:"script,omitempty"`
+}
+
+// ReachV1FormsFormFieldResource A custom contact field the published form design submits.
+type ReachV1FormsFormFieldResource struct {
+	// Label Example: Company size
+	Label *string `json:"label,omitempty"`
+
+	// Type Example: single_choice
+	Type *ReachV1FormsFormFieldResourceType `json:"type,omitempty"`
+
+	// Uuid Example: 6b2f9c4e-1d3a-4e5b-8c7d-9e0f1a2b3c4d
+	Uuid *string `json:"uuid,omitempty"`
+}
+
+// ReachV1FormsFormFieldResourceType Example: single_choice
+type ReachV1FormsFormFieldResourceType string
 
 // ReachV1FormsFormResource defines model for Reach.V1.Forms.FormResource.
 type ReachV1FormsFormResource struct {
@@ -23636,8 +23341,9 @@ type ReachV1FormsFormTagResource struct {
 // Example: system
 type ReachV1FormsFormTagResourceType string
 
-// ReachV1FormsFormTemplateDetailsResource The rendered form template. There is no ready-made embed snippet - either serve the HTML behind
-// `url` or build your own embed around the form uuid. All fields stay null until the template has
+// ReachV1FormsFormTemplateDetailsResource The rendered form template. To show the form on a website, use `embed` instead. This is the version
+// visitors get: saved changes that are not published yet are not reflected here. A form that has never
+// been published falls back to its latest saved version. All fields stay null until the template has
 // been generated.
 type ReachV1FormsFormTemplateDetailsResource struct {
 	// Path Storage path of the template HTML, relative to the storage directory of this profile. `url`
@@ -26616,9 +26322,6 @@ type GitAutoDeploymentUuidPath = openapi_types.UUID
 // GitInstallationUuidPath Example: 018f5e2a-1234-7890-abcd-1234567890ab
 type GitInstallationUuidPath = openapi_types.UUID
 
-// GroupUuid Example: 550e8400-e29b-41d4-a716-446655440000
-type GroupUuid = string
-
 // HostingBackupRestoreTypes Example: ["files","databases"]
 type HostingBackupRestoreTypes = []string
 
@@ -27995,21 +27698,6 @@ type ManagedAppsGetVirtualMachineMetricsV1Params struct {
 // ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod defines parameters for ManagedAppsGetVirtualMachineMetricsV1.
 type ManagedAppsGetVirtualMachineMetricsV1ParamsPeriod string
 
-// ReachListContactsV1Params defines parameters for ReachListContactsV1.
-type ReachListContactsV1Params struct {
-	// GroupUuid Filter contacts by group UUID
-	GroupUuid *GroupUuid `form:"group_uuid,omitempty" json:"group_uuid,omitempty"`
-
-	// SubscriptionStatus Filter contacts by subscription status
-	SubscriptionStatus *ReachListContactsV1ParamsSubscriptionStatus `form:"subscription_status,omitempty" json:"subscription_status,omitempty"`
-
-	// Page Page number
-	Page *Page `form:"page,omitempty" json:"page,omitempty"`
-}
-
-// ReachListContactsV1ParamsSubscriptionStatus defines parameters for ReachListContactsV1.
-type ReachListContactsV1ParamsSubscriptionStatus string
-
 // ReachListAutomationsV1Params defines parameters for ReachListAutomationsV1.
 type ReachListAutomationsV1Params struct {
 	// Status Filter automations by status.
@@ -28829,11 +28517,6 @@ type ReachConnectAIWebsiteBuilderSiteV1JSONRequestBody = ReachV1WebsitesWebsiteB
 
 // ReachDisconnectWordPressSiteV1JSONRequestBody defines body for ReachDisconnectWordPressSiteV1 for application/json ContentType.
 type ReachDisconnectWordPressSiteV1JSONRequestBody = ReachV1WebsitesWordPressDisconnectRequest
-
-// ReachCreateANewContactSegmentV1JSONRequestBody defines body for ReachCreateANewContactSegmentV1 for application/json ContentType.
-//
-// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-type ReachCreateANewContactSegmentV1JSONRequestBody = ReachV1ContactsSegmentsStoreRequest
 
 // VPSCreateNewFirewallV1JSONRequestBody defines body for VPSCreateNewFirewallV1 for application/json ContentType.
 type VPSCreateNewFirewallV1JSONRequestBody = VPSV1FirewallStoreRequest
@@ -30076,96 +29759,6 @@ func (t ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter) MarshalJSO
 }
 
 func (t *ManagedAppsV1VirtualMachineVirtualMachineResource_DataCenter) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsReachV1ContactsSegmentsStoreRequestConditionsValue0 returns the union data inside the ReachV1ContactsSegmentsStoreRequest_Conditions_Value as a ReachV1ContactsSegmentsStoreRequestConditionsValue0
-func (t ReachV1ContactsSegmentsStoreRequest_Conditions_Value) AsReachV1ContactsSegmentsStoreRequestConditionsValue0() (ReachV1ContactsSegmentsStoreRequestConditionsValue0, error) {
-	var body ReachV1ContactsSegmentsStoreRequestConditionsValue0
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromReachV1ContactsSegmentsStoreRequestConditionsValue0 overwrites any union data inside the ReachV1ContactsSegmentsStoreRequest_Conditions_Value as the provided ReachV1ContactsSegmentsStoreRequestConditionsValue0
-func (t *ReachV1ContactsSegmentsStoreRequest_Conditions_Value) FromReachV1ContactsSegmentsStoreRequestConditionsValue0(v ReachV1ContactsSegmentsStoreRequestConditionsValue0) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeReachV1ContactsSegmentsStoreRequestConditionsValue0 performs a merge with any union data inside the ReachV1ContactsSegmentsStoreRequest_Conditions_Value, using the provided ReachV1ContactsSegmentsStoreRequestConditionsValue0
-func (t *ReachV1ContactsSegmentsStoreRequest_Conditions_Value) MergeReachV1ContactsSegmentsStoreRequestConditionsValue0(v ReachV1ContactsSegmentsStoreRequestConditionsValue0) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsReachV1ContactsSegmentsStoreRequestConditionsValue1 returns the union data inside the ReachV1ContactsSegmentsStoreRequest_Conditions_Value as a ReachV1ContactsSegmentsStoreRequestConditionsValue1
-func (t ReachV1ContactsSegmentsStoreRequest_Conditions_Value) AsReachV1ContactsSegmentsStoreRequestConditionsValue1() (ReachV1ContactsSegmentsStoreRequestConditionsValue1, error) {
-	var body ReachV1ContactsSegmentsStoreRequestConditionsValue1
-	err := runtime.JSONUnmarshal(t.union, &body)
-	return body, err
-}
-
-// FromReachV1ContactsSegmentsStoreRequestConditionsValue1 overwrites any union data inside the ReachV1ContactsSegmentsStoreRequest_Conditions_Value as the provided ReachV1ContactsSegmentsStoreRequestConditionsValue1
-func (t *ReachV1ContactsSegmentsStoreRequest_Conditions_Value) FromReachV1ContactsSegmentsStoreRequestConditionsValue1(v ReachV1ContactsSegmentsStoreRequestConditionsValue1) error {
-	b, err := runtime.JSONMarshal(v)
-	t.union = b
-	return err
-}
-
-// MergeReachV1ContactsSegmentsStoreRequestConditionsValue1 performs a merge with any union data inside the ReachV1ContactsSegmentsStoreRequest_Conditions_Value, using the provided ReachV1ContactsSegmentsStoreRequestConditionsValue1
-func (t *ReachV1ContactsSegmentsStoreRequest_Conditions_Value) MergeReachV1ContactsSegmentsStoreRequestConditionsValue1(v ReachV1ContactsSegmentsStoreRequestConditionsValue1) error {
-	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// UnmarshalText sets the union from the text of a path, query, header or cookie
-// parameter, which carries no JSON type.
-// Text that is exactly a JSON integer, with nothing around it, is taken as one; anything else is a string.
-func (t *ReachV1ContactsSegmentsStoreRequest_Conditions_Value) UnmarshalText(text []byte) error {
-	var value any
-	decoder := json.NewDecoder(bytes.NewReader(text))
-	decoder.UseNumber()
-	if len(bytes.TrimSpace(text)) == len(text) && json.Valid(text) && decoder.Decode(&value) == nil {
-		if number, ok := value.(json.Number); ok {
-			if _, err := number.Int64(); err == nil {
-				t.union = json.RawMessage(number.String())
-				return nil
-			}
-		}
-	}
-	b, err := runtime.JSONMarshal(string(text))
-	if err != nil {
-		return err
-	}
-	t.union = b
-	return nil
-}
-
-// Bind implements runtime.Binder, which binds exploded query parameters; see UnmarshalText.
-func (t *ReachV1ContactsSegmentsStoreRequest_Conditions_Value) Bind(src string) error {
-	return t.UnmarshalText([]byte(src))
-}
-
-func (t ReachV1ContactsSegmentsStoreRequest_Conditions_Value) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ReachV1ContactsSegmentsStoreRequest_Conditions_Value) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -40172,23 +39765,6 @@ type ClientInterface interface {
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start (the `ManagedAppsPowerOnVirtualMachineV1` operationId).
 	ManagedAppsPowerOnVirtualMachineV1(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ReachListContactsV1 List contacts
-	//
-	// Get a list of contacts, optionally filtered by group and subscription status.
-	//
-	// This endpoint returns a paginated list of contacts with their basic information.
-	// You can filter contacts by group UUID and subscription status.
-	//
-	// **Deprecated.** This endpoint cannot target a profile, so it always falls back to the
-	// client's default profile and cannot list contacts of any other profile. Use
-	// `GET /api/reach/v1/profiles/{profileUuid}/contacts` instead, which also replaces the
-	// group filter with a tag filter.
-	//
-	// Corresponds with GET /api/reach/v1/contacts (the `ReachListContactsV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	ReachListContactsV1(ctx context.Context, params *ReachListContactsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ReachCreateANewContactV1WithBody Create a new contact
 	//
 	// Create a new contact in the email marketing system.
@@ -40220,17 +39796,6 @@ type ClientInterface interface {
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ReachCreateANewContactV1(ctx context.Context, body ReachCreateANewContactV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ReachListContactGroupsV1 List contact groups
-	//
-	// Get a list of all contact groups.
-	//
-	// This endpoint returns a list of contact groups that can be used to organize contacts.
-	//
-	// Corresponds with GET /api/reach/v1/contacts/groups (the `ReachListContactGroupsV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	ReachListContactGroupsV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachDeleteAContactV1 Delete a contact
 	//
@@ -40962,11 +40527,11 @@ type ClientInterface interface {
 
 	// ReachGetFormDetailsV1 Get form details
 	//
-	// Get a single form with the URL of its hosted template and the tags it applies to the contacts
-	// it captures.
+	// Get a single form with the URL of its hosted template, the code to embed it on a website, the custom
+	// contact fields its published design submits and the tags it applies to the contacts it captures.
 	//
-	// There is no ready-made embed snippet in the response - either serve the template HTML yourself
-	// or build your own embed around the form uuid.
+	// `has_unpublished_changes` is true when saved design changes are not live yet. Take them live with the
+	// publish form operation, or drop them with the discard form changes operation.
 	//
 	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} (the `ReachGetFormDetailsV1` operationId).
 	ReachGetFormDetailsV1(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -40978,8 +40543,8 @@ type ClientInterface interface {
 	// Setting a `draft` or `paused` form to `active` takes it live: its latest saved design is published
 	// and visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is
 	// not reachable by visitors until it is taken live. Design changes saved while the form is already
-	// `active` stay unpublished until the form is paused and set to `active` again. Renaming does not rename
-	// the automatic `form:{name}` tag.
+	// `active` stay unpublished until you call the publish form operation. Renaming does not rename the
+	// automatic `form:{name}` tag.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -40993,13 +40558,26 @@ type ClientInterface interface {
 	// Setting a `draft` or `paused` form to `active` takes it live: its latest saved design is published
 	// and visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is
 	// not reachable by visitors until it is taken live. Design changes saved while the form is already
-	// `active` stay unpublished until the form is paused and set to `active` again. Renaming does not rename
-	// the automatic `form:{name}` tag.
+	// `active` stay unpublished until you call the publish form operation. Renaming does not rename the
+	// automatic `form:{name}` tag.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} (the `ReachUpdateFormV1` operationId).
 	ReachUpdateFormV1(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, body ReachUpdateFormV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachDiscardFormChangesV1 Discard form changes
+	//
+	// Drop the saved design changes of an `active` form that are not published yet.
+	//
+	// Visitors keep getting the published design, and the form details report `has_unpublished_changes` as
+	// false afterwards. The dropped changes cannot be restored.
+	//
+	// Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged, and
+	// with `409` (`FORM_WAS_NEVER_PUBLISHED`) when the form has no published design to go back to.
+	//
+	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/discard (the `ReachDiscardFormChangesV1` operationId).
+	ReachDiscardFormChangesV1(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachDuplicateFormV1 Duplicate form
 	//
@@ -41010,6 +40588,22 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/duplicate (the `ReachDuplicateFormV1` operationId).
 	ReachDuplicateFormV1(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachPublishFormV1 Publish form
+	//
+	// Make the latest saved design of an `active` form the one visitors get.
+	//
+	// The form stays `active` and keeps accepting submissions during the call. A form whose latest design is
+	// already published is left as it is. Use it after saving a design with the update form template
+	// operation while the form is live, or when the form details report `has_unpublished_changes`.
+	//
+	// Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged; to
+	// take such a form live, set its status to `active` with the update form operation, which also publishes
+	// its latest design. Fails with `409` (`FORM_HAS_NO_LATEST_TEMPLATE`) when the form has no saved design,
+	// and with `422` when the design is incomplete or the popup settings are invalid.
+	//
+	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/publish (the `ReachPublishFormV1` operationId).
+	ReachPublishFormV1(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachRemoveFormSubmitterTagV1WithBody Remove form submitter tag
 	//
@@ -41073,8 +40667,8 @@ type ClientInterface interface {
 	// `missing_submit_button`.
 	//
 	// A `draft` or `paused` form stays unreachable until its status is set to `active`, which publishes this
-	// design. On a form that is already `active` the saved design is not public until the form is paused and
-	// set to `active` again. Saving a design does not consume AI credits.
+	// design. On a form that is already `active` the saved design is not public until you call the publish
+	// form operation. Saving a design does not consume AI credits.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -41093,8 +40687,8 @@ type ClientInterface interface {
 	// `missing_submit_button`.
 	//
 	// A `draft` or `paused` form stays unreachable until its status is set to `active`, which publishes this
-	// design. On a form that is already `active` the saved design is not public until the form is paused and
-	// set to `active` again. Saving a design does not consume AI credits.
+	// design. On a form that is already `active` the saved design is not public until you call the publish
+	// form operation. Saving a design does not consume AI credits.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -41604,73 +41198,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with DELETE /api/reach/v1/profiles/{profileUuid}/websites/wordpress (the `ReachDisconnectWordPressSiteV1` operationId).
 	ReachDisconnectWordPressSiteV1(ctx context.Context, profileUuid ProfileUuid, body ReachDisconnectWordPressSiteV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ReachListSegmentsV1 List segments
-	//
-	// Get a list of all contact segments.
-	//
-	// This endpoint returns a list of contact segments that can be used to organize contacts.
-	//
-	// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-	// the client's default profile and cannot list the segments of any other profile. Use
-	// `GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-	//
-	// Corresponds with GET /api/reach/v1/segmentation/segments (the `ReachListSegmentsV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	ReachListSegmentsV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ReachCreateANewContactSegmentV1WithBody Create a new contact segment
-	//
-	// Create a new contact segment.
-	//
-	// This endpoint allows creating a new contact segment that can be used to organize contacts.
-	// The segment can be configured with specific criteria like email, name, subscription status, etc.
-	//
-	// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-	// the client's default profile and cannot create segments in any other profile. Use
-	// `POST /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/reach/v1/segmentation/segments (the `ReachCreateANewContactSegmentV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	ReachCreateANewContactSegmentV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ReachCreateANewContactSegmentV1 Create a new contact segment
-	//
-	// Create a new contact segment.
-	//
-	// This endpoint allows creating a new contact segment that can be used to organize contacts.
-	// The segment can be configured with specific criteria like email, name, subscription status, etc.
-	//
-	// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-	// the client's default profile and cannot create segments in any other profile. Use
-	// `POST /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/reach/v1/segmentation/segments (the `ReachCreateANewContactSegmentV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	ReachCreateANewContactSegmentV1(ctx context.Context, body ReachCreateANewContactSegmentV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ReachGetSegmentDetailsV1 Get segment details
-	//
-	// Get details of a specific segment.
-	//
-	// This endpoint retrieves information about a single segment identified by UUID.
-	// Segments are used to organize and group contacts based on specific criteria.
-	//
-	// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-	// the client's default profile and cannot read segments of any other profile. Use
-	// `GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}` instead.
-	//
-	// Corresponds with GET /api/reach/v1/segmentation/segments/{segmentUuid} (the `ReachGetSegmentDetailsV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	ReachGetSegmentDetailsV1(ctx context.Context, segmentUuid SegmentUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachListSegmentContactsV1 List segment contacts
 	//
@@ -58925,32 +58452,6 @@ func (c *Client) ManagedAppsPowerOnVirtualMachineV1(ctx context.Context, virtual
 	return c.Client.Do(req)
 }
 
-// ReachListContactsV1 List contacts
-//
-// Get a list of contacts, optionally filtered by group and subscription status.
-//
-// This endpoint returns a paginated list of contacts with their basic information.
-// You can filter contacts by group UUID and subscription status.
-//
-// **Deprecated.** This endpoint cannot target a profile, so it always falls back to the
-// client's default profile and cannot list contacts of any other profile. Use
-// `GET /api/reach/v1/profiles/{profileUuid}/contacts` instead, which also replaces the
-// group filter with a tag filter.
-//
-// Corresponds with GET /api/reach/v1/contacts (the `ReachListContactsV1` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) ReachListContactsV1(ctx context.Context, params *ReachListContactsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewReachListContactsV1Request(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // ReachCreateANewContactV1WithBody Create a new contact
 //
 // Create a new contact in the email marketing system.
@@ -58991,26 +58492,6 @@ func (c *Client) ReachCreateANewContactV1WithBody(ctx context.Context, contentTy
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) ReachCreateANewContactV1(ctx context.Context, body ReachCreateANewContactV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReachCreateANewContactV1Request(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ReachListContactGroupsV1 List contact groups
-//
-// Get a list of all contact groups.
-//
-// This endpoint returns a list of contact groups that can be used to organize contacts.
-//
-// Corresponds with GET /api/reach/v1/contacts/groups (the `ReachListContactGroupsV1` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) ReachListContactGroupsV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewReachListContactGroupsV1Request(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -60250,11 +59731,11 @@ func (c *Client) ReachDeleteFormV1(ctx context.Context, profileUuid ProfileUuid,
 
 // ReachGetFormDetailsV1 Get form details
 //
-// Get a single form with the URL of its hosted template and the tags it applies to the contacts
-// it captures.
+// Get a single form with the URL of its hosted template, the code to embed it on a website, the custom
+// contact fields its published design submits and the tags it applies to the contacts it captures.
 //
-// There is no ready-made embed snippet in the response - either serve the template HTML yourself
-// or build your own embed around the form uuid.
+// `has_unpublished_changes` is true when saved design changes are not live yet. Take them live with the
+// publish form operation, or drop them with the discard form changes operation.
 //
 // Corresponds with GET /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} (the `ReachGetFormDetailsV1` operationId).
 func (c *Client) ReachGetFormDetailsV1(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -60276,8 +59757,8 @@ func (c *Client) ReachGetFormDetailsV1(ctx context.Context, profileUuid ProfileU
 // Setting a `draft` or `paused` form to `active` takes it live: its latest saved design is published
 // and visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is
 // not reachable by visitors until it is taken live. Design changes saved while the form is already
-// `active` stay unpublished until the form is paused and set to `active` again. Renaming does not rename
-// the automatic `form:{name}` tag.
+// `active` stay unpublished until you call the publish form operation. Renaming does not rename the
+// automatic `form:{name}` tag.
 //
 // Takes any type of body and a specified content type.
 //
@@ -60301,14 +59782,37 @@ func (c *Client) ReachUpdateFormV1WithBody(ctx context.Context, profileUuid Prof
 // Setting a `draft` or `paused` form to `active` takes it live: its latest saved design is published
 // and visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is
 // not reachable by visitors until it is taken live. Design changes saved while the form is already
-// `active` stay unpublished until the form is paused and set to `active` again. Renaming does not rename
-// the automatic `form:{name}` tag.
+// `active` stay unpublished until you call the publish form operation. Renaming does not rename the
+// automatic `form:{name}` tag.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} (the `ReachUpdateFormV1` operationId).
 func (c *Client) ReachUpdateFormV1(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, body ReachUpdateFormV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReachUpdateFormV1Request(c.Server, profileUuid, formUuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachDiscardFormChangesV1 Discard form changes
+//
+// Drop the saved design changes of an `active` form that are not published yet.
+//
+// Visitors keep getting the published design, and the form details report `has_unpublished_changes` as
+// false afterwards. The dropped changes cannot be restored.
+//
+// Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged, and
+// with `409` (`FORM_WAS_NEVER_PUBLISHED`) when the form has no published design to go back to.
+//
+// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/discard (the `ReachDiscardFormChangesV1` operationId).
+func (c *Client) ReachDiscardFormChangesV1(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachDiscardFormChangesV1Request(c.Server, profileUuid, formUuid)
 	if err != nil {
 		return nil, err
 	}
@@ -60329,6 +59833,32 @@ func (c *Client) ReachUpdateFormV1(ctx context.Context, profileUuid ProfileUuid,
 // Corresponds with POST /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/duplicate (the `ReachDuplicateFormV1` operationId).
 func (c *Client) ReachDuplicateFormV1(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReachDuplicateFormV1Request(c.Server, profileUuid, formUuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachPublishFormV1 Publish form
+//
+// Make the latest saved design of an `active` form the one visitors get.
+//
+// The form stays `active` and keeps accepting submissions during the call. A form whose latest design is
+// already published is left as it is. Use it after saving a design with the update form template
+// operation while the form is live, or when the form details report `has_unpublished_changes`.
+//
+// Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged; to
+// take such a form live, set its status to `active` with the update form operation, which also publishes
+// its latest design. Fails with `409` (`FORM_HAS_NO_LATEST_TEMPLATE`) when the form has no saved design,
+// and with `422` when the design is incomplete or the popup settings are invalid.
+//
+// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/publish (the `ReachPublishFormV1` operationId).
+func (c *Client) ReachPublishFormV1(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachPublishFormV1Request(c.Server, profileUuid, formUuid)
 	if err != nil {
 		return nil, err
 	}
@@ -60441,8 +59971,8 @@ func (c *Client) ReachAddFormSubmitterTagsV1(ctx context.Context, profileUuid Pr
 // `missing_submit_button`.
 //
 // A `draft` or `paused` form stays unreachable until its status is set to `active`, which publishes this
-// design. On a form that is already `active` the saved design is not public until the form is paused and
-// set to `active` again. Saving a design does not consume AI credits.
+// design. On a form that is already `active` the saved design is not public until you call the publish
+// form operation. Saving a design does not consume AI credits.
 //
 // Takes any type of body and a specified content type.
 //
@@ -60471,8 +60001,8 @@ func (c *Client) ReachUpdateFormTemplateV1WithBody(ctx context.Context, profileU
 // `missing_submit_button`.
 //
 // A `draft` or `paused` form stays unreachable until its status is set to `active`, which publishes this
-// design. On a form that is already `active` the saved design is not public until the form is paused and
-// set to `active` again. Saving a design does not consume AI credits.
+// design. On a form that is already `active` the saved design is not public until you call the publish
+// form operation. Saving a design does not consume AI credits.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -61373,109 +60903,6 @@ func (c *Client) ReachDisconnectWordPressSiteV1WithBody(ctx context.Context, pro
 // Corresponds with DELETE /api/reach/v1/profiles/{profileUuid}/websites/wordpress (the `ReachDisconnectWordPressSiteV1` operationId).
 func (c *Client) ReachDisconnectWordPressSiteV1(ctx context.Context, profileUuid ProfileUuid, body ReachDisconnectWordPressSiteV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReachDisconnectWordPressSiteV1Request(c.Server, profileUuid, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ReachListSegmentsV1 List segments
-//
-// Get a list of all contact segments.
-//
-// This endpoint returns a list of contact segments that can be used to organize contacts.
-//
-// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-// the client's default profile and cannot list the segments of any other profile. Use
-// `GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-//
-// Corresponds with GET /api/reach/v1/segmentation/segments (the `ReachListSegmentsV1` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) ReachListSegmentsV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewReachListSegmentsV1Request(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ReachCreateANewContactSegmentV1WithBody Create a new contact segment
-//
-// Create a new contact segment.
-//
-// This endpoint allows creating a new contact segment that can be used to organize contacts.
-// The segment can be configured with specific criteria like email, name, subscription status, etc.
-//
-// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-// the client's default profile and cannot create segments in any other profile. Use
-// `POST /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/reach/v1/segmentation/segments (the `ReachCreateANewContactSegmentV1` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) ReachCreateANewContactSegmentV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewReachCreateANewContactSegmentV1RequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ReachCreateANewContactSegmentV1 Create a new contact segment
-//
-// Create a new contact segment.
-//
-// This endpoint allows creating a new contact segment that can be used to organize contacts.
-// The segment can be configured with specific criteria like email, name, subscription status, etc.
-//
-// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-// the client's default profile and cannot create segments in any other profile. Use
-// `POST /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/reach/v1/segmentation/segments (the `ReachCreateANewContactSegmentV1` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) ReachCreateANewContactSegmentV1(ctx context.Context, body ReachCreateANewContactSegmentV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewReachCreateANewContactSegmentV1Request(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ReachGetSegmentDetailsV1 Get segment details
-//
-// Get details of a specific segment.
-//
-// This endpoint retrieves information about a single segment identified by UUID.
-// Segments are used to organize and group contacts based on specific criteria.
-//
-// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-// the client's default profile and cannot read segments of any other profile. Use
-// `GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}` instead.
-//
-// Corresponds with GET /api/reach/v1/segmentation/segments/{segmentUuid} (the `ReachGetSegmentDetailsV1` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) ReachGetSegmentDetailsV1(ctx context.Context, segmentUuid SegmentUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewReachGetSegmentDetailsV1Request(c.Server, segmentUuid)
 	if err != nil {
 		return nil, err
 	}
@@ -86160,84 +85587,6 @@ func NewManagedAppsPowerOnVirtualMachineV1Request(server string, virtualMachineI
 	return req, nil
 }
 
-// NewReachListContactsV1Request constructs an http.Request for the ReachListContactsV1 method
-func NewReachListContactsV1Request(server string, params *ReachListContactsV1Params) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/reach/v1/contacts"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.GroupUuid != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "group_uuid", *params.GroupUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SubscriptionStatus != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "subscription_status", *params.SubscriptionStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Page != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewReachCreateANewContactV1Request calls the generic ReachCreateANewContactV1 builder with application/json body
 func NewReachCreateANewContactV1Request(server string, body ReachCreateANewContactV1JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -86274,33 +85623,6 @@ func NewReachCreateANewContactV1RequestWithBody(server string, contentType strin
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewReachListContactGroupsV1Request constructs an http.Request for the ReachListContactGroupsV1 method
-func NewReachListContactGroupsV1Request(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/reach/v1/contacts/groups"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -88187,6 +87509,47 @@ func NewReachUpdateFormV1RequestWithBody(server string, profileUuid ProfileUuid,
 	return req, nil
 }
 
+// NewReachDiscardFormChangesV1Request constructs an http.Request for the ReachDiscardFormChangesV1 method
+func NewReachDiscardFormChangesV1Request(server string, profileUuid ProfileUuid, formUuid FormUuid) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "profileUuid", profileUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "formUuid", formUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/reach/v1/profiles/" + pathParam0 + "/forms/" + pathParam1 + "/discard"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewReachDuplicateFormV1Request constructs an http.Request for the ReachDuplicateFormV1 method
 func NewReachDuplicateFormV1Request(server string, profileUuid ProfileUuid, formUuid FormUuid) (*http.Request, error) {
 	var err error
@@ -88211,6 +87574,47 @@ func NewReachDuplicateFormV1Request(server string, profileUuid ProfileUuid, form
 	}
 
 	operationPath := "/api/reach/v1/profiles/" + pathParam0 + "/forms/" + pathParam1 + "/duplicate"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReachPublishFormV1Request constructs an http.Request for the ReachPublishFormV1 method
+func NewReachPublishFormV1Request(server string, profileUuid ProfileUuid, formUuid FormUuid) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "profileUuid", profileUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "formUuid", formUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/reach/v1/profiles/" + pathParam0 + "/forms/" + pathParam1 + "/publish"
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -89648,107 +89052,6 @@ func NewReachDisconnectWordPressSiteV1RequestWithBody(server string, profileUuid
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewReachListSegmentsV1Request constructs an http.Request for the ReachListSegmentsV1 method
-func NewReachListSegmentsV1Request(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/reach/v1/segmentation/segments"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewReachCreateANewContactSegmentV1Request calls the generic ReachCreateANewContactSegmentV1 builder with application/json body
-func NewReachCreateANewContactSegmentV1Request(server string, body ReachCreateANewContactSegmentV1JSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := runtime.JSONMarshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewReachCreateANewContactSegmentV1RequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewReachCreateANewContactSegmentV1RequestWithBody constructs an http.Request for the ReachCreateANewContactSegmentV1 method, with any body, and a specified content type
-func NewReachCreateANewContactSegmentV1RequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/reach/v1/segmentation/segments"
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewReachGetSegmentDetailsV1Request constructs an http.Request for the ReachGetSegmentDetailsV1 method
-func NewReachGetSegmentDetailsV1Request(server string, segmentUuid SegmentUuid) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "segmentUuid", segmentUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := "/api/reach/v1/segmentation/segments/" + pathParam0
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -102936,25 +102239,6 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start (the `ManagedAppsPowerOnVirtualMachineV1` operationId).
 	ManagedAppsPowerOnVirtualMachineV1WithResponse(ctx context.Context, virtualMachineId ManagedAppsVirtualMachineId, reqEditors ...RequestEditorFn) (*ManagedAppsPowerOnVirtualMachineV1Response, error)
 
-	// ReachListContactsV1WithResponse List contacts
-	//
-	// Get a list of contacts, optionally filtered by group and subscription status.
-	//
-	// This endpoint returns a paginated list of contacts with their basic information.
-	// You can filter contacts by group UUID and subscription status.
-	//
-	// **Deprecated.** This endpoint cannot target a profile, so it always falls back to the
-	// client's default profile and cannot list contacts of any other profile. Use
-	// `GET /api/reach/v1/profiles/{profileUuid}/contacts` instead, which also replaces the
-	// group filter with a tag filter.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/reach/v1/contacts (the `ReachListContactsV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	ReachListContactsV1WithResponse(ctx context.Context, params *ReachListContactsV1Params, reqEditors ...RequestEditorFn) (*ReachListContactsV1Response, error)
-
 	// ReachCreateANewContactV1WithBodyWithResponse Create a new contact
 	//
 	// Create a new contact in the email marketing system.
@@ -102986,19 +102270,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ReachCreateANewContactV1WithResponse(ctx context.Context, body ReachCreateANewContactV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachCreateANewContactV1Response, error)
-
-	// ReachListContactGroupsV1WithResponse List contact groups
-	//
-	// Get a list of all contact groups.
-	//
-	// This endpoint returns a list of contact groups that can be used to organize contacts.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/reach/v1/contacts/groups (the `ReachListContactGroupsV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	ReachListContactGroupsV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ReachListContactGroupsV1Response, error)
 
 	// ReachDeleteAContactV1WithResponse Delete a contact
 	//
@@ -103778,11 +103049,11 @@ type ClientWithResponsesInterface interface {
 
 	// ReachGetFormDetailsV1WithResponse Get form details
 	//
-	// Get a single form with the URL of its hosted template and the tags it applies to the contacts
-	// it captures.
+	// Get a single form with the URL of its hosted template, the code to embed it on a website, the custom
+	// contact fields its published design submits and the tags it applies to the contacts it captures.
 	//
-	// There is no ready-made embed snippet in the response - either serve the template HTML yourself
-	// or build your own embed around the form uuid.
+	// `has_unpublished_changes` is true when saved design changes are not live yet. Take them live with the
+	// publish form operation, or drop them with the discard form changes operation.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -103796,8 +103067,8 @@ type ClientWithResponsesInterface interface {
 	// Setting a `draft` or `paused` form to `active` takes it live: its latest saved design is published
 	// and visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is
 	// not reachable by visitors until it is taken live. Design changes saved while the form is already
-	// `active` stay unpublished until the form is paused and set to `active` again. Renaming does not rename
-	// the automatic `form:{name}` tag.
+	// `active` stay unpublished until you call the publish form operation. Renaming does not rename the
+	// automatic `form:{name}` tag.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -103811,13 +103082,28 @@ type ClientWithResponsesInterface interface {
 	// Setting a `draft` or `paused` form to `active` takes it live: its latest saved design is published
 	// and visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is
 	// not reachable by visitors until it is taken live. Design changes saved while the form is already
-	// `active` stay unpublished until the form is paused and set to `active` again. Renaming does not rename
-	// the automatic `form:{name}` tag.
+	// `active` stay unpublished until you call the publish form operation. Renaming does not rename the
+	// automatic `form:{name}` tag.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} (the `ReachUpdateFormV1` operationId).
 	ReachUpdateFormV1WithResponse(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, body ReachUpdateFormV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachUpdateFormV1Response, error)
+
+	// ReachDiscardFormChangesV1WithResponse Discard form changes
+	//
+	// Drop the saved design changes of an `active` form that are not published yet.
+	//
+	// Visitors keep getting the published design, and the form details report `has_unpublished_changes` as
+	// false afterwards. The dropped changes cannot be restored.
+	//
+	// Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged, and
+	// with `409` (`FORM_WAS_NEVER_PUBLISHED`) when the form has no published design to go back to.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/discard (the `ReachDiscardFormChangesV1` operationId).
+	ReachDiscardFormChangesV1WithResponse(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*ReachDiscardFormChangesV1Response, error)
 
 	// ReachDuplicateFormV1WithResponse Duplicate form
 	//
@@ -103830,6 +103116,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/duplicate (the `ReachDuplicateFormV1` operationId).
 	ReachDuplicateFormV1WithResponse(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*ReachDuplicateFormV1Response, error)
+
+	// ReachPublishFormV1WithResponse Publish form
+	//
+	// Make the latest saved design of an `active` form the one visitors get.
+	//
+	// The form stays `active` and keeps accepting submissions during the call. A form whose latest design is
+	// already published is left as it is. Use it after saving a design with the update form template
+	// operation while the form is live, or when the form details report `has_unpublished_changes`.
+	//
+	// Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged; to
+	// take such a form live, set its status to `active` with the update form operation, which also publishes
+	// its latest design. Fails with `409` (`FORM_HAS_NO_LATEST_TEMPLATE`) when the form has no saved design,
+	// and with `422` when the design is incomplete or the popup settings are invalid.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/publish (the `ReachPublishFormV1` operationId).
+	ReachPublishFormV1WithResponse(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*ReachPublishFormV1Response, error)
 
 	// ReachRemoveFormSubmitterTagV1WithBodyWithResponse Remove form submitter tag
 	//
@@ -103893,8 +103197,8 @@ type ClientWithResponsesInterface interface {
 	// `missing_submit_button`.
 	//
 	// A `draft` or `paused` form stays unreachable until its status is set to `active`, which publishes this
-	// design. On a form that is already `active` the saved design is not public until the form is paused and
-	// set to `active` again. Saving a design does not consume AI credits.
+	// design. On a form that is already `active` the saved design is not public until you call the publish
+	// form operation. Saving a design does not consume AI credits.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -103913,8 +103217,8 @@ type ClientWithResponsesInterface interface {
 	// `missing_submit_button`.
 	//
 	// A `draft` or `paused` form stays unreachable until its status is set to `active`, which publishes this
-	// design. On a form that is already `active` the saved design is not public until the form is paused and
-	// set to `active` again. Saving a design does not consume AI credits.
+	// design. On a form that is already `active` the saved design is not public until you call the publish
+	// form operation. Saving a design does not consume AI credits.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -104454,77 +103758,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with DELETE /api/reach/v1/profiles/{profileUuid}/websites/wordpress (the `ReachDisconnectWordPressSiteV1` operationId).
 	ReachDisconnectWordPressSiteV1WithResponse(ctx context.Context, profileUuid ProfileUuid, body ReachDisconnectWordPressSiteV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachDisconnectWordPressSiteV1Response, error)
-
-	// ReachListSegmentsV1WithResponse List segments
-	//
-	// Get a list of all contact segments.
-	//
-	// This endpoint returns a list of contact segments that can be used to organize contacts.
-	//
-	// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-	// the client's default profile and cannot list the segments of any other profile. Use
-	// `GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/reach/v1/segmentation/segments (the `ReachListSegmentsV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	ReachListSegmentsV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ReachListSegmentsV1Response, error)
-
-	// ReachCreateANewContactSegmentV1WithBodyWithResponse Create a new contact segment
-	//
-	// Create a new contact segment.
-	//
-	// This endpoint allows creating a new contact segment that can be used to organize contacts.
-	// The segment can be configured with specific criteria like email, name, subscription status, etc.
-	//
-	// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-	// the client's default profile and cannot create segments in any other profile. Use
-	// `POST /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/reach/v1/segmentation/segments (the `ReachCreateANewContactSegmentV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	ReachCreateANewContactSegmentV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachCreateANewContactSegmentV1Response, error)
-
-	// ReachCreateANewContactSegmentV1WithResponse Create a new contact segment
-	//
-	// Create a new contact segment.
-	//
-	// This endpoint allows creating a new contact segment that can be used to organize contacts.
-	// The segment can be configured with specific criteria like email, name, subscription status, etc.
-	//
-	// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-	// the client's default profile and cannot create segments in any other profile. Use
-	// `POST /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/reach/v1/segmentation/segments (the `ReachCreateANewContactSegmentV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	ReachCreateANewContactSegmentV1WithResponse(ctx context.Context, body ReachCreateANewContactSegmentV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachCreateANewContactSegmentV1Response, error)
-
-	// ReachGetSegmentDetailsV1WithResponse Get segment details
-	//
-	// Get details of a specific segment.
-	//
-	// This endpoint retrieves information about a single segment identified by UUID.
-	// Segments are used to organize and group contacts based on specific criteria.
-	//
-	// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-	// the client's default profile and cannot read segments of any other profile. Use
-	// `GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}` instead.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/reach/v1/segmentation/segments/{segmentUuid} (the `ReachGetSegmentDetailsV1` operationId).
-	//
-	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	ReachGetSegmentDetailsV1WithResponse(ctx context.Context, segmentUuid SegmentUuid, reqEditors ...RequestEditorFn) (*ReachGetSegmentDetailsV1Response, error)
 
 	// ReachListSegmentContactsV1WithResponse List segment contacts
 	//
@@ -135759,69 +134992,6 @@ func (r ManagedAppsPowerOnVirtualMachineV1Response) ContentType() string {
 	return ""
 }
 
-type ReachListContactsV1Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// Data Array of [`Reach.V1.Contacts.ContactResource`](#model/reachv1contactscontactresource)
-		Data *ReachV1ContactsContactCollection `json:"data,omitempty"`
-		Meta *CommonSchemaPaginationMetaSchema `json:"meta,omitempty"`
-	}
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *CommonResponseUnauthorizedResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *CommonResponseErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ReachListContactsV1Response) GetJSON200() *struct {
-	// Data Array of [`Reach.V1.Contacts.ContactResource`](#model/reachv1contactscontactresource)
-	Data *ReachV1ContactsContactCollection `json:"data,omitempty"`
-	Meta *CommonSchemaPaginationMetaSchema `json:"meta,omitempty"`
-} {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ReachListContactsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
-	return r.JSON401
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ReachListContactsV1Response) GetJSON500() *CommonResponseErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r ReachListContactsV1Response) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ReachListContactsV1Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ReachListContactsV1Response) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ReachListContactsV1Response) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type ReachCreateANewContactV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -135878,61 +135048,6 @@ func (r ReachCreateANewContactV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ReachCreateANewContactV1Response) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ReachListContactGroupsV1Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ReachV1ContactsGroupsContactGroupCollection
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *CommonResponseUnauthorizedResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *CommonResponseErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ReachListContactGroupsV1Response) GetJSON200() *ReachV1ContactsGroupsContactGroupCollection {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ReachListContactGroupsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
-	return r.JSON401
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ReachListContactGroupsV1Response) GetJSON500() *CommonResponseErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r ReachListContactGroupsV1Response) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ReachListContactGroupsV1Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ReachListContactGroupsV1Response) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ReachListContactGroupsV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -138256,6 +137371,75 @@ func (r ReachUpdateFormV1Response) ContentType() string {
 	return ""
 }
 
+// ReachDiscardFormChangesV1Response409Headers the declared response headers of an HTTP 409 response for ReachDiscardFormChangesV1
+type ReachDiscardFormChangesV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type ReachDiscardFormChangesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReachV1FormsFormResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *ReachDiscardFormChangesV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReachDiscardFormChangesV1Response) GetJSON200() *ReachV1FormsFormResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReachDiscardFormChangesV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ReachDiscardFormChangesV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReachDiscardFormChangesV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReachDiscardFormChangesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReachDiscardFormChangesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReachDiscardFormChangesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReachDiscardFormChangesV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ReachDuplicateFormV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -138305,6 +137489,82 @@ func (r ReachDuplicateFormV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ReachDuplicateFormV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ReachPublishFormV1Response409Headers the declared response headers of an HTTP 409 response for ReachPublishFormV1
+type ReachPublishFormV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type ReachPublishFormV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReachV1FormsFormResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *ReachPublishFormV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReachPublishFormV1Response) GetJSON200() *ReachV1FormsFormResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReachPublishFormV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ReachPublishFormV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReachPublishFormV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReachPublishFormV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReachPublishFormV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReachPublishFormV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReachPublishFormV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReachPublishFormV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -140105,178 +139365,6 @@ func (r ReachDisconnectWordPressSiteV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ReachDisconnectWordPressSiteV1Response) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ReachListSegmentsV1Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ReachV1ContactsSegmentsContactSegmentCollection
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *CommonResponseUnauthorizedResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *CommonResponseErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ReachListSegmentsV1Response) GetJSON200() *ReachV1ContactsSegmentsContactSegmentCollection {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ReachListSegmentsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
-	return r.JSON401
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ReachListSegmentsV1Response) GetJSON500() *CommonResponseErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r ReachListSegmentsV1Response) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ReachListSegmentsV1Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ReachListSegmentsV1Response) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ReachListSegmentsV1Response) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ReachCreateANewContactSegmentV1Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ReachV1ContactsSegmentsSegmentResource
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *CommonResponseUnauthorizedResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *CommonResponseUnprocessableContentResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *CommonResponseErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ReachCreateANewContactSegmentV1Response) GetJSON200() *ReachV1ContactsSegmentsSegmentResource {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ReachCreateANewContactSegmentV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
-	return r.JSON401
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ReachCreateANewContactSegmentV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
-	return r.JSON422
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ReachCreateANewContactSegmentV1Response) GetJSON500() *CommonResponseErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r ReachCreateANewContactSegmentV1Response) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ReachCreateANewContactSegmentV1Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ReachCreateANewContactSegmentV1Response) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ReachCreateANewContactSegmentV1Response) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ReachGetSegmentDetailsV1Response struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ReachV1ContactsSegmentsSegmentResource
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *CommonResponseUnauthorizedResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *CommonResponseErrorResponse
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ReachGetSegmentDetailsV1Response) GetJSON200() *ReachV1ContactsSegmentsSegmentResource {
-	return r.JSON200
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ReachGetSegmentDetailsV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
-	return r.JSON401
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ReachGetSegmentDetailsV1Response) GetJSON500() *CommonResponseErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r ReachGetSegmentDetailsV1Response) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ReachGetSegmentDetailsV1Response) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ReachGetSegmentDetailsV1Response) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ReachGetSegmentDetailsV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -158565,31 +157653,6 @@ func (c *ClientWithResponses) ManagedAppsPowerOnVirtualMachineV1WithResponse(ctx
 	return ParseManagedAppsPowerOnVirtualMachineV1Response(rsp)
 }
 
-// ReachListContactsV1WithResponse List contacts
-//
-// Get a list of contacts, optionally filtered by group and subscription status.
-//
-// This endpoint returns a paginated list of contacts with their basic information.
-// You can filter contacts by group UUID and subscription status.
-//
-// **Deprecated.** This endpoint cannot target a profile, so it always falls back to the
-// client's default profile and cannot list contacts of any other profile. Use
-// `GET /api/reach/v1/profiles/{profileUuid}/contacts` instead, which also replaces the
-// group filter with a tag filter.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/reach/v1/contacts (the `ReachListContactsV1` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) ReachListContactsV1WithResponse(ctx context.Context, params *ReachListContactsV1Params, reqEditors ...RequestEditorFn) (*ReachListContactsV1Response, error) {
-	rsp, err := c.ReachListContactsV1(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseReachListContactsV1Response(rsp)
-}
-
 // ReachCreateANewContactV1WithBodyWithResponse Create a new contact
 //
 // Create a new contact in the email marketing system.
@@ -158631,25 +157694,6 @@ func (c *ClientWithResponses) ReachCreateANewContactV1WithResponse(ctx context.C
 		return nil, err
 	}
 	return ParseReachCreateANewContactV1Response(rsp)
-}
-
-// ReachListContactGroupsV1WithResponse List contact groups
-//
-// Get a list of all contact groups.
-//
-// This endpoint returns a list of contact groups that can be used to organize contacts.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/reach/v1/contacts/groups (the `ReachListContactGroupsV1` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) ReachListContactGroupsV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ReachListContactGroupsV1Response, error) {
-	rsp, err := c.ReachListContactGroupsV1(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseReachListContactGroupsV1Response(rsp)
 }
 
 // ReachDeleteAContactV1WithResponse Delete a contact
@@ -159730,11 +158774,11 @@ func (c *ClientWithResponses) ReachDeleteFormV1WithResponse(ctx context.Context,
 
 // ReachGetFormDetailsV1WithResponse Get form details
 //
-// Get a single form with the URL of its hosted template and the tags it applies to the contacts
-// it captures.
+// Get a single form with the URL of its hosted template, the code to embed it on a website, the custom
+// contact fields its published design submits and the tags it applies to the contacts it captures.
 //
-// There is no ready-made embed snippet in the response - either serve the template HTML yourself
-// or build your own embed around the form uuid.
+// `has_unpublished_changes` is true when saved design changes are not live yet. Take them live with the
+// publish form operation, or drop them with the discard form changes operation.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -159754,8 +158798,8 @@ func (c *ClientWithResponses) ReachGetFormDetailsV1WithResponse(ctx context.Cont
 // Setting a `draft` or `paused` form to `active` takes it live: its latest saved design is published
 // and visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is
 // not reachable by visitors until it is taken live. Design changes saved while the form is already
-// `active` stay unpublished until the form is paused and set to `active` again. Renaming does not rename
-// the automatic `form:{name}` tag.
+// `active` stay unpublished until you call the publish form operation. Renaming does not rename the
+// automatic `form:{name}` tag.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -159775,8 +158819,8 @@ func (c *ClientWithResponses) ReachUpdateFormV1WithBodyWithResponse(ctx context.
 // Setting a `draft` or `paused` form to `active` takes it live: its latest saved design is published
 // and visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is
 // not reachable by visitors until it is taken live. Design changes saved while the form is already
-// `active` stay unpublished until the form is paused and set to `active` again. Renaming does not rename
-// the automatic `form:{name}` tag.
+// `active` stay unpublished until you call the publish form operation. Renaming does not rename the
+// automatic `form:{name}` tag.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -159787,6 +158831,27 @@ func (c *ClientWithResponses) ReachUpdateFormV1WithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParseReachUpdateFormV1Response(rsp)
+}
+
+// ReachDiscardFormChangesV1WithResponse Discard form changes
+//
+// Drop the saved design changes of an `active` form that are not published yet.
+//
+// Visitors keep getting the published design, and the form details report `has_unpublished_changes` as
+// false afterwards. The dropped changes cannot be restored.
+//
+// Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged, and
+// with `409` (`FORM_WAS_NEVER_PUBLISHED`) when the form has no published design to go back to.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/discard (the `ReachDiscardFormChangesV1` operationId).
+func (c *ClientWithResponses) ReachDiscardFormChangesV1WithResponse(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*ReachDiscardFormChangesV1Response, error) {
+	rsp, err := c.ReachDiscardFormChangesV1(ctx, profileUuid, formUuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachDiscardFormChangesV1Response(rsp)
 }
 
 // ReachDuplicateFormV1WithResponse Duplicate form
@@ -159805,6 +158870,30 @@ func (c *ClientWithResponses) ReachDuplicateFormV1WithResponse(ctx context.Conte
 		return nil, err
 	}
 	return ParseReachDuplicateFormV1Response(rsp)
+}
+
+// ReachPublishFormV1WithResponse Publish form
+//
+// Make the latest saved design of an `active` form the one visitors get.
+//
+// The form stays `active` and keeps accepting submissions during the call. A form whose latest design is
+// already published is left as it is. Use it after saving a design with the update form template
+// operation while the form is live, or when the form details report `has_unpublished_changes`.
+//
+// Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged; to
+// take such a form live, set its status to `active` with the update form operation, which also publishes
+// its latest design. Fails with `409` (`FORM_HAS_NO_LATEST_TEMPLATE`) when the form has no saved design,
+// and with `422` when the design is incomplete or the popup settings are invalid.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/publish (the `ReachPublishFormV1` operationId).
+func (c *ClientWithResponses) ReachPublishFormV1WithResponse(ctx context.Context, profileUuid ProfileUuid, formUuid FormUuid, reqEditors ...RequestEditorFn) (*ReachPublishFormV1Response, error) {
+	rsp, err := c.ReachPublishFormV1(ctx, profileUuid, formUuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachPublishFormV1Response(rsp)
 }
 
 // ReachRemoveFormSubmitterTagV1WithBodyWithResponse Remove form submitter tag
@@ -159893,8 +158982,8 @@ func (c *ClientWithResponses) ReachAddFormSubmitterTagsV1WithResponse(ctx contex
 // `missing_submit_button`.
 //
 // A `draft` or `paused` form stays unreachable until its status is set to `active`, which publishes this
-// design. On a form that is already `active` the saved design is not public until the form is paused and
-// set to `active` again. Saving a design does not consume AI credits.
+// design. On a form that is already `active` the saved design is not public until you call the publish
+// form operation. Saving a design does not consume AI credits.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -159919,8 +159008,8 @@ func (c *ClientWithResponses) ReachUpdateFormTemplateV1WithBodyWithResponse(ctx 
 // `missing_submit_button`.
 //
 // A `draft` or `paused` form stays unreachable until its status is set to `active`, which publishes this
-// design. On a form that is already `active` the saved design is not public until the form is paused and
-// set to `active` again. Saving a design does not consume AI credits.
+// design. On a form that is already `active` the saved design is not public until you call the publish
+// form operation. Saving a design does not consume AI credits.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -160699,100 +159788,6 @@ func (c *ClientWithResponses) ReachDisconnectWordPressSiteV1WithResponse(ctx con
 		return nil, err
 	}
 	return ParseReachDisconnectWordPressSiteV1Response(rsp)
-}
-
-// ReachListSegmentsV1WithResponse List segments
-//
-// Get a list of all contact segments.
-//
-// This endpoint returns a list of contact segments that can be used to organize contacts.
-//
-// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-// the client's default profile and cannot list the segments of any other profile. Use
-// `GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/reach/v1/segmentation/segments (the `ReachListSegmentsV1` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) ReachListSegmentsV1WithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ReachListSegmentsV1Response, error) {
-	rsp, err := c.ReachListSegmentsV1(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseReachListSegmentsV1Response(rsp)
-}
-
-// ReachCreateANewContactSegmentV1WithBodyWithResponse Create a new contact segment
-//
-// Create a new contact segment.
-//
-// This endpoint allows creating a new contact segment that can be used to organize contacts.
-// The segment can be configured with specific criteria like email, name, subscription status, etc.
-//
-// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-// the client's default profile and cannot create segments in any other profile. Use
-// `POST /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/reach/v1/segmentation/segments (the `ReachCreateANewContactSegmentV1` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) ReachCreateANewContactSegmentV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachCreateANewContactSegmentV1Response, error) {
-	rsp, err := c.ReachCreateANewContactSegmentV1WithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseReachCreateANewContactSegmentV1Response(rsp)
-}
-
-// ReachCreateANewContactSegmentV1WithResponse Create a new contact segment
-//
-// Create a new contact segment.
-//
-// This endpoint allows creating a new contact segment that can be used to organize contacts.
-// The segment can be configured with specific criteria like email, name, subscription status, etc.
-//
-// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-// the client's default profile and cannot create segments in any other profile. Use
-// `POST /api/reach/v1/profiles/{profileUuid}/segmentation/segments` instead.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/reach/v1/segmentation/segments (the `ReachCreateANewContactSegmentV1` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) ReachCreateANewContactSegmentV1WithResponse(ctx context.Context, body ReachCreateANewContactSegmentV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachCreateANewContactSegmentV1Response, error) {
-	rsp, err := c.ReachCreateANewContactSegmentV1(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseReachCreateANewContactSegmentV1Response(rsp)
-}
-
-// ReachGetSegmentDetailsV1WithResponse Get segment details
-//
-// Get details of a specific segment.
-//
-// This endpoint retrieves information about a single segment identified by UUID.
-// Segments are used to organize and group contacts based on specific criteria.
-//
-// **Deprecated.** This endpoint cannot target a profile, so it always falls back to
-// the client's default profile and cannot read segments of any other profile. Use
-// `GET /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}` instead.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/reach/v1/segmentation/segments/{segmentUuid} (the `ReachGetSegmentDetailsV1` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) ReachGetSegmentDetailsV1WithResponse(ctx context.Context, segmentUuid SegmentUuid, reqEditors ...RequestEditorFn) (*ReachGetSegmentDetailsV1Response, error) {
-	rsp, err := c.ReachGetSegmentDetailsV1(ctx, segmentUuid, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseReachGetSegmentDetailsV1Response(rsp)
 }
 
 // ReachListSegmentContactsV1WithResponse List segment contacts
@@ -185598,50 +184593,6 @@ func ParseManagedAppsPowerOnVirtualMachineV1Response(rsp *http.Response) (*Manag
 	return response, nil
 }
 
-// ParseReachListContactsV1Response parses an HTTP response from a ReachListContactsV1WithResponse call
-func ParseReachListContactsV1Response(rsp *http.Response) (*ReachListContactsV1Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ReachListContactsV1Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Data Array of [`Reach.V1.Contacts.ContactResource`](#model/reachv1contactscontactresource)
-			Data *ReachV1ContactsContactCollection `json:"data,omitempty"`
-			Meta *CommonSchemaPaginationMetaSchema `json:"meta,omitempty"`
-		}
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest CommonResponseUnauthorizedResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest CommonResponseErrorResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseReachCreateANewContactV1Response parses an HTTP response from a ReachCreateANewContactV1WithResponse call
 func ParseReachCreateANewContactV1Response(rsp *http.Response) (*ReachCreateANewContactV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -185676,46 +184627,6 @@ func ParseReachCreateANewContactV1Response(rsp *http.Response) (*ReachCreateANew
 			return nil, err
 		}
 		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest CommonResponseErrorResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseReachListContactGroupsV1Response parses an HTTP response from a ReachListContactGroupsV1WithResponse call
-func ParseReachListContactGroupsV1Response(rsp *http.Response) (*ReachListContactGroupsV1Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ReachListContactGroupsV1Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ReachV1ContactsGroupsContactGroupCollection
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest CommonResponseUnauthorizedResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse
@@ -187457,6 +186368,66 @@ func ParseReachUpdateFormV1Response(rsp *http.Response) (*ReachUpdateFormV1Respo
 	return response, nil
 }
 
+// ParseReachDiscardFormChangesV1Response parses an HTTP response from a ReachDiscardFormChangesV1WithResponse call
+func ParseReachDiscardFormChangesV1Response(rsp *http.Response) (*ReachDiscardFormChangesV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReachDiscardFormChangesV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReachV1FormsFormResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers ReachDiscardFormChangesV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseReachDuplicateFormV1Response parses an HTTP response from a ReachDuplicateFormV1WithResponse call
 func ParseReachDuplicateFormV1Response(rsp *http.Response) (*ReachDuplicateFormV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -187492,6 +186463,73 @@ func ParseReachDuplicateFormV1Response(rsp *http.Response) (*ReachDuplicateFormV
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseReachPublishFormV1Response parses an HTTP response from a ReachPublishFormV1WithResponse call
+func ParseReachPublishFormV1Response(rsp *http.Response) (*ReachPublishFormV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReachPublishFormV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReachV1FormsFormResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers ReachPublishFormV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil
@@ -188828,133 +187866,6 @@ func ParseReachDisconnectWordPressSiteV1Response(rsp *http.Response) (*ReachDisc
 			return nil, err
 		}
 		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest CommonResponseErrorResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseReachListSegmentsV1Response parses an HTTP response from a ReachListSegmentsV1WithResponse call
-func ParseReachListSegmentsV1Response(rsp *http.Response) (*ReachListSegmentsV1Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ReachListSegmentsV1Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ReachV1ContactsSegmentsContactSegmentCollection
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest CommonResponseUnauthorizedResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest CommonResponseErrorResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseReachCreateANewContactSegmentV1Response parses an HTTP response from a ReachCreateANewContactSegmentV1WithResponse call
-func ParseReachCreateANewContactSegmentV1Response(rsp *http.Response) (*ReachCreateANewContactSegmentV1Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ReachCreateANewContactSegmentV1Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ReachV1ContactsSegmentsSegmentResource
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest CommonResponseUnauthorizedResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest CommonResponseUnprocessableContentResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest CommonResponseErrorResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseReachGetSegmentDetailsV1Response parses an HTTP response from a ReachGetSegmentDetailsV1WithResponse call
-func ParseReachGetSegmentDetailsV1Response(rsp *http.Response) (*ReachGetSegmentDetailsV1Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ReachGetSegmentDetailsV1Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ReachV1ContactsSegmentsSegmentResource
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest CommonResponseUnauthorizedResponse
-		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse
