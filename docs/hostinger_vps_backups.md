@@ -29,6 +29,7 @@ hostinger vps backups [flags]
 ### SEE ALSO
 
 * [hostinger vps](hostinger_vps.md)	 - VPS commands
+* [hostinger vps backups delete](hostinger_vps_backups_delete.md)	 - Delete backup
 * [hostinger vps backups list](hostinger_vps_backups_list.md)	 - Get backups
 * [hostinger vps backups restore](hostinger_vps_backups_restore.md)	 - Restore backup
 

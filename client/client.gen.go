@@ -41678,6 +41678,25 @@ type ClientInterface interface {
 	// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/backups (the `VPSGetBackupsV1` operationId).
 	VPSGetBackupsV1(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetBackupsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// VPSDeleteBackupV1 Delete backup
+	//
+	// Permanently delete a backup of a specified virtual machine.
+	//
+	// Only the selected backup is removed: the virtual machine keeps running and its other backups stay restorable.
+	// **A deleted backup cannot be restored or recovered.**
+	//
+	// The backup disappears from the backup list as soon as the request is accepted, and the returned action
+	// tracks the deletion. If the deletion fails, the action is marked as failed and the backup reappears.
+	//
+	// The request is refused while another action, such as a backup creation or restore, is running on the
+	// virtual machine, and while the virtual machine is suspended for abuse or a security reason.
+	//
+	// Use [Get backups](/#tag/vps-backups/GET/api/vps/v1/virtual-machines/{virtualMachineId}/backups) first to
+	// find the backup ID, and confirm the backup's date and size with the user before deleting it.
+	//
+	// Corresponds with DELETE /api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId} (the `VPSDeleteBackupV1` operationId).
+	VPSDeleteBackupV1(ctx context.Context, virtualMachineId VirtualMachineId, backupId BackupId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// VPSRestoreBackupV1 Restore backup
 	//
 	// Restore a backup for a specified virtual machine.
@@ -61766,6 +61785,35 @@ func (c *Client) VPSGetActionDetailsV1(ctx context.Context, virtualMachineId Vir
 // Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/backups (the `VPSGetBackupsV1` operationId).
 func (c *Client) VPSGetBackupsV1(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetBackupsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewVPSGetBackupsV1Request(c.Server, virtualMachineId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// VPSDeleteBackupV1 Delete backup
+//
+// Permanently delete a backup of a specified virtual machine.
+//
+// Only the selected backup is removed: the virtual machine keeps running and its other backups stay restorable.
+// **A deleted backup cannot be restored or recovered.**
+//
+// The backup disappears from the backup list as soon as the request is accepted, and the returned action
+// tracks the deletion. If the deletion fails, the action is marked as failed and the backup reappears.
+//
+// The request is refused while another action, such as a backup creation or restore, is running on the
+// virtual machine, and while the virtual machine is suspended for abuse or a security reason.
+//
+// Use [Get backups](/#tag/vps-backups/GET/api/vps/v1/virtual-machines/{virtualMachineId}/backups) first to
+// find the backup ID, and confirm the backup's date and size with the user before deleting it.
+//
+// Corresponds with DELETE /api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId} (the `VPSDeleteBackupV1` operationId).
+func (c *Client) VPSDeleteBackupV1(ctx context.Context, virtualMachineId VirtualMachineId, backupId BackupId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVPSDeleteBackupV1Request(c.Server, virtualMachineId, backupId)
 	if err != nil {
 		return nil, err
 	}
@@ -90380,6 +90428,47 @@ func NewVPSGetBackupsV1Request(server string, virtualMachineId VirtualMachineId,
 	return req, nil
 }
 
+// NewVPSDeleteBackupV1Request constructs an http.Request for the VPSDeleteBackupV1 method
+func NewVPSDeleteBackupV1Request(server string, virtualMachineId VirtualMachineId, backupId BackupId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "virtualMachineId", virtualMachineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "backupId", backupId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/vps/v1/virtual-machines/" + pathParam0 + "/backups/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewVPSRestoreBackupV1Request constructs an http.Request for the VPSRestoreBackupV1 method
 func NewVPSRestoreBackupV1Request(server string, virtualMachineId VirtualMachineId, backupId BackupId) (*http.Request, error) {
 	var err error
@@ -104283,6 +104372,27 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/vps/v1/virtual-machines/{virtualMachineId}/backups (the `VPSGetBackupsV1` operationId).
 	VPSGetBackupsV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, params *VPSGetBackupsV1Params, reqEditors ...RequestEditorFn) (*VPSGetBackupsV1Response, error)
+
+	// VPSDeleteBackupV1WithResponse Delete backup
+	//
+	// Permanently delete a backup of a specified virtual machine.
+	//
+	// Only the selected backup is removed: the virtual machine keeps running and its other backups stay restorable.
+	// **A deleted backup cannot be restored or recovered.**
+	//
+	// The backup disappears from the backup list as soon as the request is accepted, and the returned action
+	// tracks the deletion. If the deletion fails, the action is marked as failed and the backup reappears.
+	//
+	// The request is refused while another action, such as a backup creation or restore, is running on the
+	// virtual machine, and while the virtual machine is suspended for abuse or a security reason.
+	//
+	// Use [Get backups](/#tag/vps-backups/GET/api/vps/v1/virtual-machines/{virtualMachineId}/backups) first to
+	// find the backup ID, and confirm the backup's date and size with the user before deleting it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId} (the `VPSDeleteBackupV1` operationId).
+	VPSDeleteBackupV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, backupId BackupId, reqEditors ...RequestEditorFn) (*VPSDeleteBackupV1Response, error)
 
 	// VPSRestoreBackupV1WithResponse Restore backup
 	//
@@ -141222,6 +141332,61 @@ func (r VPSGetBackupsV1Response) ContentType() string {
 	return ""
 }
 
+type VPSDeleteBackupV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VPSV1ActionActionResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r VPSDeleteBackupV1Response) GetJSON200() *VPSV1ActionActionResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r VPSDeleteBackupV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r VPSDeleteBackupV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r VPSDeleteBackupV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r VPSDeleteBackupV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r VPSDeleteBackupV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r VPSDeleteBackupV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type VPSRestoreBackupV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -160546,6 +160711,33 @@ func (c *ClientWithResponses) VPSGetBackupsV1WithResponse(ctx context.Context, v
 		return nil, err
 	}
 	return ParseVPSGetBackupsV1Response(rsp)
+}
+
+// VPSDeleteBackupV1WithResponse Delete backup
+//
+// Permanently delete a backup of a specified virtual machine.
+//
+// Only the selected backup is removed: the virtual machine keeps running and its other backups stay restorable.
+// **A deleted backup cannot be restored or recovered.**
+//
+// The backup disappears from the backup list as soon as the request is accepted, and the returned action
+// tracks the deletion. If the deletion fails, the action is marked as failed and the backup reappears.
+//
+// The request is refused while another action, such as a backup creation or restore, is running on the
+// virtual machine, and while the virtual machine is suspended for abuse or a security reason.
+//
+// Use [Get backups](/#tag/vps-backups/GET/api/vps/v1/virtual-machines/{virtualMachineId}/backups) first to
+// find the backup ID, and confirm the backup's date and size with the user before deleting it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId} (the `VPSDeleteBackupV1` operationId).
+func (c *ClientWithResponses) VPSDeleteBackupV1WithResponse(ctx context.Context, virtualMachineId VirtualMachineId, backupId BackupId, reqEditors ...RequestEditorFn) (*VPSDeleteBackupV1Response, error) {
+	rsp, err := c.VPSDeleteBackupV1(ctx, virtualMachineId, backupId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVPSDeleteBackupV1Response(rsp)
 }
 
 // VPSRestoreBackupV1WithResponse Restore backup
@@ -189217,6 +189409,46 @@ func ParseVPSGetBackupsV1Response(rsp *http.Response) (*VPSGetBackupsV1Response,
 			Data *VPSV1BackupBackupCollection      `json:"data,omitempty"`
 			Meta *CommonSchemaPaginationMetaSchema `json:"meta,omitempty"`
 		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseVPSDeleteBackupV1Response parses an HTTP response from a VPSDeleteBackupV1WithResponse call
+func ParseVPSDeleteBackupV1Response(rsp *http.Response) (*VPSDeleteBackupV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &VPSDeleteBackupV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VPSV1ActionActionResource
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

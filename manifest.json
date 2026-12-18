@@ -164,6 +164,11 @@
     "method": "POST",
     "path": "/api/vps/v1/firewall/{firewallId}/deactivate/{virtualMachineId}"
   },
+  "VPS_deleteBackupV1": {
+    "command": "hostinger vps backups delete",
+    "method": "DELETE",
+    "path": "/api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}"
+  },
   "VPS_deleteFirewallRuleV1": {
     "command": "hostinger vps firewall delete-rule",
     "method": "DELETE",
