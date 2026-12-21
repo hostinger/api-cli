@@ -15,7 +15,7 @@ import (
 var ChangePasswordCmd = &cobra.Command{
 	Use:     "change-password [username] <name>",
 	Short:   "Change database password",
-	Long:    "Changes the password for the specified database user.\n\nThe database name must be the full name returned by the list databases endpoint.\nThe password must also be updated in any website configuration that uses this database.\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
+	Long:    "Changes the password for the specified database user.\n\nThe database name must be the full name returned by the list databases endpoint.\nWordPress installations that use this database get the new password written to their wp-config.php\nin the background, shortly after this call returns.\nThis update is best effort and the response does not report its result,\nso check that each WordPress site still connects to the database.\nAny other website configuration that uses this database must be updated separately.\n\nThe hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.",
 	Example: "  hostinger hosting databases change-password u123456789 u123456789_test_db --password 'Secu4ePa$$wor!D'",
 	ValidArgsFunction: utils.CompleteArgs(&utils.ArgSource{
 		Value: "username",

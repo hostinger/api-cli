@@ -34777,7 +34777,11 @@ type ClientInterface interface {
 	// Changes the password for the specified database user.
 	//
 	// The database name must be the full name returned by the list databases endpoint.
-	// The password must also be updated in any website configuration that uses this database.
+	// WordPress installations that use this database get the new password written to their wp-config.php
+	// in the background, shortly after this call returns.
+	// This update is best effort and the response does not report its result,
+	// so check that each WordPress site still connects to the database.
+	// Any other website configuration that uses this database must be updated separately.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -34789,7 +34793,11 @@ type ClientInterface interface {
 	// Changes the password for the specified database user.
 	//
 	// The database name must be the full name returned by the list databases endpoint.
-	// The password must also be updated in any website configuration that uses this database.
+	// WordPress installations that use this database get the new password written to their wp-config.php
+	// in the background, shortly after this call returns.
+	// This update is best effort and the response does not report its result,
+	// so check that each WordPress site still connects to the database.
+	// Any other website configuration that uses this database must be updated separately.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -50347,7 +50355,11 @@ func (c *Client) HostingDeleteAccountDatabaseV1(ctx context.Context, username Us
 // Changes the password for the specified database user.
 //
 // The database name must be the full name returned by the list databases endpoint.
-// The password must also be updated in any website configuration that uses this database.
+// WordPress installations that use this database get the new password written to their wp-config.php
+// in the background, shortly after this call returns.
+// This update is best effort and the response does not report its result,
+// so check that each WordPress site still connects to the database.
+// Any other website configuration that uses this database must be updated separately.
 //
 // Takes any type of body and a specified content type.
 //
@@ -50369,7 +50381,11 @@ func (c *Client) HostingChangeDatabasePasswordV1WithBody(ctx context.Context, us
 // Changes the password for the specified database user.
 //
 // The database name must be the full name returned by the list databases endpoint.
-// The password must also be updated in any website configuration that uses this database.
+// WordPress installations that use this database get the new password written to their wp-config.php
+// in the background, shortly after this call returns.
+// This update is best effort and the response does not report its result,
+// so check that each WordPress site still connects to the database.
+// Any other website configuration that uses this database must be updated separately.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -97054,7 +97070,11 @@ type ClientWithResponsesInterface interface {
 	// Changes the password for the specified database user.
 	//
 	// The database name must be the full name returned by the list databases endpoint.
-	// The password must also be updated in any website configuration that uses this database.
+	// WordPress installations that use this database get the new password written to their wp-config.php
+	// in the background, shortly after this call returns.
+	// This update is best effort and the response does not report its result,
+	// so check that each WordPress site still connects to the database.
+	// Any other website configuration that uses this database must be updated separately.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -97066,7 +97086,11 @@ type ClientWithResponsesInterface interface {
 	// Changes the password for the specified database user.
 	//
 	// The database name must be the full name returned by the list databases endpoint.
-	// The password must also be updated in any website configuration that uses this database.
+	// WordPress installations that use this database get the new password written to their wp-config.php
+	// in the background, shortly after this call returns.
+	// This update is best effort and the response does not report its result,
+	// so check that each WordPress site still connects to the database.
+	// Any other website configuration that uses this database must be updated separately.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -150659,7 +150683,11 @@ func (c *ClientWithResponses) HostingDeleteAccountDatabaseV1WithResponse(ctx con
 // Changes the password for the specified database user.
 //
 // The database name must be the full name returned by the list databases endpoint.
-// The password must also be updated in any website configuration that uses this database.
+// WordPress installations that use this database get the new password written to their wp-config.php
+// in the background, shortly after this call returns.
+// This update is best effort and the response does not report its result,
+// so check that each WordPress site still connects to the database.
+// Any other website configuration that uses this database must be updated separately.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -150677,7 +150705,11 @@ func (c *ClientWithResponses) HostingChangeDatabasePasswordV1WithBodyWithRespons
 // Changes the password for the specified database user.
 //
 // The database name must be the full name returned by the list databases endpoint.
-// The password must also be updated in any website configuration that uses this database.
+// WordPress installations that use this database get the new password written to their wp-config.php
+// in the background, shortly after this call returns.
+// This update is best effort and the response does not report its result,
+// so check that each WordPress site still connects to the database.
+// Any other website configuration that uses this database must be updated separately.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

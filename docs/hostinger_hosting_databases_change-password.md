@@ -7,7 +7,11 @@ Change database password
 Changes the password for the specified database user.
 
 The database name must be the full name returned by the list databases endpoint.
-The password must also be updated in any website configuration that uses this database.
+WordPress installations that use this database get the new password written to their wp-config.php
+in the background, shortly after this call returns.
+This update is best effort and the response does not report its result,
+so check that each WordPress site still connects to the database.
+Any other website configuration that uses this database must be updated separately.
 
 The hosting account can be given as [username] or left out, in which case it comes from --username, HOSTINGER_USERNAME, the website named by --domain or HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, default_domain in the config file, or a prompt when run in a terminal.
 
