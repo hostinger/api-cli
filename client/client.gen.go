@@ -164,6 +164,27 @@ func (e AgencyHostingV1WebsitesH5gWebsiteDetailsResourceType) Valid() bool {
 	}
 }
 
+// Defines values for AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestMode.
+const (
+	AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestModeOff        AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestMode = "off"
+	AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestModeSftpOnly   AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestMode = "sftp_only"
+	AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestModeSshAndSftp AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestMode = "ssh_and_sftp"
+)
+
+// Valid indicates whether the value is a known member of the AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestMode enum.
+func (e AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestMode) Valid() bool {
+	switch e {
+	case AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestModeOff:
+		return true
+	case AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestModeSftpOnly:
+		return true
+	case AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestModeSshAndSftp:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgencyHostingV1WebsitesU4sWebsiteDetailsResourceType.
 const (
 	AgencyHostingV1WebsitesU4sWebsiteDetailsResourceTypeHorizons AgencyHostingV1WebsitesU4sWebsiteDetailsResourceType = "horizons"
@@ -10267,6 +10288,66 @@ type AgencyHostingV1WebsitesPlanResource struct {
 
 	// Name Example: hostinger_premium
 	Name *string `json:"name,omitempty"`
+}
+
+// AgencyHostingV1WebsitesRemoteAccessAddSshKeyRequest defines model for AgencyHosting.V1.Websites.RemoteAccess.AddSshKeyRequest.
+type AgencyHostingV1WebsitesRemoteAccessAddSshKeyRequest struct {
+	// Name Name for the key, unique within the website.
+	//
+	// Example: laptop
+	Name string `json:"name"`
+
+	// PublicKey SSH public key in OpenSSH format on one line, as in a `.pub` file: ssh-ed25519, ecdsa-sha2-nistp256 or ssh-rsa of at least 3072 bits. Never send a private key.
+	//
+	// Example: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKMcVjq/WUmoq/4O1Y40FqVueFOw9pgVT4Bdv86/bO9G user@laptop
+	PublicKey string `json:"public_key"`
+}
+
+// AgencyHostingV1WebsitesRemoteAccessEnableSshPasswordRequest defines model for AgencyHosting.V1.Websites.RemoteAccess.EnableSshPasswordRequest.
+type AgencyHostingV1WebsitesRemoteAccessEnableSshPasswordRequest struct {
+	// Password Password for the website's SSH and SFTP user.
+	//
+	// Example: Str0ngP@ssword!
+	Password string `json:"password"`
+}
+
+// AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequest defines model for AgencyHosting.V1.Websites.RemoteAccess.SetRemoteAccessModeRequest.
+type AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequest struct {
+	// Mode `off` closes SSH and SFTP, `sftp_only` allows file transfer only, `ssh_and_sftp` allows shell and file transfer.
+	//
+	// Example: off
+	Mode AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestMode `json:"mode"`
+}
+
+// AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestMode `off` closes SSH and SFTP, `sftp_only` allows file transfer only, `ssh_and_sftp` allows shell and file transfer.
+//
+// Example: off
+type AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequestMode string
+
+// AgencyHostingV1WebsitesRemoteAccessSshKeyCollection Array of [`AgencyHosting.V1.Websites.RemoteAccess.SshKeyResource`](#model/agencyhostingv1websitesremoteaccesssshkeyresource)
+type AgencyHostingV1WebsitesRemoteAccessSshKeyCollection = []AgencyHostingV1WebsitesRemoteAccessSshKeyResource
+
+// AgencyHostingV1WebsitesRemoteAccessSshKeyResource defines model for AgencyHosting.V1.Websites.RemoteAccess.SshKeyResource.
+type AgencyHostingV1WebsitesRemoteAccessSshKeyResource struct {
+	// CreatedAt When the key was added
+	//
+	// Example: 2026-12-16T10:11:50+00:00
+	CreatedAt time.Time `json:"created_at"`
+
+	// Fingerprint SHA256 fingerprint of the public key
+	//
+	// Example: SHA256:3J7LvuZKFH1WS9f52kALUzG6w/6mi9mRnmH2mvSMNxQ
+	Fingerprint string `json:"fingerprint"`
+
+	// Name Name of the key, unique within the website
+	//
+	// Example: laptop
+	Name string `json:"name"`
+
+	// Uuid Unique identifier of the key. Pass it to `Delete website SSH key`.
+	//
+	// Example: 01931d6f-68f5-7b72-8d9e-09c6e1e6aa0e
+	Uuid string `json:"uuid"`
 }
 
 // AgencyHostingV1WebsitesSslCertResource defines model for AgencyHosting.V1.Websites.SslCertResource.
@@ -26826,6 +26907,15 @@ type AgencyHostingListWebsiteDatabasesV1Params struct {
 	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
 }
 
+// AgencyHostingListWebsiteSSHKeysV1Params defines parameters for AgencyHostingListWebsiteSSHKeysV1.
+type AgencyHostingListWebsiteSSHKeysV1Params struct {
+	// Page Page number
+	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage Number of items per page
+	PerPage *PerPage `form:"per_page,omitempty" json:"per_page,omitempty"`
+}
+
 // AiRouterGetAIRouterAccountUsageV1Params defines parameters for AiRouterGetAIRouterAccountUsageV1.
 type AiRouterGetAIRouterAccountUsageV1Params struct {
 	// Period Trailing time range ending now: `1h` or `24h` (hourly buckets), `7d` or `30d` (daily buckets)
@@ -27912,6 +28002,15 @@ type AgencyHostingReplaceWebsitePHPOptionsV1JSONRequestBody = AgencyHostingV1Php
 
 // AgencyHostingUpdateWebsitePHPVersionV1JSONRequestBody defines body for AgencyHostingUpdateWebsitePHPVersionV1 for application/json ContentType.
 type AgencyHostingUpdateWebsitePHPVersionV1JSONRequestBody = AgencyHostingV1PhpUpdateVersionRequest
+
+// AgencyHostingSetWebsiteRemoteAccessModeV1JSONRequestBody defines body for AgencyHostingSetWebsiteRemoteAccessModeV1 for application/json ContentType.
+type AgencyHostingSetWebsiteRemoteAccessModeV1JSONRequestBody = AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequest
+
+// AgencyHostingAddWebsiteSSHKeyV1JSONRequestBody defines body for AgencyHostingAddWebsiteSSHKeyV1 for application/json ContentType.
+type AgencyHostingAddWebsiteSSHKeyV1JSONRequestBody = AgencyHostingV1WebsitesRemoteAccessAddSshKeyRequest
+
+// AgencyHostingEnableWebsiteSSHPasswordV1JSONRequestBody defines body for AgencyHostingEnableWebsiteSSHPasswordV1 for application/json ContentType.
+type AgencyHostingEnableWebsiteSSHPasswordV1JSONRequestBody = AgencyHostingV1WebsitesRemoteAccessEnableSshPasswordRequest
 
 // AgencyHostingChangeWordPressVersionV1JSONRequestBody defines body for AgencyHostingChangeWordPressVersionV1 for application/json ContentType.
 type AgencyHostingChangeWordPressVersionV1JSONRequestBody = AgencyHostingV1WordPressChangeVersionRequest
@@ -30674,6 +30773,155 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/agency-hosting/v1/websites/{website_uid}/processes (the `AgencyHostingListWebsiteProcessesV1` operationId).
 	AgencyHostingListWebsiteProcessesV1(ctx context.Context, websiteUid WebsiteUid, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgencyHostingSetWebsiteRemoteAccessModeV1WithBody Set website remote access mode
+	//
+	// Sets how the Agency Plan website can be reached remotely: `off` closes SSH and SFTP,
+	// `sftp_only` allows file transfer only, and `ssh_and_sftp` allows shell and file transfer.
+	// Use `off` to close remote access once a deployment is done.
+	//
+	// The current mode is `remote_access.mode` of `List Agency Plan websites`, so you can find
+	// websites left open and close them one by one. Setting the mode a website already has
+	// succeeds. Confirm with the user before turning access off, because their own SSH and SFTP
+	// connections stop working too. The SSH password setting is kept, so turning remote access
+	// back on restores it.
+	//
+	// Returns 403 when the website is suspended or locked.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/agency-hosting/v1/websites/{website_uid}/remote-access/mode (the `AgencyHostingSetWebsiteRemoteAccessModeV1` operationId).
+	AgencyHostingSetWebsiteRemoteAccessModeV1WithBody(ctx context.Context, websiteUid WebsiteUid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgencyHostingSetWebsiteRemoteAccessModeV1 Set website remote access mode
+	//
+	// Sets how the Agency Plan website can be reached remotely: `off` closes SSH and SFTP,
+	// `sftp_only` allows file transfer only, and `ssh_and_sftp` allows shell and file transfer.
+	// Use `off` to close remote access once a deployment is done.
+	//
+	// The current mode is `remote_access.mode` of `List Agency Plan websites`, so you can find
+	// websites left open and close them one by one. Setting the mode a website already has
+	// succeeds. Confirm with the user before turning access off, because their own SSH and SFTP
+	// connections stop working too. The SSH password setting is kept, so turning remote access
+	// back on restores it.
+	//
+	// Returns 403 when the website is suspended or locked.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/agency-hosting/v1/websites/{website_uid}/remote-access/mode (the `AgencyHostingSetWebsiteRemoteAccessModeV1` operationId).
+	AgencyHostingSetWebsiteRemoteAccessModeV1(ctx context.Context, websiteUid WebsiteUid, body AgencyHostingSetWebsiteRemoteAccessModeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgencyHostingListWebsiteSSHKeysV1 List website SSH keys
+	//
+	// Lists the SSH public keys that can connect to the Agency Plan website over SSH and SFTP,
+	// with the name, SHA256 fingerprint and `uuid` each key is deleted by. The public key itself
+	// is never returned.
+	//
+	// Connecting with a key also needs remote access to be on: `remote_access.mode` of
+	// `List Agency Plan websites` must not be `off`.
+	//
+	// Corresponds with GET /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys (the `AgencyHostingListWebsiteSSHKeysV1` operationId).
+	AgencyHostingListWebsiteSSHKeysV1(ctx context.Context, websiteUid WebsiteUid, params *AgencyHostingListWebsiteSSHKeysV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgencyHostingAddWebsiteSSHKeyV1WithBody Add website SSH key
+	//
+	// Authorizes an SSH public key to connect to the Agency Plan website over SSH and SFTP without
+	// a password, and returns the stored key. Confirm with the user before calling it, because
+	// whoever holds the matching private key gets shell access to the website and its files.
+	//
+	// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+	// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+	// are accepted. Connecting with the key also needs remote access to be on: check
+	// `remote_access.mode` of `List Agency Plan websites`.
+	//
+	// Returns 422 when the key is not a valid or strong enough public key, when the website
+	// already has the same key or a key with the same name, or already has 10 keys. Returns 403
+	// when the website is suspended or locked.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys (the `AgencyHostingAddWebsiteSSHKeyV1` operationId).
+	AgencyHostingAddWebsiteSSHKeyV1WithBody(ctx context.Context, websiteUid WebsiteUid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgencyHostingAddWebsiteSSHKeyV1 Add website SSH key
+	//
+	// Authorizes an SSH public key to connect to the Agency Plan website over SSH and SFTP without
+	// a password, and returns the stored key. Confirm with the user before calling it, because
+	// whoever holds the matching private key gets shell access to the website and its files.
+	//
+	// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+	// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+	// are accepted. Connecting with the key also needs remote access to be on: check
+	// `remote_access.mode` of `List Agency Plan websites`.
+	//
+	// Returns 422 when the key is not a valid or strong enough public key, when the website
+	// already has the same key or a key with the same name, or already has 10 keys. Returns 403
+	// when the website is suspended or locked.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys (the `AgencyHostingAddWebsiteSSHKeyV1` operationId).
+	AgencyHostingAddWebsiteSSHKeyV1(ctx context.Context, websiteUid WebsiteUid, body AgencyHostingAddWebsiteSSHKeyV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgencyHostingDeleteWebsiteSSHKeyV1 Delete website SSH key
+	//
+	// Removes an SSH public key from the Agency Plan website, so it can no longer connect over SSH
+	// and SFTP. The website's other keys keep working. Confirm with the user before calling it,
+	// because anyone using that key, including the user, loses access with it.
+	//
+	// Identify the key by its `uuid` from `List website SSH keys`. When the website has no key
+	// with that `uuid` the call succeeds and changes nothing.
+	//
+	// Returns 403 when the website is suspended or locked.
+	//
+	// Corresponds with DELETE /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys/{key_uuid} (the `AgencyHostingDeleteWebsiteSSHKeyV1` operationId).
+	AgencyHostingDeleteWebsiteSSHKeyV1(ctx context.Context, websiteUid WebsiteUid, keyUuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgencyHostingDisableWebsiteSSHPasswordV1 Disable website SSH password
+	//
+	// Turns off SSH and SFTP password login for the Agency Plan website, so only its SSH keys can
+	// connect. Remote access mode is not changed. Confirm with the user before calling it, because
+	// anyone connecting with the password, including the user, loses access that way.
+	//
+	// Whether password login is on is `remote_access.ssh.is_password_enabled` of `List Agency Plan websites`.
+	//
+	// Returns 403 when the website is suspended or locked.
+	//
+	// Corresponds with PATCH /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/disable (the `AgencyHostingDisableWebsiteSSHPasswordV1` operationId).
+	AgencyHostingDisableWebsiteSSHPasswordV1(ctx context.Context, websiteUid WebsiteUid, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgencyHostingEnableWebsiteSSHPasswordV1WithBody Enable website SSH password
+	//
+	// Turns on SSH and SFTP password login for the Agency Plan website and sets the password.
+	// SSH keys keep working alongside it. Confirm with the user before calling it: prefer SSH
+	// keys, and ask the user to type the password rather than making one up.
+	//
+	// Whether password login is on is `remote_access.ssh.is_password_enabled` of `List Agency Plan websites`.
+	//
+	// Returns 422 when the password is too weak or remote access mode is `off`. Returns 403 when
+	// the website is suspended or locked.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/enable (the `AgencyHostingEnableWebsiteSSHPasswordV1` operationId).
+	AgencyHostingEnableWebsiteSSHPasswordV1WithBody(ctx context.Context, websiteUid WebsiteUid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgencyHostingEnableWebsiteSSHPasswordV1 Enable website SSH password
+	//
+	// Turns on SSH and SFTP password login for the Agency Plan website and sets the password.
+	// SSH keys keep working alongside it. Confirm with the user before calling it: prefer SSH
+	// keys, and ask the user to type the password rather than making one up.
+	//
+	// Whether password login is on is `remote_access.ssh.is_password_enabled` of `List Agency Plan websites`.
+	//
+	// Returns 422 when the password is too weak or remote access mode is `off`. Returns 403 when
+	// the website is suspended or locked.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/enable (the `AgencyHostingEnableWebsiteSSHPasswordV1` operationId).
+	AgencyHostingEnableWebsiteSSHPasswordV1(ctx context.Context, websiteUid WebsiteUid, body AgencyHostingEnableWebsiteSSHPasswordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AgencyHostingGetWordPressSettingsV1 Get WordPress settings
 	//
@@ -43455,6 +43703,245 @@ func (c *Client) AgencyHostingListAvailablePHPVersionsForAWebsiteV1(ctx context.
 // Corresponds with GET /api/agency-hosting/v1/websites/{website_uid}/processes (the `AgencyHostingListWebsiteProcessesV1` operationId).
 func (c *Client) AgencyHostingListWebsiteProcessesV1(ctx context.Context, websiteUid WebsiteUid, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAgencyHostingListWebsiteProcessesV1Request(c.Server, websiteUid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgencyHostingSetWebsiteRemoteAccessModeV1WithBody Set website remote access mode
+//
+// Sets how the Agency Plan website can be reached remotely: `off` closes SSH and SFTP,
+// `sftp_only` allows file transfer only, and `ssh_and_sftp` allows shell and file transfer.
+// Use `off` to close remote access once a deployment is done.
+//
+// The current mode is `remote_access.mode` of `List Agency Plan websites`, so you can find
+// websites left open and close them one by one. Setting the mode a website already has
+// succeeds. Confirm with the user before turning access off, because their own SSH and SFTP
+// connections stop working too. The SSH password setting is kept, so turning remote access
+// back on restores it.
+//
+// Returns 403 when the website is suspended or locked.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/agency-hosting/v1/websites/{website_uid}/remote-access/mode (the `AgencyHostingSetWebsiteRemoteAccessModeV1` operationId).
+func (c *Client) AgencyHostingSetWebsiteRemoteAccessModeV1WithBody(ctx context.Context, websiteUid WebsiteUid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgencyHostingSetWebsiteRemoteAccessModeV1RequestWithBody(c.Server, websiteUid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgencyHostingSetWebsiteRemoteAccessModeV1 Set website remote access mode
+//
+// Sets how the Agency Plan website can be reached remotely: `off` closes SSH and SFTP,
+// `sftp_only` allows file transfer only, and `ssh_and_sftp` allows shell and file transfer.
+// Use `off` to close remote access once a deployment is done.
+//
+// The current mode is `remote_access.mode` of `List Agency Plan websites`, so you can find
+// websites left open and close them one by one. Setting the mode a website already has
+// succeeds. Confirm with the user before turning access off, because their own SSH and SFTP
+// connections stop working too. The SSH password setting is kept, so turning remote access
+// back on restores it.
+//
+// Returns 403 when the website is suspended or locked.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/agency-hosting/v1/websites/{website_uid}/remote-access/mode (the `AgencyHostingSetWebsiteRemoteAccessModeV1` operationId).
+func (c *Client) AgencyHostingSetWebsiteRemoteAccessModeV1(ctx context.Context, websiteUid WebsiteUid, body AgencyHostingSetWebsiteRemoteAccessModeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgencyHostingSetWebsiteRemoteAccessModeV1Request(c.Server, websiteUid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgencyHostingListWebsiteSSHKeysV1 List website SSH keys
+//
+// Lists the SSH public keys that can connect to the Agency Plan website over SSH and SFTP,
+// with the name, SHA256 fingerprint and `uuid` each key is deleted by. The public key itself
+// is never returned.
+//
+// Connecting with a key also needs remote access to be on: `remote_access.mode` of
+// `List Agency Plan websites` must not be `off`.
+//
+// Corresponds with GET /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys (the `AgencyHostingListWebsiteSSHKeysV1` operationId).
+func (c *Client) AgencyHostingListWebsiteSSHKeysV1(ctx context.Context, websiteUid WebsiteUid, params *AgencyHostingListWebsiteSSHKeysV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgencyHostingListWebsiteSSHKeysV1Request(c.Server, websiteUid, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgencyHostingAddWebsiteSSHKeyV1WithBody Add website SSH key
+//
+// Authorizes an SSH public key to connect to the Agency Plan website over SSH and SFTP without
+// a password, and returns the stored key. Confirm with the user before calling it, because
+// whoever holds the matching private key gets shell access to the website and its files.
+//
+// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+// are accepted. Connecting with the key also needs remote access to be on: check
+// `remote_access.mode` of `List Agency Plan websites`.
+//
+// Returns 422 when the key is not a valid or strong enough public key, when the website
+// already has the same key or a key with the same name, or already has 10 keys. Returns 403
+// when the website is suspended or locked.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys (the `AgencyHostingAddWebsiteSSHKeyV1` operationId).
+func (c *Client) AgencyHostingAddWebsiteSSHKeyV1WithBody(ctx context.Context, websiteUid WebsiteUid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgencyHostingAddWebsiteSSHKeyV1RequestWithBody(c.Server, websiteUid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgencyHostingAddWebsiteSSHKeyV1 Add website SSH key
+//
+// Authorizes an SSH public key to connect to the Agency Plan website over SSH and SFTP without
+// a password, and returns the stored key. Confirm with the user before calling it, because
+// whoever holds the matching private key gets shell access to the website and its files.
+//
+// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+// are accepted. Connecting with the key also needs remote access to be on: check
+// `remote_access.mode` of `List Agency Plan websites`.
+//
+// Returns 422 when the key is not a valid or strong enough public key, when the website
+// already has the same key or a key with the same name, or already has 10 keys. Returns 403
+// when the website is suspended or locked.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys (the `AgencyHostingAddWebsiteSSHKeyV1` operationId).
+func (c *Client) AgencyHostingAddWebsiteSSHKeyV1(ctx context.Context, websiteUid WebsiteUid, body AgencyHostingAddWebsiteSSHKeyV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgencyHostingAddWebsiteSSHKeyV1Request(c.Server, websiteUid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgencyHostingDeleteWebsiteSSHKeyV1 Delete website SSH key
+//
+// Removes an SSH public key from the Agency Plan website, so it can no longer connect over SSH
+// and SFTP. The website's other keys keep working. Confirm with the user before calling it,
+// because anyone using that key, including the user, loses access with it.
+//
+// Identify the key by its `uuid` from `List website SSH keys`. When the website has no key
+// with that `uuid` the call succeeds and changes nothing.
+//
+// Returns 403 when the website is suspended or locked.
+//
+// Corresponds with DELETE /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys/{key_uuid} (the `AgencyHostingDeleteWebsiteSSHKeyV1` operationId).
+func (c *Client) AgencyHostingDeleteWebsiteSSHKeyV1(ctx context.Context, websiteUid WebsiteUid, keyUuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgencyHostingDeleteWebsiteSSHKeyV1Request(c.Server, websiteUid, keyUuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgencyHostingDisableWebsiteSSHPasswordV1 Disable website SSH password
+//
+// Turns off SSH and SFTP password login for the Agency Plan website, so only its SSH keys can
+// connect. Remote access mode is not changed. Confirm with the user before calling it, because
+// anyone connecting with the password, including the user, loses access that way.
+//
+// Whether password login is on is `remote_access.ssh.is_password_enabled` of `List Agency Plan websites`.
+//
+// Returns 403 when the website is suspended or locked.
+//
+// Corresponds with PATCH /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/disable (the `AgencyHostingDisableWebsiteSSHPasswordV1` operationId).
+func (c *Client) AgencyHostingDisableWebsiteSSHPasswordV1(ctx context.Context, websiteUid WebsiteUid, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgencyHostingDisableWebsiteSSHPasswordV1Request(c.Server, websiteUid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgencyHostingEnableWebsiteSSHPasswordV1WithBody Enable website SSH password
+//
+// Turns on SSH and SFTP password login for the Agency Plan website and sets the password.
+// SSH keys keep working alongside it. Confirm with the user before calling it: prefer SSH
+// keys, and ask the user to type the password rather than making one up.
+//
+// Whether password login is on is `remote_access.ssh.is_password_enabled` of `List Agency Plan websites`.
+//
+// Returns 422 when the password is too weak or remote access mode is `off`. Returns 403 when
+// the website is suspended or locked.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/enable (the `AgencyHostingEnableWebsiteSSHPasswordV1` operationId).
+func (c *Client) AgencyHostingEnableWebsiteSSHPasswordV1WithBody(ctx context.Context, websiteUid WebsiteUid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgencyHostingEnableWebsiteSSHPasswordV1RequestWithBody(c.Server, websiteUid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgencyHostingEnableWebsiteSSHPasswordV1 Enable website SSH password
+//
+// Turns on SSH and SFTP password login for the Agency Plan website and sets the password.
+// SSH keys keep working alongside it. Confirm with the user before calling it: prefer SSH
+// keys, and ask the user to type the password rather than making one up.
+//
+// Whether password login is on is `remote_access.ssh.is_password_enabled` of `List Agency Plan websites`.
+//
+// Returns 422 when the password is too weak or remote access mode is `off`. Returns 403 when
+// the website is suspended or locked.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/enable (the `AgencyHostingEnableWebsiteSSHPasswordV1` operationId).
+func (c *Client) AgencyHostingEnableWebsiteSSHPasswordV1(ctx context.Context, websiteUid WebsiteUid, body AgencyHostingEnableWebsiteSSHPasswordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgencyHostingEnableWebsiteSSHPasswordV1Request(c.Server, websiteUid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -64824,6 +65311,295 @@ func NewAgencyHostingListWebsiteProcessesV1Request(server string, websiteUid Web
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewAgencyHostingSetWebsiteRemoteAccessModeV1Request calls the generic AgencyHostingSetWebsiteRemoteAccessModeV1 builder with application/json body
+func NewAgencyHostingSetWebsiteRemoteAccessModeV1Request(server string, websiteUid WebsiteUid, body AgencyHostingSetWebsiteRemoteAccessModeV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAgencyHostingSetWebsiteRemoteAccessModeV1RequestWithBody(server, websiteUid, "application/json", bodyReader)
+}
+
+// NewAgencyHostingSetWebsiteRemoteAccessModeV1RequestWithBody constructs an http.Request for the AgencyHostingSetWebsiteRemoteAccessModeV1 method, with any body, and a specified content type
+func NewAgencyHostingSetWebsiteRemoteAccessModeV1RequestWithBody(server string, websiteUid WebsiteUid, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "website_uid", websiteUid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/agency-hosting/v1/websites/" + pathParam0 + "/remote-access/mode"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAgencyHostingListWebsiteSSHKeysV1Request constructs an http.Request for the AgencyHostingListWebsiteSSHKeysV1 method
+func NewAgencyHostingListWebsiteSSHKeysV1Request(server string, websiteUid WebsiteUid, params *AgencyHostingListWebsiteSSHKeysV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "website_uid", websiteUid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/agency-hosting/v1/websites/" + pathParam0 + "/remote-access/ssh-keys"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "per_page", *params.PerPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAgencyHostingAddWebsiteSSHKeyV1Request calls the generic AgencyHostingAddWebsiteSSHKeyV1 builder with application/json body
+func NewAgencyHostingAddWebsiteSSHKeyV1Request(server string, websiteUid WebsiteUid, body AgencyHostingAddWebsiteSSHKeyV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAgencyHostingAddWebsiteSSHKeyV1RequestWithBody(server, websiteUid, "application/json", bodyReader)
+}
+
+// NewAgencyHostingAddWebsiteSSHKeyV1RequestWithBody constructs an http.Request for the AgencyHostingAddWebsiteSSHKeyV1 method, with any body, and a specified content type
+func NewAgencyHostingAddWebsiteSSHKeyV1RequestWithBody(server string, websiteUid WebsiteUid, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "website_uid", websiteUid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/agency-hosting/v1/websites/" + pathParam0 + "/remote-access/ssh-keys"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAgencyHostingDeleteWebsiteSSHKeyV1Request constructs an http.Request for the AgencyHostingDeleteWebsiteSSHKeyV1 method
+func NewAgencyHostingDeleteWebsiteSSHKeyV1Request(server string, websiteUid WebsiteUid, keyUuid openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "website_uid", websiteUid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "key_uuid", keyUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/agency-hosting/v1/websites/" + pathParam0 + "/remote-access/ssh-keys/" + pathParam1
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAgencyHostingDisableWebsiteSSHPasswordV1Request constructs an http.Request for the AgencyHostingDisableWebsiteSSHPasswordV1 method
+func NewAgencyHostingDisableWebsiteSSHPasswordV1Request(server string, websiteUid WebsiteUid) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "website_uid", websiteUid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/agency-hosting/v1/websites/" + pathParam0 + "/remote-access/ssh-password/disable"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAgencyHostingEnableWebsiteSSHPasswordV1Request calls the generic AgencyHostingEnableWebsiteSSHPasswordV1 builder with application/json body
+func NewAgencyHostingEnableWebsiteSSHPasswordV1Request(server string, websiteUid WebsiteUid, body AgencyHostingEnableWebsiteSSHPasswordV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAgencyHostingEnableWebsiteSSHPasswordV1RequestWithBody(server, websiteUid, "application/json", bodyReader)
+}
+
+// NewAgencyHostingEnableWebsiteSSHPasswordV1RequestWithBody constructs an http.Request for the AgencyHostingEnableWebsiteSSHPasswordV1 method, with any body, and a specified content type
+func NewAgencyHostingEnableWebsiteSSHPasswordV1RequestWithBody(server string, websiteUid WebsiteUid, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "website_uid", websiteUid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/agency-hosting/v1/websites/" + pathParam0 + "/remote-access/ssh-password/enable"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -92726,6 +93502,161 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/agency-hosting/v1/websites/{website_uid}/processes (the `AgencyHostingListWebsiteProcessesV1` operationId).
 	AgencyHostingListWebsiteProcessesV1WithResponse(ctx context.Context, websiteUid WebsiteUid, reqEditors ...RequestEditorFn) (*AgencyHostingListWebsiteProcessesV1Response, error)
 
+	// AgencyHostingSetWebsiteRemoteAccessModeV1WithBodyWithResponse Set website remote access mode
+	//
+	// Sets how the Agency Plan website can be reached remotely: `off` closes SSH and SFTP,
+	// `sftp_only` allows file transfer only, and `ssh_and_sftp` allows shell and file transfer.
+	// Use `off` to close remote access once a deployment is done.
+	//
+	// The current mode is `remote_access.mode` of `List Agency Plan websites`, so you can find
+	// websites left open and close them one by one. Setting the mode a website already has
+	// succeeds. Confirm with the user before turning access off, because their own SSH and SFTP
+	// connections stop working too. The SSH password setting is kept, so turning remote access
+	// back on restores it.
+	//
+	// Returns 403 when the website is suspended or locked.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/agency-hosting/v1/websites/{website_uid}/remote-access/mode (the `AgencyHostingSetWebsiteRemoteAccessModeV1` operationId).
+	AgencyHostingSetWebsiteRemoteAccessModeV1WithBodyWithResponse(ctx context.Context, websiteUid WebsiteUid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AgencyHostingSetWebsiteRemoteAccessModeV1Response, error)
+
+	// AgencyHostingSetWebsiteRemoteAccessModeV1WithResponse Set website remote access mode
+	//
+	// Sets how the Agency Plan website can be reached remotely: `off` closes SSH and SFTP,
+	// `sftp_only` allows file transfer only, and `ssh_and_sftp` allows shell and file transfer.
+	// Use `off` to close remote access once a deployment is done.
+	//
+	// The current mode is `remote_access.mode` of `List Agency Plan websites`, so you can find
+	// websites left open and close them one by one. Setting the mode a website already has
+	// succeeds. Confirm with the user before turning access off, because their own SSH and SFTP
+	// connections stop working too. The SSH password setting is kept, so turning remote access
+	// back on restores it.
+	//
+	// Returns 403 when the website is suspended or locked.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/agency-hosting/v1/websites/{website_uid}/remote-access/mode (the `AgencyHostingSetWebsiteRemoteAccessModeV1` operationId).
+	AgencyHostingSetWebsiteRemoteAccessModeV1WithResponse(ctx context.Context, websiteUid WebsiteUid, body AgencyHostingSetWebsiteRemoteAccessModeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AgencyHostingSetWebsiteRemoteAccessModeV1Response, error)
+
+	// AgencyHostingListWebsiteSSHKeysV1WithResponse List website SSH keys
+	//
+	// Lists the SSH public keys that can connect to the Agency Plan website over SSH and SFTP,
+	// with the name, SHA256 fingerprint and `uuid` each key is deleted by. The public key itself
+	// is never returned.
+	//
+	// Connecting with a key also needs remote access to be on: `remote_access.mode` of
+	// `List Agency Plan websites` must not be `off`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys (the `AgencyHostingListWebsiteSSHKeysV1` operationId).
+	AgencyHostingListWebsiteSSHKeysV1WithResponse(ctx context.Context, websiteUid WebsiteUid, params *AgencyHostingListWebsiteSSHKeysV1Params, reqEditors ...RequestEditorFn) (*AgencyHostingListWebsiteSSHKeysV1Response, error)
+
+	// AgencyHostingAddWebsiteSSHKeyV1WithBodyWithResponse Add website SSH key
+	//
+	// Authorizes an SSH public key to connect to the Agency Plan website over SSH and SFTP without
+	// a password, and returns the stored key. Confirm with the user before calling it, because
+	// whoever holds the matching private key gets shell access to the website and its files.
+	//
+	// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+	// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+	// are accepted. Connecting with the key also needs remote access to be on: check
+	// `remote_access.mode` of `List Agency Plan websites`.
+	//
+	// Returns 422 when the key is not a valid or strong enough public key, when the website
+	// already has the same key or a key with the same name, or already has 10 keys. Returns 403
+	// when the website is suspended or locked.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys (the `AgencyHostingAddWebsiteSSHKeyV1` operationId).
+	AgencyHostingAddWebsiteSSHKeyV1WithBodyWithResponse(ctx context.Context, websiteUid WebsiteUid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AgencyHostingAddWebsiteSSHKeyV1Response, error)
+
+	// AgencyHostingAddWebsiteSSHKeyV1WithResponse Add website SSH key
+	//
+	// Authorizes an SSH public key to connect to the Agency Plan website over SSH and SFTP without
+	// a password, and returns the stored key. Confirm with the user before calling it, because
+	// whoever holds the matching private key gets shell access to the website and its files.
+	//
+	// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+	// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+	// are accepted. Connecting with the key also needs remote access to be on: check
+	// `remote_access.mode` of `List Agency Plan websites`.
+	//
+	// Returns 422 when the key is not a valid or strong enough public key, when the website
+	// already has the same key or a key with the same name, or already has 10 keys. Returns 403
+	// when the website is suspended or locked.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys (the `AgencyHostingAddWebsiteSSHKeyV1` operationId).
+	AgencyHostingAddWebsiteSSHKeyV1WithResponse(ctx context.Context, websiteUid WebsiteUid, body AgencyHostingAddWebsiteSSHKeyV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AgencyHostingAddWebsiteSSHKeyV1Response, error)
+
+	// AgencyHostingDeleteWebsiteSSHKeyV1WithResponse Delete website SSH key
+	//
+	// Removes an SSH public key from the Agency Plan website, so it can no longer connect over SSH
+	// and SFTP. The website's other keys keep working. Confirm with the user before calling it,
+	// because anyone using that key, including the user, loses access with it.
+	//
+	// Identify the key by its `uuid` from `List website SSH keys`. When the website has no key
+	// with that `uuid` the call succeeds and changes nothing.
+	//
+	// Returns 403 when the website is suspended or locked.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys/{key_uuid} (the `AgencyHostingDeleteWebsiteSSHKeyV1` operationId).
+	AgencyHostingDeleteWebsiteSSHKeyV1WithResponse(ctx context.Context, websiteUid WebsiteUid, keyUuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*AgencyHostingDeleteWebsiteSSHKeyV1Response, error)
+
+	// AgencyHostingDisableWebsiteSSHPasswordV1WithResponse Disable website SSH password
+	//
+	// Turns off SSH and SFTP password login for the Agency Plan website, so only its SSH keys can
+	// connect. Remote access mode is not changed. Confirm with the user before calling it, because
+	// anyone connecting with the password, including the user, loses access that way.
+	//
+	// Whether password login is on is `remote_access.ssh.is_password_enabled` of `List Agency Plan websites`.
+	//
+	// Returns 403 when the website is suspended or locked.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/disable (the `AgencyHostingDisableWebsiteSSHPasswordV1` operationId).
+	AgencyHostingDisableWebsiteSSHPasswordV1WithResponse(ctx context.Context, websiteUid WebsiteUid, reqEditors ...RequestEditorFn) (*AgencyHostingDisableWebsiteSSHPasswordV1Response, error)
+
+	// AgencyHostingEnableWebsiteSSHPasswordV1WithBodyWithResponse Enable website SSH password
+	//
+	// Turns on SSH and SFTP password login for the Agency Plan website and sets the password.
+	// SSH keys keep working alongside it. Confirm with the user before calling it: prefer SSH
+	// keys, and ask the user to type the password rather than making one up.
+	//
+	// Whether password login is on is `remote_access.ssh.is_password_enabled` of `List Agency Plan websites`.
+	//
+	// Returns 422 when the password is too weak or remote access mode is `off`. Returns 403 when
+	// the website is suspended or locked.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/enable (the `AgencyHostingEnableWebsiteSSHPasswordV1` operationId).
+	AgencyHostingEnableWebsiteSSHPasswordV1WithBodyWithResponse(ctx context.Context, websiteUid WebsiteUid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AgencyHostingEnableWebsiteSSHPasswordV1Response, error)
+
+	// AgencyHostingEnableWebsiteSSHPasswordV1WithResponse Enable website SSH password
+	//
+	// Turns on SSH and SFTP password login for the Agency Plan website and sets the password.
+	// SSH keys keep working alongside it. Confirm with the user before calling it: prefer SSH
+	// keys, and ask the user to type the password rather than making one up.
+	//
+	// Whether password login is on is `remote_access.ssh.is_password_enabled` of `List Agency Plan websites`.
+	//
+	// Returns 422 when the password is too weak or remote access mode is `off`. Returns 403 when
+	// the website is suspended or locked.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/enable (the `AgencyHostingEnableWebsiteSSHPasswordV1` operationId).
+	AgencyHostingEnableWebsiteSSHPasswordV1WithResponse(ctx context.Context, websiteUid WebsiteUid, body AgencyHostingEnableWebsiteSSHPasswordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AgencyHostingEnableWebsiteSSHPasswordV1Response, error)
+
 	// AgencyHostingGetWordPressSettingsV1WithResponse Get WordPress settings
 	//
 	// Returns the current WordPress settings for an Agency Plan website: installed core version,
@@ -107374,6 +108305,372 @@ func (r AgencyHostingListWebsiteProcessesV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AgencyHostingListWebsiteProcessesV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AgencyHostingSetWebsiteRemoteAccessModeV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AgencyHostingSetWebsiteRemoteAccessModeV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AgencyHostingSetWebsiteRemoteAccessModeV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AgencyHostingSetWebsiteRemoteAccessModeV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AgencyHostingSetWebsiteRemoteAccessModeV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AgencyHostingSetWebsiteRemoteAccessModeV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AgencyHostingSetWebsiteRemoteAccessModeV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AgencyHostingSetWebsiteRemoteAccessModeV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AgencyHostingSetWebsiteRemoteAccessModeV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AgencyHostingListWebsiteSSHKeysV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Data Array of [`AgencyHosting.V1.Websites.RemoteAccess.SshKeyResource`](#model/agencyhostingv1websitesremoteaccesssshkeyresource)
+		Data *AgencyHostingV1WebsitesRemoteAccessSshKeyCollection `json:"data,omitempty"`
+		Meta *CommonSchemaPaginationMetaSchema                    `json:"meta,omitempty"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AgencyHostingListWebsiteSSHKeysV1Response) GetJSON200() *struct {
+	// Data Array of [`AgencyHosting.V1.Websites.RemoteAccess.SshKeyResource`](#model/agencyhostingv1websitesremoteaccesssshkeyresource)
+	Data *AgencyHostingV1WebsitesRemoteAccessSshKeyCollection `json:"data,omitempty"`
+	Meta *CommonSchemaPaginationMetaSchema                    `json:"meta,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AgencyHostingListWebsiteSSHKeysV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AgencyHostingListWebsiteSSHKeysV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AgencyHostingListWebsiteSSHKeysV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AgencyHostingListWebsiteSSHKeysV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AgencyHostingListWebsiteSSHKeysV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AgencyHostingListWebsiteSSHKeysV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AgencyHostingAddWebsiteSSHKeyV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgencyHostingV1WebsitesRemoteAccessSshKeyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AgencyHostingAddWebsiteSSHKeyV1Response) GetJSON200() *AgencyHostingV1WebsitesRemoteAccessSshKeyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AgencyHostingAddWebsiteSSHKeyV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AgencyHostingAddWebsiteSSHKeyV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AgencyHostingAddWebsiteSSHKeyV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AgencyHostingAddWebsiteSSHKeyV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AgencyHostingAddWebsiteSSHKeyV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AgencyHostingAddWebsiteSSHKeyV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AgencyHostingAddWebsiteSSHKeyV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AgencyHostingDeleteWebsiteSSHKeyV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AgencyHostingDeleteWebsiteSSHKeyV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AgencyHostingDeleteWebsiteSSHKeyV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AgencyHostingDeleteWebsiteSSHKeyV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AgencyHostingDeleteWebsiteSSHKeyV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AgencyHostingDeleteWebsiteSSHKeyV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AgencyHostingDeleteWebsiteSSHKeyV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AgencyHostingDeleteWebsiteSSHKeyV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AgencyHostingDeleteWebsiteSSHKeyV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AgencyHostingDisableWebsiteSSHPasswordV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AgencyHostingDisableWebsiteSSHPasswordV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AgencyHostingDisableWebsiteSSHPasswordV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AgencyHostingDisableWebsiteSSHPasswordV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AgencyHostingDisableWebsiteSSHPasswordV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AgencyHostingDisableWebsiteSSHPasswordV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AgencyHostingDisableWebsiteSSHPasswordV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AgencyHostingDisableWebsiteSSHPasswordV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AgencyHostingEnableWebsiteSSHPasswordV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AgencyHostingEnableWebsiteSSHPasswordV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AgencyHostingEnableWebsiteSSHPasswordV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AgencyHostingEnableWebsiteSSHPasswordV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AgencyHostingEnableWebsiteSSHPasswordV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AgencyHostingEnableWebsiteSSHPasswordV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AgencyHostingEnableWebsiteSSHPasswordV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AgencyHostingEnableWebsiteSSHPasswordV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AgencyHostingEnableWebsiteSSHPasswordV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -144666,6 +145963,215 @@ func (c *ClientWithResponses) AgencyHostingListWebsiteProcessesV1WithResponse(ct
 	return ParseAgencyHostingListWebsiteProcessesV1Response(rsp)
 }
 
+// AgencyHostingSetWebsiteRemoteAccessModeV1WithBodyWithResponse Set website remote access mode
+//
+// Sets how the Agency Plan website can be reached remotely: `off` closes SSH and SFTP,
+// `sftp_only` allows file transfer only, and `ssh_and_sftp` allows shell and file transfer.
+// Use `off` to close remote access once a deployment is done.
+//
+// The current mode is `remote_access.mode` of `List Agency Plan websites`, so you can find
+// websites left open and close them one by one. Setting the mode a website already has
+// succeeds. Confirm with the user before turning access off, because their own SSH and SFTP
+// connections stop working too. The SSH password setting is kept, so turning remote access
+// back on restores it.
+//
+// Returns 403 when the website is suspended or locked.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/agency-hosting/v1/websites/{website_uid}/remote-access/mode (the `AgencyHostingSetWebsiteRemoteAccessModeV1` operationId).
+func (c *ClientWithResponses) AgencyHostingSetWebsiteRemoteAccessModeV1WithBodyWithResponse(ctx context.Context, websiteUid WebsiteUid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AgencyHostingSetWebsiteRemoteAccessModeV1Response, error) {
+	rsp, err := c.AgencyHostingSetWebsiteRemoteAccessModeV1WithBody(ctx, websiteUid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgencyHostingSetWebsiteRemoteAccessModeV1Response(rsp)
+}
+
+// AgencyHostingSetWebsiteRemoteAccessModeV1WithResponse Set website remote access mode
+//
+// Sets how the Agency Plan website can be reached remotely: `off` closes SSH and SFTP,
+// `sftp_only` allows file transfer only, and `ssh_and_sftp` allows shell and file transfer.
+// Use `off` to close remote access once a deployment is done.
+//
+// The current mode is `remote_access.mode` of `List Agency Plan websites`, so you can find
+// websites left open and close them one by one. Setting the mode a website already has
+// succeeds. Confirm with the user before turning access off, because their own SSH and SFTP
+// connections stop working too. The SSH password setting is kept, so turning remote access
+// back on restores it.
+//
+// Returns 403 when the website is suspended or locked.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/agency-hosting/v1/websites/{website_uid}/remote-access/mode (the `AgencyHostingSetWebsiteRemoteAccessModeV1` operationId).
+func (c *ClientWithResponses) AgencyHostingSetWebsiteRemoteAccessModeV1WithResponse(ctx context.Context, websiteUid WebsiteUid, body AgencyHostingSetWebsiteRemoteAccessModeV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AgencyHostingSetWebsiteRemoteAccessModeV1Response, error) {
+	rsp, err := c.AgencyHostingSetWebsiteRemoteAccessModeV1(ctx, websiteUid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgencyHostingSetWebsiteRemoteAccessModeV1Response(rsp)
+}
+
+// AgencyHostingListWebsiteSSHKeysV1WithResponse List website SSH keys
+//
+// Lists the SSH public keys that can connect to the Agency Plan website over SSH and SFTP,
+// with the name, SHA256 fingerprint and `uuid` each key is deleted by. The public key itself
+// is never returned.
+//
+// Connecting with a key also needs remote access to be on: `remote_access.mode` of
+// `List Agency Plan websites` must not be `off`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys (the `AgencyHostingListWebsiteSSHKeysV1` operationId).
+func (c *ClientWithResponses) AgencyHostingListWebsiteSSHKeysV1WithResponse(ctx context.Context, websiteUid WebsiteUid, params *AgencyHostingListWebsiteSSHKeysV1Params, reqEditors ...RequestEditorFn) (*AgencyHostingListWebsiteSSHKeysV1Response, error) {
+	rsp, err := c.AgencyHostingListWebsiteSSHKeysV1(ctx, websiteUid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgencyHostingListWebsiteSSHKeysV1Response(rsp)
+}
+
+// AgencyHostingAddWebsiteSSHKeyV1WithBodyWithResponse Add website SSH key
+//
+// Authorizes an SSH public key to connect to the Agency Plan website over SSH and SFTP without
+// a password, and returns the stored key. Confirm with the user before calling it, because
+// whoever holds the matching private key gets shell access to the website and its files.
+//
+// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+// are accepted. Connecting with the key also needs remote access to be on: check
+// `remote_access.mode` of `List Agency Plan websites`.
+//
+// Returns 422 when the key is not a valid or strong enough public key, when the website
+// already has the same key or a key with the same name, or already has 10 keys. Returns 403
+// when the website is suspended or locked.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys (the `AgencyHostingAddWebsiteSSHKeyV1` operationId).
+func (c *ClientWithResponses) AgencyHostingAddWebsiteSSHKeyV1WithBodyWithResponse(ctx context.Context, websiteUid WebsiteUid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AgencyHostingAddWebsiteSSHKeyV1Response, error) {
+	rsp, err := c.AgencyHostingAddWebsiteSSHKeyV1WithBody(ctx, websiteUid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgencyHostingAddWebsiteSSHKeyV1Response(rsp)
+}
+
+// AgencyHostingAddWebsiteSSHKeyV1WithResponse Add website SSH key
+//
+// Authorizes an SSH public key to connect to the Agency Plan website over SSH and SFTP without
+// a password, and returns the stored key. Confirm with the user before calling it, because
+// whoever holds the matching private key gets shell access to the website and its files.
+//
+// Send only the public key (one line, as in a `.pub` file). Never ask the user for, send or
+// show a private key. Only ssh-ed25519, ecdsa-sha2-nistp256 and ssh-rsa of at least 3072 bits
+// are accepted. Connecting with the key also needs remote access to be on: check
+// `remote_access.mode` of `List Agency Plan websites`.
+//
+// Returns 422 when the key is not a valid or strong enough public key, when the website
+// already has the same key or a key with the same name, or already has 10 keys. Returns 403
+// when the website is suspended or locked.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys (the `AgencyHostingAddWebsiteSSHKeyV1` operationId).
+func (c *ClientWithResponses) AgencyHostingAddWebsiteSSHKeyV1WithResponse(ctx context.Context, websiteUid WebsiteUid, body AgencyHostingAddWebsiteSSHKeyV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AgencyHostingAddWebsiteSSHKeyV1Response, error) {
+	rsp, err := c.AgencyHostingAddWebsiteSSHKeyV1(ctx, websiteUid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgencyHostingAddWebsiteSSHKeyV1Response(rsp)
+}
+
+// AgencyHostingDeleteWebsiteSSHKeyV1WithResponse Delete website SSH key
+//
+// Removes an SSH public key from the Agency Plan website, so it can no longer connect over SSH
+// and SFTP. The website's other keys keep working. Confirm with the user before calling it,
+// because anyone using that key, including the user, loses access with it.
+//
+// Identify the key by its `uuid` from `List website SSH keys`. When the website has no key
+// with that `uuid` the call succeeds and changes nothing.
+//
+// Returns 403 when the website is suspended or locked.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys/{key_uuid} (the `AgencyHostingDeleteWebsiteSSHKeyV1` operationId).
+func (c *ClientWithResponses) AgencyHostingDeleteWebsiteSSHKeyV1WithResponse(ctx context.Context, websiteUid WebsiteUid, keyUuid openapi_types.UUID, reqEditors ...RequestEditorFn) (*AgencyHostingDeleteWebsiteSSHKeyV1Response, error) {
+	rsp, err := c.AgencyHostingDeleteWebsiteSSHKeyV1(ctx, websiteUid, keyUuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgencyHostingDeleteWebsiteSSHKeyV1Response(rsp)
+}
+
+// AgencyHostingDisableWebsiteSSHPasswordV1WithResponse Disable website SSH password
+//
+// Turns off SSH and SFTP password login for the Agency Plan website, so only its SSH keys can
+// connect. Remote access mode is not changed. Confirm with the user before calling it, because
+// anyone connecting with the password, including the user, loses access that way.
+//
+// Whether password login is on is `remote_access.ssh.is_password_enabled` of `List Agency Plan websites`.
+//
+// Returns 403 when the website is suspended or locked.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/disable (the `AgencyHostingDisableWebsiteSSHPasswordV1` operationId).
+func (c *ClientWithResponses) AgencyHostingDisableWebsiteSSHPasswordV1WithResponse(ctx context.Context, websiteUid WebsiteUid, reqEditors ...RequestEditorFn) (*AgencyHostingDisableWebsiteSSHPasswordV1Response, error) {
+	rsp, err := c.AgencyHostingDisableWebsiteSSHPasswordV1(ctx, websiteUid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgencyHostingDisableWebsiteSSHPasswordV1Response(rsp)
+}
+
+// AgencyHostingEnableWebsiteSSHPasswordV1WithBodyWithResponse Enable website SSH password
+//
+// Turns on SSH and SFTP password login for the Agency Plan website and sets the password.
+// SSH keys keep working alongside it. Confirm with the user before calling it: prefer SSH
+// keys, and ask the user to type the password rather than making one up.
+//
+// Whether password login is on is `remote_access.ssh.is_password_enabled` of `List Agency Plan websites`.
+//
+// Returns 422 when the password is too weak or remote access mode is `off`. Returns 403 when
+// the website is suspended or locked.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/enable (the `AgencyHostingEnableWebsiteSSHPasswordV1` operationId).
+func (c *ClientWithResponses) AgencyHostingEnableWebsiteSSHPasswordV1WithBodyWithResponse(ctx context.Context, websiteUid WebsiteUid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AgencyHostingEnableWebsiteSSHPasswordV1Response, error) {
+	rsp, err := c.AgencyHostingEnableWebsiteSSHPasswordV1WithBody(ctx, websiteUid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgencyHostingEnableWebsiteSSHPasswordV1Response(rsp)
+}
+
+// AgencyHostingEnableWebsiteSSHPasswordV1WithResponse Enable website SSH password
+//
+// Turns on SSH and SFTP password login for the Agency Plan website and sets the password.
+// SSH keys keep working alongside it. Confirm with the user before calling it: prefer SSH
+// keys, and ask the user to type the password rather than making one up.
+//
+// Whether password login is on is `remote_access.ssh.is_password_enabled` of `List Agency Plan websites`.
+//
+// Returns 422 when the password is too weak or remote access mode is `off`. Returns 403 when
+// the website is suspended or locked.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/enable (the `AgencyHostingEnableWebsiteSSHPasswordV1` operationId).
+func (c *ClientWithResponses) AgencyHostingEnableWebsiteSSHPasswordV1WithResponse(ctx context.Context, websiteUid WebsiteUid, body AgencyHostingEnableWebsiteSSHPasswordV1JSONRequestBody, reqEditors ...RequestEditorFn) (*AgencyHostingEnableWebsiteSSHPasswordV1Response, error) {
+	rsp, err := c.AgencyHostingEnableWebsiteSSHPasswordV1(ctx, websiteUid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgencyHostingEnableWebsiteSSHPasswordV1Response(rsp)
+}
+
 // AgencyHostingGetWordPressSettingsV1WithResponse Get WordPress settings
 //
 // Returns the current WordPress settings for an Agency Plan website: installed core version,
@@ -163448,6 +164954,278 @@ func ParseAgencyHostingListWebsiteProcessesV1Response(rsp *http.Response) (*Agen
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAgencyHostingSetWebsiteRemoteAccessModeV1Response parses an HTTP response from a AgencyHostingSetWebsiteRemoteAccessModeV1WithResponse call
+func ParseAgencyHostingSetWebsiteRemoteAccessModeV1Response(rsp *http.Response) (*AgencyHostingSetWebsiteRemoteAccessModeV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AgencyHostingSetWebsiteRemoteAccessModeV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAgencyHostingListWebsiteSSHKeysV1Response parses an HTTP response from a AgencyHostingListWebsiteSSHKeysV1WithResponse call
+func ParseAgencyHostingListWebsiteSSHKeysV1Response(rsp *http.Response) (*AgencyHostingListWebsiteSSHKeysV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AgencyHostingListWebsiteSSHKeysV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Data Array of [`AgencyHosting.V1.Websites.RemoteAccess.SshKeyResource`](#model/agencyhostingv1websitesremoteaccesssshkeyresource)
+			Data *AgencyHostingV1WebsitesRemoteAccessSshKeyCollection `json:"data,omitempty"`
+			Meta *CommonSchemaPaginationMetaSchema                    `json:"meta,omitempty"`
+		}
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAgencyHostingAddWebsiteSSHKeyV1Response parses an HTTP response from a AgencyHostingAddWebsiteSSHKeyV1WithResponse call
+func ParseAgencyHostingAddWebsiteSSHKeyV1Response(rsp *http.Response) (*AgencyHostingAddWebsiteSSHKeyV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AgencyHostingAddWebsiteSSHKeyV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgencyHostingV1WebsitesRemoteAccessSshKeyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAgencyHostingDeleteWebsiteSSHKeyV1Response parses an HTTP response from a AgencyHostingDeleteWebsiteSSHKeyV1WithResponse call
+func ParseAgencyHostingDeleteWebsiteSSHKeyV1Response(rsp *http.Response) (*AgencyHostingDeleteWebsiteSSHKeyV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AgencyHostingDeleteWebsiteSSHKeyV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAgencyHostingDisableWebsiteSSHPasswordV1Response parses an HTTP response from a AgencyHostingDisableWebsiteSSHPasswordV1WithResponse call
+func ParseAgencyHostingDisableWebsiteSSHPasswordV1Response(rsp *http.Response) (*AgencyHostingDisableWebsiteSSHPasswordV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AgencyHostingDisableWebsiteSSHPasswordV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAgencyHostingEnableWebsiteSSHPasswordV1Response parses an HTTP response from a AgencyHostingEnableWebsiteSSHPasswordV1WithResponse call
+func ParseAgencyHostingEnableWebsiteSSHPasswordV1Response(rsp *http.Response) (*AgencyHostingEnableWebsiteSSHPasswordV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AgencyHostingEnableWebsiteSSHPasswordV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

@@ -459,6 +459,11 @@
     "method": "POST",
     "path": "/api/vps/v1/virtual-machines/{virtualMachineId}/docker/{projectName}/update"
   },
+  "agency-hosting_addWebsiteSSHKeyV1": {
+    "command": "hostinger agency-hosting ssh add-website-key",
+    "method": "POST",
+    "path": "/api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys"
+  },
   "agency-hosting_buildWebsiteNodeJSAssetsV1": {
     "command": "hostinger agency-hosting websites build-nodejs-assets",
     "method": "POST",
@@ -514,10 +519,25 @@
     "method": "DELETE",
     "path": "/api/agency-hosting/v1/websites/{website_uid}/databases/{database_name}"
   },
+  "agency-hosting_deleteWebsiteSSHKeyV1": {
+    "command": "hostinger agency-hosting ssh delete-website-key",
+    "method": "DELETE",
+    "path": "/api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys/{key_uuid}"
+  },
   "agency-hosting_deleteWebsiteV1": {
     "command": "hostinger agency-hosting websites delete",
     "method": "DELETE",
     "path": "/api/agency-hosting/v1/websites/{website_uid}"
+  },
+  "agency-hosting_disableWebsiteSSHPasswordV1": {
+    "command": "hostinger agency-hosting ssh disable-website-password",
+    "method": "PATCH",
+    "path": "/api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/disable"
+  },
+  "agency-hosting_enableWebsiteSSHPasswordV1": {
+    "command": "hostinger agency-hosting ssh enable-website-password",
+    "method": "PATCH",
+    "path": "/api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/enable"
   },
   "agency-hosting_generateUploadURLV1": {
     "command": "hostinger agency-hosting files generate-upload-url",
@@ -629,6 +649,11 @@
     "method": "GET",
     "path": "/api/agency-hosting/v1/websites/{website_uid}/processes"
   },
+  "agency-hosting_listWebsiteSSHKeysV1": {
+    "command": "hostinger agency-hosting ssh list-website-keys",
+    "method": "GET",
+    "path": "/api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys"
+  },
   "agency-hosting_reinstallWebsiteSSLV1": {
     "command": "hostinger agency-hosting ssl reinstall-website",
     "method": "POST",
@@ -643,6 +668,11 @@
     "command": "hostinger agency-hosting php replace-website-options",
     "method": "PUT",
     "path": "/api/agency-hosting/v1/websites/{website_uid}/php-settings/options"
+  },
+  "agency-hosting_setWebsiteRemoteAccessModeV1": {
+    "command": "hostinger agency-hosting ssh set-website-remote-access",
+    "method": "PUT",
+    "path": "/api/agency-hosting/v1/websites/{website_uid}/remote-access/mode"
   },
   "agency-hosting_uninstallWebsiteSSLV1": {
     "command": "hostinger agency-hosting ssl uninstall-website",
