@@ -23745,7 +23745,7 @@ type ReachV1ProfilesPlanLimitsResource struct {
 // ReachV1ProfilesProfileCollection Array of [`Reach.V1.Profiles.ProfileResource`](#model/reachv1profilesprofileresource)
 type ReachV1ProfilesProfileCollection = []ReachV1ProfilesProfileResource
 
-// ReachV1ProfilesProfileResource defines model for Reach.V1.Profiles.ProfileResource.
+// ReachV1ProfilesProfileResource A Reach plan (subscription) and the profiles it holds. Despite the schema name, each item is a plan.
 type ReachV1ProfilesProfileResource struct {
 	// ExpiresAt Example: 2027-10-21T05:38:23.000000Z
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
@@ -23770,6 +23770,8 @@ type ReachV1ProfilesProfileResource struct {
 		// SubscribersLimit Example: 500
 		SubscribersLimit *int `json:"subscribers_limit,omitempty"`
 	} `json:"limits,omitempty"`
+
+	// Profiles Profiles on this plan, from zero up to `limits.profiles_limit`.
 	Profiles *[]struct {
 		// CreatedAt Example: 2026-01-21T07:35:04.000000Z
 		CreatedAt *time.Time `json:"created_at,omitempty"`
@@ -23792,7 +23794,10 @@ type ReachV1ProfilesProfileResource struct {
 	// ResourceId Example: 44340307
 	ResourceId *int `json:"resource_id,omitempty"`
 
-	// Status Example: active
+	// Status Plan status: `active`, `suspended` or `deleted`. Applies to every profile in `profiles`;
+	// profiles have no status of their own.
+	//
+	// Example: active
 	Status *string `json:"status,omitempty"`
 }
 
@@ -39814,10 +39819,13 @@ type ClientInterface interface {
 
 	// ReachListProfilesV1 List Profiles
 	//
-	// This endpoint returns all profiles available to the client, including their basic information.
+	// This endpoint returns the client's Reach plans (subscriptions), not profiles. Each plan lists its
+	// profiles, from zero up to `limits.profiles_limit`, in its `profiles` array. The plan's `status`
+	// (`active`, `suspended` or `deleted`) applies to every profile in that plan; profiles have no status
+	// of their own. To count profiles, add up the lengths of the `profiles` arrays across all plans.
 	//
-	// Profiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with
-	// the plan's `resource_id`; to rename one, use the rename profile endpoint.
+	// To add a profile to a plan, use the create profile endpoint with the plan's `resource_id`; to
+	// rename one, use the rename profile endpoint.
 	//
 	// Corresponds with GET /api/reach/v1/profiles (the `ReachListProfilesV1` operationId).
 	ReachListProfilesV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -58547,10 +58555,13 @@ func (c *Client) ReachDeleteAContactV1(ctx context.Context, uuid Uuid, reqEditor
 
 // ReachListProfilesV1 List Profiles
 //
-// This endpoint returns all profiles available to the client, including their basic information.
+// This endpoint returns the client's Reach plans (subscriptions), not profiles. Each plan lists its
+// profiles, from zero up to `limits.profiles_limit`, in its `profiles` array. The plan's `status`
+// (`active`, `suspended` or `deleted`) applies to every profile in that plan; profiles have no status
+// of their own. To count profiles, add up the lengths of the `profiles` arrays across all plans.
 //
-// Profiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with
-// the plan's `resource_id`; to rename one, use the rename profile endpoint.
+// To add a profile to a plan, use the create profile endpoint with the plan's `resource_id`; to
+// rename one, use the rename profile endpoint.
 //
 // Corresponds with GET /api/reach/v1/profiles (the `ReachListProfilesV1` operationId).
 func (c *Client) ReachListProfilesV1(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -102379,10 +102390,13 @@ type ClientWithResponsesInterface interface {
 
 	// ReachListProfilesV1WithResponse List Profiles
 	//
-	// This endpoint returns all profiles available to the client, including their basic information.
+	// This endpoint returns the client's Reach plans (subscriptions), not profiles. Each plan lists its
+	// profiles, from zero up to `limits.profiles_limit`, in its `profiles` array. The plan's `status`
+	// (`active`, `suspended` or `deleted`) applies to every profile in that plan; profiles have no status
+	// of their own. To count profiles, add up the lengths of the `profiles` arrays across all plans.
 	//
-	// Profiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with
-	// the plan's `resource_id`; to rename one, use the rename profile endpoint.
+	// To add a profile to a plan, use the create profile endpoint with the plan's `resource_id`; to
+	// rename one, use the rename profile endpoint.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -157886,10 +157900,13 @@ func (c *ClientWithResponses) ReachDeleteAContactV1WithResponse(ctx context.Cont
 
 // ReachListProfilesV1WithResponse List Profiles
 //
-// This endpoint returns all profiles available to the client, including their basic information.
+// This endpoint returns the client's Reach plans (subscriptions), not profiles. Each plan lists its
+// profiles, from zero up to `limits.profiles_limit`, in its `profiles` array. The plan's `status`
+// (`active`, `suspended` or `deleted`) applies to every profile in that plan; profiles have no status
+// of their own. To count profiles, add up the lengths of the `profiles` arrays across all plans.
 //
-// Profiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with
-// the plan's `resource_id`; to rename one, use the rename profile endpoint.
+// To add a profile to a plan, use the create profile endpoint with the plan's `resource_id`; to
+// rename one, use the rename profile endpoint.
 //
 // Returns a wrapper object for the known response body format(s).
 //

@@ -12,7 +12,7 @@ import (
 var ListCmd = &cobra.Command{
 	Use:               "list",
 	Short:             "List Profiles",
-	Long:              "This endpoint returns all profiles available to the client, including their basic information.\n\nProfiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with\nthe plan's `resource_id`; to rename one, use the rename profile endpoint.",
+	Long:              "This endpoint returns the client's Reach plans (subscriptions), not profiles. Each plan lists its\nprofiles, from zero up to `limits.profiles_limit`, in its `profiles` array. The plan's `status`\n(`active`, `suspended` or `deleted`) applies to every profile in that plan; profiles have no status\nof their own. To count profiles, add up the lengths of the `profiles` arrays across all plans.\n\nTo add a profile to a plan, use the create profile endpoint with the plan's `resource_id`; to\nrename one, use the rename profile endpoint.",
 	Example:           "  hostinger reach profiles list",
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {
