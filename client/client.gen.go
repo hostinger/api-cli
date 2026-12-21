@@ -35669,9 +35669,9 @@ type ClientInterface interface {
 	// drive Git auto-deployment builds. A build started through the API uses the values sent in
 	// that request and saves them here only when no settings exist yet.
 	//
-	// Returns 404 until the first build or the first settings update stores them. Use this after
-	// a failed build to check whether the framework or the entry file were detected wrong, then
-	// fix them with the `Update Node.js build settings` endpoint.
+	// Returns 404 until the first build or the first settings update stores them; the error message
+	// says how to create them. Use this after a failed build to check whether the framework or the
+	// entry file were detected wrong, then fix them with the `Update Node.js build settings` endpoint.
 	//
 	// Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/builds/settings (the `HostingGetNodeJsBuildSettingsV1` operationId).
 	HostingGetNodeJsBuildSettingsV1(ctx context.Context, username UsernamePath, domain Domain, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -51755,9 +51755,9 @@ func (c *Client) HostingStartNodeJsBuildV1(ctx context.Context, username Usernam
 // drive Git auto-deployment builds. A build started through the API uses the values sent in
 // that request and saves them here only when no settings exist yet.
 //
-// Returns 404 until the first build or the first settings update stores them. Use this after
-// a failed build to check whether the framework or the entry file were detected wrong, then
-// fix them with the `Update Node.js build settings` endpoint.
+// Returns 404 until the first build or the first settings update stores them; the error message
+// says how to create them. Use this after a failed build to check whether the framework or the
+// entry file were detected wrong, then fix them with the `Update Node.js build settings` endpoint.
 //
 // Corresponds with GET /api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/builds/settings (the `HostingGetNodeJsBuildSettingsV1` operationId).
 func (c *Client) HostingGetNodeJsBuildSettingsV1(ctx context.Context, username UsernamePath, domain Domain, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -98020,9 +98020,9 @@ type ClientWithResponsesInterface interface {
 	// drive Git auto-deployment builds. A build started through the API uses the values sent in
 	// that request and saves them here only when no settings exist yet.
 	//
-	// Returns 404 until the first build or the first settings update stores them. Use this after
-	// a failed build to check whether the framework or the entry file were detected wrong, then
-	// fix them with the `Update Node.js build settings` endpoint.
+	// Returns 404 until the first build or the first settings update stores them; the error message
+	// says how to create them. Use this after a failed build to check whether the framework or the
+	// entry file were detected wrong, then fix them with the `Update Node.js build settings` endpoint.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -151938,9 +151938,9 @@ func (c *ClientWithResponses) HostingStartNodeJsBuildV1WithResponse(ctx context.
 // drive Git auto-deployment builds. A build started through the API uses the values sent in
 // that request and saves them here only when no settings exist yet.
 //
-// Returns 404 until the first build or the first settings update stores them. Use this after
-// a failed build to check whether the framework or the entry file were detected wrong, then
-// fix them with the `Update Node.js build settings` endpoint.
+// Returns 404 until the first build or the first settings update stores them; the error message
+// says how to create them. Use this after a failed build to check whether the framework or the
+// entry file were detected wrong, then fix them with the `Update Node.js build settings` endpoint.
 //
 // Returns a wrapper object for the known response body format(s).
 //
