@@ -865,7 +865,12 @@ func (d *deployment) deployUpload() (*Result, error) {
 			return nil, err
 		}
 		step.Done("Build settings read")
+		// Later builds (a redeploy from hPanel, saving environment variables)
+		// use the stored settings: store what this build uses, as Git does.
 		start := func(s NodeSettings) (Build, error) {
+			if err := a.UpdateBuildSettings(ctx, w.Username, w.Domain, s); err != nil {
+				return Build{}, err
+			}
 			return a.StartBuild(ctx, w.Username, w.Domain, s, result.Archive, d.opts.Message)
 		}
 		return d.finishBuild(runBuild(ctx, a, ui, w, detected, start, d.opts, d.remembered, d.packed))

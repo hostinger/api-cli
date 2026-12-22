@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -27,6 +28,9 @@ type fakeAPI struct {
 	upload   *httptest.Server
 	started  NodeSettings
 	message  string
+
+	updated   *NodeSettings // what UpdateBuildSettings stored last
+	updateErr error
 
 	fromRepo    NodeSettings // what BuildSettingsFromRepository returns
 	fromRepoErr error
@@ -169,7 +173,11 @@ func (f *fakeAPI) BuildSettings(context.Context, string, string) (*NodeSettings,
 }
 func (f *fakeAPI) UpdateBuildSettings(_ context.Context, username, domain string, s NodeSettings) error {
 	f.log("update-settings")
+	if f.updateErr != nil {
+		return f.updateErr
+	}
 	f.started = s
+	f.updated = &s
 	return nil
 }
 func (f *fakeAPI) StartGitBuild(_ context.Context, username, domain string, s NodeSettings, r *Repo) (Build, error) {
@@ -449,6 +457,49 @@ func TestRunNodeBuildWithOverrides(t *testing.T) {
 	}
 	if api.started.NodeVersion != 22 || api.started.AppType != "express" || api.started.BuildScript == nil || *api.started.BuildScript != "build" || api.started.OutputDirectory != nil {
 		t.Errorf("started settings = %+v", api.started)
+	}
+}
+
+// Later builds (a redeploy from hPanel, saving environment variables) use the
+// stored settings, so an archive build stores its settings first, as Git does.
+func TestRunNodeBuildStoresItsSettingsFirst(t *testing.T) {
+	fastPolling(t)
+	api := newFake(t)
+	api.settings = NodeSettings{AppType: "express", NodeVersion: 20, RootDirectory: "."}
+	dir := t.TempDir()
+	linkHere(t, dir)
+	write(t, dir, "package.json", `{"scripts":{"start":"node index.js","build":"echo"}}`)
+	write(t, dir, "index.js", "")
+
+	if _, err := Run(context.Background(), api, &fakeUI{t: t}, Options{Path: dir, Domain: "example.com", Node: NodeOverrides{NodeVersion: 22, BuildScript: "build"}}); err != nil {
+		t.Fatal(err)
+	}
+	if api.updated == nil || !reflect.DeepEqual(*api.updated, api.started) {
+		t.Errorf("stored settings = %+v, build settings = %+v", api.updated, api.started)
+	}
+	calls := strings.Join(api.calls, "\n")
+	stored, built := strings.Index(calls, "update-settings"), strings.Index(calls, "build u1 example.com")
+	if stored < 0 || built < 0 || stored > built {
+		t.Errorf("settings not stored before the build:\n%s", calls)
+	}
+}
+
+func TestRunNodeBuildStopsWhenItsSettingsAreNotStored(t *testing.T) {
+	fastPolling(t)
+	api := newFake(t)
+	api.settings = NodeSettings{AppType: "express", NodeVersion: 20, RootDirectory: "."}
+	api.updateErr = errors.New("invalid settings (HTTP 422)")
+	dir := t.TempDir()
+	linkHere(t, dir)
+	write(t, dir, "package.json", `{"scripts":{"start":"node index.js"}}`)
+	write(t, dir, "index.js", "")
+
+	_, err := Run(context.Background(), api, &fakeUI{t: t}, Options{Path: dir, Domain: "example.com"})
+	if err == nil || !strings.Contains(err.Error(), "invalid settings") {
+		t.Fatalf("err = %v", err)
+	}
+	if strings.Contains(strings.Join(api.calls, "\n"), "build u1") {
+		t.Errorf("a build started with settings that were not stored: %v", api.calls)
 	}
 }
 

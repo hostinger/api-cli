@@ -389,6 +389,9 @@ func (f *fakeHostingAPI) UploadCredentials(context.Context, string, string) (hos
 func (f *fakeHostingAPI) BuildSettingsFromArchive(context.Context, string, string, string) (hosting.NodeSettings, error) {
 	return hosting.NodeSettings{AppType: "express"}, nil
 }
+func (f *fakeHostingAPI) UpdateBuildSettings(context.Context, string, string, hosting.NodeSettings) error {
+	return nil
+}
 func (f *fakeHostingAPI) StartBuild(context.Context, string, string, hosting.NodeSettings, string, string) (hosting.Build, error) {
 	if f.ctrlC != nil {
 		f.ctrlC()
