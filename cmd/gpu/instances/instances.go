@@ -14,6 +14,7 @@ var GroupCmd = &cobra.Command{
 
 func init() {
 	GroupCmd.AddCommand(CreateCmd)
+	GroupCmd.AddCommand(CreateLlmCmd)
 	GroupCmd.AddCommand(CredentialsCmd)
 	GroupCmd.AddCommand(DeleteCmd)
 	GroupCmd.AddCommand(GetCmd)

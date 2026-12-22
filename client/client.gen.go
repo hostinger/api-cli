@@ -2633,6 +2633,36 @@ func (e GPUV1InstanceInstanceResourceStatus) Valid() bool {
 	}
 }
 
+// Defines values for GPUV1LlmModelLlmModelResourceCapabilities.
+const (
+	GPUV1LlmModelLlmModelResourceCapabilitiesDecision  GPUV1LlmModelLlmModelResourceCapabilities = "decision"
+	GPUV1LlmModelLlmModelResourceCapabilitiesEmbedding GPUV1LlmModelLlmModelResourceCapabilities = "embedding"
+	GPUV1LlmModelLlmModelResourceCapabilitiesSound     GPUV1LlmModelLlmModelResourceCapabilities = "sound"
+	GPUV1LlmModelLlmModelResourceCapabilitiesThinking  GPUV1LlmModelLlmModelResourceCapabilities = "thinking"
+	GPUV1LlmModelLlmModelResourceCapabilitiesTools     GPUV1LlmModelLlmModelResourceCapabilities = "tools"
+	GPUV1LlmModelLlmModelResourceCapabilitiesVision    GPUV1LlmModelLlmModelResourceCapabilities = "vision"
+)
+
+// Valid indicates whether the value is a known member of the GPUV1LlmModelLlmModelResourceCapabilities enum.
+func (e GPUV1LlmModelLlmModelResourceCapabilities) Valid() bool {
+	switch e {
+	case GPUV1LlmModelLlmModelResourceCapabilitiesDecision:
+		return true
+	case GPUV1LlmModelLlmModelResourceCapabilitiesEmbedding:
+		return true
+	case GPUV1LlmModelLlmModelResourceCapabilitiesSound:
+		return true
+	case GPUV1LlmModelLlmModelResourceCapabilitiesThinking:
+		return true
+	case GPUV1LlmModelLlmModelResourceCapabilitiesTools:
+		return true
+	case GPUV1LlmModelLlmModelResourceCapabilitiesVision:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GPUV1LlmModelVariantLlmModelVariantResourceCapabilities.
 const (
 	GPUV1LlmModelVariantLlmModelVariantResourceCapabilitiesDecision  GPUV1LlmModelVariantLlmModelVariantResourceCapabilities = "decision"
@@ -16258,6 +16288,130 @@ type GPUV1InstanceStoreRequest struct {
 	PublicKeys *[]string `json:"public_keys,omitempty"`
 }
 
+// GPUV1LlmInstanceStoreRequest defines model for GPU.V1.LlmInstance.StoreRequest.
+type GPUV1LlmInstanceStoreRequest struct {
+	// LlmModelVariantId LLM model variant ID from the LLM model variant list
+	//
+	// Example: 42
+	LlmModelVariantId int `json:"llm_model_variant_id"`
+
+	// Name Instance name, unique among your instances. Letters, numbers, dashes and underscores only
+	//
+	// Example: my-llm-1
+	Name string `json:"name"`
+
+	// PoolGroupId GPU pool group ID from the `pool_groups` of the selected variant
+	//
+	// Example: 232
+	PoolGroupId int `json:"pool_group_id"`
+
+	// PublicKeys SSH public keys to add to the instance
+	PublicKeys *[]string `json:"public_keys,omitempty"`
+}
+
+// GPUV1LlmModelLlmModelCollection Array of [`GPU.V1.LlmModel.LlmModelResource`](#model/gpuv1llmmodelllmmodelresource)
+type GPUV1LlmModelLlmModelCollection = []GPUV1LlmModelLlmModelResource
+
+// GPUV1LlmModelLlmModelResource defines model for GPU.V1.LlmModel.LlmModelResource.
+type GPUV1LlmModelLlmModelResource struct {
+	// Capabilities Example: ["tools","thinking"]
+	Capabilities *[]GPUV1LlmModelLlmModelResourceCapabilities `json:"capabilities,omitempty"`
+
+	// DarkImageId Dark theme icon image ID
+	//
+	// Example: hgpu-llm-icon-llama-dark
+	DarkImageId *string `json:"dark_image_id"`
+
+	// Description Example: General-purpose chat model
+	Description *string `json:"description"`
+
+	// Id LLM model ID
+	//
+	// Example: 7
+	Id *int `json:"id,omitempty"`
+
+	// IsPopular Example: false
+	IsPopular *bool `json:"is_popular,omitempty"`
+
+	// LightImageId Light theme icon image ID
+	//
+	// Example: hgpu-llm-icon-llama-light
+	LightImageId *string `json:"light_image_id"`
+
+	// MinPricePerHour Lowest hourly price among the model variants, in credit cents (100 = 1 credit)
+	//
+	// Example: 65
+	MinPricePerHour *int `json:"min_price_per_hour"`
+
+	// Name Example: Llama 4
+	Name *string `json:"name,omitempty"`
+
+	// Provider Example: Meta
+	Provider *string `json:"provider,omitempty"`
+}
+
+// GPUV1LlmModelLlmModelResourceCapabilities defines model for GPUV1LlmModelLlmModelResource.Capabilities.
+type GPUV1LlmModelLlmModelResourceCapabilities string
+
+// GPUV1LlmModelVariantCollection Array of [`GPU.V1.LlmModel.VariantResource`](#model/gpuv1llmmodelvariantresource)
+type GPUV1LlmModelVariantCollection = []GPUV1LlmModelVariantResource
+
+// GPUV1LlmModelVariantPoolGroupCollection Array of [`GPU.V1.LlmModel.VariantPoolGroupResource`](#model/gpuv1llmmodelvariantpoolgroupresource)
+type GPUV1LlmModelVariantPoolGroupCollection = []GPUV1LlmModelVariantPoolGroupResource
+
+// GPUV1LlmModelVariantPoolGroupResource defines model for GPU.V1.LlmModel.VariantPoolGroupResource.
+type GPUV1LlmModelVariantPoolGroupResource struct {
+	// Id GPU pool group ID, used as `pool_group_id` when creating an LLM instance
+	//
+	// Example: 232
+	Id *int `json:"id,omitempty"`
+
+	// IsAvailable Whether the variant can be booked on this GPU group right now
+	//
+	// Example: true
+	IsAvailable *bool `json:"is_available,omitempty"`
+
+	// MinPricePerHour Lowest hourly price on this GPU group, in credit cents (100 = 1 credit)
+	//
+	// Example: 65
+	MinPricePerHour *int `json:"min_price_per_hour"`
+
+	// Name GPU model
+	//
+	// Example: NVIDIA RTX 4090
+	Name *string `json:"name,omitempty"`
+}
+
+// GPUV1LlmModelVariantResource defines model for GPU.V1.LlmModel.VariantResource.
+type GPUV1LlmModelVariantResource struct {
+	// ContextLength Context window in tokens
+	//
+	// Example: 131072
+	ContextLength *int `json:"context_length,omitempty"`
+
+	// Description Example: Suitable for everyday AI tasks with lower GPU usage.
+	Description *string `json:"description"`
+
+	// Id LLM model variant ID
+	//
+	// Example: 42
+	Id *int `json:"id,omitempty"`
+
+	// ModelTag Example: llama4:7b
+	ModelTag *string `json:"model_tag,omitempty"`
+
+	// ParameterCount Example: 7000000000
+	ParameterCount *int `json:"parameter_count,omitempty"`
+
+	// PoolGroups Array of [`GPU.V1.LlmModel.VariantPoolGroupResource`](#model/gpuv1llmmodelvariantpoolgroupresource)
+	PoolGroups *GPUV1LlmModelVariantPoolGroupCollection `json:"pool_groups,omitempty"`
+
+	// Size Model size in bytes
+	//
+	// Example: 7516192768
+	Size *int `json:"size,omitempty"`
+}
+
 // GPUV1LlmModelVariantLlmModelVariantResource defines model for GPU.V1.LlmModelVariant.LlmModelVariantResource.
 type GPUV1LlmModelVariantLlmModelVariantResource struct {
 	// Capabilities Example: ["tools","thinking"]
@@ -26428,6 +26582,9 @@ type GitAutoDeploymentUuidPath = openapi_types.UUID
 // GitInstallationUuidPath Example: 018f5e2a-1234-7890-abcd-1234567890ab
 type GitInstallationUuidPath = openapi_types.UUID
 
+// GpuLocale Example: en_US
+type GpuLocale = string
+
 // HostingBackupRestoreTypes Example: ["files","databases"]
 type HostingBackupRestoreTypes = []string
 
@@ -26472,6 +26629,9 @@ type JobIdPath = openapi_types.UUID
 
 // KeyId Example: 42
 type KeyId = int
+
+// LlmModelId Example: 7
+type LlmModelId = int
 
 // MailAccessLogHasDeletions Example: false
 type MailAccessLogHasDeletions = bool
@@ -27096,6 +27256,18 @@ type EcommerceListEcommerceWebhookSamplesV1ParamsType string
 type EcommerceListEcommerceWebhookDeliveriesV1Params struct {
 	// Page Page number
 	Page *Page `form:"page,omitempty" json:"page,omitempty"`
+}
+
+// GPUGetLLMModelListV1Params defines parameters for GPUGetLLMModelListV1.
+type GPUGetLLMModelListV1Params struct {
+	// Locale Language of the returned `description` fields, as language_COUNTRY. A description without a translation is returned in English.
+	Locale *GpuLocale `form:"locale,omitempty" json:"locale,omitempty"`
+}
+
+// GPUGetLLMModelVariantListV1Params defines parameters for GPUGetLLMModelVariantListV1.
+type GPUGetLLMModelVariantListV1Params struct {
+	// Locale Language of the returned `description` fields, as language_COUNTRY. A description without a translation is returned in English.
+	Locale *GpuLocale `form:"locale,omitempty" json:"locale,omitempty"`
 }
 
 // HostingListAccountBackupRestoresV1Params defines parameters for HostingListAccountBackupRestoresV1.
@@ -28246,6 +28418,9 @@ type GPUCreateInstanceV1JSONRequestBody = GPUV1InstanceStoreRequest
 
 // GPUCreateExposedServiceV1JSONRequestBody defines body for GPUCreateExposedServiceV1 for application/json ContentType.
 type GPUCreateExposedServiceV1JSONRequestBody = GPUV1ExposedServiceStoreRequest
+
+// GPUCreateLLMInstanceV1JSONRequestBody defines body for GPUCreateLLMInstanceV1 for application/json ContentType.
+type GPUCreateLLMInstanceV1JSONRequestBody = GPUV1LlmInstanceStoreRequest
 
 // HorizonsCreateWebsiteV1JSONRequestBody defines body for HorizonsCreateWebsiteV1 for application/json ContentType.
 type HorizonsCreateWebsiteV1JSONRequestBody = HorizonsV1WebsitesCreateWebsiteRequest
@@ -34390,6 +34565,75 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/gpu/v1/instances/{instanceId}/metrics (the `GPUGetInstanceMetricsV1` operationId).
 	GPUGetInstanceMetricsV1(ctx context.Context, instanceId InstanceId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GPUCreateLLMInstanceV1WithBody Create LLM instance
+	//
+	// Create a new GPU instance with a preinstalled LLM.
+	//
+	// Pick `llm_model_variant_id` from the LLM model variant list and `pool_group_id` from the `pool_groups` of
+	// that variant. The instance runs on the cheapest available instance type in the group. Your account must
+	// have enough credits to run the instance for its first hour.
+	//
+	// The instance is created asynchronously: a successful request returns immediately, and the instance
+	// appears in the instance list while its `status` moves from `created` through `creating` to `running`.
+	//
+	// The model is installed after the instance reaches `running`; the instance is ready once its `action_lock`
+	// is `unlocked`. The services of the model are exposed automatically on randomly assigned public ports, so
+	// get their `hostname` and `external_port` from the exposed services list. If the service is Open WebUI,
+	// sign up right away: the first account created on it becomes the administrator.
+	//
+	// Use this endpoint to deploy a ready-to-use LLM on a GPU.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/gpu/v1/llm-instances (the `GPUCreateLLMInstanceV1` operationId).
+	GPUCreateLLMInstanceV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GPUCreateLLMInstanceV1 Create LLM instance
+	//
+	// Create a new GPU instance with a preinstalled LLM.
+	//
+	// Pick `llm_model_variant_id` from the LLM model variant list and `pool_group_id` from the `pool_groups` of
+	// that variant. The instance runs on the cheapest available instance type in the group. Your account must
+	// have enough credits to run the instance for its first hour.
+	//
+	// The instance is created asynchronously: a successful request returns immediately, and the instance
+	// appears in the instance list while its `status` moves from `created` through `creating` to `running`.
+	//
+	// The model is installed after the instance reaches `running`; the instance is ready once its `action_lock`
+	// is `unlocked`. The services of the model are exposed automatically on randomly assigned public ports, so
+	// get their `hostname` and `external_port` from the exposed services list. If the service is Open WebUI,
+	// sign up right away: the first account created on it becomes the administrator.
+	//
+	// Use this endpoint to deploy a ready-to-use LLM on a GPU.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/gpu/v1/llm-instances (the `GPUCreateLLMInstanceV1` operationId).
+	GPUCreateLLMInstanceV1(ctx context.Context, body GPUCreateLLMInstanceV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GPUGetLLMModelListV1 Get LLM model list
+	//
+	// Retrieve the LLM models that can be run on a GPU instance, popular models first.
+	//
+	// Each model carries the lowest hourly price among its variants, in credit cents (100 = 1 credit).
+	//
+	// Use this endpoint to choose a model before listing its variants.
+	//
+	// Corresponds with GET /api/gpu/v1/llm-models (the `GPUGetLLMModelListV1` operationId).
+	GPUGetLLMModelListV1(ctx context.Context, params *GPUGetLLMModelListV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GPUGetLLMModelVariantListV1 Get LLM model variant list
+	//
+	// Retrieve the variants of a specified LLM model, ordered by parameter count.
+	//
+	// Each variant lists the GPU groups it is sold on, cheapest first, with whether it can be booked there
+	// right now and the lowest hourly price in credit cents (100 = 1 credit).
+	//
+	// Use this endpoint to pick a model size and the GPU to run it on.
+	//
+	// Corresponds with GET /api/gpu/v1/llm-models/{llmModelId}/variants (the `GPUGetLLMModelVariantListV1` operationId).
+	GPUGetLLMModelVariantListV1(ctx context.Context, llmModelId LlmModelId, params *GPUGetLLMModelVariantListV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GPUGetPoolListV1 Get pool list
 	//
@@ -49862,6 +50106,115 @@ func (c *Client) GPUDeleteExposedServiceV1(ctx context.Context, instanceId Insta
 // Corresponds with GET /api/gpu/v1/instances/{instanceId}/metrics (the `GPUGetInstanceMetricsV1` operationId).
 func (c *Client) GPUGetInstanceMetricsV1(ctx context.Context, instanceId InstanceId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGPUGetInstanceMetricsV1Request(c.Server, instanceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GPUCreateLLMInstanceV1WithBody Create LLM instance
+//
+// Create a new GPU instance with a preinstalled LLM.
+//
+// Pick `llm_model_variant_id` from the LLM model variant list and `pool_group_id` from the `pool_groups` of
+// that variant. The instance runs on the cheapest available instance type in the group. Your account must
+// have enough credits to run the instance for its first hour.
+//
+// The instance is created asynchronously: a successful request returns immediately, and the instance
+// appears in the instance list while its `status` moves from `created` through `creating` to `running`.
+//
+// The model is installed after the instance reaches `running`; the instance is ready once its `action_lock`
+// is `unlocked`. The services of the model are exposed automatically on randomly assigned public ports, so
+// get their `hostname` and `external_port` from the exposed services list. If the service is Open WebUI,
+// sign up right away: the first account created on it becomes the administrator.
+//
+// Use this endpoint to deploy a ready-to-use LLM on a GPU.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/gpu/v1/llm-instances (the `GPUCreateLLMInstanceV1` operationId).
+func (c *Client) GPUCreateLLMInstanceV1WithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGPUCreateLLMInstanceV1RequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GPUCreateLLMInstanceV1 Create LLM instance
+//
+// Create a new GPU instance with a preinstalled LLM.
+//
+// Pick `llm_model_variant_id` from the LLM model variant list and `pool_group_id` from the `pool_groups` of
+// that variant. The instance runs on the cheapest available instance type in the group. Your account must
+// have enough credits to run the instance for its first hour.
+//
+// The instance is created asynchronously: a successful request returns immediately, and the instance
+// appears in the instance list while its `status` moves from `created` through `creating` to `running`.
+//
+// The model is installed after the instance reaches `running`; the instance is ready once its `action_lock`
+// is `unlocked`. The services of the model are exposed automatically on randomly assigned public ports, so
+// get their `hostname` and `external_port` from the exposed services list. If the service is Open WebUI,
+// sign up right away: the first account created on it becomes the administrator.
+//
+// Use this endpoint to deploy a ready-to-use LLM on a GPU.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/gpu/v1/llm-instances (the `GPUCreateLLMInstanceV1` operationId).
+func (c *Client) GPUCreateLLMInstanceV1(ctx context.Context, body GPUCreateLLMInstanceV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGPUCreateLLMInstanceV1Request(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GPUGetLLMModelListV1 Get LLM model list
+//
+// Retrieve the LLM models that can be run on a GPU instance, popular models first.
+//
+// Each model carries the lowest hourly price among its variants, in credit cents (100 = 1 credit).
+//
+// Use this endpoint to choose a model before listing its variants.
+//
+// Corresponds with GET /api/gpu/v1/llm-models (the `GPUGetLLMModelListV1` operationId).
+func (c *Client) GPUGetLLMModelListV1(ctx context.Context, params *GPUGetLLMModelListV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGPUGetLLMModelListV1Request(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GPUGetLLMModelVariantListV1 Get LLM model variant list
+//
+// Retrieve the variants of a specified LLM model, ordered by parameter count.
+//
+// Each variant lists the GPU groups it is sold on, cheapest first, with whether it can be booked there
+// right now and the lowest hourly price in credit cents (100 = 1 credit).
+//
+// Use this endpoint to pick a model size and the GPU to run it on.
+//
+// Corresponds with GET /api/gpu/v1/llm-models/{llmModelId}/variants (the `GPUGetLLMModelVariantListV1` operationId).
+func (c *Client) GPUGetLLMModelVariantListV1(ctx context.Context, llmModelId LlmModelId, params *GPUGetLLMModelVariantListV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGPUGetLLMModelVariantListV1Request(c.Server, llmModelId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -73076,6 +73429,161 @@ func NewGPUGetInstanceMetricsV1Request(server string, instanceId InstanceId) (*h
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGPUCreateLLMInstanceV1Request calls the generic GPUCreateLLMInstanceV1 builder with application/json body
+func NewGPUCreateLLMInstanceV1Request(server string, body GPUCreateLLMInstanceV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewGPUCreateLLMInstanceV1RequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewGPUCreateLLMInstanceV1RequestWithBody constructs an http.Request for the GPUCreateLLMInstanceV1 method, with any body, and a specified content type
+func NewGPUCreateLLMInstanceV1RequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/gpu/v1/llm-instances"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGPUGetLLMModelListV1Request constructs an http.Request for the GPUGetLLMModelListV1 method
+func NewGPUGetLLMModelListV1Request(server string, params *GPUGetLLMModelListV1Params) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/gpu/v1/llm-models"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Locale != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGPUGetLLMModelVariantListV1Request constructs an http.Request for the GPUGetLLMModelVariantListV1 method
+func NewGPUGetLLMModelVariantListV1Request(server string, llmModelId LlmModelId, params *GPUGetLLMModelVariantListV1Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "llmModelId", llmModelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/gpu/v1/llm-models/" + pathParam0 + "/variants"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Locale != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -97357,6 +97865,79 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/gpu/v1/instances/{instanceId}/metrics (the `GPUGetInstanceMetricsV1` operationId).
 	GPUGetInstanceMetricsV1WithResponse(ctx context.Context, instanceId InstanceId, reqEditors ...RequestEditorFn) (*GPUGetInstanceMetricsV1Response, error)
 
+	// GPUCreateLLMInstanceV1WithBodyWithResponse Create LLM instance
+	//
+	// Create a new GPU instance with a preinstalled LLM.
+	//
+	// Pick `llm_model_variant_id` from the LLM model variant list and `pool_group_id` from the `pool_groups` of
+	// that variant. The instance runs on the cheapest available instance type in the group. Your account must
+	// have enough credits to run the instance for its first hour.
+	//
+	// The instance is created asynchronously: a successful request returns immediately, and the instance
+	// appears in the instance list while its `status` moves from `created` through `creating` to `running`.
+	//
+	// The model is installed after the instance reaches `running`; the instance is ready once its `action_lock`
+	// is `unlocked`. The services of the model are exposed automatically on randomly assigned public ports, so
+	// get their `hostname` and `external_port` from the exposed services list. If the service is Open WebUI,
+	// sign up right away: the first account created on it becomes the administrator.
+	//
+	// Use this endpoint to deploy a ready-to-use LLM on a GPU.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/gpu/v1/llm-instances (the `GPUCreateLLMInstanceV1` operationId).
+	GPUCreateLLMInstanceV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GPUCreateLLMInstanceV1Response, error)
+
+	// GPUCreateLLMInstanceV1WithResponse Create LLM instance
+	//
+	// Create a new GPU instance with a preinstalled LLM.
+	//
+	// Pick `llm_model_variant_id` from the LLM model variant list and `pool_group_id` from the `pool_groups` of
+	// that variant. The instance runs on the cheapest available instance type in the group. Your account must
+	// have enough credits to run the instance for its first hour.
+	//
+	// The instance is created asynchronously: a successful request returns immediately, and the instance
+	// appears in the instance list while its `status` moves from `created` through `creating` to `running`.
+	//
+	// The model is installed after the instance reaches `running`; the instance is ready once its `action_lock`
+	// is `unlocked`. The services of the model are exposed automatically on randomly assigned public ports, so
+	// get their `hostname` and `external_port` from the exposed services list. If the service is Open WebUI,
+	// sign up right away: the first account created on it becomes the administrator.
+	//
+	// Use this endpoint to deploy a ready-to-use LLM on a GPU.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/gpu/v1/llm-instances (the `GPUCreateLLMInstanceV1` operationId).
+	GPUCreateLLMInstanceV1WithResponse(ctx context.Context, body GPUCreateLLMInstanceV1JSONRequestBody, reqEditors ...RequestEditorFn) (*GPUCreateLLMInstanceV1Response, error)
+
+	// GPUGetLLMModelListV1WithResponse Get LLM model list
+	//
+	// Retrieve the LLM models that can be run on a GPU instance, popular models first.
+	//
+	// Each model carries the lowest hourly price among its variants, in credit cents (100 = 1 credit).
+	//
+	// Use this endpoint to choose a model before listing its variants.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/gpu/v1/llm-models (the `GPUGetLLMModelListV1` operationId).
+	GPUGetLLMModelListV1WithResponse(ctx context.Context, params *GPUGetLLMModelListV1Params, reqEditors ...RequestEditorFn) (*GPUGetLLMModelListV1Response, error)
+
+	// GPUGetLLMModelVariantListV1WithResponse Get LLM model variant list
+	//
+	// Retrieve the variants of a specified LLM model, ordered by parameter count.
+	//
+	// Each variant lists the GPU groups it is sold on, cheapest first, with whether it can be booked there
+	// right now and the lowest hourly price in credit cents (100 = 1 credit).
+	//
+	// Use this endpoint to pick a model size and the GPU to run it on.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/gpu/v1/llm-models/{llmModelId}/variants (the `GPUGetLLMModelVariantListV1` operationId).
+	GPUGetLLMModelVariantListV1WithResponse(ctx context.Context, llmModelId LlmModelId, params *GPUGetLLMModelVariantListV1Params, reqEditors ...RequestEditorFn) (*GPUGetLLMModelVariantListV1Response, error)
+
 	// GPUGetPoolListV1WithResponse Get pool list
 	//
 	// Retrieve all available GPU pools, ordered by name.
@@ -119809,6 +120390,199 @@ func (r GPUGetInstanceMetricsV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GPUGetInstanceMetricsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GPUCreateLLMInstanceV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GPUCreateLLMInstanceV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GPUCreateLLMInstanceV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GPUCreateLLMInstanceV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GPUCreateLLMInstanceV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GPUCreateLLMInstanceV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GPUCreateLLMInstanceV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GPUCreateLLMInstanceV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GPUCreateLLMInstanceV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GPUGetLLMModelListV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GPUV1LlmModelLlmModelCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GPUGetLLMModelListV1Response) GetJSON200() *GPUV1LlmModelLlmModelCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GPUGetLLMModelListV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GPUGetLLMModelListV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GPUGetLLMModelListV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GPUGetLLMModelListV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GPUGetLLMModelListV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GPUGetLLMModelListV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GPUGetLLMModelListV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GPUGetLLMModelVariantListV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GPUV1LlmModelVariantCollection
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GPUGetLLMModelVariantListV1Response) GetJSON200() *GPUV1LlmModelVariantCollection {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GPUGetLLMModelVariantListV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GPUGetLLMModelVariantListV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GPUGetLLMModelVariantListV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GPUGetLLMModelVariantListV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GPUGetLLMModelVariantListV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GPUGetLLMModelVariantListV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GPUGetLLMModelVariantListV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GPUGetLLMModelVariantListV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -151349,6 +152123,103 @@ func (c *ClientWithResponses) GPUGetInstanceMetricsV1WithResponse(ctx context.Co
 	return ParseGPUGetInstanceMetricsV1Response(rsp)
 }
 
+// GPUCreateLLMInstanceV1WithBodyWithResponse Create LLM instance
+//
+// Create a new GPU instance with a preinstalled LLM.
+//
+// Pick `llm_model_variant_id` from the LLM model variant list and `pool_group_id` from the `pool_groups` of
+// that variant. The instance runs on the cheapest available instance type in the group. Your account must
+// have enough credits to run the instance for its first hour.
+//
+// The instance is created asynchronously: a successful request returns immediately, and the instance
+// appears in the instance list while its `status` moves from `created` through `creating` to `running`.
+//
+// The model is installed after the instance reaches `running`; the instance is ready once its `action_lock`
+// is `unlocked`. The services of the model are exposed automatically on randomly assigned public ports, so
+// get their `hostname` and `external_port` from the exposed services list. If the service is Open WebUI,
+// sign up right away: the first account created on it becomes the administrator.
+//
+// Use this endpoint to deploy a ready-to-use LLM on a GPU.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/gpu/v1/llm-instances (the `GPUCreateLLMInstanceV1` operationId).
+func (c *ClientWithResponses) GPUCreateLLMInstanceV1WithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GPUCreateLLMInstanceV1Response, error) {
+	rsp, err := c.GPUCreateLLMInstanceV1WithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGPUCreateLLMInstanceV1Response(rsp)
+}
+
+// GPUCreateLLMInstanceV1WithResponse Create LLM instance
+//
+// Create a new GPU instance with a preinstalled LLM.
+//
+// Pick `llm_model_variant_id` from the LLM model variant list and `pool_group_id` from the `pool_groups` of
+// that variant. The instance runs on the cheapest available instance type in the group. Your account must
+// have enough credits to run the instance for its first hour.
+//
+// The instance is created asynchronously: a successful request returns immediately, and the instance
+// appears in the instance list while its `status` moves from `created` through `creating` to `running`.
+//
+// The model is installed after the instance reaches `running`; the instance is ready once its `action_lock`
+// is `unlocked`. The services of the model are exposed automatically on randomly assigned public ports, so
+// get their `hostname` and `external_port` from the exposed services list. If the service is Open WebUI,
+// sign up right away: the first account created on it becomes the administrator.
+//
+// Use this endpoint to deploy a ready-to-use LLM on a GPU.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/gpu/v1/llm-instances (the `GPUCreateLLMInstanceV1` operationId).
+func (c *ClientWithResponses) GPUCreateLLMInstanceV1WithResponse(ctx context.Context, body GPUCreateLLMInstanceV1JSONRequestBody, reqEditors ...RequestEditorFn) (*GPUCreateLLMInstanceV1Response, error) {
+	rsp, err := c.GPUCreateLLMInstanceV1(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGPUCreateLLMInstanceV1Response(rsp)
+}
+
+// GPUGetLLMModelListV1WithResponse Get LLM model list
+//
+// Retrieve the LLM models that can be run on a GPU instance, popular models first.
+//
+// Each model carries the lowest hourly price among its variants, in credit cents (100 = 1 credit).
+//
+// Use this endpoint to choose a model before listing its variants.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/gpu/v1/llm-models (the `GPUGetLLMModelListV1` operationId).
+func (c *ClientWithResponses) GPUGetLLMModelListV1WithResponse(ctx context.Context, params *GPUGetLLMModelListV1Params, reqEditors ...RequestEditorFn) (*GPUGetLLMModelListV1Response, error) {
+	rsp, err := c.GPUGetLLMModelListV1(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGPUGetLLMModelListV1Response(rsp)
+}
+
+// GPUGetLLMModelVariantListV1WithResponse Get LLM model variant list
+//
+// Retrieve the variants of a specified LLM model, ordered by parameter count.
+//
+// Each variant lists the GPU groups it is sold on, cheapest first, with whether it can be booked there
+// right now and the lowest hourly price in credit cents (100 = 1 credit).
+//
+// Use this endpoint to pick a model size and the GPU to run it on.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/gpu/v1/llm-models/{llmModelId}/variants (the `GPUGetLLMModelVariantListV1` operationId).
+func (c *ClientWithResponses) GPUGetLLMModelVariantListV1WithResponse(ctx context.Context, llmModelId LlmModelId, params *GPUGetLLMModelVariantListV1Params, reqEditors ...RequestEditorFn) (*GPUGetLLMModelVariantListV1Response, error) {
+	rsp, err := c.GPUGetLLMModelVariantListV1(ctx, llmModelId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGPUGetLLMModelVariantListV1Response(rsp)
+}
+
 // GPUGetPoolListV1WithResponse Get pool list
 //
 // Retrieve all available GPU pools, ordered by name.
@@ -173893,6 +174764,154 @@ func ParseGPUGetInstanceMetricsV1Response(rsp *http.Response) (*GPUGetInstanceMe
 			return nil, err
 		}
 		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGPUCreateLLMInstanceV1Response parses an HTTP response from a GPUCreateLLMInstanceV1WithResponse call
+func ParseGPUCreateLLMInstanceV1Response(rsp *http.Response) (*GPUCreateLLMInstanceV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GPUCreateLLMInstanceV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGPUGetLLMModelListV1Response parses an HTTP response from a GPUGetLLMModelListV1WithResponse call
+func ParseGPUGetLLMModelListV1Response(rsp *http.Response) (*GPUGetLLMModelListV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GPUGetLLMModelListV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GPUV1LlmModelLlmModelCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGPUGetLLMModelVariantListV1Response parses an HTTP response from a GPUGetLLMModelVariantListV1WithResponse call
+func ParseGPUGetLLMModelVariantListV1Response(rsp *http.Response) (*GPUGetLLMModelVariantListV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GPUGetLLMModelVariantListV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GPUV1LlmModelVariantCollection
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse

@@ -64,6 +64,11 @@
     "method": "POST",
     "path": "/api/gpu/v1/instances"
   },
+  "GPU_createLLMInstanceV1": {
+    "command": "hostinger gpu instances create-llm",
+    "method": "POST",
+    "path": "/api/gpu/v1/llm-instances"
+  },
   "GPU_deleteExposedServiceV1": {
     "command": "hostinger gpu exposed-services delete",
     "method": "DELETE",
@@ -98,6 +103,16 @@
     "command": "hostinger gpu instances list",
     "method": "GET",
     "path": "/api/gpu/v1/instances"
+  },
+  "GPU_getLLMModelListV1": {
+    "command": "hostinger gpu catalog llm-model",
+    "method": "GET",
+    "path": "/api/gpu/v1/llm-models"
+  },
+  "GPU_getLLMModelVariantListV1": {
+    "command": "hostinger gpu catalog llm-model-variant",
+    "method": "GET",
+    "path": "/api/gpu/v1/llm-models/{llmModelId}/variants"
   },
   "GPU_getPoolInstanceTypesV1": {
     "command": "hostinger gpu catalog pool-instance-types",

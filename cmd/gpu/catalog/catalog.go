@@ -13,6 +13,8 @@ var GroupCmd = &cobra.Command{
 }
 
 func init() {
+	GroupCmd.AddCommand(LlmModelCmd)
+	GroupCmd.AddCommand(LlmModelVariantCmd)
 	GroupCmd.AddCommand(PoolCmd)
 	GroupCmd.AddCommand(PoolInstanceTypesCmd)
 	GroupCmd.AddCommand(PoolOsTemplatesCmd)
