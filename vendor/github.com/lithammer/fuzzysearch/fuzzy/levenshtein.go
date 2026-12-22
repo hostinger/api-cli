@@ -1,45 +1,83 @@
 package fuzzy
 
-// LevenshteinDistance measures the difference between two strings.
-// The Levenshtein distance between two words is the minimum number of
-// single-character edits (i.e. insertions, deletions or substitutions)
-// required to change one word into the other.
-//
-// This implemention is optimized to use O(min(m,n)) space and is based on the
-// optimized C version found here:
-// http://en.wikibooks.org/wiki/Algorithm_implementation/Strings/Levenshtein_distance#C
-func LevenshteinDistance(s, t string) int {
-	r1, r2 := []rune(s), []rune(t)
-	column := make([]int, 1, 64)
+import (
+	"strings"
+	"unicode/utf8"
+)
 
-	for y := 1; y <= len(r1); y++ {
-		column = append(column, y)
+// LevenshteinDistance returns the fewest rune insertions, deletions, or
+// substitutions needed to change s into t. Scratch space grows at most
+// linearly with the byte length of the shorter input.
+func LevenshteinDistance(s, t string) int {
+	if s == t {
+		return 0
+	}
+	for len(s) > 0 && len(t) > 0 {
+		a, n := utf8.DecodeRuneInString(s)
+		b, m := utf8.DecodeRuneInString(t)
+		if a != b {
+			break
+		}
+		s, t = s[n:], t[m:]
+	}
+	for len(s) > 0 && len(t) > 0 {
+		a, n := utf8.DecodeLastRuneInString(s)
+		b, m := utf8.DecodeLastRuneInString(t)
+		if a != b {
+			break
+		}
+		s, t = s[:len(s)-n], t[:len(t)-m]
+	}
+	if len(s) == 0 || len(t) == 0 {
+		return utf8.RuneCountInString(s) + utf8.RuneCountInString(t)
 	}
 
-	for x := 1; x <= len(r2); x++ {
-		column[0] = x
+	if len(s) > len(t) {
+		s, t = t, s
+	}
+	if isASCII(s) {
+		return editDistance([]byte(s), t)
+	}
+	return editDistance([]rune(s), t)
+}
 
-		for y, lastDiag := 1, x-1; y <= len(r1); y++ {
-			oldDiag := column[y]
-			cost := 0
-			if r1[y-1] != r2[x-1] {
-				cost = 1
+// Both inputs must be nonempty. A byte source must be ASCII.
+func editDistance[T byte | rune](source []T, target string) int {
+	if len(source) == 1 {
+		// Insert all but one target rune. If none matches, also substitute the source rune.
+		distance := utf8.RuneCountInString(target)
+		if strings.ContainsRune(target, rune(source[0])) {
+			distance--
+		}
+		return distance
+	}
+
+	row := make([]int, 64)
+	if len(source) <= len(row) {
+		row = row[:len(source)]
+	} else {
+		row = make([]int, len(source))
+	}
+	for i := range row {
+		row[i] = i + 1
+	}
+
+	targetRunes := 0
+	for _, b := range target {
+		// At row entry, row[i] is the distance from source[:i+1] to the prefix before b.
+		diagonal := targetRunes
+		targetRunes++
+		left := targetRunes
+		for i, a := range source {
+			above := row[i]
+			if rune(a) == b {
+				left = diagonal
+			} else {
+				left = min(left, above, diagonal) + 1
 			}
-			column[y] = min(column[y]+1, column[y-1]+1, lastDiag+cost)
-			lastDiag = oldDiag
+			row[i] = left
+			diagonal = above
 		}
 	}
-
-	return column[len(r1)]
-}
-
-func min2(a, b int) int {
-	if a < b {
-		return a
-	}
-	return b
-}
-
-func min(a, b, c int) int {
-	return min2(min2(a, b), c)
+	return row[len(row)-1]
 }

@@ -3,113 +3,61 @@
 package fuzzy
 
 import (
+	"strings"
 	"unicode"
 	"unicode/utf8"
 
-	"golang.org/x/text/runes"
-	"golang.org/x/text/transform"
 	"golang.org/x/text/unicode/norm"
 )
 
-func noopTransformer() transform.Transformer {
-	return nopTransformer{}
-}
-
-func foldTransformer() transform.Transformer {
-	return unicodeFoldTransformer{}
-}
-
-func normalizeTransformer() transform.Transformer {
-	return transform.Chain(norm.NFD, runes.Remove(runes.In(unicode.Mn)), norm.NFC)
-}
-
-func normalizedFoldTransformer() transform.Transformer {
-	return transform.Chain(normalizeTransformer(), foldTransformer())
-}
-
-// Match returns true if source matches target using a fuzzy-searching
-// algorithm. Note that it doesn't implement Levenshtein distance (see
-// RankMatch instead), but rather a simplified version where there's no
-// approximation. The method will return true only if each character in the
-// source can be found in the target and occurs after the preceding matches.
+// Match reports whether the runes in source occur in order in target.
+// Match treats each invalid UTF-8 byte as a replacement character (U+FFFD).
 func Match(source, target string) bool {
-	return match(source, target, noopTransformer())
+	return plain.query(source).matches(target)
 }
 
 // MatchFold is a case-insensitive version of Match.
 func MatchFold(source, target string) bool {
-	return match(source, target, foldTransformer())
+	return folded.query(source).matches(target)
 }
 
 // MatchNormalized is a unicode-normalized version of Match.
 func MatchNormalized(source, target string) bool {
-	return match(source, target, normalizeTransformer())
+	return normalized.query(source).matches(target)
 }
 
 // MatchNormalizedFold is a unicode-normalized and case-insensitive version of Match.
 func MatchNormalizedFold(source, target string) bool {
-	return match(source, target, normalizedFoldTransformer())
-}
-
-func match(source, target string, transformer transform.Transformer) bool {
-	sourceT := stringTransform(source, transformer)
-	targetT := stringTransform(target, transformer)
-	return matchTransformed(sourceT, targetT)
-}
-
-func matchTransformed(source, target string) bool {
-	lenDiff := len(target) - len(source)
-
-	if lenDiff < 0 {
-		return false
-	}
-
-	if lenDiff == 0 && source == target {
-		return true
-	}
-
-Outer:
-	for _, r1 := range source {
-		for i, r2 := range target {
-			if r1 == r2 {
-				target = target[i+utf8.RuneLen(r2):]
-				continue Outer
-			}
-		}
-		return false
-	}
-
-	return true
+	return (normalized | folded).query(source).matches(target)
 }
 
 // Find will return a list of strings in targets that fuzzy matches source.
 func Find(source string, targets []string) []string {
-	return find(source, targets, noopTransformer())
+	return find(source, targets, plain)
 }
 
 // FindFold is a case-insensitive version of Find.
 func FindFold(source string, targets []string) []string {
-	return find(source, targets, foldTransformer())
+	return find(source, targets, folded)
 }
 
 // FindNormalized is a unicode-normalized version of Find.
 func FindNormalized(source string, targets []string) []string {
-	return find(source, targets, normalizeTransformer())
+	return find(source, targets, normalized)
 }
 
 // FindNormalizedFold is a unicode-normalized and case-insensitive version of Find.
 func FindNormalizedFold(source string, targets []string) []string {
-	return find(source, targets, normalizedFoldTransformer())
+	return find(source, targets, normalized|folded)
 }
 
-func find(source string, targets []string, transformer transform.Transformer) []string {
-	sourceT := stringTransform(source, transformer)
+func find(source string, targets []string, mode matchMode) []string {
+	q := mode.query(source)
 
 	var matches []string
 
 	for _, target := range targets {
-		targetT := stringTransform(target, transformer)
-		if matchTransformed(sourceT, targetT) {
+		if q.matches(target) {
 			matches = append(matches, target)
 		}
 	}
@@ -117,98 +65,67 @@ func find(source string, targets []string, transformer transform.Transformer) []
 	return matches
 }
 
-// RankMatch is similar to Match except it will measure the Levenshtein
-// distance between the source and the target and return its result. If there
-// was no match, it will return -1.
-// Given the requirements of match, RankMatch only needs to perform a subset of
-// the Levenshtein calculation, only deletions need be considered, required
-// additions and substitutions would fail the match test.
+// RankMatch returns the number of runes to remove from target to match source.
+// It returns -1 when [Match] reports a miss.
 func RankMatch(source, target string) int {
-	return rank(source, target, noopTransformer())
+	return plain.query(source).rank(target)
 }
 
 // RankMatchFold is a case-insensitive version of RankMatch.
 func RankMatchFold(source, target string) int {
-	return rank(source, target, foldTransformer())
+	return folded.query(source).rank(target)
 }
 
 // RankMatchNormalized is a unicode-normalized version of RankMatch.
 func RankMatchNormalized(source, target string) int {
-	return rank(source, target, normalizeTransformer())
+	return normalized.query(source).rank(target)
 }
 
 // RankMatchNormalizedFold is a unicode-normalized and case-insensitive version of RankMatch.
 func RankMatchNormalizedFold(source, target string) int {
-	return rank(source, target, normalizedFoldTransformer())
+	return (normalized | folded).query(source).rank(target)
 }
 
-func rank(source, target string, transformer transform.Transformer) int {
-	lenDiff := len(target) - len(source)
-
-	if lenDiff < 0 {
-		return -1
-	}
-
-	source = stringTransform(source, transformer)
-	target = stringTransform(target, transformer)
-
-	if lenDiff == 0 && source == target {
-		return 0
-	}
-
-	runeDiff := 0
-
-Outer:
-	for _, r1 := range source {
-		for i, r2 := range target {
-			if r1 == r2 {
-				target = target[i+utf8.RuneLen(r2):]
-				continue Outer
-			} else {
-				runeDiff++
-			}
-		}
-		return -1
-	}
-
-	// Count up remaining char
-	runeDiff += utf8.RuneCountInString(target)
-
-	return runeDiff
-}
-
-// RankFind is similar to Find, except it will also rank all matches using
-// Levenshtein distance.
+// RankFind returns matching targets in input order. Each match's Distance is
+// the Levenshtein distance between the original source and target.
+// Folding and normalization affect only which targets match.
 func RankFind(source string, targets []string) Ranks {
-	return rankFind(source, targets, noopTransformer())
+	return rankFind(source, targets, plain)
 }
 
 // RankFindFold is a case-insensitive version of RankFind.
 func RankFindFold(source string, targets []string) Ranks {
-	return rankFind(source, targets, foldTransformer())
+	return rankFind(source, targets, folded)
 }
 
 // RankFindNormalized is a unicode-normalized version of RankFind.
 func RankFindNormalized(source string, targets []string) Ranks {
-	return rankFind(source, targets, normalizeTransformer())
+	return rankFind(source, targets, normalized)
 }
 
 // RankFindNormalizedFold is a unicode-normalized and case-insensitive version of RankFind.
 func RankFindNormalizedFold(source string, targets []string) Ranks {
-	return rankFind(source, targets, normalizedFoldTransformer())
+	return rankFind(source, targets, normalized|folded)
 }
 
-func rankFind(source string, targets []string, transformer transform.Transformer) Ranks {
-	sourceT := stringTransform(source, transformer)
+func rankFind(source string, targets []string, mode matchMode) Ranks {
+	q := mode.query(source)
 
 	var r Ranks
 
 	for index, target := range targets {
-		targetT := stringTransform(target, transformer)
-		if matchTransformed(sourceT, targetT) {
-			distance := LevenshteinDistance(source, target)
-			r = append(r, Rank{source, target, distance, index})
+		if mode != plain && !q.matches(target) {
+			continue
 		}
+		// Deletions alone give the exact edit distance for a subsequence.
+		distance := RankMatch(source, target)
+		if distance < 0 {
+			if mode == plain {
+				continue
+			}
+			distance = LevenshteinDistance(source, target)
+		}
+		r = append(r, Rank{source, target, distance, index})
 	}
 	return r
 }
@@ -241,52 +158,132 @@ func (r Ranks) Less(i, j int) bool {
 	return r[i].Distance < r[j].Distance
 }
 
-func stringTransform(s string, t transform.Transformer) (transformed string) {
-	// Fast path for the nop transformer to prevent unnecessary allocations.
-	if _, ok := t.(nopTransformer); ok {
+type matchMode uint8
+
+const (
+	folded matchMode = 1 << iota
+	normalized
+	plain matchMode = 0
+)
+
+type query struct {
+	preparedSource string
+	mode           matchMode
+}
+
+func (mode matchMode) query(source string) query {
+	return query{preparedSource: mode.prepare(source), mode: mode}
+}
+
+func (mode matchMode) prepare(s string) string {
+	if mode&normalized == 0 {
 		return s
 	}
-
-	var err error
-	transformed, _, err = transform.String(t, s)
-	if err != nil {
-		transformed = s
-	}
-
-	return
+	return normalize(s)
 }
 
-type unicodeFoldTransformer struct{ transform.NopResetter }
-
-func (unicodeFoldTransformer) Transform(dst, src []byte, atEOF bool) (nDst, nSrc int, err error) {
-	// Converting src to a string allocates.
-	// In theory, it need not; see https://go.dev/issue/27148.
-	// It is possible to write this loop using utf8.DecodeRune
-	// and thereby avoid allocations, but it is noticeably slower.
-	// So just let's wait for the compiler to get smarter.
-	for _, r := range string(src) {
-		if r == utf8.RuneError {
-			// Go spec for ranging over a string says:
-			// If the iteration encounters an invalid UTF-8 sequence,
-			// the second value will be 0xFFFD, the Unicode replacement character,
-			// and the next iteration will advance a single byte in the string.
-			nSrc++
-		} else {
-			nSrc += utf8.RuneLen(r)
-		}
-		r = unicode.ToLower(r)
-		x := utf8.RuneLen(r)
-		if x > len(dst[nDst:]) {
-			err = transform.ErrShortDst
-			break
-		}
-		nDst += utf8.EncodeRune(dst[nDst:], r)
+func normalize(s string) string {
+	if isASCII(s) {
+		return s
 	}
-	return nDst, nSrc, err
+	return norm.NFC.String(strings.Map(removeMark, norm.NFD.String(s)))
 }
 
-type nopTransformer struct{ transform.NopResetter }
+func isASCII(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if s[i] >= utf8.RuneSelf {
+			return false
+		}
+	}
+	return true
+}
 
-func (nopTransformer) Transform(dst []byte, src []byte, atEOF bool) (int, int, error) {
-	return 0, len(src), nil
+func removeMark(r rune) rune {
+	if unicode.Is(unicode.Mn, r) {
+		return -1
+	}
+	return r
+}
+
+func (q query) canSearchByte() bool {
+	return len(q.preparedSource) == 1 && q.preparedSource[0] < utf8.RuneSelf && q.mode&folded == 0
+}
+
+func (q query) matches(target string) bool {
+	preparedTarget := q.mode.prepare(target)
+	if q.preparedSource == preparedTarget {
+		return true
+	}
+	if q.canSearchByte() {
+		return strings.IndexByte(preparedTarget, q.preparedSource[0]) >= 0
+	}
+	_, skipped := q.matchPreparedSubsequence(preparedTarget)
+	return skipped >= 0
+}
+
+func (q query) rank(target string) int {
+	preparedTarget := q.mode.prepare(target)
+	if q.preparedSource == preparedTarget {
+		return 0
+	}
+	if q.canSearchByte() {
+		if strings.IndexByte(preparedTarget, q.preparedSource[0]) < 0 {
+			return -1
+		}
+		return utf8.RuneCountInString(preparedTarget) - 1
+	}
+	suffix, skippedRunes := q.matchPreparedSubsequence(preparedTarget)
+	if skippedRunes < 0 {
+		return -1
+	}
+	return skippedRunes + utf8.RuneCountInString(suffix)
+}
+
+// On a match, skippedRunes counts the target runes skipped before suffix.
+// On a miss, skippedRunes is -1.
+func (q query) matchPreparedSubsequence(preparedTarget string) (suffix string, skippedRunes int) {
+	if q.mode&folded != 0 {
+		return matchFoldSubsequence(q.preparedSource, preparedTarget)
+	}
+
+	for _, want := range q.preparedSource {
+		for {
+			if preparedTarget == "" {
+				return "", -1
+			}
+			got, width := utf8.DecodeRuneInString(preparedTarget)
+			preparedTarget = preparedTarget[width:]
+			if got == want {
+				break
+			}
+			skippedRunes++
+		}
+	}
+
+	return preparedTarget, skippedRunes
+}
+
+func matchFoldSubsequence(source, target string) (suffix string, skippedRunes int) {
+	for _, want := range source {
+		want = unicode.ToLower(want)
+		for {
+			if target == "" {
+				return "", -1
+			}
+			got, width := utf8.DecodeRuneInString(target)
+			target = target[width:]
+			if got == want {
+				break
+			}
+			if got < utf8.RuneSelf {
+				if 'A' <= got && got <= 'Z' && got+('a'-'A') == want {
+					break
+				}
+			} else if unicode.ToLower(got) == want {
+				break
+			}
+			skippedRunes++
+		}
+	}
+	return target, skippedRunes
 }

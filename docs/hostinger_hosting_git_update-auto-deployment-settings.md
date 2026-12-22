@@ -17,6 +17,11 @@ anything. On a Node.js website start the first deploy with
 `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 settings stored for the website.
 
+WARNING: a PHP or static deploy deletes the files already in the target folder and cannot be
+undone. Ask the user before connecting a repository to a website or folder that has content.
+Such a save is also rejected with 422 until `overwrite` is true: send it only after the user
+agreed.
+
 The website can be given as [domain] (the account username is looked up), as <username> <domain>, or left out, in which case it comes from --domain, HOSTINGER_DOMAIN, the .hostinger/site.json written by `hostinger up` or `hostinger link`, the default_domain in the config file, or a prompt when run in a terminal.
 
 ```
@@ -37,6 +42,7 @@ hostinger hosting git update-auto-deployment-settings [domain] [flags]
   -h, --help[=true|false]                          help for update-auto-deployment-settings
       --installation-uuid List Git installations   Active Git installation from List Git installations
       --is-enabled[=true|false]                    Whether pushes to the branch deploy automatically (default true)
+      --overwrite[=true|false]                     Whether the files already in the target folder may be deleted; this cannot be undone. A PHP or static deploy deletes everything in the target folder except .env, subdomain folders and paths matched by the `.gitignore` of the repository. When false (default), a save with `is_enabled` true is rejected with 422 when the target folder has files, unless the same repository and folder are already saved with `is_enabled` true; a folder with only `default.php` or hidden files counts as empty. Send true only after the user agreed to replace those files.
       --owner List Git installation repositories   Repository owner login, as returned by List Git installation repositories. GitLab group paths use slashes.
       --repository string                          Repository name without the .git suffix
       --source-directory string                    Folder of the repository to deploy instead of the whole repository. Empty or null deploys the repository root. When omitted, the current value is kept (the repository root for new settings). Not used for Node.js websites.

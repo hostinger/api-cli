@@ -108,7 +108,7 @@ github.com/go-git/go-billy/v5/helper/polyfill
 github.com/go-git/go-billy/v5/memfs
 github.com/go-git/go-billy/v5/osfs
 github.com/go-git/go-billy/v5/util
-# github.com/go-git/go-git/v5 v5.19.4
+# github.com/go-git/go-git/v5 v5.19.5
 ## explicit; go 1.26.0
 github.com/go-git/go-git/v5
 github.com/go-git/go-git/v5/config
@@ -186,7 +186,7 @@ github.com/hostinger/hcdn-connector/pkg/quickview
 # github.com/inconshreveable/mousetrap v1.1.0
 ## explicit; go 1.18
 github.com/inconshreveable/mousetrap
-# github.com/itchyny/gojq v0.12.20
+# github.com/itchyny/gojq v0.12.21
 ## explicit; go 1.24.0
 github.com/itchyny/gojq
 # github.com/itchyny/timefmt-go v0.1.9
@@ -201,10 +201,10 @@ github.com/kevinburke/ssh_config
 # github.com/liamg/tml v0.7.1
 ## explicit; go 1.20
 github.com/liamg/tml
-# github.com/lithammer/fuzzysearch v1.1.8
-## explicit; go 1.15
+# github.com/lithammer/fuzzysearch v1.1.9
+## explicit; go 1.26.0
 github.com/lithammer/fuzzysearch/fuzzy
-# github.com/mattn/go-runewidth v0.0.31
+# github.com/mattn/go-runewidth v0.0.33
 ## explicit; go 1.23
 github.com/mattn/go-runewidth
 # github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
@@ -213,7 +213,7 @@ github.com/munnerz/goautoneg
 # github.com/oapi-codegen/oapi-codegen/v2 v2.9.0
 ## explicit; go 1.26.0
 github.com/oapi-codegen/oapi-codegen/v2/pkg/securityprovider
-# github.com/oapi-codegen/runtime v1.9.1
+# github.com/oapi-codegen/runtime v1.10.0
 ## explicit; go 1.26.0
 github.com/oapi-codegen/runtime
 github.com/oapi-codegen/runtime/internal/jsoncodec
@@ -252,7 +252,7 @@ github.com/prometheus/common/model
 github.com/prometheus/procfs
 github.com/prometheus/procfs/internal/fs
 github.com/prometheus/procfs/internal/parsers
-# github.com/pterm/pterm v0.12.84
+# github.com/pterm/pterm v0.12.85
 ## explicit; go 1.26.0
 github.com/pterm/pterm
 github.com/pterm/pterm/internal

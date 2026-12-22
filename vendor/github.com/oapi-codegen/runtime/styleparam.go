@@ -233,7 +233,10 @@ func marshalKnownTypes(value interface{}) (string, bool) {
 		return dateVal.Format(types.DateFormat), true
 	}
 
-	if t.ConvertibleTo(reflect.TypeOf(types.UUID{})) {
+	// A byte slice passes ConvertibleTo for an array type whatever its
+	// length, and the conversion itself panics unless the lengths match, so
+	// only an array can be a UUID.
+	if t.Kind() == reflect.Array && t.ConvertibleTo(reflect.TypeOf(types.UUID{})) {
 		u := v.Convert(reflect.TypeOf(types.UUID{}))
 		uuidVal := u.Interface().(types.UUID)
 		return uuidVal.String(), true
@@ -515,6 +518,14 @@ func primitiveToString(value interface{}) (string, error) {
 				// could produce here.
 				return "", fmt.Errorf(
 					"cannot serialize nested object of type %s: style-based parameter serialization ('style'/'schema') is only defined for primitives, arrays, and flat objects; declare the parameter with 'content: application/json' instead, or map the schema to a Go type implementing fmt.Stringer",
+					reflect.TypeOf(value).String())
+			}
+			if (kind == reflect.Slice || kind == reflect.Array) && !isByteSlice(t) {
+				// An array nested inside a styled object or array. Like
+				// nested objects, OpenAPI leaves this undefined, so there
+				// is no wire format we could produce here.
+				return "", fmt.Errorf(
+					"cannot serialize nested array of type %s: style-based parameter serialization ('style'/'schema') is only defined for primitives, arrays of primitives, and flat objects; declare the parameter with 'content: application/json' or 'style: deepObject' instead, or map the schema to a Go type implementing fmt.Stringer",
 					reflect.TypeOf(value).String())
 			}
 			return "", fmt.Errorf("unsupported type %s", reflect.TypeOf(value).String())

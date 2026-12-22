@@ -531,11 +531,15 @@ func BindQueryParameterWithOptions(style string, explode bool, required bool, pa
 				// try to bind field by field.
 				var fieldsPresent bool
 				fieldsPresent, err = bindParamsToExplodedObject(paramName, queryParams, output)
-				// If no fields were set, and there is no error, we will not fall
-				// through to assign the destination. An absent required
-				// parameter is an error, matching the slice and primitive cases
-				// above; this also covers scalar struct types such as
-				// types.Date and time.Time.
+				// A field which is present but can't be bound is an error,
+				// and must not be mistaken for an absent parameter.
+				if err != nil {
+					return err
+				}
+				// If no fields were set, we will not fall through to assign
+				// the destination. An absent required parameter is an error,
+				// matching the slice and primitive cases above; this also
+				// covers scalar struct types such as types.Date and time.Time.
 				if !fieldsPresent {
 					if required {
 						return &RequiredParameterError{ParamName: paramName}
@@ -778,6 +782,11 @@ func BindRawQueryParameter(style string, explode bool, required bool, paramName 
 			case reflect.Struct:
 				var fieldsPresent bool
 				fieldsPresent, err = bindParamsToExplodedObject(paramName, queryParams, output)
+				// A field which is present but can't be bound is an error,
+				// and must not be mistaken for an absent parameter.
+				if err != nil {
+					return err
+				}
 				// An absent required parameter is an error, matching the slice
 				// and primitive cases above; this also covers scalar struct
 				// types such as types.Date and time.Time.
@@ -943,6 +952,17 @@ func bindParamsToExplodedObject(paramName string, values url.Values, dest interf
 		// At this point, we look up field name in the parameter list.
 		fieldVal, found := values[fieldName]
 		if found {
+			// An array property of an exploded object is serialized the same
+			// way as a top level exploded array: the property name repeats
+			// once per element.
+			if isExplodedObjectArrayField(fieldT.Type) {
+				err := bindExplodedObjectArrayField(fieldVal, v.Field(i))
+				if err != nil {
+					return false, fmt.Errorf("could not bind query arg '%s' to request object: %s'", paramName, err)
+				}
+				fieldsPresent = true
+				continue
+			}
 			if len(fieldVal) != 1 {
 				return false, fmt.Errorf("field '%s' specified multiple times for param '%s'", fieldName, paramName)
 			}
@@ -954,6 +974,43 @@ func bindParamsToExplodedObject(paramName string, values url.Values, dest interf
 		}
 	}
 	return fieldsPresent, nil
+}
+
+// isExplodedObjectArrayField reports whether a field of an exploded object
+// binds as an array, taking one element from each occurrence of its name in
+// the query string. That is any slice, or pointer to a slice, apart from the
+// ones which bind from a single string: byte slices, and types which do their
+// own parsing via Binder or encoding.TextUnmarshaler.
+func isExplodedObjectArrayField(t reflect.Type) bool {
+	if t.Kind() == reflect.Pointer {
+		t = t.Elem()
+	}
+	if t.Kind() != reflect.Slice || isByteSlice(t) {
+		return false
+	}
+	pt := reflect.PointerTo(t)
+	return !pt.Implements(reflect.TypeFor[Binder]()) &&
+		!pt.Implements(reflect.TypeFor[encoding.TextUnmarshaler]())
+}
+
+// bindExplodedObjectArrayField binds one query string value per element into
+// field, which must satisfy isExplodedObjectArrayField. A nil pointer field
+// is allocated, and the field is left untouched on error.
+func bindExplodedObjectArrayField(values []string, field reflect.Value) error {
+	t := field.Type()
+	if t.Kind() == reflect.Pointer {
+		t = t.Elem()
+	}
+	slice := reflect.New(t)
+	if err := bindSplitPartsToDestinationArray(values, slice.Interface()); err != nil {
+		return err
+	}
+	if field.Kind() == reflect.Pointer {
+		field.Set(slice)
+	} else {
+		field.Set(slice.Elem())
+	}
+	return nil
 }
 
 // indirect

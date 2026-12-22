@@ -39,6 +39,14 @@ func (e *Email) UnmarshalJSON(data []byte) error {
 		return ErrValidationEmail
 	}
 
+	// m.Address is the addr-spec with any quoting removed. For a quoted local
+	// part such as "a b"@example.com that leaves a string that is no longer an
+	// addr-spec: MarshalJSON, and any later parse, rejects it or reads a
+	// different address. Accept only a value that survives its own round trip.
+	if r, err := mail.ParseAddress(m.Address); err != nil || r.Address != m.Address {
+		return ErrValidationEmail
+	}
+
 	*e = Email(m.Address)
 	return nil
 }

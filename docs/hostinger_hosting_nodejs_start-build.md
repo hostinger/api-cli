@@ -7,7 +7,9 @@ Start Node.js build
 Start a Node.js build process using files already present on the website's file storage.
 
 WARNING: on success this overwrites the website's existing contents and cannot be
-undone — verify this is intended before calling this endpoint.
+undone — verify this is intended before calling this endpoint. A `git` build on a website
+that has files and no completed Node.js build yet is also rejected with 422 until
+`overwrite` is true: send it only after the user agreed.
 
 With `source_type` `archive`, `source_options.archive_path` must point to an existing
 archive file on the server (relative to the website document root). Use the
@@ -64,6 +66,7 @@ hostinger hosting nodejs start-build [domain] [flags]
   -h, --help[=true|false]               help for start-build
       --node-version int                Node.js version (one of: 18, 20, 22, 24)
       --output-directory build_script   Build output directory relative to the root directory. When it is left out and build_script is sent, the framework's usual directory is used: `.next` for Next.js, `.output` for Nuxt and Nitro, `dist` for NestJS, Astro, Vite, Vue, Svelte and Parcel, `build` for SvelteKit, React Router, React and Create React App, `public` for Gatsby. With an `entry_file`, only Next.js, Nuxt, Nitro, NestJS, Astro, SvelteKit and React Router get it, and only when `entry_file` is not already inside it. Send it for Angular and whenever the build writes somewhere else: otherwise the root directory itself is published, so a static site serves its source files and a server application can fail or stop responding. Leave it out or send null when there is no build step: a build with no `build_script` fails if it is sent.
+      --overwrite[=true|false]          Whether the files already on the website may be deleted; this cannot be undone. The first Node.js build of a website replaces everything in its document root. When false (default), a git build on a website that has files and no completed Node.js build yet is rejected with 422; a website with only `default.php` or hidden files counts as empty. Send true only after the user agreed to replace those files. Not needed for `archive` builds.
       --package-manager string          Package manager (one of: npm, yarn, pnpm, bun)
       --root-directory string           Application root directory (where package.json is located), relative to the top level of the archive or repository. Leave it out or send null when package.json is at the top level.
       --runtime string                  JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the runtime stored in the build settings (node when none are stored). Use bun for a TypeScript entry file. (one of: node, bun)

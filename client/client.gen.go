@@ -18112,6 +18112,17 @@ type HostingV1GitUpdateGitAutoDeploymentSettingsRequest struct {
 	// Example: true
 	IsEnabled *bool `json:"is_enabled,omitempty"`
 
+	// Overwrite Whether the files already in the target folder may be deleted; this cannot be undone. A PHP
+	// or static deploy deletes everything in the target folder except `.env`, subdomain folders
+	// and paths matched by the `.gitignore` of the repository. When false (default), a save with
+	// `is_enabled` true is rejected with 422 when the target folder has files, unless the same
+	// repository and folder are already saved with `is_enabled` true; a folder with only
+	// `default.php` or hidden files counts as empty. Send true only after the user agreed to
+	// replace those files.
+	//
+	// Example: false
+	Overwrite *bool `json:"overwrite,omitempty"`
+
 	// Owner Repository owner login, as returned by `List Git installation repositories`. GitLab group
 	// paths use slashes.
 	//
@@ -18879,6 +18890,15 @@ type HostingV1NodeJsStartBuildRequest struct {
 	//
 	// Example: dist
 	OutputDirectory *string `json:"output_directory"`
+
+	// Overwrite Whether the files already on the website may be deleted; this cannot be undone. The first
+	// Node.js build of a website replaces everything in its document root. When false (default),
+	// a `git` build on a website that has files and no completed Node.js build yet is rejected
+	// with 422; a website with only `default.php` or hidden files counts as empty. Send true
+	// only after the user agreed to replace those files. Not needed for `archive` builds.
+	//
+	// Example: false
+	Overwrite *bool `json:"overwrite,omitempty"`
 
 	// PackageManager Package manager
 	//
@@ -35739,6 +35759,11 @@ type ClientInterface interface {
 	// `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 	// settings stored for the website.
 	//
+	// WARNING: a PHP or static deploy deletes the files already in the target folder and cannot be
+	// undone. Ask the user before connecting a repository to a website or folder that has content.
+	// Such a save is also rejected with 422 until `overwrite` is true: send it only after the user
+	// agreed.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings (the `HostingUpdateGitAutoDeploymentSettingsV1` operationId).
@@ -35758,6 +35783,11 @@ type ClientInterface interface {
 	// anything. On a Node.js website start the first deploy with
 	// `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 	// settings stored for the website.
+	//
+	// WARNING: a PHP or static deploy deletes the files already in the target folder and cannot be
+	// undone. Ask the user before connecting a repository to a website or folder that has content.
+	// Such a save is also rejected with 422 until `overwrite` is true: send it only after the user
+	// agreed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -35847,7 +35877,9 @@ type ClientInterface interface {
 	// Start a Node.js build process using files already present on the website's file storage.
 	//
 	// WARNING: on success this overwrites the website's existing contents and cannot be
-	// undone — verify this is intended before calling this endpoint.
+	// undone — verify this is intended before calling this endpoint. A `git` build on a website
+	// that has files and no completed Node.js build yet is also rejected with 422 until
+	// `overwrite` is true: send it only after the user agreed.
 	//
 	// With `source_type` `archive`, `source_options.archive_path` must point to an existing
 	// archive file on the server (relative to the website document root). Use the
@@ -35881,7 +35913,9 @@ type ClientInterface interface {
 	// Start a Node.js build process using files already present on the website's file storage.
 	//
 	// WARNING: on success this overwrites the website's existing contents and cannot be
-	// undone — verify this is intended before calling this endpoint.
+	// undone — verify this is intended before calling this endpoint. A `git` build on a website
+	// that has files and no completed Node.js build yet is also rejected with 422 until
+	// `overwrite` is true: send it only after the user agreed.
 	//
 	// With `source_type` `archive`, `source_options.archive_path` must point to an existing
 	// archive file on the server (relative to the website document root). Use the
@@ -51974,6 +52008,11 @@ func (c *Client) HostingGetGitAutoDeploymentSettingsV1(ctx context.Context, user
 // `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 // settings stored for the website.
 //
+// WARNING: a PHP or static deploy deletes the files already in the target folder and cannot be
+// undone. Ask the user before connecting a repository to a website or folder that has content.
+// Such a save is also rejected with 422 until `overwrite` is true: send it only after the user
+// agreed.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings (the `HostingUpdateGitAutoDeploymentSettingsV1` operationId).
@@ -52003,6 +52042,11 @@ func (c *Client) HostingUpdateGitAutoDeploymentSettingsV1WithBody(ctx context.Co
 // anything. On a Node.js website start the first deploy with
 // `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 // settings stored for the website.
+//
+// WARNING: a PHP or static deploy deletes the files already in the target folder and cannot be
+// undone. Ask the user before connecting a repository to a website or folder that has content.
+// Such a save is also rejected with 422 until `overwrite` is true: send it only after the user
+// agreed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -52152,7 +52196,9 @@ func (c *Client) HostingListNodeJSBuildsV1(ctx context.Context, username Usernam
 // Start a Node.js build process using files already present on the website's file storage.
 //
 // WARNING: on success this overwrites the website's existing contents and cannot be
-// undone — verify this is intended before calling this endpoint.
+// undone — verify this is intended before calling this endpoint. A `git` build on a website
+// that has files and no completed Node.js build yet is also rejected with 422 until
+// `overwrite` is true: send it only after the user agreed.
 //
 // With `source_type` `archive`, `source_options.archive_path` must point to an existing
 // archive file on the server (relative to the website document root). Use the
@@ -52196,7 +52242,9 @@ func (c *Client) HostingStartNodeJsBuildV1WithBody(ctx context.Context, username
 // Start a Node.js build process using files already present on the website's file storage.
 //
 // WARNING: on success this overwrites the website's existing contents and cannot be
-// undone — verify this is intended before calling this endpoint.
+// undone — verify this is intended before calling this endpoint. A `git` build on a website
+// that has files and no completed Node.js build yet is also rejected with 422 until
+// `overwrite` is true: send it only after the user agreed.
 //
 // With `source_type` `archive`, `source_options.archive_path` must point to an existing
 // archive file on the server (relative to the website document root). Use the
@@ -98767,6 +98815,11 @@ type ClientWithResponsesInterface interface {
 	// `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 	// settings stored for the website.
 	//
+	// WARNING: a PHP or static deploy deletes the files already in the target folder and cannot be
+	// undone. Ask the user before connecting a repository to a website or folder that has content.
+	// Such a save is also rejected with 422 until `overwrite` is true: send it only after the user
+	// agreed.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings (the `HostingUpdateGitAutoDeploymentSettingsV1` operationId).
@@ -98786,6 +98839,11 @@ type ClientWithResponsesInterface interface {
 	// anything. On a Node.js website start the first deploy with
 	// `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 	// settings stored for the website.
+	//
+	// WARNING: a PHP or static deploy deletes the files already in the target folder and cannot be
+	// undone. Ask the user before connecting a repository to a website or folder that has content.
+	// Such a save is also rejected with 422 until `overwrite` is true: send it only after the user
+	// agreed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -98881,7 +98939,9 @@ type ClientWithResponsesInterface interface {
 	// Start a Node.js build process using files already present on the website's file storage.
 	//
 	// WARNING: on success this overwrites the website's existing contents and cannot be
-	// undone — verify this is intended before calling this endpoint.
+	// undone — verify this is intended before calling this endpoint. A `git` build on a website
+	// that has files and no completed Node.js build yet is also rejected with 422 until
+	// `overwrite` is true: send it only after the user agreed.
 	//
 	// With `source_type` `archive`, `source_options.archive_path` must point to an existing
 	// archive file on the server (relative to the website document root). Use the
@@ -98915,7 +98975,9 @@ type ClientWithResponsesInterface interface {
 	// Start a Node.js build process using files already present on the website's file storage.
 	//
 	// WARNING: on success this overwrites the website's existing contents and cannot be
-	// undone — verify this is intended before calling this endpoint.
+	// undone — verify this is intended before calling this endpoint. A `git` build on a website
+	// that has files and no completed Node.js build yet is also rejected with 422 until
+	// `overwrite` is true: send it only after the user agreed.
 	//
 	// With `source_type` `archive`, `source_options.archive_path` must point to an existing
 	// archive file on the server (relative to the website document root). Use the
@@ -153206,6 +153268,11 @@ func (c *ClientWithResponses) HostingGetGitAutoDeploymentSettingsV1WithResponse(
 // `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 // settings stored for the website.
 //
+// WARNING: a PHP or static deploy deletes the files already in the target folder and cannot be
+// undone. Ask the user before connecting a repository to a website or folder that has content.
+// Such a save is also rejected with 422 until `overwrite` is true: send it only after the user
+// agreed.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings (the `HostingUpdateGitAutoDeploymentSettingsV1` operationId).
@@ -153231,6 +153298,11 @@ func (c *ClientWithResponses) HostingUpdateGitAutoDeploymentSettingsV1WithBodyWi
 // anything. On a Node.js website start the first deploy with
 // `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 // settings stored for the website.
+//
+// WARNING: a PHP or static deploy deletes the files already in the target folder and cannot be
+// undone. Ask the user before connecting a repository to a website or folder that has content.
+// Such a save is also rejected with 422 until `overwrite` is true: send it only after the user
+// agreed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -153362,7 +153434,9 @@ func (c *ClientWithResponses) HostingListNodeJSBuildsV1WithResponse(ctx context.
 // Start a Node.js build process using files already present on the website's file storage.
 //
 // WARNING: on success this overwrites the website's existing contents and cannot be
-// undone — verify this is intended before calling this endpoint.
+// undone — verify this is intended before calling this endpoint. A `git` build on a website
+// that has files and no completed Node.js build yet is also rejected with 422 until
+// `overwrite` is true: send it only after the user agreed.
 //
 // With `source_type` `archive`, `source_options.archive_path` must point to an existing
 // archive file on the server (relative to the website document root). Use the
@@ -153402,7 +153476,9 @@ func (c *ClientWithResponses) HostingStartNodeJsBuildV1WithBodyWithResponse(ctx 
 // Start a Node.js build process using files already present on the website's file storage.
 //
 // WARNING: on success this overwrites the website's existing contents and cannot be
-// undone — verify this is intended before calling this endpoint.
+// undone — verify this is intended before calling this endpoint. A `git` build on a website
+// that has files and no completed Node.js build yet is also rejected with 422 until
+// `overwrite` is true: send it only after the user agreed.
 //
 // With `source_type` `archive`, `source_options.archive_path` must point to an existing
 // archive file on the server (relative to the website document root). Use the
