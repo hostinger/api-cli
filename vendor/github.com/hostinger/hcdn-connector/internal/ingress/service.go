@@ -127,6 +127,36 @@ func (s *Service) HostHeader(visitorHost string) string {
 	return visitorHost
 }
 
+// prefixed reports whether the service URL has a path prefix the edge's path is
+// joined to.
+func (s *Service) prefixed() bool {
+	return s.URL != nil && s.URL.Path != "" && s.URL.Path != "/"
+}
+
+// dotSegmentForm maps what a service may decode before it resolves dot segments:
+// %2e to ".", and %2f, %5c and "\" to "/".
+var dotSegmentForm = strings.NewReplacer(
+	"%2e", ".", "%2E", ".",
+	"%2f", "/", "%2F", "/",
+	"%5c", "/", "%5C", "/",
+	`\`, "/",
+)
+
+// hasDotDotSegment reports whether an escaped path has a ".." segment in any
+// spelling a service may resolve: percent-encoded dots or separators, or a
+// ";param" suffix (Tomcat). Joined to a service path prefix, such a path could
+// resolve outside it.
+func hasDotDotSegment(escapedPath string) bool {
+	p, _, _ := strings.Cut(escapedPath, "?")
+	for _, seg := range strings.Split(dotSegmentForm.Replace(p), "/") {
+		seg, _, _ = strings.Cut(seg, ";")
+		if seg == ".." {
+			return true
+		}
+	}
+	return false
+}
+
 func (s *Service) rewrite(pr *httputil.ProxyRequest) {
 	pr.SetURL(s.URL)
 	pr.Out.Host = s.HostHeader(pr.In.Host)
@@ -169,6 +199,7 @@ func hasPrefixFold(s, prefix string) bool {
 
 func (s *Service) modifyResponse(res *http.Response) error {
 	StripControlHeaders(res.Header)
+	disableEventStreamBuffering(res.Header)
 	var rt time.Duration
 	if start, ok := res.Request.Context().Value(startKey).(time.Time); ok {
 		rt = time.Since(start)
@@ -176,6 +207,19 @@ func (s *Service) modifyResponse(res *http.Response) error {
 	res.Header.Set(proto.HdrConnectorRT, strconv.FormatInt(rt.Milliseconds(), 10))
 	s.observe("ok", rt)
 	return nil
+}
+
+// disableEventStreamBuffering asks the edge to send server-sent events as they
+// arrive. Only event streams get the header, because it also stops the edge from
+// caching the response. A value the service set wins.
+func disableEventStreamBuffering(h http.Header) {
+	mediaType, _, _ := strings.Cut(h.Get("Content-Type"), ";")
+	if !strings.EqualFold(strings.TrimSpace(mediaType), "text/event-stream") {
+		return
+	}
+	if _, ok := h["X-Accel-Buffering"]; !ok {
+		h.Set("X-Accel-Buffering", "no")
+	}
 }
 
 func (s *Service) errorHandler(w http.ResponseWriter, r *http.Request, err error) {

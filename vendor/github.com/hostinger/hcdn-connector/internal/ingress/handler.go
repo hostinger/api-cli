@@ -60,5 +60,11 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		h.observe("http_status", 0)
 		return
 	}
+	if rule.Service.prefixed() && hasDotDotSegment(r.URL.EscapedPath()) {
+		w.Header().Set("Content-Length", "0")
+		w.WriteHeader(http.StatusBadRequest)
+		h.observe("rejected", 0)
+		return
+	}
 	rule.Service.Proxy.ServeHTTP(w, WithStart(r, time.Now()))
 }

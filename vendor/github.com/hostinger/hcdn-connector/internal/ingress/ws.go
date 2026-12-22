@@ -187,7 +187,7 @@ func readUpgradeResponse(br *bufio.Reader, req *http.Request) (*http.Response, e
 }
 
 // wsTarget joins the service path prefix and the byte-exact hcdn-path (RawPath
-// kept, so %2F survives).
+// kept, so %2F survives). Under a prefix, a path with a ".." segment is refused.
 func wsTarget(svc *url.URL, path string) (*url.URL, error) {
 	if path == "" {
 		path = "/"
@@ -200,6 +200,9 @@ func wsTarget(svc *url.URL, path string) (*url.URL, error) {
 		return nil, err
 	}
 	if p := svc.EscapedPath(); p != "" && p != "/" {
+		if hasDotDotSegment(target.EscapedPath()) {
+			return nil, errors.New("hcdn-path must not climb above the service path")
+		}
 		prefix := strings.TrimSuffix(p, "/")
 		target.RawPath = prefix + target.EscapedPath()
 		target.Path = strings.TrimSuffix(svc.Path, "/") + target.Path
