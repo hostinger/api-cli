@@ -292,6 +292,7 @@ func (a *client) UpdateBuildSettings(ctx context.Context, username, domain strin
 func (a *client) StartGitBuild(ctx context.Context, username, domain string, s NodeSettings, r *Repo) (Build, error) {
 	body := buildBody(s)
 	body["source_type"] = "git"
+	body["overwrite"] = true // see GitSettings.Overwrite in deployFromGit
 	body["source_options"] = map[string]string{"owner": r.Owner, "repository": r.Name, "branch": r.Branch, "installation_uuid": r.installUID}
 	var b Build
 	err := a.c.JSON(ctx, http.MethodPost, sitePath(username, domain, "/nodejs/builds"), nil, body, &b)

@@ -138,6 +138,9 @@ func TestBuildRequestsSendPackageManagerAndRuntime(t *testing.T) {
 		if body["package_manager"] != "bun" || body["runtime"] != "bun" {
 			t.Errorf("%s body = %v", key, body)
 		}
+		if _, sent := body["overwrite"]; sent != (key == "POST /nodejs/builds git") || (sent && body["overwrite"] != true) {
+			t.Errorf("%s overwrite = %v", key, body["overwrite"])
+		}
 	}
 
 	// Unset, they are left out so the API keeps its defaults.

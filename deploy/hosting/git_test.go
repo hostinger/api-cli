@@ -122,7 +122,7 @@ func TestGitStaticDeployNonInteractive(t *testing.T) {
 	if !strings.Contains(calls, "autodeploy u1 example.com acme/site@master") || strings.Contains(calls, "creds") {
 		t.Errorf("calls:\n%s", calls)
 	}
-	if api.autoDeploy == nil || !api.autoDeploy.IsEnabled || api.autoDeploy.InstallationUUID != "inst-1" {
+	if api.autoDeploy == nil || !api.autoDeploy.IsEnabled || !api.autoDeploy.Overwrite || api.autoDeploy.InstallationUUID != "inst-1" {
 		t.Errorf("auto deploy = %+v", api.autoDeploy)
 	}
 	p, _ := site.Load(dir)

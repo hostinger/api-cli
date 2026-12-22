@@ -59,6 +59,7 @@ type GitSettings struct {
 	Repository       string `json:"repository"`
 	Branch           string `json:"branch"`
 	IsEnabled        bool   `json:"is_enabled"`
+	Overwrite        bool   `json:"overwrite"`
 }
 
 // openOptions let a linked worktree see the main repository's remotes.

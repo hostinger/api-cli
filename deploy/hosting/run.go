@@ -748,7 +748,9 @@ func (d *deployment) dryRun() *Result {
 }
 
 // deployFromGit turns on auto-deploy for a static site, or builds the pushed
-// branch of a Node.js app.
+// branch of a Node.js app. Both calls send overwrite: the API refuses a Git
+// deploy onto existing files without it, and this run has already asked
+// before replacing content (target), or the directory is linked to the site.
 func (d *deployment) deployFromGit() (*Result, error) {
 	ctx, a, ui, w, repo := d.ctx, d.a, d.ui, d.website, d.repo
 	d.result.Repository, d.result.Branch = repo.FullName(), repo.Branch
@@ -758,7 +760,7 @@ func (d *deployment) deployFromGit() (*Result, error) {
 	}
 	if d.typ == Static {
 		step := ui.Start("Linking Git " + repo.FullName() + "@" + repo.Branch)
-		err := a.UpdateGitAutoDeploy(ctx, w.Username, w.Domain, GitSettings{InstallationUUID: repo.installUID, Owner: repo.Owner, Repository: repo.Name, Branch: repo.Branch, IsEnabled: true})
+		err := a.UpdateGitAutoDeploy(ctx, w.Username, w.Domain, GitSettings{InstallationUUID: repo.installUID, Owner: repo.Owner, Repository: repo.Name, Branch: repo.Branch, IsEnabled: true, Overwrite: true})
 		if err != nil {
 			step.Fail(failText(ctx, "Could not set up the Git deploy"))
 			return nil, err
