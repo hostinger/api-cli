@@ -18598,13 +18598,12 @@ type HostingV1MalwareMalwareOverviewResource struct {
 	// Example: good
 	LastReportedStatus *string `json:"last_reported_status"`
 
-	// LastScanEnd When the last scan ended. `null` when not known. When `malware_service` is `imunify` it is
-	// an approximate recent time, not the end of one scan.
+	// LastScanEnd When the last scan ended. `null` when the scanner does not report scan times.
 	//
 	// Example: 2026-11-24T05:56:16Z
 	LastScanEnd *time.Time `json:"last_scan_end"`
 
-	// LastScanStart When the last scan started. `null` when not known or when `malware_service` is `imunify`.
+	// LastScanStart When the last scan started. `null` when the scanner does not report scan times.
 	//
 	// Example: 2026-11-24T03:11:47Z
 	LastScanStart *time.Time `json:"last_scan_start"`
