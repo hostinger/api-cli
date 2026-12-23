@@ -29,7 +29,12 @@ hostinger reach automations [flags]
 ### SEE ALSO
 
 * [hostinger reach](hostinger_reach.md)	 - Reach commands
+* [hostinger reach automations add-step](hostinger_reach_automations_add-step.md)	 - Add automation step
+* [hostinger reach automations change-status](hostinger_reach_automations_change-status.md)	 - Change automation status
+* [hostinger reach automations create](hostinger_reach_automations_create.md)	 - Create automation
+* [hostinger reach automations delete-step](hostinger_reach_automations_delete-step.md)	 - Delete automation step
 * [hostinger reach automations get](hostinger_reach_automations_get.md)	 - Get automation details
 * [hostinger reach automations list](hostinger_reach_automations_list.md)	 - List automations
 * [hostinger reach automations list-steps](hostinger_reach_automations_list-steps.md)	 - List automation steps
+* [hostinger reach automations update-step](hostinger_reach_automations_update-step.md)	 - Update automation step
 

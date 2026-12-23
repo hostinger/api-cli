@@ -13,7 +13,12 @@ var GroupCmd = &cobra.Command{
 }
 
 func init() {
+	GroupCmd.AddCommand(AddStepCmd)
+	GroupCmd.AddCommand(ChangeStatusCmd)
+	GroupCmd.AddCommand(CreateCmd)
+	GroupCmd.AddCommand(DeleteStepCmd)
 	GroupCmd.AddCommand(GetCmd)
 	GroupCmd.AddCommand(ListCmd)
 	GroupCmd.AddCommand(ListStepsCmd)
+	GroupCmd.AddCommand(UpdateStepCmd)
 }

@@ -8,7 +8,8 @@ Get the workflow of an automation as a flat list of steps.
 
 The steps form a tree rather than a straight line: follow `parent_uuid` to reconstruct the
 branches, and use `step_order` to order the steps that share a parent. An automation with no
-steps yet returns an empty list.
+steps yet returns an empty list. Change the workflow with the add, update and delete automation
+step operations.
 
 ```
 hostinger reach automations list-steps <profile-uuid> <automation-uuid> [flags]

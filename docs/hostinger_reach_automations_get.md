@@ -7,7 +7,8 @@ Get automation details
 Get a single automation with the counts of contacts that entered it, are moving through it,
 finished it or failed on the way.
 
-This describes the automation itself. To see the workflow it runs, use the steps endpoint.
+This describes the automation itself. To see the workflow it runs, use the steps endpoint. To turn
+it on or pause it, use the change automation status operation.
 
 ```
 hostinger reach automations get <profile-uuid> <automation-uuid> [flags]

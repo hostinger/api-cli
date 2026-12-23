@@ -2729,6 +2729,11 @@
     "method": "POST",
     "path": "/api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/update"
   },
+  "reach_addAutomationStepV1": {
+    "command": "hostinger reach automations add-step",
+    "method": "POST",
+    "path": "/api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps"
+  },
   "reach_addFormSubmitterTagsV1": {
     "command": "hostinger reach forms add-submitter-tags",
     "method": "POST",
@@ -2743,6 +2748,11 @@
     "command": "hostinger reach tags assign-contacts-to",
     "method": "POST",
     "path": "/api/reach/v1/profiles/{profileUuid}/tags/{tagUuid}/contacts"
+  },
+  "reach_changeAutomationStatusV1": {
+    "command": "hostinger reach automations change-status",
+    "method": "PATCH",
+    "path": "/api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/status"
   },
   "reach_connectAIWebsiteBuilderSiteV1": {
     "command": "hostinger reach integrations connect-ai-website-builder-site",
@@ -2788,6 +2798,11 @@
     "command": "hostinger reach templates create-email",
     "method": "POST",
     "path": "/api/reach/v1/profiles/{profileUuid}/templates"
+  },
+  "reach_createAutomationV1": {
+    "command": "hostinger reach automations create",
+    "method": "POST",
+    "path": "/api/reach/v1/profiles/{profileUuid}/automations"
   },
   "reach_createContactsInBulkV1": {
     "command": "hostinger reach contacts create-in-bulk",
@@ -2838,6 +2853,11 @@
     "command": "hostinger reach tags delete",
     "method": "DELETE",
     "path": "/api/reach/v1/profiles/{profileUuid}/tags/{tagUuid}"
+  },
+  "reach_deleteAutomationStepV1": {
+    "command": "hostinger reach automations delete-step",
+    "method": "DELETE",
+    "path": "/api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid}"
   },
   "reach_deleteFormV1": {
     "command": "hostinger reach forms delete",
@@ -3073,6 +3093,11 @@
     "command": "hostinger reach segments update-profile",
     "method": "PUT",
     "path": "/api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}"
+  },
+  "reach_updateAutomationStepV1": {
+    "command": "hostinger reach automations update-step",
+    "method": "PATCH",
+    "path": "/api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid}"
   },
   "reach_updateCampaignV1": {
     "command": "hostinger reach campaigns update",

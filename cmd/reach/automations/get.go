@@ -12,7 +12,7 @@ import (
 var GetCmd = &cobra.Command{
 	Use:     "get <profile-uuid> <automation-uuid>",
 	Short:   "Get automation details",
-	Long:    "Get a single automation with the counts of contacts that entered it, are moving through it,\nfinished it or failed on the way.\n\nThis describes the automation itself. To see the workflow it runs, use the steps endpoint.",
+	Long:    "Get a single automation with the counts of contacts that entered it, are moving through it,\nfinished it or failed on the way.\n\nThis describes the automation itself. To see the workflow it runs, use the steps endpoint. To turn\nit on or pause it, use the change automation status operation.",
 	Example: "  hostinger reach automations get 550e8400-e09b-41d4-a716-400055000000 550e8400-e09b-41d4-a716-400055000000",
 	ValidArgsFunction: utils.CompleteArgs(
 		nil,

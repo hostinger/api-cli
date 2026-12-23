@@ -5251,12 +5251,19 @@ func (e ReachV1AutomationsAutomationResourceStatus) Valid() bool {
 
 // Defines values for ReachV1AutomationsAutomationResourceType.
 const (
+	ReachV1AutomationsAutomationResourceTypeAnniversaryReward               ReachV1AutomationsAutomationResourceType = "anniversary_reward"
 	ReachV1AutomationsAutomationResourceTypeCustom                          ReachV1AutomationsAutomationResourceType = "custom"
 	ReachV1AutomationsAutomationResourceTypeEcommerceAbandonedCart          ReachV1AutomationsAutomationResourceType = "ecommerce_abandoned_cart"
 	ReachV1AutomationsAutomationResourceTypeEcommerceDiscountAfterPurchase  ReachV1AutomationsAutomationResourceType = "ecommerce_discount_after_purchase"
 	ReachV1AutomationsAutomationResourceTypeEcommercePostPurchase           ReachV1AutomationsAutomationResourceType = "ecommerce_post_purchase"
 	ReachV1AutomationsAutomationResourceTypeEcommerceRecommendAfterPurchase ReachV1AutomationsAutomationResourceType = "ecommerce_recommend_after_purchase"
+	ReachV1AutomationsAutomationResourceTypeEcommerceSecondPurchaseNudge    ReachV1AutomationsAutomationResourceType = "ecommerce_second_purchase_nudge"
+	ReachV1AutomationsAutomationResourceTypeEcommerceVipReward              ReachV1AutomationsAutomationResourceType = "ecommerce_vip_reward"
+	ReachV1AutomationsAutomationResourceTypeEcommerceWinBackLapsed          ReachV1AutomationsAutomationResourceType = "ecommerce_win_back_lapsed"
+	ReachV1AutomationsAutomationResourceTypeFeedbackRequest                 ReachV1AutomationsAutomationResourceType = "feedback_request"
 	ReachV1AutomationsAutomationResourceTypeFormSubmitted                   ReachV1AutomationsAutomationResourceType = "form_submitted"
+	ReachV1AutomationsAutomationResourceTypeInactivityWinBack               ReachV1AutomationsAutomationResourceType = "inactivity_win_back"
+	ReachV1AutomationsAutomationResourceTypePopupPrize                      ReachV1AutomationsAutomationResourceType = "popup_prize"
 	ReachV1AutomationsAutomationResourceTypePromotionalSeries               ReachV1AutomationsAutomationResourceType = "promotional_series"
 	ReachV1AutomationsAutomationResourceTypeReEngagementNonClickers         ReachV1AutomationsAutomationResourceType = "re_engagement_non_clickers"
 	ReachV1AutomationsAutomationResourceTypeReEngagementNonOpeners          ReachV1AutomationsAutomationResourceType = "re_engagement_non_openers"
@@ -5268,6 +5275,8 @@ const (
 // Valid indicates whether the value is a known member of the ReachV1AutomationsAutomationResourceType enum.
 func (e ReachV1AutomationsAutomationResourceType) Valid() bool {
 	switch e {
+	case ReachV1AutomationsAutomationResourceTypeAnniversaryReward:
+		return true
 	case ReachV1AutomationsAutomationResourceTypeCustom:
 		return true
 	case ReachV1AutomationsAutomationResourceTypeEcommerceAbandonedCart:
@@ -5278,7 +5287,19 @@ func (e ReachV1AutomationsAutomationResourceType) Valid() bool {
 		return true
 	case ReachV1AutomationsAutomationResourceTypeEcommerceRecommendAfterPurchase:
 		return true
+	case ReachV1AutomationsAutomationResourceTypeEcommerceSecondPurchaseNudge:
+		return true
+	case ReachV1AutomationsAutomationResourceTypeEcommerceVipReward:
+		return true
+	case ReachV1AutomationsAutomationResourceTypeEcommerceWinBackLapsed:
+		return true
+	case ReachV1AutomationsAutomationResourceTypeFeedbackRequest:
+		return true
 	case ReachV1AutomationsAutomationResourceTypeFormSubmitted:
+		return true
+	case ReachV1AutomationsAutomationResourceTypeInactivityWinBack:
+		return true
+	case ReachV1AutomationsAutomationResourceTypePopupPrize:
 		return true
 	case ReachV1AutomationsAutomationResourceTypePromotionalSeries:
 		return true
@@ -5299,19 +5320,19 @@ func (e ReachV1AutomationsAutomationResourceType) Valid() bool {
 
 // Defines values for ReachV1AutomationsStepsAutomationStepResourceType.
 const (
-	Action      ReachV1AutomationsStepsAutomationStepResourceType = "action"
-	Conditional ReachV1AutomationsStepsAutomationStepResourceType = "conditional"
-	Trigger     ReachV1AutomationsStepsAutomationStepResourceType = "trigger"
+	ReachV1AutomationsStepsAutomationStepResourceTypeAction      ReachV1AutomationsStepsAutomationStepResourceType = "action"
+	ReachV1AutomationsStepsAutomationStepResourceTypeConditional ReachV1AutomationsStepsAutomationStepResourceType = "conditional"
+	ReachV1AutomationsStepsAutomationStepResourceTypeTrigger     ReachV1AutomationsStepsAutomationStepResourceType = "trigger"
 )
 
 // Valid indicates whether the value is a known member of the ReachV1AutomationsStepsAutomationStepResourceType enum.
 func (e ReachV1AutomationsStepsAutomationStepResourceType) Valid() bool {
 	switch e {
-	case Action:
+	case ReachV1AutomationsStepsAutomationStepResourceTypeAction:
 		return true
-	case Conditional:
+	case ReachV1AutomationsStepsAutomationStepResourceTypeConditional:
 		return true
-	case Trigger:
+	case ReachV1AutomationsStepsAutomationStepResourceTypeTrigger:
 		return true
 	default:
 		return false
@@ -5320,20 +5341,23 @@ func (e ReachV1AutomationsStepsAutomationStepResourceType) Valid() bool {
 
 // Defines values for ReachV1AutomationsStepsAutomationStepResourceValue.
 const (
-	ReachV1AutomationsStepsAutomationStepResourceValueDecision          ReachV1AutomationsStepsAutomationStepResourceValue = "decision"
-	ReachV1AutomationsStepsAutomationStepResourceValueDelay             ReachV1AutomationsStepsAutomationStepResourceValue = "delay"
-	ReachV1AutomationsStepsAutomationStepResourceValueFormSubmitted     ReachV1AutomationsStepsAutomationStepResourceValue = "form_submitted"
-	ReachV1AutomationsStepsAutomationStepResourceValueNewContact        ReachV1AutomationsStepsAutomationStepResourceValue = "new_contact"
-	ReachV1AutomationsStepsAutomationStepResourceValueNewSegmentContact ReachV1AutomationsStepsAutomationStepResourceValue = "new_segment_contact"
-	ReachV1AutomationsStepsAutomationStepResourceValueSendCampaign      ReachV1AutomationsStepsAutomationStepResourceValue = "send_campaign"
-	ReachV1AutomationsStepsAutomationStepResourceValueSendEmail         ReachV1AutomationsStepsAutomationStepResourceValue = "send_email"
-	ReachV1AutomationsStepsAutomationStepResourceValueSendWelcomeEmail  ReachV1AutomationsStepsAutomationStepResourceValue = "send_welcome_email"
-	ReachV1AutomationsStepsAutomationStepResourceValueWebhook           ReachV1AutomationsStepsAutomationStepResourceValue = "webhook"
+	ReachV1AutomationsStepsAutomationStepResourceValueContactEnteredSegment ReachV1AutomationsStepsAutomationStepResourceValue = "contact_entered_segment"
+	ReachV1AutomationsStepsAutomationStepResourceValueDecision              ReachV1AutomationsStepsAutomationStepResourceValue = "decision"
+	ReachV1AutomationsStepsAutomationStepResourceValueDelay                 ReachV1AutomationsStepsAutomationStepResourceValue = "delay"
+	ReachV1AutomationsStepsAutomationStepResourceValueFormSubmitted         ReachV1AutomationsStepsAutomationStepResourceValue = "form_submitted"
+	ReachV1AutomationsStepsAutomationStepResourceValueNewContact            ReachV1AutomationsStepsAutomationStepResourceValue = "new_contact"
+	ReachV1AutomationsStepsAutomationStepResourceValueNewSegmentContact     ReachV1AutomationsStepsAutomationStepResourceValue = "new_segment_contact"
+	ReachV1AutomationsStepsAutomationStepResourceValueSendCampaign          ReachV1AutomationsStepsAutomationStepResourceValue = "send_campaign"
+	ReachV1AutomationsStepsAutomationStepResourceValueSendEmail             ReachV1AutomationsStepsAutomationStepResourceValue = "send_email"
+	ReachV1AutomationsStepsAutomationStepResourceValueSendWelcomeEmail      ReachV1AutomationsStepsAutomationStepResourceValue = "send_welcome_email"
+	ReachV1AutomationsStepsAutomationStepResourceValueWebhook               ReachV1AutomationsStepsAutomationStepResourceValue = "webhook"
 )
 
 // Valid indicates whether the value is a known member of the ReachV1AutomationsStepsAutomationStepResourceValue enum.
 func (e ReachV1AutomationsStepsAutomationStepResourceValue) Valid() bool {
 	switch e {
+	case ReachV1AutomationsStepsAutomationStepResourceValueContactEnteredSegment:
+		return true
 	case ReachV1AutomationsStepsAutomationStepResourceValueDecision:
 		return true
 	case ReachV1AutomationsStepsAutomationStepResourceValueDelay:
@@ -5351,6 +5375,216 @@ func (e ReachV1AutomationsStepsAutomationStepResourceValue) Valid() bool {
 	case ReachV1AutomationsStepsAutomationStepResourceValueSendWelcomeEmail:
 		return true
 	case ReachV1AutomationsStepsAutomationStepResourceValueWebhook:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReachV1AutomationsStepsStoreRequestBranch.
+const (
+	No  ReachV1AutomationsStepsStoreRequestBranch = "no"
+	Yes ReachV1AutomationsStepsStoreRequestBranch = "yes"
+)
+
+// Valid indicates whether the value is a known member of the ReachV1AutomationsStepsStoreRequestBranch enum.
+func (e ReachV1AutomationsStepsStoreRequestBranch) Valid() bool {
+	switch e {
+	case No:
+		return true
+	case Yes:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReachV1AutomationsStepsStoreRequestType.
+const (
+	ReachV1AutomationsStepsStoreRequestTypeAction      ReachV1AutomationsStepsStoreRequestType = "action"
+	ReachV1AutomationsStepsStoreRequestTypeConditional ReachV1AutomationsStepsStoreRequestType = "conditional"
+	ReachV1AutomationsStepsStoreRequestTypeTrigger     ReachV1AutomationsStepsStoreRequestType = "trigger"
+)
+
+// Valid indicates whether the value is a known member of the ReachV1AutomationsStepsStoreRequestType enum.
+func (e ReachV1AutomationsStepsStoreRequestType) Valid() bool {
+	switch e {
+	case ReachV1AutomationsStepsStoreRequestTypeAction:
+		return true
+	case ReachV1AutomationsStepsStoreRequestTypeConditional:
+		return true
+	case ReachV1AutomationsStepsStoreRequestTypeTrigger:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReachV1AutomationsStepsStoreRequestValue.
+const (
+	ReachV1AutomationsStepsStoreRequestValueContactEnteredSegment ReachV1AutomationsStepsStoreRequestValue = "contact_entered_segment"
+	ReachV1AutomationsStepsStoreRequestValueDecision              ReachV1AutomationsStepsStoreRequestValue = "decision"
+	ReachV1AutomationsStepsStoreRequestValueDelay                 ReachV1AutomationsStepsStoreRequestValue = "delay"
+	ReachV1AutomationsStepsStoreRequestValueFormSubmitted         ReachV1AutomationsStepsStoreRequestValue = "form_submitted"
+	ReachV1AutomationsStepsStoreRequestValueNewContact            ReachV1AutomationsStepsStoreRequestValue = "new_contact"
+	ReachV1AutomationsStepsStoreRequestValueNewSegmentContact     ReachV1AutomationsStepsStoreRequestValue = "new_segment_contact"
+	ReachV1AutomationsStepsStoreRequestValueSendCampaign          ReachV1AutomationsStepsStoreRequestValue = "send_campaign"
+	ReachV1AutomationsStepsStoreRequestValueSendEmail             ReachV1AutomationsStepsStoreRequestValue = "send_email"
+	ReachV1AutomationsStepsStoreRequestValueSendWelcomeEmail      ReachV1AutomationsStepsStoreRequestValue = "send_welcome_email"
+	ReachV1AutomationsStepsStoreRequestValueWebhook               ReachV1AutomationsStepsStoreRequestValue = "webhook"
+)
+
+// Valid indicates whether the value is a known member of the ReachV1AutomationsStepsStoreRequestValue enum.
+func (e ReachV1AutomationsStepsStoreRequestValue) Valid() bool {
+	switch e {
+	case ReachV1AutomationsStepsStoreRequestValueContactEnteredSegment:
+		return true
+	case ReachV1AutomationsStepsStoreRequestValueDecision:
+		return true
+	case ReachV1AutomationsStepsStoreRequestValueDelay:
+		return true
+	case ReachV1AutomationsStepsStoreRequestValueFormSubmitted:
+		return true
+	case ReachV1AutomationsStepsStoreRequestValueNewContact:
+		return true
+	case ReachV1AutomationsStepsStoreRequestValueNewSegmentContact:
+		return true
+	case ReachV1AutomationsStepsStoreRequestValueSendCampaign:
+		return true
+	case ReachV1AutomationsStepsStoreRequestValueSendEmail:
+		return true
+	case ReachV1AutomationsStepsStoreRequestValueSendWelcomeEmail:
+		return true
+	case ReachV1AutomationsStepsStoreRequestValueWebhook:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReachV1AutomationsStepsUpdateRequestValue.
+const (
+	ReachV1AutomationsStepsUpdateRequestValueContactEnteredSegment ReachV1AutomationsStepsUpdateRequestValue = "contact_entered_segment"
+	ReachV1AutomationsStepsUpdateRequestValueDecision              ReachV1AutomationsStepsUpdateRequestValue = "decision"
+	ReachV1AutomationsStepsUpdateRequestValueDelay                 ReachV1AutomationsStepsUpdateRequestValue = "delay"
+	ReachV1AutomationsStepsUpdateRequestValueFormSubmitted         ReachV1AutomationsStepsUpdateRequestValue = "form_submitted"
+	ReachV1AutomationsStepsUpdateRequestValueNewContact            ReachV1AutomationsStepsUpdateRequestValue = "new_contact"
+	ReachV1AutomationsStepsUpdateRequestValueNewSegmentContact     ReachV1AutomationsStepsUpdateRequestValue = "new_segment_contact"
+	ReachV1AutomationsStepsUpdateRequestValueSendCampaign          ReachV1AutomationsStepsUpdateRequestValue = "send_campaign"
+	ReachV1AutomationsStepsUpdateRequestValueSendEmail             ReachV1AutomationsStepsUpdateRequestValue = "send_email"
+	ReachV1AutomationsStepsUpdateRequestValueSendWelcomeEmail      ReachV1AutomationsStepsUpdateRequestValue = "send_welcome_email"
+	ReachV1AutomationsStepsUpdateRequestValueWebhook               ReachV1AutomationsStepsUpdateRequestValue = "webhook"
+)
+
+// Valid indicates whether the value is a known member of the ReachV1AutomationsStepsUpdateRequestValue enum.
+func (e ReachV1AutomationsStepsUpdateRequestValue) Valid() bool {
+	switch e {
+	case ReachV1AutomationsStepsUpdateRequestValueContactEnteredSegment:
+		return true
+	case ReachV1AutomationsStepsUpdateRequestValueDecision:
+		return true
+	case ReachV1AutomationsStepsUpdateRequestValueDelay:
+		return true
+	case ReachV1AutomationsStepsUpdateRequestValueFormSubmitted:
+		return true
+	case ReachV1AutomationsStepsUpdateRequestValueNewContact:
+		return true
+	case ReachV1AutomationsStepsUpdateRequestValueNewSegmentContact:
+		return true
+	case ReachV1AutomationsStepsUpdateRequestValueSendCampaign:
+		return true
+	case ReachV1AutomationsStepsUpdateRequestValueSendEmail:
+		return true
+	case ReachV1AutomationsStepsUpdateRequestValueSendWelcomeEmail:
+		return true
+	case ReachV1AutomationsStepsUpdateRequestValueWebhook:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReachV1AutomationsStoreRequestType.
+const (
+	ReachV1AutomationsStoreRequestTypeAnniversaryReward               ReachV1AutomationsStoreRequestType = "anniversary_reward"
+	ReachV1AutomationsStoreRequestTypeCustom                          ReachV1AutomationsStoreRequestType = "custom"
+	ReachV1AutomationsStoreRequestTypeEcommerceAbandonedCart          ReachV1AutomationsStoreRequestType = "ecommerce_abandoned_cart"
+	ReachV1AutomationsStoreRequestTypeEcommerceDiscountAfterPurchase  ReachV1AutomationsStoreRequestType = "ecommerce_discount_after_purchase"
+	ReachV1AutomationsStoreRequestTypeEcommercePostPurchase           ReachV1AutomationsStoreRequestType = "ecommerce_post_purchase"
+	ReachV1AutomationsStoreRequestTypeEcommerceRecommendAfterPurchase ReachV1AutomationsStoreRequestType = "ecommerce_recommend_after_purchase"
+	ReachV1AutomationsStoreRequestTypeEcommerceSecondPurchaseNudge    ReachV1AutomationsStoreRequestType = "ecommerce_second_purchase_nudge"
+	ReachV1AutomationsStoreRequestTypeEcommerceVipReward              ReachV1AutomationsStoreRequestType = "ecommerce_vip_reward"
+	ReachV1AutomationsStoreRequestTypeEcommerceWinBackLapsed          ReachV1AutomationsStoreRequestType = "ecommerce_win_back_lapsed"
+	ReachV1AutomationsStoreRequestTypeFeedbackRequest                 ReachV1AutomationsStoreRequestType = "feedback_request"
+	ReachV1AutomationsStoreRequestTypeFormSubmitted                   ReachV1AutomationsStoreRequestType = "form_submitted"
+	ReachV1AutomationsStoreRequestTypeInactivityWinBack               ReachV1AutomationsStoreRequestType = "inactivity_win_back"
+	ReachV1AutomationsStoreRequestTypePromotionalSeries               ReachV1AutomationsStoreRequestType = "promotional_series"
+	ReachV1AutomationsStoreRequestTypeReEngagementNonClickers         ReachV1AutomationsStoreRequestType = "re_engagement_non_clickers"
+	ReachV1AutomationsStoreRequestTypeReEngagementNonOpeners          ReachV1AutomationsStoreRequestType = "re_engagement_non_openers"
+	ReachV1AutomationsStoreRequestTypeTrustBuildingSeries             ReachV1AutomationsStoreRequestType = "trust_building_series"
+	ReachV1AutomationsStoreRequestTypeWelcome                         ReachV1AutomationsStoreRequestType = "welcome"
+	ReachV1AutomationsStoreRequestTypeWelcomeSeries                   ReachV1AutomationsStoreRequestType = "welcome_series"
+)
+
+// Valid indicates whether the value is a known member of the ReachV1AutomationsStoreRequestType enum.
+func (e ReachV1AutomationsStoreRequestType) Valid() bool {
+	switch e {
+	case ReachV1AutomationsStoreRequestTypeAnniversaryReward:
+		return true
+	case ReachV1AutomationsStoreRequestTypeCustom:
+		return true
+	case ReachV1AutomationsStoreRequestTypeEcommerceAbandonedCart:
+		return true
+	case ReachV1AutomationsStoreRequestTypeEcommerceDiscountAfterPurchase:
+		return true
+	case ReachV1AutomationsStoreRequestTypeEcommercePostPurchase:
+		return true
+	case ReachV1AutomationsStoreRequestTypeEcommerceRecommendAfterPurchase:
+		return true
+	case ReachV1AutomationsStoreRequestTypeEcommerceSecondPurchaseNudge:
+		return true
+	case ReachV1AutomationsStoreRequestTypeEcommerceVipReward:
+		return true
+	case ReachV1AutomationsStoreRequestTypeEcommerceWinBackLapsed:
+		return true
+	case ReachV1AutomationsStoreRequestTypeFeedbackRequest:
+		return true
+	case ReachV1AutomationsStoreRequestTypeFormSubmitted:
+		return true
+	case ReachV1AutomationsStoreRequestTypeInactivityWinBack:
+		return true
+	case ReachV1AutomationsStoreRequestTypePromotionalSeries:
+		return true
+	case ReachV1AutomationsStoreRequestTypeReEngagementNonClickers:
+		return true
+	case ReachV1AutomationsStoreRequestTypeReEngagementNonOpeners:
+		return true
+	case ReachV1AutomationsStoreRequestTypeTrustBuildingSeries:
+		return true
+	case ReachV1AutomationsStoreRequestTypeWelcome:
+		return true
+	case ReachV1AutomationsStoreRequestTypeWelcomeSeries:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReachV1AutomationsUpdateStatusRequestStatus.
+const (
+	ReachV1AutomationsUpdateStatusRequestStatusActive ReachV1AutomationsUpdateStatusRequestStatus = "active"
+	ReachV1AutomationsUpdateStatusRequestStatusDraft  ReachV1AutomationsUpdateStatusRequestStatus = "draft"
+	ReachV1AutomationsUpdateStatusRequestStatusPaused ReachV1AutomationsUpdateStatusRequestStatus = "paused"
+)
+
+// Valid indicates whether the value is a known member of the ReachV1AutomationsUpdateStatusRequestStatus enum.
+func (e ReachV1AutomationsUpdateStatusRequestStatus) Valid() bool {
+	switch e {
+	case ReachV1AutomationsUpdateStatusRequestStatusActive:
+		return true
+	case ReachV1AutomationsUpdateStatusRequestStatusDraft:
+		return true
+	case ReachV1AutomationsUpdateStatusRequestStatusPaused:
 		return true
 	default:
 		return false
@@ -22349,6 +22583,135 @@ type ReachV1AutomationsStepsAutomationStepResourceType string
 // Example: send_email
 type ReachV1AutomationsStepsAutomationStepResourceValue string
 
+// ReachV1AutomationsStepsStoreRequest Add a step to an automation workflow
+type ReachV1AutomationsStepsStoreRequest struct {
+	// Branch Required when `parent_uuid` is a `decision` step: `yes` for contacts that meet its conditions, `no` for
+	// the rest.
+	//
+	// Example: yes
+	Branch *ReachV1AutomationsStepsStoreRequestBranch `json:"branch,omitempty"`
+
+	// ParentUuid The step this one follows. Required for every step except the trigger; a trigger is the first step and
+	// takes no parent. For a step after a `decision` step, send the decision step's UUID together with
+	// `branch`.
+	//
+	// Example: 2080cc86-e026-4f7b-9598-d4132f8c7c2f
+	ParentUuid *string `json:"parent_uuid,omitempty"`
+
+	// StepConfig Step configuration, returned as `config` when you list the steps; the shape depends on `value`:
+	// - `send_email`: `params` with `sender_email`, `sender_name`, `subject`, `template_uuid` and
+	//   optionally `preheader`. The step's own email is created for you, so never send `campaign_uuid`.
+	// - `delay`: `{"unit": "days", "value": 2}`; `unit` is `minutes`, `hours`, `days`, `weeks` or
+	//   `timestamp`, which takes an ISO date as `value`.
+	// - `decision`: `condition_type` (`email_engagement` or `segment_membership`), `logic` (`and`: all
+	//   conditions must hold, `or`: at least one) and `conditions`, each with the same `type` as
+	//   `condition_type`; a `segment_membership` condition is `{"type": "segment_membership", "match":
+	//   "equals", "segment_uuid": "..."}`, up to 10 distinct segments.
+	// - `new_segment_contact` and `contact_entered_segment`: `{"segment_uuids": ["..."]}`.
+	// - `form_submitted`: `form_uuid` and optionally `new_contacts_only`.
+	// - `webhook`: `{"webhooks": ["cart.abandoned"]}`.
+	// - `new_contact` needs none.
+	// List the steps of an existing automation to see complete configurations.
+	//
+	// Example: {"unit":"days","value":2}
+	StepConfig *map[string]any `json:"step_config,omitempty"`
+
+	// Type Role of the step. A workflow has one `trigger` as its entry point, followed by `action` steps
+	// that send email or wait and `conditional` steps that branch. `type` and `value` must belong
+	// together: `trigger` takes `new_contact`, `new_segment_contact`, `contact_entered_segment`,
+	// `form_submitted`, `webhook` or `send_campaign`, `action` takes `send_welcome_email`,
+	// `send_email` or `delay`, and `conditional` takes `decision`.
+	//
+	// Example: action
+	Type ReachV1AutomationsStepsStoreRequestType `json:"type"`
+
+	// Value The concrete trigger, action, decision or delay this step performs.
+	//
+	// Example: delay
+	Value ReachV1AutomationsStepsStoreRequestValue `json:"value"`
+}
+
+// ReachV1AutomationsStepsStoreRequestBranch Required when `parent_uuid` is a `decision` step: `yes` for contacts that meet its conditions, `no` for
+// the rest.
+//
+// Example: yes
+type ReachV1AutomationsStepsStoreRequestBranch string
+
+// ReachV1AutomationsStepsStoreRequestType Role of the step. A workflow has one `trigger` as its entry point, followed by `action` steps
+// that send email or wait and `conditional` steps that branch. `type` and `value` must belong
+// together: `trigger` takes `new_contact`, `new_segment_contact`, `contact_entered_segment`,
+// `form_submitted`, `webhook` or `send_campaign`, `action` takes `send_welcome_email`,
+// `send_email` or `delay`, and `conditional` takes `decision`.
+//
+// Example: action
+type ReachV1AutomationsStepsStoreRequestType string
+
+// ReachV1AutomationsStepsStoreRequestValue The concrete trigger, action, decision or delay this step performs.
+//
+// Example: delay
+type ReachV1AutomationsStepsStoreRequestValue string
+
+// ReachV1AutomationsStepsUpdateRequest Change the value or configuration of an automation step. Send at least one field.
+type ReachV1AutomationsStepsUpdateRequest struct {
+	// StepConfig Configuration keys to change, returned as `config` when you list the steps. It is merged into the
+	// current configuration (see the operation for the `decision` keys that replace each other), unless
+	// `value` changes too, which replaces the whole configuration. The shape
+	// depends on the step value: see the add automation step operation for examples, and list the automation
+	// steps to see the current configuration.
+	//
+	// Example: {"unit":"hours","value":12}
+	StepConfig *map[string]any `json:"step_config,omitempty"`
+
+	// Value The concrete trigger, action, decision or delay this step performs. It must keep the step type: a
+	// trigger stays a trigger.
+	//
+	// Example: delay
+	Value *ReachV1AutomationsStepsUpdateRequestValue `json:"value,omitempty"`
+}
+
+// ReachV1AutomationsStepsUpdateRequestValue The concrete trigger, action, decision or delay this step performs. It must keep the step type: a
+// trigger stays a trigger.
+//
+// Example: delay
+type ReachV1AutomationsStepsUpdateRequestValue string
+
+// ReachV1AutomationsStoreRequest Create a draft automation
+type ReachV1AutomationsStoreRequest struct {
+	// Name Example: Welcome new subscribers
+	Name string `json:"name"`
+
+	// SegmentUuid Purchase segment the automation starts from. Only accepted for `ecommerce_second_purchase_nudge`,
+	// `ecommerce_vip_reward` and `ecommerce_win_back_lapsed`.
+	//
+	// Example: 3f2b8c1e-5d4a-4e7b-9c6f-1a2b3c4d5e6f
+	SegmentUuid *string `json:"segment_uuid,omitempty"`
+
+	// Type What kind of workflow this is. Use `custom` to build one from scratch.
+	//
+	// Example: welcome
+	Type ReachV1AutomationsStoreRequestType `json:"type"`
+}
+
+// ReachV1AutomationsStoreRequestType What kind of workflow this is. Use `custom` to build one from scratch.
+//
+// Example: welcome
+type ReachV1AutomationsStoreRequestType string
+
+// ReachV1AutomationsUpdateStatusRequest Turn an automation on, pause it or move it back to draft
+type ReachV1AutomationsUpdateStatusRequest struct {
+	// Status `active` starts sending email to contacts who meet the trigger. `paused` stops it; contacts already
+	// in the workflow wait until it is resumed. `draft` takes it back to editing.
+	//
+	// Example: active
+	Status ReachV1AutomationsUpdateStatusRequestStatus `json:"status"`
+}
+
+// ReachV1AutomationsUpdateStatusRequestStatus `active` starts sending email to contacts who meet the trigger. `paused` stops it; contacts already
+// in the workflow wait until it is resumed. `draft` takes it back to editing.
+//
+// Example: active
+type ReachV1AutomationsUpdateStatusRequestStatus string
+
 // ReachV1CampaignsCampaignCollection Array of [`Reach.V1.Campaigns.CampaignResource`](#model/reachv1campaignscampaignresource)
 type ReachV1CampaignsCampaignCollection = []ReachV1CampaignsCampaignResource
 
@@ -26848,6 +27211,9 @@ type Status string
 // Statuses Example: ["active","suspended"]
 type Statuses = []string
 
+// StepUuid Example: 2080cc86-e026-4f7b-9598-d4132f8c7c2f
+type StepUuid = string
+
 // StoreId Example: ec_123
 type StoreId = string
 
@@ -28734,6 +29100,18 @@ type ReachCreateProfileV1JSONRequestBody = ReachV1ProfilesCreateRequest
 
 // ReachRenameProfileV1JSONRequestBody defines body for ReachRenameProfileV1 for application/json ContentType.
 type ReachRenameProfileV1JSONRequestBody = ReachV1ProfilesUpdateRequest
+
+// ReachCreateAutomationV1JSONRequestBody defines body for ReachCreateAutomationV1 for application/json ContentType.
+type ReachCreateAutomationV1JSONRequestBody = ReachV1AutomationsStoreRequest
+
+// ReachChangeAutomationStatusV1JSONRequestBody defines body for ReachChangeAutomationStatusV1 for application/json ContentType.
+type ReachChangeAutomationStatusV1JSONRequestBody = ReachV1AutomationsUpdateStatusRequest
+
+// ReachAddAutomationStepV1JSONRequestBody defines body for ReachAddAutomationStepV1 for application/json ContentType.
+type ReachAddAutomationStepV1JSONRequestBody = ReachV1AutomationsStepsStoreRequest
+
+// ReachUpdateAutomationStepV1JSONRequestBody defines body for ReachUpdateAutomationStepV1 for application/json ContentType.
+type ReachUpdateAutomationStepV1JSONRequestBody = ReachV1AutomationsStepsUpdateRequest
 
 // ReachCreateADraftCampaignV1JSONRequestBody defines body for ReachCreateADraftCampaignV1 for application/json ContentType.
 type ReachCreateADraftCampaignV1JSONRequestBody = ReachV1CampaignsStoreRequest
@@ -40445,15 +40823,86 @@ type ClientInterface interface {
 	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/automations (the `ReachListAutomationsV1` operationId).
 	ReachListAutomationsV1(ctx context.Context, profileUuid ProfileUuid, params *ReachListAutomationsV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ReachCreateAutomationV1WithBody Create automation
+	//
+	// Create an automation in a profile. It is saved as a `draft`, so it sends nothing.
+	//
+	// Every `type` other than `custom` comes with its whole workflow built from a template (for example
+	// `welcome` is a new-contact trigger followed by one email): list its steps, set each email step's
+	// sender, template and subject with the update automation step operation, then turn it on with the
+	// change automation status operation. A `custom` automation starts with no steps: add them with the add
+	// automation step operation, the trigger first. `ecommerce_*` types return 404 when the profile has no
+	// connected store.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations (the `ReachCreateAutomationV1` operationId).
+	ReachCreateAutomationV1WithBody(ctx context.Context, profileUuid ProfileUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachCreateAutomationV1 Create automation
+	//
+	// Create an automation in a profile. It is saved as a `draft`, so it sends nothing.
+	//
+	// Every `type` other than `custom` comes with its whole workflow built from a template (for example
+	// `welcome` is a new-contact trigger followed by one email): list its steps, set each email step's
+	// sender, template and subject with the update automation step operation, then turn it on with the
+	// change automation status operation. A `custom` automation starts with no steps: add them with the add
+	// automation step operation, the trigger first. `ecommerce_*` types return 404 when the profile has no
+	// connected store.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations (the `ReachCreateAutomationV1` operationId).
+	ReachCreateAutomationV1(ctx context.Context, profileUuid ProfileUuid, body ReachCreateAutomationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ReachGetAutomationDetailsV1 Get automation details
 	//
 	// Get a single automation with the counts of contacts that entered it, are moving through it,
 	// finished it or failed on the way.
 	//
-	// This describes the automation itself. To see the workflow it runs, use the steps endpoint.
+	// This describes the automation itself. To see the workflow it runs, use the steps endpoint. To turn
+	// it on or pause it, use the change automation status operation.
 	//
 	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid} (the `ReachGetAutomationDetailsV1` operationId).
 	ReachGetAutomationDetailsV1(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachChangeAutomationStatusV1WithBody Change automation status
+	//
+	// Turn an automation on, pause it, or move it back to draft.
+	//
+	// Setting `active` starts sending real email to every contact who hits the trigger from then on, counted
+	// against the plan's email limits, and email already sent cannot be taken back. Confirm with the user
+	// before turning an automation on. Contacts who matched before activation are not added. Activation needs
+	// a connected sending domain, a trigger step and a sender email and template on every `send_email` step,
+	// otherwise it is refused with 422 naming what is missing. Pausing is undone by setting `active` again.
+	// Steps can only be added, edited or deleted while the automation is not `active`: pause it, change the
+	// steps, then set `active` again.
+	// Plans without automation activation get 402 for every status, pausing included. Get the automation
+	// afterwards to read its new status.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/status (the `ReachChangeAutomationStatusV1` operationId).
+	ReachChangeAutomationStatusV1WithBody(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachChangeAutomationStatusV1 Change automation status
+	//
+	// Turn an automation on, pause it, or move it back to draft.
+	//
+	// Setting `active` starts sending real email to every contact who hits the trigger from then on, counted
+	// against the plan's email limits, and email already sent cannot be taken back. Confirm with the user
+	// before turning an automation on. Contacts who matched before activation are not added. Activation needs
+	// a connected sending domain, a trigger step and a sender email and template on every `send_email` step,
+	// otherwise it is refused with 422 naming what is missing. Pausing is undone by setting `active` again.
+	// Steps can only be added, edited or deleted while the automation is not `active`: pause it, change the
+	// steps, then set `active` again.
+	// Plans without automation activation get 402 for every status, pausing included. Get the automation
+	// afterwards to read its new status.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/status (the `ReachChangeAutomationStatusV1` operationId).
+	ReachChangeAutomationStatusV1(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, body ReachChangeAutomationStatusV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachListAutomationStepsV1 List automation steps
 	//
@@ -40461,10 +40910,101 @@ type ClientInterface interface {
 	//
 	// The steps form a tree rather than a straight line: follow `parent_uuid` to reconstruct the
 	// branches, and use `step_order` to order the steps that share a parent. An automation with no
-	// steps yet returns an empty list.
+	// steps yet returns an empty list. Change the workflow with the add, update and delete automation
+	// step operations.
 	//
 	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps (the `ReachListAutomationStepsV1` operationId).
 	ReachListAutomationStepsV1(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachAddAutomationStepV1WithBody Add automation step
+	//
+	// Add a step to the workflow of an automation and get the new step back.
+	//
+	// Start an empty workflow with its `trigger` step, sent without `parent_uuid`; an automation has one
+	// trigger, so a second one is refused with 422 (change it with the update automation step operation).
+	// Attach each following step to the step it follows with `parent_uuid`, the `uuid` returned for that
+	// step; after a `decision` step also send `branch`, otherwise 422. Steps can only be added while the
+	// automation is not `active`, otherwise the request is refused with 409: pause it first with the change
+	// automation status operation, make the changes, then set it back to `active`. A `type` and
+	// `value` that do not belong together are refused with 422.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps (the `ReachAddAutomationStepV1` operationId).
+	ReachAddAutomationStepV1WithBody(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachAddAutomationStepV1 Add automation step
+	//
+	// Add a step to the workflow of an automation and get the new step back.
+	//
+	// Start an empty workflow with its `trigger` step, sent without `parent_uuid`; an automation has one
+	// trigger, so a second one is refused with 422 (change it with the update automation step operation).
+	// Attach each following step to the step it follows with `parent_uuid`, the `uuid` returned for that
+	// step; after a `decision` step also send `branch`, otherwise 422. Steps can only be added while the
+	// automation is not `active`, otherwise the request is refused with 409: pause it first with the change
+	// automation status operation, make the changes, then set it back to `active`. A `type` and
+	// `value` that do not belong together are refused with 422.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps (the `ReachAddAutomationStepV1` operationId).
+	ReachAddAutomationStepV1(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, body ReachAddAutomationStepV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachDeleteAutomationStepV1 Delete automation step
+	//
+	// Permanently delete one step from the workflow of an automation. This cannot be undone, so confirm with
+	// the user first.
+	//
+	// Deleting a `decision` step also deletes every step in both of its branches, and the step that followed
+	// the deleted one is attached to its parent. Steps can only be deleted while the automation is not
+	// `active`, otherwise the request is refused with 409: pause it first with the change automation status
+	// operation, make the changes, then set it back to `active`. The trigger step cannot be deleted (422):
+	// change it with the update automation step operation instead.
+	//
+	// Corresponds with DELETE /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} (the `ReachDeleteAutomationStepV1` operationId).
+	ReachDeleteAutomationStepV1(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachUpdateAutomationStepV1WithBody Update automation step
+	//
+	// Change the value or configuration of one step and get the updated step back.
+	//
+	// `step_config` is merged into the current configuration, so send only the keys to change. A `decision`
+	// step keeps `yes_uuid` and `no_uuid` unless sent; a new `condition_type`, or a `preset`, replaces its
+	// conditions, `campaign_uuid` and `step_uuid` replace each other, and `email_engagement` resets `logic`
+	// to `and` unless sent. Changing `value` must keep
+	// the step type (a trigger stays a trigger, otherwise 422) and replaces the whole configuration; a step
+	// cannot become a `send_email` step this way (422), so delete it and add a new one. For a `send_email`
+	// step you usually set `step_config.params.sender_email`, `template_uuid`, `subject` and `sender_name`;
+	// the step always edits its own email, so a `campaign_uuid` is ignored. Steps can only be edited while
+	// the automation is not `active`, otherwise the request is refused with 409: pause it first with the
+	// change automation status operation, make the changes, then set it back to `active`. The step stays
+	// where it is in the workflow: to move it, delete it and add it again.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} (the `ReachUpdateAutomationStepV1` operationId).
+	ReachUpdateAutomationStepV1WithBody(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReachUpdateAutomationStepV1 Update automation step
+	//
+	// Change the value or configuration of one step and get the updated step back.
+	//
+	// `step_config` is merged into the current configuration, so send only the keys to change. A `decision`
+	// step keeps `yes_uuid` and `no_uuid` unless sent; a new `condition_type`, or a `preset`, replaces its
+	// conditions, `campaign_uuid` and `step_uuid` replace each other, and `email_engagement` resets `logic`
+	// to `and` unless sent. Changing `value` must keep
+	// the step type (a trigger stays a trigger, otherwise 422) and replaces the whole configuration; a step
+	// cannot become a `send_email` step this way (422), so delete it and add a new one. For a `send_email`
+	// step you usually set `step_config.params.sender_email`, `template_uuid`, `subject` and `sender_name`;
+	// the step always edits its own email, so a `campaign_uuid` is ignored. Steps can only be edited while
+	// the automation is not `active`, otherwise the request is refused with 409: pause it first with the
+	// change automation status operation, make the changes, then set it back to `active`. The step stays
+	// where it is in the workflow: to move it, delete it and add it again.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} (the `ReachUpdateAutomationStepV1` operationId).
+	ReachUpdateAutomationStepV1(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, body ReachUpdateAutomationStepV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ReachListCampaignsV1 List campaigns
 	//
@@ -59611,16 +60151,127 @@ func (c *Client) ReachListAutomationsV1(ctx context.Context, profileUuid Profile
 	return c.Client.Do(req)
 }
 
+// ReachCreateAutomationV1WithBody Create automation
+//
+// Create an automation in a profile. It is saved as a `draft`, so it sends nothing.
+//
+// Every `type` other than `custom` comes with its whole workflow built from a template (for example
+// `welcome` is a new-contact trigger followed by one email): list its steps, set each email step's
+// sender, template and subject with the update automation step operation, then turn it on with the
+// change automation status operation. A `custom` automation starts with no steps: add them with the add
+// automation step operation, the trigger first. `ecommerce_*` types return 404 when the profile has no
+// connected store.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations (the `ReachCreateAutomationV1` operationId).
+func (c *Client) ReachCreateAutomationV1WithBody(ctx context.Context, profileUuid ProfileUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachCreateAutomationV1RequestWithBody(c.Server, profileUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachCreateAutomationV1 Create automation
+//
+// Create an automation in a profile. It is saved as a `draft`, so it sends nothing.
+//
+// Every `type` other than `custom` comes with its whole workflow built from a template (for example
+// `welcome` is a new-contact trigger followed by one email): list its steps, set each email step's
+// sender, template and subject with the update automation step operation, then turn it on with the
+// change automation status operation. A `custom` automation starts with no steps: add them with the add
+// automation step operation, the trigger first. `ecommerce_*` types return 404 when the profile has no
+// connected store.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations (the `ReachCreateAutomationV1` operationId).
+func (c *Client) ReachCreateAutomationV1(ctx context.Context, profileUuid ProfileUuid, body ReachCreateAutomationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachCreateAutomationV1Request(c.Server, profileUuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ReachGetAutomationDetailsV1 Get automation details
 //
 // Get a single automation with the counts of contacts that entered it, are moving through it,
 // finished it or failed on the way.
 //
-// This describes the automation itself. To see the workflow it runs, use the steps endpoint.
+// This describes the automation itself. To see the workflow it runs, use the steps endpoint. To turn
+// it on or pause it, use the change automation status operation.
 //
 // Corresponds with GET /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid} (the `ReachGetAutomationDetailsV1` operationId).
 func (c *Client) ReachGetAutomationDetailsV1(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReachGetAutomationDetailsV1Request(c.Server, profileUuid, automationUuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachChangeAutomationStatusV1WithBody Change automation status
+//
+// Turn an automation on, pause it, or move it back to draft.
+//
+// Setting `active` starts sending real email to every contact who hits the trigger from then on, counted
+// against the plan's email limits, and email already sent cannot be taken back. Confirm with the user
+// before turning an automation on. Contacts who matched before activation are not added. Activation needs
+// a connected sending domain, a trigger step and a sender email and template on every `send_email` step,
+// otherwise it is refused with 422 naming what is missing. Pausing is undone by setting `active` again.
+// Steps can only be added, edited or deleted while the automation is not `active`: pause it, change the
+// steps, then set `active` again.
+// Plans without automation activation get 402 for every status, pausing included. Get the automation
+// afterwards to read its new status.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/status (the `ReachChangeAutomationStatusV1` operationId).
+func (c *Client) ReachChangeAutomationStatusV1WithBody(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachChangeAutomationStatusV1RequestWithBody(c.Server, profileUuid, automationUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachChangeAutomationStatusV1 Change automation status
+//
+// Turn an automation on, pause it, or move it back to draft.
+//
+// Setting `active` starts sending real email to every contact who hits the trigger from then on, counted
+// against the plan's email limits, and email already sent cannot be taken back. Confirm with the user
+// before turning an automation on. Contacts who matched before activation are not added. Activation needs
+// a connected sending domain, a trigger step and a sender email and template on every `send_email` step,
+// otherwise it is refused with 422 naming what is missing. Pausing is undone by setting `active` again.
+// Steps can only be added, edited or deleted while the automation is not `active`: pause it, change the
+// steps, then set `active` again.
+// Plans without automation activation get 402 for every status, pausing included. Get the automation
+// afterwards to read its new status.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/status (the `ReachChangeAutomationStatusV1` operationId).
+func (c *Client) ReachChangeAutomationStatusV1(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, body ReachChangeAutomationStatusV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachChangeAutomationStatusV1Request(c.Server, profileUuid, automationUuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -59637,11 +60288,152 @@ func (c *Client) ReachGetAutomationDetailsV1(ctx context.Context, profileUuid Pr
 //
 // The steps form a tree rather than a straight line: follow `parent_uuid` to reconstruct the
 // branches, and use `step_order` to order the steps that share a parent. An automation with no
-// steps yet returns an empty list.
+// steps yet returns an empty list. Change the workflow with the add, update and delete automation
+// step operations.
 //
 // Corresponds with GET /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps (the `ReachListAutomationStepsV1` operationId).
 func (c *Client) ReachListAutomationStepsV1(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReachListAutomationStepsV1Request(c.Server, profileUuid, automationUuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachAddAutomationStepV1WithBody Add automation step
+//
+// Add a step to the workflow of an automation and get the new step back.
+//
+// Start an empty workflow with its `trigger` step, sent without `parent_uuid`; an automation has one
+// trigger, so a second one is refused with 422 (change it with the update automation step operation).
+// Attach each following step to the step it follows with `parent_uuid`, the `uuid` returned for that
+// step; after a `decision` step also send `branch`, otherwise 422. Steps can only be added while the
+// automation is not `active`, otherwise the request is refused with 409: pause it first with the change
+// automation status operation, make the changes, then set it back to `active`. A `type` and
+// `value` that do not belong together are refused with 422.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps (the `ReachAddAutomationStepV1` operationId).
+func (c *Client) ReachAddAutomationStepV1WithBody(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachAddAutomationStepV1RequestWithBody(c.Server, profileUuid, automationUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachAddAutomationStepV1 Add automation step
+//
+// Add a step to the workflow of an automation and get the new step back.
+//
+// Start an empty workflow with its `trigger` step, sent without `parent_uuid`; an automation has one
+// trigger, so a second one is refused with 422 (change it with the update automation step operation).
+// Attach each following step to the step it follows with `parent_uuid`, the `uuid` returned for that
+// step; after a `decision` step also send `branch`, otherwise 422. Steps can only be added while the
+// automation is not `active`, otherwise the request is refused with 409: pause it first with the change
+// automation status operation, make the changes, then set it back to `active`. A `type` and
+// `value` that do not belong together are refused with 422.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps (the `ReachAddAutomationStepV1` operationId).
+func (c *Client) ReachAddAutomationStepV1(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, body ReachAddAutomationStepV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachAddAutomationStepV1Request(c.Server, profileUuid, automationUuid, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachDeleteAutomationStepV1 Delete automation step
+//
+// Permanently delete one step from the workflow of an automation. This cannot be undone, so confirm with
+// the user first.
+//
+// Deleting a `decision` step also deletes every step in both of its branches, and the step that followed
+// the deleted one is attached to its parent. Steps can only be deleted while the automation is not
+// `active`, otherwise the request is refused with 409: pause it first with the change automation status
+// operation, make the changes, then set it back to `active`. The trigger step cannot be deleted (422):
+// change it with the update automation step operation instead.
+//
+// Corresponds with DELETE /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} (the `ReachDeleteAutomationStepV1` operationId).
+func (c *Client) ReachDeleteAutomationStepV1(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachDeleteAutomationStepV1Request(c.Server, profileUuid, automationUuid, stepUuid)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachUpdateAutomationStepV1WithBody Update automation step
+//
+// Change the value or configuration of one step and get the updated step back.
+//
+// `step_config` is merged into the current configuration, so send only the keys to change. A `decision`
+// step keeps `yes_uuid` and `no_uuid` unless sent; a new `condition_type`, or a `preset`, replaces its
+// conditions, `campaign_uuid` and `step_uuid` replace each other, and `email_engagement` resets `logic`
+// to `and` unless sent. Changing `value` must keep
+// the step type (a trigger stays a trigger, otherwise 422) and replaces the whole configuration; a step
+// cannot become a `send_email` step this way (422), so delete it and add a new one. For a `send_email`
+// step you usually set `step_config.params.sender_email`, `template_uuid`, `subject` and `sender_name`;
+// the step always edits its own email, so a `campaign_uuid` is ignored. Steps can only be edited while
+// the automation is not `active`, otherwise the request is refused with 409: pause it first with the
+// change automation status operation, make the changes, then set it back to `active`. The step stays
+// where it is in the workflow: to move it, delete it and add it again.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} (the `ReachUpdateAutomationStepV1` operationId).
+func (c *Client) ReachUpdateAutomationStepV1WithBody(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachUpdateAutomationStepV1RequestWithBody(c.Server, profileUuid, automationUuid, stepUuid, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReachUpdateAutomationStepV1 Update automation step
+//
+// Change the value or configuration of one step and get the updated step back.
+//
+// `step_config` is merged into the current configuration, so send only the keys to change. A `decision`
+// step keeps `yes_uuid` and `no_uuid` unless sent; a new `condition_type`, or a `preset`, replaces its
+// conditions, `campaign_uuid` and `step_uuid` replace each other, and `email_engagement` resets `logic`
+// to `and` unless sent. Changing `value` must keep
+// the step type (a trigger stays a trigger, otherwise 422) and replaces the whole configuration; a step
+// cannot become a `send_email` step this way (422), so delete it and add a new one. For a `send_email`
+// step you usually set `step_config.params.sender_email`, `template_uuid`, `subject` and `sender_name`;
+// the step always edits its own email, so a `campaign_uuid` is ignored. Steps can only be edited while
+// the automation is not `active`, otherwise the request is refused with 409: pause it first with the
+// change automation status operation, make the changes, then set it back to `active`. The step stays
+// where it is in the workflow: to move it, delete it and add it again.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} (the `ReachUpdateAutomationStepV1` operationId).
+func (c *Client) ReachUpdateAutomationStepV1(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, body ReachUpdateAutomationStepV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReachUpdateAutomationStepV1Request(c.Server, profileUuid, automationUuid, stepUuid, body)
 	if err != nil {
 		return nil, err
 	}
@@ -87278,6 +88070,53 @@ func NewReachListAutomationsV1Request(server string, profileUuid ProfileUuid, pa
 	return req, nil
 }
 
+// NewReachCreateAutomationV1Request calls the generic ReachCreateAutomationV1 builder with application/json body
+func NewReachCreateAutomationV1Request(server string, profileUuid ProfileUuid, body ReachCreateAutomationV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReachCreateAutomationV1RequestWithBody(server, profileUuid, "application/json", bodyReader)
+}
+
+// NewReachCreateAutomationV1RequestWithBody constructs an http.Request for the ReachCreateAutomationV1 method, with any body, and a specified content type
+func NewReachCreateAutomationV1RequestWithBody(server string, profileUuid ProfileUuid, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "profileUuid", profileUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/reach/v1/profiles/" + pathParam0 + "/automations"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewReachGetAutomationDetailsV1Request constructs an http.Request for the ReachGetAutomationDetailsV1 method
 func NewReachGetAutomationDetailsV1Request(server string, profileUuid ProfileUuid, automationUuid AutomationUuid) (*http.Request, error) {
 	var err error
@@ -87319,6 +88158,60 @@ func NewReachGetAutomationDetailsV1Request(server string, profileUuid ProfileUui
 	return req, nil
 }
 
+// NewReachChangeAutomationStatusV1Request calls the generic ReachChangeAutomationStatusV1 builder with application/json body
+func NewReachChangeAutomationStatusV1Request(server string, profileUuid ProfileUuid, automationUuid AutomationUuid, body ReachChangeAutomationStatusV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReachChangeAutomationStatusV1RequestWithBody(server, profileUuid, automationUuid, "application/json", bodyReader)
+}
+
+// NewReachChangeAutomationStatusV1RequestWithBody constructs an http.Request for the ReachChangeAutomationStatusV1 method, with any body, and a specified content type
+func NewReachChangeAutomationStatusV1RequestWithBody(server string, profileUuid ProfileUuid, automationUuid AutomationUuid, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "profileUuid", profileUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "automationUuid", automationUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/reach/v1/profiles/" + pathParam0 + "/automations/" + pathParam1 + "/status"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewReachListAutomationStepsV1Request constructs an http.Request for the ReachListAutomationStepsV1 method
 func NewReachListAutomationStepsV1Request(server string, profileUuid ProfileUuid, automationUuid AutomationUuid) (*http.Request, error) {
 	var err error
@@ -87356,6 +88249,169 @@ func NewReachListAutomationStepsV1Request(server string, profileUuid ProfileUuid
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewReachAddAutomationStepV1Request calls the generic ReachAddAutomationStepV1 builder with application/json body
+func NewReachAddAutomationStepV1Request(server string, profileUuid ProfileUuid, automationUuid AutomationUuid, body ReachAddAutomationStepV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReachAddAutomationStepV1RequestWithBody(server, profileUuid, automationUuid, "application/json", bodyReader)
+}
+
+// NewReachAddAutomationStepV1RequestWithBody constructs an http.Request for the ReachAddAutomationStepV1 method, with any body, and a specified content type
+func NewReachAddAutomationStepV1RequestWithBody(server string, profileUuid ProfileUuid, automationUuid AutomationUuid, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "profileUuid", profileUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "automationUuid", automationUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/reach/v1/profiles/" + pathParam0 + "/automations/" + pathParam1 + "/steps"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReachDeleteAutomationStepV1Request constructs an http.Request for the ReachDeleteAutomationStepV1 method
+func NewReachDeleteAutomationStepV1Request(server string, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "profileUuid", profileUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "automationUuid", automationUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "stepUuid", stepUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/reach/v1/profiles/" + pathParam0 + "/automations/" + pathParam1 + "/steps/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReachUpdateAutomationStepV1Request calls the generic ReachUpdateAutomationStepV1 builder with application/json body
+func NewReachUpdateAutomationStepV1Request(server string, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, body ReachUpdateAutomationStepV1JSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReachUpdateAutomationStepV1RequestWithBody(server, profileUuid, automationUuid, stepUuid, "application/json", bodyReader)
+}
+
+// NewReachUpdateAutomationStepV1RequestWithBody constructs an http.Request for the ReachUpdateAutomationStepV1 method, with any body, and a specified content type
+func NewReachUpdateAutomationStepV1RequestWithBody(server string, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "profileUuid", profileUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "automationUuid", automationUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "stepUuid", stepUuid, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/api/reach/v1/profiles/" + pathParam0 + "/automations/" + pathParam1 + "/steps/" + pathParam2
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -104084,17 +105140,88 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/automations (the `ReachListAutomationsV1` operationId).
 	ReachListAutomationsV1WithResponse(ctx context.Context, profileUuid ProfileUuid, params *ReachListAutomationsV1Params, reqEditors ...RequestEditorFn) (*ReachListAutomationsV1Response, error)
 
+	// ReachCreateAutomationV1WithBodyWithResponse Create automation
+	//
+	// Create an automation in a profile. It is saved as a `draft`, so it sends nothing.
+	//
+	// Every `type` other than `custom` comes with its whole workflow built from a template (for example
+	// `welcome` is a new-contact trigger followed by one email): list its steps, set each email step's
+	// sender, template and subject with the update automation step operation, then turn it on with the
+	// change automation status operation. A `custom` automation starts with no steps: add them with the add
+	// automation step operation, the trigger first. `ecommerce_*` types return 404 when the profile has no
+	// connected store.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations (the `ReachCreateAutomationV1` operationId).
+	ReachCreateAutomationV1WithBodyWithResponse(ctx context.Context, profileUuid ProfileUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachCreateAutomationV1Response, error)
+
+	// ReachCreateAutomationV1WithResponse Create automation
+	//
+	// Create an automation in a profile. It is saved as a `draft`, so it sends nothing.
+	//
+	// Every `type` other than `custom` comes with its whole workflow built from a template (for example
+	// `welcome` is a new-contact trigger followed by one email): list its steps, set each email step's
+	// sender, template and subject with the update automation step operation, then turn it on with the
+	// change automation status operation. A `custom` automation starts with no steps: add them with the add
+	// automation step operation, the trigger first. `ecommerce_*` types return 404 when the profile has no
+	// connected store.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations (the `ReachCreateAutomationV1` operationId).
+	ReachCreateAutomationV1WithResponse(ctx context.Context, profileUuid ProfileUuid, body ReachCreateAutomationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachCreateAutomationV1Response, error)
+
 	// ReachGetAutomationDetailsV1WithResponse Get automation details
 	//
 	// Get a single automation with the counts of contacts that entered it, are moving through it,
 	// finished it or failed on the way.
 	//
-	// This describes the automation itself. To see the workflow it runs, use the steps endpoint.
+	// This describes the automation itself. To see the workflow it runs, use the steps endpoint. To turn
+	// it on or pause it, use the change automation status operation.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid} (the `ReachGetAutomationDetailsV1` operationId).
 	ReachGetAutomationDetailsV1WithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, reqEditors ...RequestEditorFn) (*ReachGetAutomationDetailsV1Response, error)
+
+	// ReachChangeAutomationStatusV1WithBodyWithResponse Change automation status
+	//
+	// Turn an automation on, pause it, or move it back to draft.
+	//
+	// Setting `active` starts sending real email to every contact who hits the trigger from then on, counted
+	// against the plan's email limits, and email already sent cannot be taken back. Confirm with the user
+	// before turning an automation on. Contacts who matched before activation are not added. Activation needs
+	// a connected sending domain, a trigger step and a sender email and template on every `send_email` step,
+	// otherwise it is refused with 422 naming what is missing. Pausing is undone by setting `active` again.
+	// Steps can only be added, edited or deleted while the automation is not `active`: pause it, change the
+	// steps, then set `active` again.
+	// Plans without automation activation get 402 for every status, pausing included. Get the automation
+	// afterwards to read its new status.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/status (the `ReachChangeAutomationStatusV1` operationId).
+	ReachChangeAutomationStatusV1WithBodyWithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachChangeAutomationStatusV1Response, error)
+
+	// ReachChangeAutomationStatusV1WithResponse Change automation status
+	//
+	// Turn an automation on, pause it, or move it back to draft.
+	//
+	// Setting `active` starts sending real email to every contact who hits the trigger from then on, counted
+	// against the plan's email limits, and email already sent cannot be taken back. Confirm with the user
+	// before turning an automation on. Contacts who matched before activation are not added. Activation needs
+	// a connected sending domain, a trigger step and a sender email and template on every `send_email` step,
+	// otherwise it is refused with 422 naming what is missing. Pausing is undone by setting `active` again.
+	// Steps can only be added, edited or deleted while the automation is not `active`: pause it, change the
+	// steps, then set `active` again.
+	// Plans without automation activation get 402 for every status, pausing included. Get the automation
+	// afterwards to read its new status.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/status (the `ReachChangeAutomationStatusV1` operationId).
+	ReachChangeAutomationStatusV1WithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, body ReachChangeAutomationStatusV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachChangeAutomationStatusV1Response, error)
 
 	// ReachListAutomationStepsV1WithResponse List automation steps
 	//
@@ -104102,12 +105229,105 @@ type ClientWithResponsesInterface interface {
 	//
 	// The steps form a tree rather than a straight line: follow `parent_uuid` to reconstruct the
 	// branches, and use `step_order` to order the steps that share a parent. An automation with no
-	// steps yet returns an empty list.
+	// steps yet returns an empty list. Change the workflow with the add, update and delete automation
+	// step operations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps (the `ReachListAutomationStepsV1` operationId).
 	ReachListAutomationStepsV1WithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, reqEditors ...RequestEditorFn) (*ReachListAutomationStepsV1Response, error)
+
+	// ReachAddAutomationStepV1WithBodyWithResponse Add automation step
+	//
+	// Add a step to the workflow of an automation and get the new step back.
+	//
+	// Start an empty workflow with its `trigger` step, sent without `parent_uuid`; an automation has one
+	// trigger, so a second one is refused with 422 (change it with the update automation step operation).
+	// Attach each following step to the step it follows with `parent_uuid`, the `uuid` returned for that
+	// step; after a `decision` step also send `branch`, otherwise 422. Steps can only be added while the
+	// automation is not `active`, otherwise the request is refused with 409: pause it first with the change
+	// automation status operation, make the changes, then set it back to `active`. A `type` and
+	// `value` that do not belong together are refused with 422.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps (the `ReachAddAutomationStepV1` operationId).
+	ReachAddAutomationStepV1WithBodyWithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachAddAutomationStepV1Response, error)
+
+	// ReachAddAutomationStepV1WithResponse Add automation step
+	//
+	// Add a step to the workflow of an automation and get the new step back.
+	//
+	// Start an empty workflow with its `trigger` step, sent without `parent_uuid`; an automation has one
+	// trigger, so a second one is refused with 422 (change it with the update automation step operation).
+	// Attach each following step to the step it follows with `parent_uuid`, the `uuid` returned for that
+	// step; after a `decision` step also send `branch`, otherwise 422. Steps can only be added while the
+	// automation is not `active`, otherwise the request is refused with 409: pause it first with the change
+	// automation status operation, make the changes, then set it back to `active`. A `type` and
+	// `value` that do not belong together are refused with 422.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps (the `ReachAddAutomationStepV1` operationId).
+	ReachAddAutomationStepV1WithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, body ReachAddAutomationStepV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachAddAutomationStepV1Response, error)
+
+	// ReachDeleteAutomationStepV1WithResponse Delete automation step
+	//
+	// Permanently delete one step from the workflow of an automation. This cannot be undone, so confirm with
+	// the user first.
+	//
+	// Deleting a `decision` step also deletes every step in both of its branches, and the step that followed
+	// the deleted one is attached to its parent. Steps can only be deleted while the automation is not
+	// `active`, otherwise the request is refused with 409: pause it first with the change automation status
+	// operation, make the changes, then set it back to `active`. The trigger step cannot be deleted (422):
+	// change it with the update automation step operation instead.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} (the `ReachDeleteAutomationStepV1` operationId).
+	ReachDeleteAutomationStepV1WithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, reqEditors ...RequestEditorFn) (*ReachDeleteAutomationStepV1Response, error)
+
+	// ReachUpdateAutomationStepV1WithBodyWithResponse Update automation step
+	//
+	// Change the value or configuration of one step and get the updated step back.
+	//
+	// `step_config` is merged into the current configuration, so send only the keys to change. A `decision`
+	// step keeps `yes_uuid` and `no_uuid` unless sent; a new `condition_type`, or a `preset`, replaces its
+	// conditions, `campaign_uuid` and `step_uuid` replace each other, and `email_engagement` resets `logic`
+	// to `and` unless sent. Changing `value` must keep
+	// the step type (a trigger stays a trigger, otherwise 422) and replaces the whole configuration; a step
+	// cannot become a `send_email` step this way (422), so delete it and add a new one. For a `send_email`
+	// step you usually set `step_config.params.sender_email`, `template_uuid`, `subject` and `sender_name`;
+	// the step always edits its own email, so a `campaign_uuid` is ignored. Steps can only be edited while
+	// the automation is not `active`, otherwise the request is refused with 409: pause it first with the
+	// change automation status operation, make the changes, then set it back to `active`. The step stays
+	// where it is in the workflow: to move it, delete it and add it again.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} (the `ReachUpdateAutomationStepV1` operationId).
+	ReachUpdateAutomationStepV1WithBodyWithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachUpdateAutomationStepV1Response, error)
+
+	// ReachUpdateAutomationStepV1WithResponse Update automation step
+	//
+	// Change the value or configuration of one step and get the updated step back.
+	//
+	// `step_config` is merged into the current configuration, so send only the keys to change. A `decision`
+	// step keeps `yes_uuid` and `no_uuid` unless sent; a new `condition_type`, or a `preset`, replaces its
+	// conditions, `campaign_uuid` and `step_uuid` replace each other, and `email_engagement` resets `logic`
+	// to `and` unless sent. Changing `value` must keep
+	// the step type (a trigger stays a trigger, otherwise 422) and replaces the whole configuration; a step
+	// cannot become a `send_email` step this way (422), so delete it and add a new one. For a `send_email`
+	// step you usually set `step_config.params.sender_email`, `template_uuid`, `subject` and `sender_name`;
+	// the step always edits its own email, so a `campaign_uuid` is ignored. Steps can only be edited while
+	// the automation is not `active`, otherwise the request is refused with 409: pause it first with the
+	// change automation status operation, make the changes, then set it back to `active`. The step stays
+	// where it is in the workflow: to move it, delete it and add it again.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} (the `ReachUpdateAutomationStepV1` operationId).
+	ReachUpdateAutomationStepV1WithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, body ReachUpdateAutomationStepV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachUpdateAutomationStepV1Response, error)
 
 	// ReachListCampaignsV1WithResponse List campaigns
 	//
@@ -137631,6 +138851,75 @@ func (r ReachListAutomationsV1Response) ContentType() string {
 	return ""
 }
 
+type ReachCreateAutomationV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReachV1AutomationsAutomationResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReachCreateAutomationV1Response) GetJSON200() *ReachV1AutomationsAutomationResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReachCreateAutomationV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReachCreateAutomationV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReachCreateAutomationV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReachCreateAutomationV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReachCreateAutomationV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReachCreateAutomationV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReachCreateAutomationV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReachCreateAutomationV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ReachGetAutomationDetailsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -137686,6 +138975,82 @@ func (r ReachGetAutomationDetailsV1Response) ContentType() string {
 	return ""
 }
 
+type ReachChangeAutomationStatusV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *CommonResponseErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReachChangeAutomationStatusV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReachChangeAutomationStatusV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r ReachChangeAutomationStatusV1Response) GetJSON402() *CommonResponseErrorResponse {
+	return r.JSON402
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReachChangeAutomationStatusV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReachChangeAutomationStatusV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReachChangeAutomationStatusV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReachChangeAutomationStatusV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReachChangeAutomationStatusV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReachChangeAutomationStatusV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReachChangeAutomationStatusV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ReachListAutomationStepsV1Response struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -137735,6 +139100,255 @@ func (r ReachListAutomationStepsV1Response) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ReachListAutomationStepsV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ReachAddAutomationStepV1Response409Headers the declared response headers of an HTTP 409 response for ReachAddAutomationStepV1
+type ReachAddAutomationStepV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type ReachAddAutomationStepV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReachV1AutomationsStepsAutomationStepResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *ReachAddAutomationStepV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReachAddAutomationStepV1Response) GetJSON200() *ReachV1AutomationsStepsAutomationStepResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReachAddAutomationStepV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReachAddAutomationStepV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ReachAddAutomationStepV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReachAddAutomationStepV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReachAddAutomationStepV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReachAddAutomationStepV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReachAddAutomationStepV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReachAddAutomationStepV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReachAddAutomationStepV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ReachDeleteAutomationStepV1Response409Headers the declared response headers of an HTTP 409 response for ReachDeleteAutomationStepV1
+type ReachDeleteAutomationStepV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type ReachDeleteAutomationStepV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CommonSuccessEmptyResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *ReachDeleteAutomationStepV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReachDeleteAutomationStepV1Response) GetJSON200() *CommonSuccessEmptyResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReachDeleteAutomationStepV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReachDeleteAutomationStepV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ReachDeleteAutomationStepV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReachDeleteAutomationStepV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReachDeleteAutomationStepV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReachDeleteAutomationStepV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReachDeleteAutomationStepV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReachDeleteAutomationStepV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReachDeleteAutomationStepV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ReachUpdateAutomationStepV1Response409Headers the declared response headers of an HTTP 409 response for ReachUpdateAutomationStepV1
+type ReachUpdateAutomationStepV1Response409Headers struct {
+	RetryAfter *int
+}
+
+type ReachUpdateAutomationStepV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReachV1AutomationsStepsAutomationStepResource
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *CommonResponseConflictResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *CommonResponseUnprocessableContentResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *CommonResponseErrorResponse
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *ReachUpdateAutomationStepV1Response409Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReachUpdateAutomationStepV1Response) GetJSON200() *ReachV1AutomationsStepsAutomationStepResource {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReachUpdateAutomationStepV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReachUpdateAutomationStepV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ReachUpdateAutomationStepV1Response) GetJSON409() *CommonResponseConflictResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReachUpdateAutomationStepV1Response) GetJSON422() *CommonResponseUnprocessableContentResponse {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReachUpdateAutomationStepV1Response) GetJSON500() *CommonResponseErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReachUpdateAutomationStepV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReachUpdateAutomationStepV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReachUpdateAutomationStepV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReachUpdateAutomationStepV1Response) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -160517,12 +162131,57 @@ func (c *ClientWithResponses) ReachListAutomationsV1WithResponse(ctx context.Con
 	return ParseReachListAutomationsV1Response(rsp)
 }
 
+// ReachCreateAutomationV1WithBodyWithResponse Create automation
+//
+// Create an automation in a profile. It is saved as a `draft`, so it sends nothing.
+//
+// Every `type` other than `custom` comes with its whole workflow built from a template (for example
+// `welcome` is a new-contact trigger followed by one email): list its steps, set each email step's
+// sender, template and subject with the update automation step operation, then turn it on with the
+// change automation status operation. A `custom` automation starts with no steps: add them with the add
+// automation step operation, the trigger first. `ecommerce_*` types return 404 when the profile has no
+// connected store.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations (the `ReachCreateAutomationV1` operationId).
+func (c *ClientWithResponses) ReachCreateAutomationV1WithBodyWithResponse(ctx context.Context, profileUuid ProfileUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachCreateAutomationV1Response, error) {
+	rsp, err := c.ReachCreateAutomationV1WithBody(ctx, profileUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachCreateAutomationV1Response(rsp)
+}
+
+// ReachCreateAutomationV1WithResponse Create automation
+//
+// Create an automation in a profile. It is saved as a `draft`, so it sends nothing.
+//
+// Every `type` other than `custom` comes with its whole workflow built from a template (for example
+// `welcome` is a new-contact trigger followed by one email): list its steps, set each email step's
+// sender, template and subject with the update automation step operation, then turn it on with the
+// change automation status operation. A `custom` automation starts with no steps: add them with the add
+// automation step operation, the trigger first. `ecommerce_*` types return 404 when the profile has no
+// connected store.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations (the `ReachCreateAutomationV1` operationId).
+func (c *ClientWithResponses) ReachCreateAutomationV1WithResponse(ctx context.Context, profileUuid ProfileUuid, body ReachCreateAutomationV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachCreateAutomationV1Response, error) {
+	rsp, err := c.ReachCreateAutomationV1(ctx, profileUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachCreateAutomationV1Response(rsp)
+}
+
 // ReachGetAutomationDetailsV1WithResponse Get automation details
 //
 // Get a single automation with the counts of contacts that entered it, are moving through it,
 // finished it or failed on the way.
 //
-// This describes the automation itself. To see the workflow it runs, use the steps endpoint.
+// This describes the automation itself. To see the workflow it runs, use the steps endpoint. To turn
+// it on or pause it, use the change automation status operation.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -160535,13 +162194,64 @@ func (c *ClientWithResponses) ReachGetAutomationDetailsV1WithResponse(ctx contex
 	return ParseReachGetAutomationDetailsV1Response(rsp)
 }
 
+// ReachChangeAutomationStatusV1WithBodyWithResponse Change automation status
+//
+// Turn an automation on, pause it, or move it back to draft.
+//
+// Setting `active` starts sending real email to every contact who hits the trigger from then on, counted
+// against the plan's email limits, and email already sent cannot be taken back. Confirm with the user
+// before turning an automation on. Contacts who matched before activation are not added. Activation needs
+// a connected sending domain, a trigger step and a sender email and template on every `send_email` step,
+// otherwise it is refused with 422 naming what is missing. Pausing is undone by setting `active` again.
+// Steps can only be added, edited or deleted while the automation is not `active`: pause it, change the
+// steps, then set `active` again.
+// Plans without automation activation get 402 for every status, pausing included. Get the automation
+// afterwards to read its new status.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/status (the `ReachChangeAutomationStatusV1` operationId).
+func (c *ClientWithResponses) ReachChangeAutomationStatusV1WithBodyWithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachChangeAutomationStatusV1Response, error) {
+	rsp, err := c.ReachChangeAutomationStatusV1WithBody(ctx, profileUuid, automationUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachChangeAutomationStatusV1Response(rsp)
+}
+
+// ReachChangeAutomationStatusV1WithResponse Change automation status
+//
+// Turn an automation on, pause it, or move it back to draft.
+//
+// Setting `active` starts sending real email to every contact who hits the trigger from then on, counted
+// against the plan's email limits, and email already sent cannot be taken back. Confirm with the user
+// before turning an automation on. Contacts who matched before activation are not added. Activation needs
+// a connected sending domain, a trigger step and a sender email and template on every `send_email` step,
+// otherwise it is refused with 422 naming what is missing. Pausing is undone by setting `active` again.
+// Steps can only be added, edited or deleted while the automation is not `active`: pause it, change the
+// steps, then set `active` again.
+// Plans without automation activation get 402 for every status, pausing included. Get the automation
+// afterwards to read its new status.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/status (the `ReachChangeAutomationStatusV1` operationId).
+func (c *ClientWithResponses) ReachChangeAutomationStatusV1WithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, body ReachChangeAutomationStatusV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachChangeAutomationStatusV1Response, error) {
+	rsp, err := c.ReachChangeAutomationStatusV1(ctx, profileUuid, automationUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachChangeAutomationStatusV1Response(rsp)
+}
+
 // ReachListAutomationStepsV1WithResponse List automation steps
 //
 // Get the workflow of an automation as a flat list of steps.
 //
 // The steps form a tree rather than a straight line: follow `parent_uuid` to reconstruct the
 // branches, and use `step_order` to order the steps that share a parent. An automation with no
-// steps yet returns an empty list.
+// steps yet returns an empty list. Change the workflow with the add, update and delete automation
+// step operations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -160552,6 +162262,128 @@ func (c *ClientWithResponses) ReachListAutomationStepsV1WithResponse(ctx context
 		return nil, err
 	}
 	return ParseReachListAutomationStepsV1Response(rsp)
+}
+
+// ReachAddAutomationStepV1WithBodyWithResponse Add automation step
+//
+// Add a step to the workflow of an automation and get the new step back.
+//
+// Start an empty workflow with its `trigger` step, sent without `parent_uuid`; an automation has one
+// trigger, so a second one is refused with 422 (change it with the update automation step operation).
+// Attach each following step to the step it follows with `parent_uuid`, the `uuid` returned for that
+// step; after a `decision` step also send `branch`, otherwise 422. Steps can only be added while the
+// automation is not `active`, otherwise the request is refused with 409: pause it first with the change
+// automation status operation, make the changes, then set it back to `active`. A `type` and
+// `value` that do not belong together are refused with 422.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps (the `ReachAddAutomationStepV1` operationId).
+func (c *ClientWithResponses) ReachAddAutomationStepV1WithBodyWithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachAddAutomationStepV1Response, error) {
+	rsp, err := c.ReachAddAutomationStepV1WithBody(ctx, profileUuid, automationUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachAddAutomationStepV1Response(rsp)
+}
+
+// ReachAddAutomationStepV1WithResponse Add automation step
+//
+// Add a step to the workflow of an automation and get the new step back.
+//
+// Start an empty workflow with its `trigger` step, sent without `parent_uuid`; an automation has one
+// trigger, so a second one is refused with 422 (change it with the update automation step operation).
+// Attach each following step to the step it follows with `parent_uuid`, the `uuid` returned for that
+// step; after a `decision` step also send `branch`, otherwise 422. Steps can only be added while the
+// automation is not `active`, otherwise the request is refused with 409: pause it first with the change
+// automation status operation, make the changes, then set it back to `active`. A `type` and
+// `value` that do not belong together are refused with 422.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps (the `ReachAddAutomationStepV1` operationId).
+func (c *ClientWithResponses) ReachAddAutomationStepV1WithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, body ReachAddAutomationStepV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachAddAutomationStepV1Response, error) {
+	rsp, err := c.ReachAddAutomationStepV1(ctx, profileUuid, automationUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachAddAutomationStepV1Response(rsp)
+}
+
+// ReachDeleteAutomationStepV1WithResponse Delete automation step
+//
+// Permanently delete one step from the workflow of an automation. This cannot be undone, so confirm with
+// the user first.
+//
+// Deleting a `decision` step also deletes every step in both of its branches, and the step that followed
+// the deleted one is attached to its parent. Steps can only be deleted while the automation is not
+// `active`, otherwise the request is refused with 409: pause it first with the change automation status
+// operation, make the changes, then set it back to `active`. The trigger step cannot be deleted (422):
+// change it with the update automation step operation instead.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} (the `ReachDeleteAutomationStepV1` operationId).
+func (c *ClientWithResponses) ReachDeleteAutomationStepV1WithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, reqEditors ...RequestEditorFn) (*ReachDeleteAutomationStepV1Response, error) {
+	rsp, err := c.ReachDeleteAutomationStepV1(ctx, profileUuid, automationUuid, stepUuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachDeleteAutomationStepV1Response(rsp)
+}
+
+// ReachUpdateAutomationStepV1WithBodyWithResponse Update automation step
+//
+// Change the value or configuration of one step and get the updated step back.
+//
+// `step_config` is merged into the current configuration, so send only the keys to change. A `decision`
+// step keeps `yes_uuid` and `no_uuid` unless sent; a new `condition_type`, or a `preset`, replaces its
+// conditions, `campaign_uuid` and `step_uuid` replace each other, and `email_engagement` resets `logic`
+// to `and` unless sent. Changing `value` must keep
+// the step type (a trigger stays a trigger, otherwise 422) and replaces the whole configuration; a step
+// cannot become a `send_email` step this way (422), so delete it and add a new one. For a `send_email`
+// step you usually set `step_config.params.sender_email`, `template_uuid`, `subject` and `sender_name`;
+// the step always edits its own email, so a `campaign_uuid` is ignored. Steps can only be edited while
+// the automation is not `active`, otherwise the request is refused with 409: pause it first with the
+// change automation status operation, make the changes, then set it back to `active`. The step stays
+// where it is in the workflow: to move it, delete it and add it again.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} (the `ReachUpdateAutomationStepV1` operationId).
+func (c *ClientWithResponses) ReachUpdateAutomationStepV1WithBodyWithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReachUpdateAutomationStepV1Response, error) {
+	rsp, err := c.ReachUpdateAutomationStepV1WithBody(ctx, profileUuid, automationUuid, stepUuid, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachUpdateAutomationStepV1Response(rsp)
+}
+
+// ReachUpdateAutomationStepV1WithResponse Update automation step
+//
+// Change the value or configuration of one step and get the updated step back.
+//
+// `step_config` is merged into the current configuration, so send only the keys to change. A `decision`
+// step keeps `yes_uuid` and `no_uuid` unless sent; a new `condition_type`, or a `preset`, replaces its
+// conditions, `campaign_uuid` and `step_uuid` replace each other, and `email_engagement` resets `logic`
+// to `and` unless sent. Changing `value` must keep
+// the step type (a trigger stays a trigger, otherwise 422) and replaces the whole configuration; a step
+// cannot become a `send_email` step this way (422), so delete it and add a new one. For a `send_email`
+// step you usually set `step_config.params.sender_email`, `template_uuid`, `subject` and `sender_name`;
+// the step always edits its own email, so a `campaign_uuid` is ignored. Steps can only be edited while
+// the automation is not `active`, otherwise the request is refused with 409: pause it first with the
+// change automation status operation, make the changes, then set it back to `active`. The step stays
+// where it is in the workflow: to move it, delete it and add it again.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps/{stepUuid} (the `ReachUpdateAutomationStepV1` operationId).
+func (c *ClientWithResponses) ReachUpdateAutomationStepV1WithResponse(ctx context.Context, profileUuid ProfileUuid, automationUuid AutomationUuid, stepUuid StepUuid, body ReachUpdateAutomationStepV1JSONRequestBody, reqEditors ...RequestEditorFn) (*ReachUpdateAutomationStepV1Response, error) {
+	rsp, err := c.ReachUpdateAutomationStepV1(ctx, profileUuid, automationUuid, stepUuid, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReachUpdateAutomationStepV1Response(rsp)
 }
 
 // ReachListCampaignsV1WithResponse List campaigns
@@ -187971,6 +189803,60 @@ func ParseReachListAutomationsV1Response(rsp *http.Response) (*ReachListAutomati
 	return response, nil
 }
 
+// ParseReachCreateAutomationV1Response parses an HTTP response from a ReachCreateAutomationV1WithResponse call
+func ParseReachCreateAutomationV1Response(rsp *http.Response) (*ReachCreateAutomationV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReachCreateAutomationV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReachV1AutomationsAutomationResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseReachGetAutomationDetailsV1Response parses an HTTP response from a ReachGetAutomationDetailsV1WithResponse call
 func ParseReachGetAutomationDetailsV1Response(rsp *http.Response) (*ReachGetAutomationDetailsV1Response, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -187998,6 +189884,67 @@ func ParseReachGetAutomationDetailsV1Response(rsp *http.Response) (*ReachGetAuto
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReachChangeAutomationStatusV1Response parses an HTTP response from a ReachChangeAutomationStatusV1WithResponse call
+func ParseReachChangeAutomationStatusV1Response(rsp *http.Response) (*ReachChangeAutomationStatusV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReachChangeAutomationStatusV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest CommonResponseErrorResponse
@@ -188046,6 +189993,228 @@ func ParseReachListAutomationStepsV1Response(rsp *http.Response) (*ReachListAuto
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseReachAddAutomationStepV1Response parses an HTTP response from a ReachAddAutomationStepV1WithResponse call
+func ParseReachAddAutomationStepV1Response(rsp *http.Response) (*ReachAddAutomationStepV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReachAddAutomationStepV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReachV1AutomationsStepsAutomationStepResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers ReachAddAutomationStepV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseReachDeleteAutomationStepV1Response parses an HTTP response from a ReachDeleteAutomationStepV1WithResponse call
+func ParseReachDeleteAutomationStepV1Response(rsp *http.Response) (*ReachDeleteAutomationStepV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReachDeleteAutomationStepV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CommonSuccessEmptyResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers ReachDeleteAutomationStepV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseReachUpdateAutomationStepV1Response parses an HTTP response from a ReachUpdateAutomationStepV1WithResponse call
+func ParseReachUpdateAutomationStepV1Response(rsp *http.Response) (*ReachUpdateAutomationStepV1Response, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReachUpdateAutomationStepV1Response{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReachV1AutomationsStepsAutomationStepResource
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest CommonResponseUnauthorizedResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest CommonResponseConflictResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest CommonResponseUnprocessableContentResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 409:
+		var headers ReachUpdateAutomationStepV1Response409Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers409 = &headers
 	}
 
 	return response, nil
