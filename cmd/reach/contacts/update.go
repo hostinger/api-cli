@@ -15,7 +15,7 @@ import (
 var UpdateCmd = &cobra.Command{
 	Use:               "update <profile-uuid> <contact-uuid>",
 	Short:             "Update a contact",
-	Long:              "Update a contact's attributes and custom field values.\n\nOnly the properties present in the request body are changed, so a partial body is enough\nto change a single attribute. Sending a property as `null` clears it.\n\nThe response carries the contact's core attributes. Read back its tags, custom field\nvalues, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.\n\nJSON flags take inline JSON, @file.json, or - to read stdin. Example values:\n\n  --fields\n    [\n      {\n        \"selected_option_uuids\": [\n          \"string\"\n        ],\n        \"uuid\": \"string\",\n        \"value\": \"string\"\n      }\n    ]",
+	Long:              "Update a contact's attributes and custom field values.\n\nOnly the properties present in the request body are changed, so a partial body is enough\nto change a single attribute. Sending a property as `null` clears it, except `email`, which\ncannot be removed.\n\nThe response carries the contact's core attributes. Read back its tags, custom field\nvalues, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.\n\nJSON flags take inline JSON, @file.json, or - to read stdin. Example values:\n\n  --fields\n    [\n      {\n        \"selected_option_uuids\": [\n          \"string\"\n        ],\n        \"uuid\": \"string\",\n        \"value\": \"string\"\n      }\n    ]",
 	Example:           "  hostinger reach contacts update 550e8400-e09b-41d4-a716-400055000000 550e8400-e29b-41d4-a716-446655440000",
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {
@@ -48,11 +48,11 @@ var UpdateCmd = &cobra.Command{
 
 func init() {
 	utils.RegisterArgs(UpdateCmd, utils.StringArg("profile-uuid"), utils.UUIDArg("contact-uuid"))
-	UpdateCmd.Flags().StringP("email", "", "", "")
+	UpdateCmd.Flags().StringP("email", "", "", "An email cannot be removed: `null` keeps the current email.")
 	UpdateCmd.Flags().StringP("fields", "", "", "Set custom field values. Omit to leave untouched, send an empty array to clear them all. (JSON, @file or -; shape in the help above)")
 	UpdateCmd.Flags().StringP("name", "", "", "")
 	UpdateCmd.Flags().StringP("note", "", "", "")
-	UpdateCmd.Flags().StringP("phone", "", "", "Phone number in E.164 format (leading \"+\" then 7-15 digits)")
+	UpdateCmd.Flags().StringP("phone", "", "", "Phone number in E.164 format (leading \"+\" then 7-15 digits). Send `null` to remove it. A contact without an email must keep its phone.")
 	UpdateCmd.Flags().StringP("subscription-status", "", "", "(one of: subscribed, unsubscribed, confirmed, pending)")
 	UpdateCmd.Flags().StringP("surname", "", "", "")
 	UpdateCmd.RegisterFlagCompletionFunc("email", cobra.NoFileCompletions)

@@ -23108,8 +23108,11 @@ type ReachV1CampaignsUpdateRequest struct {
 // ReachV1ContactsBulkStoreRequest Create many contacts in one call
 type ReachV1ContactsBulkStoreRequest struct {
 	Contacts []struct {
-		// Email Example: john.doe@example.com
-		Email string `json:"email"`
+		// Email Required when phone is not set. A new contact with an email is subscribed to emails, or is
+		// sent a confirmation email when double opt-in is enabled.
+		//
+		// Example: john.doe@example.com
+		Email *string `json:"email"`
 
 		// Fields Custom field values to set on the contact. For a contact whose email already
 		// exists, only fields that have no value yet are filled. Unknown field UUIDs and
@@ -23126,7 +23129,9 @@ type ReachV1ContactsBulkStoreRequest struct {
 		// Name Example: John
 		Name *string `json:"name"`
 
-		// Phone Phone number in E.164 format (leading "+" then 7-15 digits)
+		// Phone Phone number in E.164 format (leading "+" then 7-15 digits). Required when email is not set.
+		// A new contact without an email is subscribed to WhatsApp, and is skipped when its phone
+		// already belongs to a contact.
 		//
 		// Example: +14155552671
 		Phone *string `json:"phone"`
@@ -23152,7 +23157,9 @@ type ReachV1ContactsContactDetailsResource struct {
 	// Domain Example: example.com
 	Domain *string `json:"domain"`
 
-	// Email Example: john.doe@example.com
+	// Email Empty string when the contact has no email
+	//
+	// Example: john.doe@example.com
 	Email *string `json:"email,omitempty"`
 
 	// Fields Custom field values held by this contact
@@ -23299,7 +23306,9 @@ type ReachV1ContactsProfileContactCollection = []ReachV1ContactsProfileContactRe
 
 // ReachV1ContactsProfileContactResource defines model for Reach.V1.Contacts.ProfileContactResource.
 type ReachV1ContactsProfileContactResource struct {
-	// Email Example: john.doe@example.com
+	// Email Empty string when the contact has no email
+	//
+	// Example: john.doe@example.com
 	Email *string `json:"email,omitempty"`
 
 	// Name Example: John
@@ -23338,7 +23347,9 @@ type ReachV1ContactsProfileContactResourceSubscriptionStatus string
 
 // ReachV1ContactsProfileContactUpdateResource defines model for Reach.V1.Contacts.ProfileContactUpdateResource.
 type ReachV1ContactsProfileContactUpdateResource struct {
-	// Email Example: john.doe@example.com
+	// Email Empty string when the contact has no email
+	//
+	// Example: john.doe@example.com
 	Email *string `json:"email,omitempty"`
 
 	// Name Example: John
@@ -23647,7 +23658,9 @@ type ReachV1ContactsSegmentsSegmentationContactCollection = []ReachV1ContactsSeg
 
 // ReachV1ContactsSegmentsSegmentationContactResource defines model for Reach.V1.Contacts.Segments.SegmentationContactResource.
 type ReachV1ContactsSegmentsSegmentationContactResource struct {
-	// Email Example: john.doe@example.com
+	// Email Empty string when the contact has no email
+	//
+	// Example: john.doe@example.com
 	Email *string `json:"email,omitempty"`
 
 	// Name Example: John
@@ -23680,8 +23693,11 @@ type ReachV1ContactsSegmentsSegmentationContactResourceSubscriptionStatus string
 
 // ReachV1ContactsStoreRequest defines model for Reach.V1.Contacts.StoreRequest.
 type ReachV1ContactsStoreRequest struct {
-	// Email Example: john.doe@example.com
-	Email string `json:"email"`
+	// Email Required when phone is not set. A new contact with an email is subscribed to emails, or is
+	// sent a confirmation email when double opt-in is enabled.
+	//
+	// Example: john.doe@example.com
+	Email *string `json:"email"`
 
 	// Fields Custom field values to set on the contact. When a contact with this email already exists,
 	// only fields that have no value yet are filled. Unknown field UUIDs and values that do not
@@ -23701,7 +23717,9 @@ type ReachV1ContactsStoreRequest struct {
 	// Note Example: VIP customer
 	Note *string `json:"note"`
 
-	// Phone Phone number in E.164 format (leading "+" then 7-15 digits)
+	// Phone Phone number in E.164 format (leading "+" then 7-15 digits). Required when email is not set.
+	// A new contact without an email is subscribed to WhatsApp, and is skipped when its phone
+	// already belongs to a contact.
 	//
 	// Example: +14155552671
 	Phone *string `json:"phone"`
@@ -23763,7 +23781,9 @@ type ReachV1ContactsTagsUpdateRequest struct {
 
 // ReachV1ContactsUpdateRequest Fields to change on a contact. Omitted properties are left untouched.
 type ReachV1ContactsUpdateRequest struct {
-	// Email Example: john.doe@example.com
+	// Email An email cannot be removed: `null` keeps the current email.
+	//
+	// Example: john.doe@example.com
 	Email *string `json:"email"`
 
 	// Fields Set custom field values. Omit to leave untouched, send an empty array to clear them all.
@@ -23782,7 +23802,8 @@ type ReachV1ContactsUpdateRequest struct {
 	// Note Example: VIP customer
 	Note *string `json:"note"`
 
-	// Phone Phone number in E.164 format (leading "+" then 7-15 digits)
+	// Phone Phone number in E.164 format (leading "+" then 7-15 digits). Send `null` to remove it.
+	// A contact without an email must keep its phone.
 	//
 	// Example: +14155552671
 	Phone *string `json:"phone"`
@@ -40686,9 +40707,10 @@ type ClientInterface interface {
 	// Create a new contact in the email marketing system.
 	//
 	// This endpoint allows you to create a new contact with basic information like name, email, and surname.
+	// A contact needs an email, a phone or both.
 	//
 	// If double opt-in is enabled,
-	// the contact will be created with a pending status and a confirmation email will be sent.
+	// a contact with an email will be created with a pending status and a confirmation email will be sent.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -40702,9 +40724,10 @@ type ClientInterface interface {
 	// Create a new contact in the email marketing system.
 	//
 	// This endpoint allows you to create a new contact with basic information like name, email, and surname.
+	// A contact needs an email, a phone or both.
 	//
 	// If double opt-in is enabled,
-	// the contact will be created with a pending status and a confirmation email will be sent.
+	// a contact with an email will be created with a pending status and a confirmation email will be sent.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -41127,8 +41150,9 @@ type ClientInterface interface {
 	// Create a new contact in the email marketing system.
 	//
 	// This endpoint allows you to create a new contact with basic information like name, email, and surname.
+	// A contact needs an email, a phone or both.
 	//
-	// If double opt-in is enabled, the contact will be created with a pending status
+	// If double opt-in is enabled, a contact with an email will be created with a pending status
 	// and a confirmation email will be sent.
 	//
 	// Takes any type of body and a specified content type.
@@ -41141,8 +41165,9 @@ type ClientInterface interface {
 	// Create a new contact in the email marketing system.
 	//
 	// This endpoint allows you to create a new contact with basic information like name, email, and surname.
+	// A contact needs an email, a phone or both.
 	//
-	// If double opt-in is enabled, the contact will be created with a pending status
+	// If double opt-in is enabled, a contact with an email will be created with a pending status
 	// and a confirmation email will be sent.
 	//
 	// Takes a body of the `application/json` content type.
@@ -41155,10 +41180,11 @@ type ClientInterface interface {
 	// Create many contacts in a profile in a single call.
 	//
 	// The contacts are imported in the background, so a success response means the import was
-	// accepted rather than finished. Contacts whose email already exists in the profile keep
-	// their current values; only the ones that are still empty, custom fields included, are
-	// filled in. If double opt-in is enabled, new contacts start off pending and are sent a
-	// confirmation email.
+	// accepted rather than finished. Each contact needs an email, a phone or both. Contacts whose
+	// email already exists in the profile keep their current values; only the ones that are still
+	// empty, custom fields included, are filled in. A contact without an email is skipped when its
+	// phone already belongs to a contact. If double opt-in is enabled, new contacts with an email
+	// start off pending and are sent a confirmation email.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -41170,10 +41196,11 @@ type ClientInterface interface {
 	// Create many contacts in a profile in a single call.
 	//
 	// The contacts are imported in the background, so a success response means the import was
-	// accepted rather than finished. Contacts whose email already exists in the profile keep
-	// their current values; only the ones that are still empty, custom fields included, are
-	// filled in. If double opt-in is enabled, new contacts start off pending and are sent a
-	// confirmation email.
+	// accepted rather than finished. Each contact needs an email, a phone or both. Contacts whose
+	// email already exists in the profile keep their current values; only the ones that are still
+	// empty, custom fields included, are filled in. A contact without an email is skipped when its
+	// phone already belongs to a contact. If double opt-in is enabled, new contacts with an email
+	// start off pending and are sent a confirmation email.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -41275,7 +41302,8 @@ type ClientInterface interface {
 	// Update a contact's attributes and custom field values.
 	//
 	// Only the properties present in the request body are changed, so a partial body is enough
-	// to change a single attribute. Sending a property as `null` clears it.
+	// to change a single attribute. Sending a property as `null` clears it, except `email`, which
+	// cannot be removed.
 	//
 	// The response carries the contact's core attributes. Read back its tags, custom field
 	// values, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.
@@ -41290,7 +41318,8 @@ type ClientInterface interface {
 	// Update a contact's attributes and custom field values.
 	//
 	// Only the properties present in the request body are changed, so a partial body is enough
-	// to change a single attribute. Sending a property as `null` clears it.
+	// to change a single attribute. Sending a property as `null` clears it, except `email`, which
+	// cannot be removed.
 	//
 	// The response carries the contact's core attributes. Read back its tags, custom field
 	// values, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.
@@ -59927,9 +59956,10 @@ func (c *Client) ManagedAppsPowerOnVirtualMachineV1(ctx context.Context, virtual
 // Create a new contact in the email marketing system.
 //
 // This endpoint allows you to create a new contact with basic information like name, email, and surname.
+// A contact needs an email, a phone or both.
 //
 // If double opt-in is enabled,
-// the contact will be created with a pending status and a confirmation email will be sent.
+// a contact with an email will be created with a pending status and a confirmation email will be sent.
 //
 // Takes any type of body and a specified content type.
 //
@@ -59952,9 +59982,10 @@ func (c *Client) ReachCreateANewContactV1WithBody(ctx context.Context, contentTy
 // Create a new contact in the email marketing system.
 //
 // This endpoint allows you to create a new contact with basic information like name, email, and surname.
+// A contact needs an email, a phone or both.
 //
 // If double opt-in is enabled,
-// the contact will be created with a pending status and a confirmation email will be sent.
+// a contact with an email will be created with a pending status and a confirmation email will be sent.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -60655,8 +60686,9 @@ func (c *Client) ReachListProfileContactsV1(ctx context.Context, profileUuid Pro
 // Create a new contact in the email marketing system.
 //
 // This endpoint allows you to create a new contact with basic information like name, email, and surname.
+// A contact needs an email, a phone or both.
 //
-// If double opt-in is enabled, the contact will be created with a pending status
+// If double opt-in is enabled, a contact with an email will be created with a pending status
 // and a confirmation email will be sent.
 //
 // Takes any type of body and a specified content type.
@@ -60679,8 +60711,9 @@ func (c *Client) ReachCreateNewContactsV1WithBody(ctx context.Context, profileUu
 // Create a new contact in the email marketing system.
 //
 // This endpoint allows you to create a new contact with basic information like name, email, and surname.
+// A contact needs an email, a phone or both.
 //
-// If double opt-in is enabled, the contact will be created with a pending status
+// If double opt-in is enabled, a contact with an email will be created with a pending status
 // and a confirmation email will be sent.
 //
 // Takes a body of the `application/json` content type.
@@ -60703,10 +60736,11 @@ func (c *Client) ReachCreateNewContactsV1(ctx context.Context, profileUuid Profi
 // Create many contacts in a profile in a single call.
 //
 // The contacts are imported in the background, so a success response means the import was
-// accepted rather than finished. Contacts whose email already exists in the profile keep
-// their current values; only the ones that are still empty, custom fields included, are
-// filled in. If double opt-in is enabled, new contacts start off pending and are sent a
-// confirmation email.
+// accepted rather than finished. Each contact needs an email, a phone or both. Contacts whose
+// email already exists in the profile keep their current values; only the ones that are still
+// empty, custom fields included, are filled in. A contact without an email is skipped when its
+// phone already belongs to a contact. If double opt-in is enabled, new contacts with an email
+// start off pending and are sent a confirmation email.
 //
 // Takes any type of body and a specified content type.
 //
@@ -60728,10 +60762,11 @@ func (c *Client) ReachCreateContactsInBulkV1WithBody(ctx context.Context, profil
 // Create many contacts in a profile in a single call.
 //
 // The contacts are imported in the background, so a success response means the import was
-// accepted rather than finished. Contacts whose email already exists in the profile keep
-// their current values; only the ones that are still empty, custom fields included, are
-// filled in. If double opt-in is enabled, new contacts start off pending and are sent a
-// confirmation email.
+// accepted rather than finished. Each contact needs an email, a phone or both. Contacts whose
+// email already exists in the profile keep their current values; only the ones that are still
+// empty, custom fields included, are filled in. A contact without an email is skipped when its
+// phone already belongs to a contact. If double opt-in is enabled, new contacts with an email
+// start off pending and are sent a confirmation email.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -60923,7 +60958,8 @@ func (c *Client) ReachGetContactDetailsV1(ctx context.Context, profileUuid Profi
 // Update a contact's attributes and custom field values.
 //
 // Only the properties present in the request body are changed, so a partial body is enough
-// to change a single attribute. Sending a property as `null` clears it.
+// to change a single attribute. Sending a property as `null` clears it, except `email`, which
+// cannot be removed.
 //
 // The response carries the contact's core attributes. Read back its tags, custom field
 // values, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.
@@ -60948,7 +60984,8 @@ func (c *Client) ReachUpdateAContactV1WithBody(ctx context.Context, profileUuid 
 // Update a contact's attributes and custom field values.
 //
 // Only the properties present in the request body are changed, so a partial body is enough
-// to change a single attribute. Sending a property as `null` clears it.
+// to change a single attribute. Sending a property as `null` clears it, except `email`, which
+// cannot be removed.
 //
 // The response carries the contact's core attributes. Read back its tags, custom field
 // values, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.
@@ -104997,9 +105034,10 @@ type ClientWithResponsesInterface interface {
 	// Create a new contact in the email marketing system.
 	//
 	// This endpoint allows you to create a new contact with basic information like name, email, and surname.
+	// A contact needs an email, a phone or both.
 	//
 	// If double opt-in is enabled,
-	// the contact will be created with a pending status and a confirmation email will be sent.
+	// a contact with an email will be created with a pending status and a confirmation email will be sent.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -105013,9 +105051,10 @@ type ClientWithResponsesInterface interface {
 	// Create a new contact in the email marketing system.
 	//
 	// This endpoint allows you to create a new contact with basic information like name, email, and surname.
+	// A contact needs an email, a phone or both.
 	//
 	// If double opt-in is enabled,
-	// the contact will be created with a pending status and a confirmation email will be sent.
+	// a contact with an email will be created with a pending status and a confirmation email will be sent.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -105460,8 +105499,9 @@ type ClientWithResponsesInterface interface {
 	// Create a new contact in the email marketing system.
 	//
 	// This endpoint allows you to create a new contact with basic information like name, email, and surname.
+	// A contact needs an email, a phone or both.
 	//
-	// If double opt-in is enabled, the contact will be created with a pending status
+	// If double opt-in is enabled, a contact with an email will be created with a pending status
 	// and a confirmation email will be sent.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -105474,8 +105514,9 @@ type ClientWithResponsesInterface interface {
 	// Create a new contact in the email marketing system.
 	//
 	// This endpoint allows you to create a new contact with basic information like name, email, and surname.
+	// A contact needs an email, a phone or both.
 	//
-	// If double opt-in is enabled, the contact will be created with a pending status
+	// If double opt-in is enabled, a contact with an email will be created with a pending status
 	// and a confirmation email will be sent.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -105488,10 +105529,11 @@ type ClientWithResponsesInterface interface {
 	// Create many contacts in a profile in a single call.
 	//
 	// The contacts are imported in the background, so a success response means the import was
-	// accepted rather than finished. Contacts whose email already exists in the profile keep
-	// their current values; only the ones that are still empty, custom fields included, are
-	// filled in. If double opt-in is enabled, new contacts start off pending and are sent a
-	// confirmation email.
+	// accepted rather than finished. Each contact needs an email, a phone or both. Contacts whose
+	// email already exists in the profile keep their current values; only the ones that are still
+	// empty, custom fields included, are filled in. A contact without an email is skipped when its
+	// phone already belongs to a contact. If double opt-in is enabled, new contacts with an email
+	// start off pending and are sent a confirmation email.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -105503,10 +105545,11 @@ type ClientWithResponsesInterface interface {
 	// Create many contacts in a profile in a single call.
 	//
 	// The contacts are imported in the background, so a success response means the import was
-	// accepted rather than finished. Contacts whose email already exists in the profile keep
-	// their current values; only the ones that are still empty, custom fields included, are
-	// filled in. If double opt-in is enabled, new contacts start off pending and are sent a
-	// confirmation email.
+	// accepted rather than finished. Each contact needs an email, a phone or both. Contacts whose
+	// email already exists in the profile keep their current values; only the ones that are still
+	// empty, custom fields included, are filled in. A contact without an email is skipped when its
+	// phone already belongs to a contact. If double opt-in is enabled, new contacts with an email
+	// start off pending and are sent a confirmation email.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -105616,7 +105659,8 @@ type ClientWithResponsesInterface interface {
 	// Update a contact's attributes and custom field values.
 	//
 	// Only the properties present in the request body are changed, so a partial body is enough
-	// to change a single attribute. Sending a property as `null` clears it.
+	// to change a single attribute. Sending a property as `null` clears it, except `email`, which
+	// cannot be removed.
 	//
 	// The response carries the contact's core attributes. Read back its tags, custom field
 	// values, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.
@@ -105631,7 +105675,8 @@ type ClientWithResponsesInterface interface {
 	// Update a contact's attributes and custom field values.
 	//
 	// Only the properties present in the request body are changed, so a partial body is enough
-	// to change a single attribute. Sending a property as `null` clears it.
+	// to change a single attribute. Sending a property as `null` clears it, except `email`, which
+	// cannot be removed.
 	//
 	// The response carries the contact's core attributes. Read back its tags, custom field
 	// values, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.
@@ -161935,9 +161980,10 @@ func (c *ClientWithResponses) ManagedAppsPowerOnVirtualMachineV1WithResponse(ctx
 // Create a new contact in the email marketing system.
 //
 // This endpoint allows you to create a new contact with basic information like name, email, and surname.
+// A contact needs an email, a phone or both.
 //
 // If double opt-in is enabled,
-// the contact will be created with a pending status and a confirmation email will be sent.
+// a contact with an email will be created with a pending status and a confirmation email will be sent.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -161957,9 +162003,10 @@ func (c *ClientWithResponses) ReachCreateANewContactV1WithBodyWithResponse(ctx c
 // Create a new contact in the email marketing system.
 //
 // This endpoint allows you to create a new contact with basic information like name, email, and surname.
+// A contact needs an email, a phone or both.
 //
 // If double opt-in is enabled,
-// the contact will be created with a pending status and a confirmation email will be sent.
+// a contact with an email will be created with a pending status and a confirmation email will be sent.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -162571,8 +162618,9 @@ func (c *ClientWithResponses) ReachListProfileContactsV1WithResponse(ctx context
 // Create a new contact in the email marketing system.
 //
 // This endpoint allows you to create a new contact with basic information like name, email, and surname.
+// A contact needs an email, a phone or both.
 //
-// If double opt-in is enabled, the contact will be created with a pending status
+// If double opt-in is enabled, a contact with an email will be created with a pending status
 // and a confirmation email will be sent.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -162591,8 +162639,9 @@ func (c *ClientWithResponses) ReachCreateNewContactsV1WithBodyWithResponse(ctx c
 // Create a new contact in the email marketing system.
 //
 // This endpoint allows you to create a new contact with basic information like name, email, and surname.
+// A contact needs an email, a phone or both.
 //
-// If double opt-in is enabled, the contact will be created with a pending status
+// If double opt-in is enabled, a contact with an email will be created with a pending status
 // and a confirmation email will be sent.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -162611,10 +162660,11 @@ func (c *ClientWithResponses) ReachCreateNewContactsV1WithResponse(ctx context.C
 // Create many contacts in a profile in a single call.
 //
 // The contacts are imported in the background, so a success response means the import was
-// accepted rather than finished. Contacts whose email already exists in the profile keep
-// their current values; only the ones that are still empty, custom fields included, are
-// filled in. If double opt-in is enabled, new contacts start off pending and are sent a
-// confirmation email.
+// accepted rather than finished. Each contact needs an email, a phone or both. Contacts whose
+// email already exists in the profile keep their current values; only the ones that are still
+// empty, custom fields included, are filled in. A contact without an email is skipped when its
+// phone already belongs to a contact. If double opt-in is enabled, new contacts with an email
+// start off pending and are sent a confirmation email.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -162632,10 +162682,11 @@ func (c *ClientWithResponses) ReachCreateContactsInBulkV1WithBodyWithResponse(ct
 // Create many contacts in a profile in a single call.
 //
 // The contacts are imported in the background, so a success response means the import was
-// accepted rather than finished. Contacts whose email already exists in the profile keep
-// their current values; only the ones that are still empty, custom fields included, are
-// filled in. If double opt-in is enabled, new contacts start off pending and are sent a
-// confirmation email.
+// accepted rather than finished. Each contact needs an email, a phone or both. Contacts whose
+// email already exists in the profile keep their current values; only the ones that are still
+// empty, custom fields included, are filled in. A contact without an email is skipped when its
+// phone already belongs to a contact. If double opt-in is enabled, new contacts with an email
+// start off pending and are sent a confirmation email.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -162799,7 +162850,8 @@ func (c *ClientWithResponses) ReachGetContactDetailsV1WithResponse(ctx context.C
 // Update a contact's attributes and custom field values.
 //
 // Only the properties present in the request body are changed, so a partial body is enough
-// to change a single attribute. Sending a property as `null` clears it.
+// to change a single attribute. Sending a property as `null` clears it, except `email`, which
+// cannot be removed.
 //
 // The response carries the contact's core attributes. Read back its tags, custom field
 // values, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.
@@ -162820,7 +162872,8 @@ func (c *ClientWithResponses) ReachUpdateAContactV1WithBodyWithResponse(ctx cont
 // Update a contact's attributes and custom field values.
 //
 // Only the properties present in the request body are changed, so a partial body is enough
-// to change a single attribute. Sending a property as `null` clears it.
+// to change a single attribute. Sending a property as `null` clears it, except `email`, which
+// cannot be removed.
 //
 // The response carries the contact's core attributes. Read back its tags, custom field
 // values, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.

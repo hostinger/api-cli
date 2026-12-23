@@ -7,7 +7,8 @@ Update a contact
 Update a contact's attributes and custom field values.
 
 Only the properties present in the request body are changed, so a partial body is enough
-to change a single attribute. Sending a property as `null` clears it.
+to change a single attribute. Sending a property as `null` clears it, except `email`, which
+cannot be removed.
 
 The response carries the contact's core attributes. Read back its tags, custom field
 values, source and note with `GET /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid}`.
@@ -38,12 +39,12 @@ hostinger reach contacts update <profile-uuid> <contact-uuid> [flags]
 ### Options
 
 ```
-      --email string                 
+      --email null                   An email cannot be removed: null keeps the current email.
       --fields string                Set custom field values. Omit to leave untouched, send an empty array to clear them all. (JSON, @file or -; shape in the help above)
   -h, --help[=true|false]            help for update
       --name string                  
       --note string                  
-      --phone string                 Phone number in E.164 format (leading "+" then 7-15 digits)
+      --phone null                   Phone number in E.164 format (leading "+" then 7-15 digits). Send null to remove it. A contact without an email must keep its phone.
       --subscription-status string   (one of: subscribed, unsubscribed, confirmed, pending)
       --surname string               
 ```
