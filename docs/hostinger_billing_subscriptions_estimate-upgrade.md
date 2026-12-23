@@ -10,8 +10,8 @@ Use an `item_price_id` from the subscription's `upgrade_prices` in the
 subscription list endpoint (#tag/billing-subscriptions). The estimate
 includes discounts, the coupon and tax. The credit for the unused time of
 the current plan is in `credits_applied` for most plans and in `discount`
-for others; `amount_due` already accounts for it and is what the
-upgrade endpoint (#tag/billing-subscriptions) charges for the same request.
+for others; `amount_due` already accounts for it and is what an upgrade
+with the same request costs.
 
 The estimate uses the plan's standard upgrade price. Personal offers shown
 in hPanel do not apply to upgrades made through the API.

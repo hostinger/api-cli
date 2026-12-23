@@ -11756,7 +11756,7 @@ type BillingV1SubscriptionUpgradeEstimateRequest struct {
 
 // BillingV1SubscriptionUpgradeUpgradeEstimateResource defines model for Billing.V1.Subscription.Upgrade.UpgradeEstimateResource.
 type BillingV1SubscriptionUpgradeUpgradeEstimateResource struct {
-	// AmountDue `total` minus `credits_applied`: the amount charged to the payment method when the upgrade is ordered, in cents
+	// AmountDue `total` minus `credits_applied`: the amount to pay for the upgrade, in cents
 	//
 	// Example: 5829
 	AmountDue *int `json:"amount_due,omitempty"`
@@ -32047,8 +32047,8 @@ type ClientInterface interface {
 	// [subscription list endpoint](#tag/billing-subscriptions). The estimate
 	// includes discounts, the coupon and tax. The credit for the unused time of
 	// the current plan is in `credits_applied` for most plans and in `discount`
-	// for others; `amount_due` already accounts for it and is what the
-	// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+	// for others; `amount_due` already accounts for it and is what an upgrade
+	// with the same request costs.
 	//
 	// The estimate uses the plan's standard upgrade price. Personal offers shown
 	// in hPanel do not apply to upgrades made through the API.
@@ -32071,8 +32071,8 @@ type ClientInterface interface {
 	// [subscription list endpoint](#tag/billing-subscriptions). The estimate
 	// includes discounts, the coupon and tax. The credit for the unused time of
 	// the current plan is in `credits_applied` for most plans and in `discount`
-	// for others; `amount_due` already accounts for it and is what the
-	// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+	// for others; `amount_due` already accounts for it and is what an upgrade
+	// with the same request costs.
 	//
 	// The estimate uses the plan's standard upgrade price. Personal offers shown
 	// in hPanel do not apply to upgrades made through the API.
@@ -36277,9 +36277,8 @@ type ClientInterface interface {
 	// file that has been uploaded to the website's directory.
 	//
 	// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-	// Node.js applications, use `Create NodeJS build from archive` instead, or
-	// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-	// use `Import WordPress website`.
+	// Node.js applications, upload the archive with `Generate upload URL` and then call
+	// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -36301,9 +36300,8 @@ type ClientInterface interface {
 	// file that has been uploaded to the website's directory.
 	//
 	// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-	// Node.js applications, use `Create NodeJS build from archive` instead, or
-	// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-	// use `Import WordPress website`.
+	// Node.js applications, upload the archive with `Generate upload URL` and then call
+	// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -38894,9 +38892,8 @@ type ClientInterface interface {
 	// file that has been uploaded to the website's directory.
 	//
 	// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-	// Node.js applications, use `Create NodeJS build from archive` instead, or
-	// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-	// use `Import WordPress website`.
+	// Node.js applications, upload the archive with `Generate upload URL` and then call
+	// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
 	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
@@ -38921,9 +38918,8 @@ type ClientInterface interface {
 	// file that has been uploaded to the website's directory.
 	//
 	// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-	// Node.js applications, use `Create NodeJS build from archive` instead, or
-	// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-	// use `Import WordPress website`.
+	// Node.js applications, upload the archive with `Generate upload URL` and then call
+	// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
 	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
@@ -45691,8 +45687,8 @@ func (c *Client) BillingUpgradeSubscriptionV1(ctx context.Context, subscriptionI
 // [subscription list endpoint](#tag/billing-subscriptions). The estimate
 // includes discounts, the coupon and tax. The credit for the unused time of
 // the current plan is in `credits_applied` for most plans and in `discount`
-// for others; `amount_due` already accounts for it and is what the
-// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+// for others; `amount_due` already accounts for it and is what an upgrade
+// with the same request costs.
 //
 // The estimate uses the plan's standard upgrade price. Personal offers shown
 // in hPanel do not apply to upgrades made through the API.
@@ -45725,8 +45721,8 @@ func (c *Client) BillingEstimateSubscriptionUpgradeV1WithBody(ctx context.Contex
 // [subscription list endpoint](#tag/billing-subscriptions). The estimate
 // includes discounts, the coupon and tax. The credit for the unused time of
 // the current plan is in `credits_applied` for most plans and in `discount`
-// for others; `amount_due` already accounts for it and is what the
-// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+// for others; `amount_due` already accounts for it and is what an upgrade
+// with the same request costs.
 //
 // The estimate uses the plan's standard upgrade price. Personal offers shown
 // in hPanel do not apply to upgrades made through the API.
@@ -52739,9 +52735,8 @@ func (c *Client) HostingSetupWebsiteDatabaseV1(ctx context.Context, username Use
 // file that has been uploaded to the website's directory.
 //
 // This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-// Node.js applications, use `Create NodeJS build from archive` instead, or
-// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-// use `Import WordPress website`.
+// Node.js applications, upload the archive with `Generate upload URL` and then call
+// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -52772,9 +52767,8 @@ func (c *Client) HostingDeployStaticSiteArchiveV1WithBody(ctx context.Context, u
 // file that has been uploaded to the website's directory.
 //
 // This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-// Node.js applications, use `Create NodeJS build from archive` instead, or
-// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-// use `Import WordPress website`.
+// Node.js applications, upload the archive with `Generate upload URL` and then call
+// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -56805,9 +56799,8 @@ func (c *Client) HostingListWordPressThemesV1(ctx context.Context, params *Hosti
 // file that has been uploaded to the website's directory.
 //
 // This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-// Node.js applications, use `Create NodeJS build from archive` instead, or
-// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-// use `Import WordPress website`.
+// Node.js applications, upload the archive with `Generate upload URL` and then call
+// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
 // finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
@@ -56842,9 +56835,8 @@ func (c *Client) HostingDeployStaticSiteArchiveV2WithBody(ctx context.Context, u
 // file that has been uploaded to the website's directory.
 //
 // This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-// Node.js applications, use `Create NodeJS build from archive` instead, or
-// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-// use `Import WordPress website`.
+// Node.js applications, upload the archive with `Generate upload URL` and then call
+// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
 // finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
@@ -95862,8 +95854,8 @@ type ClientWithResponsesInterface interface {
 	// [subscription list endpoint](#tag/billing-subscriptions). The estimate
 	// includes discounts, the coupon and tax. The credit for the unused time of
 	// the current plan is in `credits_applied` for most plans and in `discount`
-	// for others; `amount_due` already accounts for it and is what the
-	// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+	// for others; `amount_due` already accounts for it and is what an upgrade
+	// with the same request costs.
 	//
 	// The estimate uses the plan's standard upgrade price. Personal offers shown
 	// in hPanel do not apply to upgrades made through the API.
@@ -95886,8 +95878,8 @@ type ClientWithResponsesInterface interface {
 	// [subscription list endpoint](#tag/billing-subscriptions). The estimate
 	// includes discounts, the coupon and tax. The credit for the unused time of
 	// the current plan is in `credits_applied` for most plans and in `discount`
-	// for others; `amount_due` already accounts for it and is what the
-	// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+	// for others; `amount_due` already accounts for it and is what an upgrade
+	// with the same request costs.
 	//
 	// The estimate uses the plan's standard upgrade price. Personal offers shown
 	// in hPanel do not apply to upgrades made through the API.
@@ -100340,9 +100332,8 @@ type ClientWithResponsesInterface interface {
 	// file that has been uploaded to the website's directory.
 	//
 	// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-	// Node.js applications, use `Create NodeJS build from archive` instead, or
-	// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-	// use `Import WordPress website`.
+	// Node.js applications, upload the archive with `Generate upload URL` and then call
+	// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -100364,9 +100355,8 @@ type ClientWithResponsesInterface interface {
 	// file that has been uploaded to the website's directory.
 	//
 	// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-	// Node.js applications, use `Create NodeJS build from archive` instead, or
-	// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-	// use `Import WordPress website`.
+	// Node.js applications, upload the archive with `Generate upload URL` and then call
+	// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -103083,9 +103073,8 @@ type ClientWithResponsesInterface interface {
 	// file that has been uploaded to the website's directory.
 	//
 	// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-	// Node.js applications, use `Create NodeJS build from archive` instead, or
-	// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-	// use `Import WordPress website`.
+	// Node.js applications, upload the archive with `Generate upload URL` and then call
+	// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
 	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
@@ -103110,9 +103099,8 @@ type ClientWithResponsesInterface interface {
 	// file that has been uploaded to the website's directory.
 	//
 	// This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-	// Node.js applications, use `Create NodeJS build from archive` instead, or
-	// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-	// use `Import WordPress website`.
+	// Node.js applications, upload the archive with `Generate upload URL` and then call
+	// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 	//
 	// This operation is asynchronous: the 202 response means the deploy is queued, not
 	// finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
@@ -149437,8 +149425,8 @@ func (c *ClientWithResponses) BillingUpgradeSubscriptionV1WithResponse(ctx conte
 // [subscription list endpoint](#tag/billing-subscriptions). The estimate
 // includes discounts, the coupon and tax. The credit for the unused time of
 // the current plan is in `credits_applied` for most plans and in `discount`
-// for others; `amount_due` already accounts for it and is what the
-// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+// for others; `amount_due` already accounts for it and is what an upgrade
+// with the same request costs.
 //
 // The estimate uses the plan's standard upgrade price. Personal offers shown
 // in hPanel do not apply to upgrades made through the API.
@@ -149467,8 +149455,8 @@ func (c *ClientWithResponses) BillingEstimateSubscriptionUpgradeV1WithBodyWithRe
 // [subscription list endpoint](#tag/billing-subscriptions). The estimate
 // includes discounts, the coupon and tax. The credit for the unused time of
 // the current plan is in `credits_applied` for most plans and in `discount`
-// for others; `amount_due` already accounts for it and is what the
-// [upgrade endpoint](#tag/billing-subscriptions) charges for the same request.
+// for others; `amount_due` already accounts for it and is what an upgrade
+// with the same request costs.
 //
 // The estimate uses the plan's standard upgrade price. Personal offers shown
 // in hPanel do not apply to upgrades made through the API.
@@ -155606,9 +155594,8 @@ func (c *ClientWithResponses) HostingSetupWebsiteDatabaseV1WithResponse(ctx cont
 // file that has been uploaded to the website's directory.
 //
 // This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-// Node.js applications, use `Create NodeJS build from archive` instead, or
-// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-// use `Import WordPress website`.
+// Node.js applications, upload the archive with `Generate upload URL` and then call
+// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -155636,9 +155623,8 @@ func (c *ClientWithResponses) HostingDeployStaticSiteArchiveV1WithBodyWithRespon
 // file that has been uploaded to the website's directory.
 //
 // This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-// Node.js applications, use `Create NodeJS build from archive` instead, or
-// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-// use `Import WordPress website`.
+// Node.js applications, upload the archive with `Generate upload URL` and then call
+// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -159223,9 +159209,8 @@ func (c *ClientWithResponses) HostingListWordPressThemesV1WithResponse(ctx conte
 // file that has been uploaded to the website's directory.
 //
 // This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-// Node.js applications, use `Create NodeJS build from archive` instead, or
-// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-// use `Import WordPress website`.
+// Node.js applications, upload the archive with `Generate upload URL` and then call
+// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
 // finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
@@ -159256,9 +159241,8 @@ func (c *ClientWithResponses) HostingDeployStaticSiteArchiveV2WithBodyWithRespon
 // file that has been uploaded to the website's directory.
 //
 // This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-// Node.js applications, use `Create NodeJS build from archive` instead, or
-// `Start Node.js build` if the archive is already uploaded. For WordPress sites,
-// use `Import WordPress website`.
+// Node.js applications, upload the archive with `Generate upload URL` and then call
+// `Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 //
 // This operation is asynchronous: the 202 response means the deploy is queued, not
 // finished, and returns a `job_id`. Poll `Get job status` with it every few seconds

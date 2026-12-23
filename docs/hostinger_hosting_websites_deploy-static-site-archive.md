@@ -13,9 +13,8 @@ This endpoint allows you to deploy a static application from an archive
 file that has been uploaded to the website's directory.
 
 This only works for static sites (pre-built HTML/CSS/JS with no build step). For
-Node.js applications, use `Create NodeJS build from archive` instead, or
-`Start Node.js build` if the archive is already uploaded. For WordPress sites,
-use `Import WordPress website`.
+Node.js applications, upload the archive with `Generate upload URL` and then call
+`Start Node.js build`. For WordPress sites, use `Import WordPress website`.
 
 This operation is asynchronous: the 202 response means the deploy is queued, not
 finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
