@@ -11320,7 +11320,7 @@ type BillingV1CatalogCatalogItemPriceResource struct {
 	// Example: USD
 	Currency *string `json:"currency,omitempty"`
 
-	// FirstPeriodPrice First period price in cents
+	// FirstPeriodPrice Price of the first period in cents, excluding VAT: what a new order costs before VAT
 	//
 	// Example: 899
 	FirstPeriodPrice *int `json:"first_period_price,omitempty"`
@@ -11345,7 +11345,7 @@ type BillingV1CatalogCatalogItemPriceResource struct {
 	// Example: day
 	PeriodUnit *BillingV1CatalogCatalogItemPriceResourcePeriodUnit `json:"period_unit,omitempty"`
 
-	// Price Price in cents
+	// Price Renewal price of each later period in cents, excluding VAT
 	//
 	// Example: 1799
 	Price *int `json:"price,omitempty"`
@@ -31773,9 +31773,13 @@ type ClientInterface interface {
 	// Retrieve catalog items available for order.
 	//
 	// Prices in catalog items is displayed as cents (without floating point),
-	// e.g: float `17.99` is displayed as integer `1799`.
+	// e.g: float `17.99` is displayed as integer `1799`. Prices exclude VAT: an order's `total` adds it.
+	// `first_period_price` is the price of the first billing period, often discounted, and `price` is
+	// what each renewal costs.
 	//
-	// Use this endpoint to view available services and pricing before placing orders.
+	// Use this endpoint to view available services and pricing before placing orders. Once the user has
+	// chosen a plan and period, order it with that price's `id` as `item_id` in the
+	// [orders endpoints](#tag/billing-orders).
 	//
 	// Corresponds with GET /api/billing/v1/catalog (the `BillingGetCatalogItemListV1` operationId).
 	BillingGetCatalogItemListV1(ctx context.Context, params *BillingGetCatalogItemListV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -45263,9 +45267,13 @@ func (c *Client) AiRouterGetAIRouterAPIKeyUsageV1(ctx context.Context, keyId Key
 // Retrieve catalog items available for order.
 //
 // Prices in catalog items is displayed as cents (without floating point),
-// e.g: float `17.99` is displayed as integer `1799`.
+// e.g: float `17.99` is displayed as integer `1799`. Prices exclude VAT: an order's `total` adds it.
+// `first_period_price` is the price of the first billing period, often discounted, and `price` is
+// what each renewal costs.
 //
-// Use this endpoint to view available services and pricing before placing orders.
+// Use this endpoint to view available services and pricing before placing orders. Once the user has
+// chosen a plan and period, order it with that price's `id` as `item_id` in the
+// [orders endpoints](#tag/billing-orders).
 //
 // Corresponds with GET /api/billing/v1/catalog (the `BillingGetCatalogItemListV1` operationId).
 func (c *Client) BillingGetCatalogItemListV1(ctx context.Context, params *BillingGetCatalogItemListV1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -95562,9 +95570,13 @@ type ClientWithResponsesInterface interface {
 	// Retrieve catalog items available for order.
 	//
 	// Prices in catalog items is displayed as cents (without floating point),
-	// e.g: float `17.99` is displayed as integer `1799`.
+	// e.g: float `17.99` is displayed as integer `1799`. Prices exclude VAT: an order's `total` adds it.
+	// `first_period_price` is the price of the first billing period, often discounted, and `price` is
+	// what each renewal costs.
 	//
-	// Use this endpoint to view available services and pricing before placing orders.
+	// Use this endpoint to view available services and pricing before placing orders. Once the user has
+	// chosen a plan and period, order it with that price's `id` as `item_id` in the
+	// [orders endpoints](#tag/billing-orders).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -149043,9 +149055,13 @@ func (c *ClientWithResponses) AiRouterGetAIRouterAPIKeyUsageV1WithResponse(ctx c
 // Retrieve catalog items available for order.
 //
 // Prices in catalog items is displayed as cents (without floating point),
-// e.g: float `17.99` is displayed as integer `1799`.
+// e.g: float `17.99` is displayed as integer `1799`. Prices exclude VAT: an order's `total` adds it.
+// `first_period_price` is the price of the first billing period, often discounted, and `price` is
+// what each renewal costs.
 //
-// Use this endpoint to view available services and pricing before placing orders.
+// Use this endpoint to view available services and pricing before placing orders. Once the user has
+// chosen a plan and period, order it with that price's `id` as `item_id` in the
+// [orders endpoints](#tag/billing-orders).
 //
 // Returns a wrapper object for the known response body format(s).
 //

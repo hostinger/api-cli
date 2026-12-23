@@ -13,7 +13,7 @@ import (
 var ListCmd = &cobra.Command{
 	Use:               "list",
 	Short:             "Get catalog item list",
-	Long:              "Retrieve catalog items available for order.\n\nPrices in catalog items is displayed as cents (without floating point),\ne.g: float `17.99` is displayed as integer `1799`.\n\nUse this endpoint to view available services and pricing before placing orders.",
+	Long:              "Retrieve catalog items available for order.\n\nPrices in catalog items is displayed as cents (without floating point),\ne.g: float `17.99` is displayed as integer `1799`. Prices exclude VAT: an order's `total` adds it.\n`first_period_price` is the price of the first billing period, often discounted, and `price` is\nwhat each renewal costs.\n\nUse this endpoint to view available services and pricing before placing orders. Once the user has\nchosen a plan and period, order it with that price's `id` as `item_id` in the\norders endpoints (#tag/billing-orders).",
 	Example:           "  hostinger billing catalog list",
 	ValidArgsFunction: cobra.NoFileCompletions,
 	RunE: func(cmd *cobra.Command, args []string) error {
