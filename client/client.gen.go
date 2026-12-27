@@ -14449,6 +14449,9 @@ type EcommerceV1ProductProductImageUploadResource struct {
 	//
 	// Example: https://cdn.example.com/store_01.../assets/01J8Z5F8W9K8M4A7B3C2D1E0FG.png
 	Url *string `json:"url,omitempty"`
+
+	// VariantIds IDs of the variants the image was set on, or null when it was not set on any variant.
+	VariantIds *[]string `json:"variant_ids"`
 }
 
 // EcommerceV1ProductProductImageUploadUrlResource defines model for Ecommerce.V1.Product.ProductImageUploadUrlResource.
@@ -14546,6 +14549,11 @@ type EcommerceV1ProductProductResource struct {
 		//
 		// Example: variant_01J8Z5F8W9K8M4A7B3C2D1E0FG
 		Id *string `json:"id,omitempty"`
+
+		// ImageUrl The URL of the variant's own image, or null when it has none.
+		//
+		// Example: https://cdn.example.com/store_01.../assets/01J8Z5F8W9K8M4A7B3C2D1E0FG.png
+		ImageUrl *string `json:"image_url"`
 
 		// InventoryQuantity Units in stock.
 		//
@@ -14798,8 +14806,8 @@ type EcommerceV1ProductUploadProductImageRequest struct {
 	// Example: https://images.example.com/product.png
 	ImageUrl *string `json:"image_url,omitempty"`
 
-	// IsThumbnail When true, the image becomes the product's thumbnail (primary image). When omitted, it becomes the
-	// thumbnail only if the product does not have one yet.
+	// IsThumbnail When true, the image becomes the product's thumbnail (primary image). When omitted and variant_ids is
+	// not sent, it becomes the thumbnail only if the product does not have one yet.
 	//
 	// Example: true
 	IsThumbnail *bool `json:"is_thumbnail"`
@@ -14808,6 +14816,12 @@ type EcommerceV1ProductUploadProductImageRequest struct {
 	//
 	// Example: store_01J8Z5F8W9K8M4A7B3C2D1E0FG/01J8Z5F8W9K8M4A7B3C2D1E0FG
 	ObjectName *string `json:"object_name,omitempty"`
+
+	// VariantIds IDs of up to 100 of the product's variants, without duplicates. When sent, the image becomes the
+	// image_url of these variants, replacing the one they had, and the product's gallery and thumbnail
+	// stay as they are. If any variant does not belong to the product, nothing changes and the call
+	// returns 404. Cannot be combined with is_thumbnail: true.
+	VariantIds *[]string `json:"variant_ids,omitempty"`
 }
 
 // EcommerceV1SalesChannelSalesChannelCreationResource defines model for Ecommerce.V1.SalesChannel.SalesChannelCreationResource.
@@ -15881,6 +15895,11 @@ type EcommerceV1VariantVariantResource struct {
 	//
 	// Example: variant_01J8Z5F8W9K8M4A7B3C2D1E0FG
 	Id *string `json:"id,omitempty"`
+
+	// ImageUrl The URL of the variant's own image, or null when it has none.
+	//
+	// Example: https://cdn.example.com/store_01.../assets/01J8Z5F8W9K8M4A7B3C2D1E0FG.png
+	ImageUrl *string `json:"image_url"`
 
 	// InventoryQuantity Units in stock.
 	//
@@ -34161,6 +34180,7 @@ type ClientInterface interface {
 	// is allowed, and its destination must meet the same requirements. Private or reserved network
 	// destinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned
 	// and validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.
+	// Set variant_ids to make it the image of those variants instead of adding it to the product's gallery.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -34174,6 +34194,7 @@ type ClientInterface interface {
 	// is allowed, and its destination must meet the same requirements. Private or reserved network
 	// destinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned
 	// and validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.
+	// Set variant_ids to make it the image of those variants instead of adding it to the product's gallery.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -49211,6 +49232,7 @@ func (c *Client) EcommerceUpdateAProductV1(ctx context.Context, storeId string, 
 // is allowed, and its destination must meet the same requirements. Private or reserved network
 // destinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned
 // and validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.
+// Set variant_ids to make it the image of those variants instead of adding it to the product's gallery.
 //
 // Takes any type of body and a specified content type.
 //
@@ -49234,6 +49256,7 @@ func (c *Client) EcommerceUploadAndAttachAProductImageV1WithBody(ctx context.Con
 // is allowed, and its destination must meet the same requirements. Private or reserved network
 // destinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned
 // and validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.
+// Set variant_ids to make it the image of those variants instead of adding it to the product's gallery.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -98100,6 +98123,7 @@ type ClientWithResponsesInterface interface {
 	// is allowed, and its destination must meet the same requirements. Private or reserved network
 	// destinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned
 	// and validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.
+	// Set variant_ids to make it the image of those variants instead of adding it to the product's gallery.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -98113,6 +98137,7 @@ type ClientWithResponsesInterface interface {
 	// is allowed, and its destination must meet the same requirements. Private or reserved network
 	// destinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned
 	// and validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.
+	// Set variant_ids to make it the image of those variants instead of adding it to the product's gallery.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -118423,6 +118448,8 @@ type EcommerceUploadAndAttachAProductImageV1Response struct {
 	JSON400 *CommonResponseErrorResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *CommonResponseUnauthorizedResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *CommonResponseErrorResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *CommonResponseUnprocessableContentResponse
 	// JSON500 the response for an HTTP 500 `application/json` response
@@ -118444,6 +118471,11 @@ func (r EcommerceUploadAndAttachAProductImageV1Response) GetJSON400() *CommonRes
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r EcommerceUploadAndAttachAProductImageV1Response) GetJSON401() *CommonResponseUnauthorizedResponse {
 	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EcommerceUploadAndAttachAProductImageV1Response) GetJSON404() *CommonResponseErrorResponse {
+	return r.JSON404
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
@@ -152522,6 +152554,7 @@ func (c *ClientWithResponses) EcommerceUpdateAProductV1WithResponse(ctx context.
 // is allowed, and its destination must meet the same requirements. Private or reserved network
 // destinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned
 // and validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.
+// Set variant_ids to make it the image of those variants instead of adding it to the product's gallery.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152541,6 +152574,7 @@ func (c *ClientWithResponses) EcommerceUploadAndAttachAProductImageV1WithBodyWit
 // is allowed, and its destination must meet the same requirements. Private or reserved network
 // destinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned
 // and validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.
+// Set variant_ids to make it the image of those variants instead of adding it to the product's gallery.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -174094,6 +174128,13 @@ func ParseEcommerceUploadAndAttachAProductImageV1Response(rsp *http.Response) (*
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest CommonResponseErrorResponse
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest CommonResponseUnprocessableContentResponse
