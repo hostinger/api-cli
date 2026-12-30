@@ -15,14 +15,25 @@ var authLoginCmd = &cobra.Command{
 	Short: "Sign in through the browser",
 	Long: `Sign in through the browser (OAuth). The tokens are stored locally and
 refreshed automatically; most commands also sign in on first use when no API
-token is configured.`,
+token is configured.
+
+The browser ends on a 127.0.0.1 page served by this command. When the browser
+runs on another machine (SSH, a container, a cloud agent) that page does not
+load: copy its full address and pass it to --callback-url, on the machine where
+you ran auth login, within an hour.`,
 	Args: cobra.NoArgs,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		oauth, err := api.NewOAuthService()
 		if err != nil {
 			return err
 		}
-		if _, err := oauth.Login(cmd.Context()); err != nil {
+		if cmd.Flags().Changed("callback-url") {
+			callbackURL, _ := cmd.Flags().GetString("callback-url")
+			_, err = oauth.CompleteLogin(cmd.Context(), callbackURL)
+		} else {
+			_, err = oauth.Login(cmd.Context())
+		}
+		if err != nil {
 			return fmt.Errorf("sign-in failed: %w", err)
 		}
 		w := cmd.OutOrStdout()
@@ -52,6 +63,7 @@ var authLogoutCmd = &cobra.Command{
 }
 
 func init() {
+	authLoginCmd.Flags().String("callback-url", "", "Finish a sign-in with the 127.0.0.1 address the browser could not load")
 	AuthCmd.AddCommand(authLoginCmd, authLogoutCmd)
 	oauthStatus = func(w io.Writer) {
 		oauth, err := api.NewOAuthService()

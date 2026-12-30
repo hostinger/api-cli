@@ -52,6 +52,16 @@ Sign in through the browser:
 hostinger auth login
 ```
 
+If the browser runs on another machine (SSH, a container, a cloud agent), it cannot load the
+`127.0.0.1` page the sign-in ends on. Copy the full address of that page and finish the sign-in where
+you started it:
+
+```sh
+hostinger auth login --callback-url "<address>"
+```
+
+The address holds a one-time sign-in code, so don't share it.
+
 or use an API token instead: run `hostinger config set api_token` (it asks for the token
 without echoing it) or set the `HOSTINGER_API_TOKEN` environment variable. A token takes precedence over
 the sign-in. Generate one at [hPanel → API](https://hpanel.hostinger.com/profile/api).

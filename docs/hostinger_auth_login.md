@@ -8,6 +8,11 @@ Sign in through the browser (OAuth). The tokens are stored locally and
 refreshed automatically; most commands also sign in on first use when no API
 token is configured.
 
+The browser ends on a 127.0.0.1 page served by this command. When the browser
+runs on another machine (SSH, a container, a cloud agent) that page does not
+load: copy its full address and pass it to --callback-url, on the machine where
+you ran auth login, within an hour.
+
 ```
 hostinger auth login [flags]
 ```
@@ -15,7 +20,8 @@ hostinger auth login [flags]
 ### Options
 
 ```
-  -h, --help[=true|false]   help for login
+      --callback-url string   Finish a sign-in with the 127.0.0.1 address the browser could not load
+  -h, --help[=true|false]     help for login
 ```
 
 ### Options inherited from parent commands

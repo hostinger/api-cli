@@ -100,9 +100,8 @@ func notSignedIn(ctx context.Context, err error, binary, tokenEnv string) ending
 		return classify(false, connector.ErrOwnerRequired, binary, tokenEnv)
 	}
 	why := utils.SafeText(se.err.Error())
-	// Login returns its own wait's deadline as is; an auth-server request that
-	// timed out comes wrapped, and keeps its own message.
-	if se.err == context.DeadlineExceeded { //nolint:errorlint // see above
+	// An auth-server request that timed out keeps its own message.
+	if errors.Is(se.err, api.ErrLoginTimeout) {
 		why = fmt.Sprintf("timed out after %d minutes", int(api.LoginTimeout.Minutes()))
 	}
 	return ending{endSignInRequired, ExitSignInRequired, fmt.Sprintf(

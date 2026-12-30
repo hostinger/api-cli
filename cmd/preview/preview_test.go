@@ -348,7 +348,7 @@ func TestNotSignedInTimeout(t *testing.T) {
 		err  error
 		why  string
 	}{
-		{"browser wait", context.DeadlineExceeded, "timed out after 5 minutes"},
+		{"browser wait", api.ErrLoginTimeout, "timed out after 5 minutes"},
 		{"auth server", fmt.Errorf("token exchange: %w", context.DeadlineExceeded), "token exchange: context deadline exceeded"},
 	}
 	for _, tc := range cases {

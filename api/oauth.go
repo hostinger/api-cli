@@ -60,18 +60,24 @@ const (
 // outages never spuriously launch the browser.
 var errRefreshTokenDead = errors.New("refresh token rejected")
 
-// openBrowser launches the user's default browser. It is a package var so tests
-// can substitute it; in production it is fire-and-forget (see Login).
+// ErrLoginTimeout is returned when the browser did not complete the sign-in in
+// time, as opposed to an auth-server request that timed out.
+var ErrLoginTimeout = fmt.Errorf("the browser did not complete the sign-in in time: %w", context.DeadlineExceeded)
+
+// openBrowser launches the user's default browser and waits for the launcher to
+// exit: xdg-open starts fine without a desktop and only then fails. A launcher
+// may also run as long as the browser does, so login calls it in a goroutine.
+// It is a package var so tests can substitute it.
 var openBrowser = func(rawURL string) error {
 	switch runtime.GOOS {
 	case "darwin":
-		return exec.Command("open", rawURL).Start()
+		return exec.Command("open", rawURL).Run()
 	case "windows":
 		// Not cmd /c start: cmd.exe splits the URL at each & and runs the
 		// pieces as commands, found in the working directory first.
-		return exec.Command("rundll32", "url.dll,FileProtocolHandler", rawURL).Start()
+		return exec.Command("rundll32", "url.dll,FileProtocolHandler", rawURL).Run()
 	default:
-		return exec.Command("xdg-open", rawURL).Start()
+		return exec.Command("xdg-open", rawURL).Run()
 	}
 }
 
@@ -451,19 +457,65 @@ func (s *OAuthService) login(ctx context.Context) (string, error) {
 		return "", err
 	}
 
-	authURL := s.authorizeURL(creds.ClientID, redirectURI, state, challenge)
-	if err := openBrowser(authURL); err != nil {
-		fmt.Fprintf(writerOr(diagOut, os.Stderr), "Could not open a browser automatically.\nOpen this URL to continue signing in:\n\n%s\n\n", authURL)
-	}
-
-	waitCtx, cancel := withTimeout(ctx, LoginTimeout)
-	defer cancel()
-	code, err := s.awaitCallback(waitCtx, listener, state)
-	if err != nil {
+	if err := s.savePending(state, pendingLogin{ClientID: creds.ClientID, Verifier: verifier, RedirectURI: redirectURI}); err != nil {
 		return "", err
 	}
 
-	return s.exchangeCode(ctx, creds.ClientID, code, verifier, redirectURI)
+	authURL := s.authorizeURL(creds.ClientID, redirectURI, state, challenge)
+	out := writerOr(diagOut, os.Stderr)
+	fmt.Fprintf(out, `Opening your browser to sign in. If it does not open, open this URL:
+
+%s
+
+If the browser is on another machine, it cannot load the 127.0.0.1 page it ends on.
+Copy the full address of that page and run this command here:
+
+  %s auth login --callback-url "<address>"
+
+`, authURL, filepath.Base(os.Args[0]))
+
+	launched := make(chan error, 1)
+	open := openBrowser
+	go func() { launched <- open(authURL) }()
+
+	timeoutCtx, cancelTimeout := withTimeout(ctx, LoginTimeout)
+	defer cancelTimeout()
+	waitCtx, cancelWait := context.WithCancelCause(timeoutCtx)
+	watchDone := make(chan struct{})
+	go func() {
+		defer close(watchDone)
+		s.watchLogin(waitCtx, state, launched,
+			func() { fmt.Fprintln(out, "Could not open a browser automatically. Open the URL above to continue.") },
+			func() { cancelWait(errFinishedElsewhere) })
+	}()
+	code, err := s.awaitCallback(waitCtx, listener, state)
+	finishedElsewhere := errors.Is(context.Cause(waitCtx), errFinishedElsewhere)
+	cancelWait(nil)
+	<-watchDone
+
+	switch {
+	case err == nil:
+	case finishedElsewhere:
+		creds, err := s.loadCredentials()
+		if err != nil {
+			return "", err
+		}
+		if creds.AccessToken == "" {
+			return "", ErrNotSignedIn
+		}
+		return creds.AccessToken, nil
+	case errors.Is(err, context.DeadlineExceeded):
+		return "", ErrLoginTimeout
+	default:
+		return "", err
+	}
+
+	token, err := s.exchangeCode(ctx, creds.ClientID, code, verifier, redirectURI)
+	if err != nil {
+		return "", err
+	}
+	_ = os.Remove(s.pendingPath(state)) // used up; savePending prunes leftovers
+	return token, nil
 }
 
 // register performs RFC 7591 dynamic client registration and returns the new
@@ -733,15 +785,20 @@ func (s *OAuthService) loadCredentials() (credentials, error) {
 	return creds, nil
 }
 
-// saveCredentials writes the state atomically (temp file + rename) with mode
-// 0600, creating the parent directory on demand.
+// saveCredentials writes the state to disk.
 func (s *OAuthService) saveCredentials(creds credentials) error {
 	data, err := json.MarshalIndent(creds, "", "  ")
 	if err != nil {
 		return err
 	}
 
-	dir := filepath.Dir(s.credPath)
+	return writePrivateFile(s.credPath, data)
+}
+
+// writePrivateFile writes path atomically (temp file + rename) with mode 0600,
+// creating the parent directory on demand.
+func writePrivateFile(path string, data []byte) error {
+	dir := filepath.Dir(path)
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return err
 	}
@@ -764,7 +821,7 @@ func (s *OAuthService) saveCredentials(creds credentials) error {
 	if err := tmp.Close(); err != nil {
 		return err
 	}
-	return replaceFile(tmpName, s.credPath)
+	return replaceFile(tmpName, path)
 }
 
 // replaceFile renames from over to. On Windows the rename fails while another
